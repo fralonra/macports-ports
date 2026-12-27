@@ -1,0 +1,43 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+# update along with mediainfo
+github.setup        MediaArea MediaInfoLib 26.12 v
+github.tarball_from archive
+name                mediainfolib
+revision            0
+categories          multimedia devel
+license             BSD
+maintainers         {makr @mohd-akram} openmaintainer
+
+description         technical and tag data for video and audio files
+
+long_description    MediaInfo(Lib) is a convenient unified display of the most \
+                    relevant technical and tag data for video and audio files.
+
+homepage            https://mediaarea.net/en/MediaInfo
+
+checksums           rmd160  2420d5b3b6632410da839c48494dde23eab49b8e \
+                    sha256  c0a8f0525e7c6bfdf6de86016ed3a40eda4fe89f13a5561f50abdd2236380b5d \
+                    size    4053315
+
+depends_build       path:bin/pkg-config:pkgconfig
+
+depends_lib         port:brotli \
+                    port:curl \
+                    port:zenlib \
+                    port:zlib
+
+worksrcdir          ${worksrcdir}/Project/GNU/Library
+
+compiler.cxx_standard   2011
+
+# see https://trac.macports.org/ticket/67223
+compiler.blacklist-append   {clang < 900}
+
+use_autoreconf      yes
+
+configure.args      --enable-static \
+                    --with-libcurl

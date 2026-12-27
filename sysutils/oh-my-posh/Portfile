@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/JanDeDobbeleer/oh-my-posh 17.5.1 v
-github.tarball_from archive
+go.setup            github.com/JanDeDobbeleer/oh-my-posh 33.4.2 v
+go.offline_build    no
+go.toolchain_min    1.27.0
 revision            0
 
 homepage            https://ohmyposh.dev
@@ -16,18 +17,18 @@ categories          sysutils shells
 installs_libs       no
 license             GPL-3
 maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    {duck.com:ihj3s1wy @PinoTucana} \
                     openmaintainer
 
-checksums           rmd160  5a985aeb45bb895d86f912dcddcc32c39d2981f2 \
-                    sha256  29abe3604ae034be278c13b2d698a7c3336fcd0fb19ff20afbdc080b3a54bb29 \
-                    size    2710516
+checksums           rmd160  e5729929ae6be6071adeb63cf4735731332808de \
+                    sha256  a9eb658527d143390c370dd7191d1043815ffba0e52c28b316d5899c719e17ef \
+                    size    7682026
 
 build.dir           ${worksrcpath}/src
 
-# Allow Go to fetch dependencies at build time
-go.offline_build no
 build.pre_args-append \
-    -ldflags \"-X main.Version=${version}\" -o ${name}
+    -ldflags \"-X github.com/jandedobbeleer/oh-my-posh/src/build.Version=${version} \
+    -X github.com/jandedobbeleer/oh-my-posh/src/build.Date="2026-08-12"\" -o ${name}
 
 set omp_share_path  ${prefix}/share/${name}
 

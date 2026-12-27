@@ -4,27 +4,27 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-portuguese
-version             63374
+version             78069
 revision            0
 
 categories          tex
 maintainers         {dports @drkp}
 license             Copyleft Permissive
 description         TeX Live: Portuguese
-long_description    Support for Portuguese.
+long_description    Support for Portuguese and Brazilian Portuguese.
 
-checksums           texlive-lang-portuguese-63374-run.tar.xz \
-                    rmd160  ba186dea06cc97275c86346b9e226a637b51bf57 \
-                    sha256  6c746870568c984d6e57fe759a85e48c088d6e3ce8e8d197c9d6555480125f6e \
-                    size    11856104 \
-                    texlive-lang-portuguese-63374-doc.tar.xz \
-                    rmd160  83a8afeb05f58b02b49c183bbba636f26d85d0b8 \
-                    sha256  126247d8dca0c53212f1d7ce792cc392a23027f2fb1b6be3de5aaacd2e1c5d74 \
-                    size    11833552 \
-                    texlive-lang-portuguese-63374-src.tar.xz \
-                    rmd160  4a469ee82604cb77ad26d67ebdafa49c80ed3580 \
-                    sha256  eaaeb5ca8938e22c78a81dd7e52a4cc824bda03d967b373983a79ce2a96122e1 \
-                    size    13340
+checksums           texlive-lang-portuguese-78069-run.tar.xz \
+                    rmd160  9f28fe0f10927bec28174eceb9282653fb2207a6 \
+                    sha256  bc89ed9deb729bfc135ef19b28cfc4caa4de998491c28bc14c54449342873d24 \
+                    size    21964 \
+                    texlive-lang-portuguese-78069-doc.tar.xz \
+                    rmd160  f07fe9ab47ee33e9992f88c2031de66a525a4cf2 \
+                    sha256  977664262d0dbcd1f1e51feaba359e1f967d0cb9c93068ee58657a405ae32167 \
+                    size    11735532 \
+                    texlive-lang-portuguese-78069-src.tar.xz \
+                    rmd160  d4c80994e04823afa1d989a817492f5ec1decb4f \
+                    sha256  cfd45e3f764187f8537b8dee8f8fbd002d35603ff9b2e47a7e0a23338dea848c \
+                    size    16776
 
 depends_lib         port:texlive-basic
 

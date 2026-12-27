@@ -5,9 +5,14 @@ PortGroup                       cmake 1.1
 PortGroup                       github 1.0
 PortGroup                       legacysupport 1.1
 
+github.setup                    AcademySoftwareFoundation Imath 3.2.3 v
 name                            imath
-github.setup                    AcademySoftwareFoundation Imath 3.1.9 v
+github.tarball_from             releases
 revision                        0
+
+checksums                       rmd160  44ee430fbed4e825912752ed66580c13b5e0dc35 \
+                                sha256  72f498e7073890a2a1b870e453908a07c9725f9d1384527043a38578bfb4ef31 \
+                                size    684604
 
 categories                      graphics
 license                         BSD
@@ -21,22 +26,13 @@ long_description                Imath is a basic, light-weight, and efficient C+
                                 Imath also includes optional python bindings for all types and functions, \
                                 including optimized implementations of vector and matrix arrays.
 
-homepage                        https://www.openexr.com
-
-github.tarball_from             tarball
-
-checksums                       rmd160  be07d6f6766752d69f464ff52d3aa88b978f118a \
-                                sha256  b95c260a4dcf3f2d581013ef29cf838265f10ea463f0e05efd486b348f2ef63c \
-                                size    598707
+homepage                        https://imath.readthedocs.io/
 
 # NOTE: legacysupport needed for 'CLOCK_MONOTONIC'
 
 depends_build-append            port:pkgconfig
 
 compiler.cxx_standard           2014
-
-# avoid redownload after imath subport was split from openexr Portfile
-dist_subdir                     openexr
 
 # see https://trac.macports.org/ticket/67403
 if { ${os.major} < 11 && ${cxx_stdlib} eq "libstdc++" } {

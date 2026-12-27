@@ -4,17 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Text-Balanced 2.06
+perl5.setup         Text-Balanced 2.08 ../../authors/id/S/SH/SHAY
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Extract delimited text sequences from strings
-long_description    ${description}
+description         Text::Balanced - Extract delimited text sequences from strings
+long_description    {*}${description}
 
 platforms           {darwin any}
-
-checksums           rmd160  e033ce804f9bda055741cafb90d1c4154b66d4d6 \
-                    sha256  773e0f0f21c0cb2cf664cee6ba28ff70259babcc892f9b650f9cbda00be092ad \
-                    size    43693
-
 supported_archs     noarch
+
+checksums           rmd160  f0c091d1ba5c60d0f01842e9fef2c3a9dcb74afb \
+                    sha256  adb4e896c003cd2c7c9a1b08a6d9660f44d12a4058c2746815f215325da3ecb8 \
+                    size    46586

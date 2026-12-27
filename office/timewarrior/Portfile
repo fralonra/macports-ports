@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github  1.0
 PortGroup           cmake   1.1
 
-github.setup        GothenburgBitFactory timewarrior 1.7.0 v
+github.setup        GothenburgBitFactory timewarrior 1.10.0 v
 github.tarball_from releases
 revision            0
 
@@ -25,9 +25,15 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
 
 distname            timew-${version}
 
-checksums           rmd160  6c3efe1bdfd45d652b8bf3f8ac01efbef97712b7\
-                    sha256  fd7433bf6964b3aab22c0f9542a14b4182dbcba092bd214e03d57d326d2bc8b2\
-                    size    1124806
+checksums           rmd160  972ee1e116f2e57d94adbc71d8717036d1fe3006\
+                    sha256  a9c9966cfd9fed6c4d4895dc2de530902e736608f4033799af4fe06edf0dd438\
+                    size    338288
+
+# Hardcoding C++ runtime is either redundant or breaking.
+patchfiles-append       patch-fix-cxx.diff
+
+# Required by the build:
+compiler.cxx_standard   2017
 
 post-destroot {
     # Install bash completions

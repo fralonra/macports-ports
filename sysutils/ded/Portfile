@@ -1,0 +1,33 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                ded
+version             20261207
+revision            0
+categories          sysutils
+license             MIT
+maintainers         {makr @mohd-akram} openmaintainer
+
+description         directory editor for UNIX systems
+long_description    A directory editor for UNIX systems, DED has special \
+                    functions to manage RCS and SCCS files.
+
+homepage            https://invisible-island.net/${name}/
+master_sites        https://invisible-island.net/archives/${name}/
+extract.suffix      .tgz
+
+checksums           rmd160  b38563b072cf21feedba9008221b18721227aaf0 \
+                    sha256  79403f5359f3cf7b3ae44495258b5dba985067139d8bf704254bf04bf4e5ec67 \
+                    size    262355
+
+depends_build       port:td_lib
+
+depends_lib         port:ncurses
+
+# issues with updating ded.a archive in parallel
+use_parallel_build  no
+
+livecheck.type      regex
+livecheck.url       ${master_sites}
+livecheck.regex     "${name}-(\\d+(?:\\.\\d+)*)${extract.suffix}"

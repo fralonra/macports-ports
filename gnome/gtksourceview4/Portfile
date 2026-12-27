@@ -7,12 +7,11 @@ PortGroup           meson 1.0
 name                gtksourceview4
 set gname           gtksourceview
 version             4.8.4
-revision            0
+revision            1
 
 categories          gnome
 license             LGPL-2.1+
 maintainers         {devans @dbevans} {mascguy @mascguy} openmaintainer
-
 description         GtkSourceView-4.0 is a source highlighting text widget for GTK+ 3
 long_description    GtkSourceView is a text widget that extends the standard \
                     GTK+ 3.x text widget GtkTextView. It improves GtkTextView \
@@ -28,6 +27,9 @@ master_sites        gnome:sources/${gname}/${branch}/
 distname            ${gname}-${version}
 use_xz              yes
 
+# Disable unexpected download of subprojects
+meson.wrap_mode     nodownload
+
 checksums           rmd160  de76fede1a2707052c24427da65fd76eef6d0873 \
                     sha256  7ec9d18fb283d1f84a3a3eff3b7a72b09a10c9c006597b3fbabbb5958420a87d \
                     size    1159636
@@ -37,7 +39,8 @@ set port_ver_major  [lindex [split ${version} .] 0]
 depends_build-append \
                     port:gettext \
                     port:gtk-doc \
-                    port:pkgconfig
+                    port:pkgconfig \
+                    path:bin/vala:vala
 
 depends_lib-append \
                     port:fribidi \
@@ -45,10 +48,14 @@ depends_lib-append \
                     path:lib/pkgconfig/glib-2.0.pc:glib2 \
                     path:lib/pkgconfig/gobject-introspection-1.0.pc:gobject-introspection \
                     path:lib/pkgconfig/gtk+-3.0.pc:gtk3 \
-                    port:libxml2 \
-                    path:bin/vala:vala
+                    port:libxml2
+
+license_noconflict  vala
 
 compiler.c_standard 1999
+# ld: unknown option: -force_load
+compiler.blacklist-append \
+                    *gcc-3.* *gcc-4.0 *gcc-4.2
 
 configure.args-append \
                     -Dgtk_doc=true

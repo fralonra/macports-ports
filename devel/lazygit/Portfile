@@ -3,8 +3,11 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/jesseduffield/lazygit 0.40.2 v
-github.tarball_from archive
+go.setup            github.com/jesseduffield/lazygit 0.68.0 v
+# upstream has a branch named like the v0.66.3 tag, which makes
+# archive/<tag> ambiguous (HTTP 300); refs/tags names the tag (https://trac.macports.org/ticket/70652)
+github.master_sites ${github.homepage}/archive/refs/tags/${git.branch}
+go.toolchain_min    1.25.0
 revision            0
 
 description         A simple terminal UI for git commands, written in Go
@@ -16,9 +19,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  d9a807ebbe42cdd0b68484e65f0eaa71fe412a79 \
-                    sha256  146bd63995fcf2f2373bbc2143b3565b7a2be49a1d4e385496265ac0f69e4128 \
-                    size    4468039
+checksums           rmd160  0fb4900a25ef8ff6a9d4547231eac2e02d76ed33 \
+                    sha256  aca5ce2875c11c9933b50c3858299893848cbdb140100d26481303a6cda8822f \
+                    size    5417575
 
 # lazygit's dependencies are already vendored in the source code
 # Allow Go modules so that we can build vendored dependencies

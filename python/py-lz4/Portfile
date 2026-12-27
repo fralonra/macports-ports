@@ -4,23 +4,22 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-lz4
-version             4.3.2
+version             4.4.5
 revision            0
 
 license             BSD
 maintainers         nomaintainer
 
 description         LZ4 bindings for Python
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://github.com/python-lz4/python-lz4
 
-checksums           rmd160  45d4c6ca9684e010c4bd0fd5c3f2066404dbac9e \
-                    sha256  e1431d84a9cfb23e6773e72078ce8e65cad6745816d4cbf9ae67da5ea419acda \
-                    size    170869
+checksums           rmd160  aae783d0c2148059bbfc40a660de7ca2206e8dbc \
+                    sha256  5f0b9e53c1e82e88c10d7c180069363980136b9d7a8306c4dca4f760d60c39f0 \
+                    size    172886
 
-python.versions     37 38 39 310 311 312
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \

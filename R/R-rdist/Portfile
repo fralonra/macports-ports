@@ -5,9 +5,9 @@ PortGroup           R 1.0
 
 # GitHub version is outdated.
 R.setup             cran blasern rdist 0.0.5
-revision            0
+revision            1
 categories-append   math
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 license             GPL
 description         Common framework for calculating distance matrices
 long_description    {*}${description}

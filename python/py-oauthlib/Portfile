@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-oauthlib
-version             3.1.1
+version             4.0.1
 revision            0
 
 categories-append   net security
@@ -18,17 +18,25 @@ description         A generic, spec-compliant, thorough implementation of the \
 long_description    {*}${description}
 
 homepage            https://github.com/oauthlib/oauthlib
-master_sites        pypi:[string index ${python.rootname} 0]/${python.rootname}
-distname            ${python.rootname}-${version}
 
-checksums           rmd160  1ee81d217311e971298be031730cc72a5dc4bafd \
-                    sha256  8f0215fcc533dd8dd1bee6f4c412d4f0cd7297307d43ac61666389e3bc3198a3 \
-                    size    161395
+checksums           rmd160  e8ccba0b29a5d760ee855f9b31ad02fb5dc8349c \
+                    sha256  3d73febdb6faa00f277c81fb04be7b7586fb96fc3b7f0b9c772dada69a25ede7 \
+                    size    191219
 
-python.versions     27 37 38 39 310 311
+python.versions     27 310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
+    if {${python.version} == 27} {
+        version             2.1.0
+        revision            0
+
+        checksums           rmd160  f8a3993c595191170bdbbe6c8b407c29e98e8340 \
+                            sha256  ac35665a61c1685c56336bda97d5eefa246f1202618a1d6f34fccb1bdd404162 \
+                            size    128807
+
+        depends_build-append \
+                            port:py${python.version}-setuptools
+    }
 
     depends_lib-append      port:py${python.version}-blinker \
                             port:py${python.version}-cryptography \
@@ -38,6 +46,4 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-mock
 
     test.run        yes
-
-    livecheck.type  none
 }

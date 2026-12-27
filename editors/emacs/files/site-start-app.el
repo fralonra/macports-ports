@@ -1,3 +1,5 @@
+;;  -*- lexical-binding: t; -*-
+;;
 ;; load-path contains ${prefix}/share/emacs/site-lisp and its subdirecotries.
 ;; See #12115, #29232, #32146.
 (setq load-path (cons "__PREFIX__/share/emacs/site-lisp" load-path))
@@ -11,6 +13,25 @@
 ;; Info-directory-list contains ${prefix}/share/info. See #32148.
 (setq Info-default-directory-list (cons "__PREFIX__/share/info" Info-default-directory-list))
 
-;; Look in MacPorts ${prefix} for tree-sitter parser libraries
-(when (boundp 'treesit-extra-load-path)
-  (setq treesit-extra-load-path (cons "__PREFIX__/lib" treesit-extra-load-path)))
+;; Use the OS X Emoji font for Emoticons
+(when (fboundp 'set-fontset-font)
+  (set-fontset-font t 'emoji '("Apple Color Emoji" . "iso10646-1") nil 'prepend))
+
+(setq etags-program-name "__APPLICATIONS_DIR__/Emacs.app/Contents/MacOS/bin/etags")
+
+;; Point native compilation at the MacPorts gcc toolchain so libgccjit can
+;; locate its support libraries when Emacs is launched without ${prefix}/bin
+;; on PATH (e.g. from the Finder).  https://trac.macports.org/ticket/74008
+(when (and (fboundp 'native-comp-available-p)
+           (native-comp-available-p)
+           (not (getenv "GCC_EXEC_PREFIX")))
+  (setenv "GCC_EXEC_PREFIX" "__GCC_EXEC_PREFIX__"))
+
+;; Load per-package startup snippets that MacPorts elisp ports install into
+;; site-lisp/site-start.d/ (e.g. to register their autoloads).
+(let ((site-start-d "__PREFIX__/share/emacs/site-lisp/site-start.d"))
+  (when (file-directory-p site-start-d)
+    (dolist (f (directory-files site-start-d t "\\.el\\'"))
+      (condition-case err
+          (load f nil t)
+        (error (message "site-start.d: error loading %s: %s" f err))))))

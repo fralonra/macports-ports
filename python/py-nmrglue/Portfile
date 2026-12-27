@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-nmrglue
-version             0.10
+version             0.12
 revision            0
 
 categories-append   science
@@ -21,11 +21,11 @@ long_description    nmrglue is a module for working with NMR data in Python. \
 
 homepage            https://nmrglue.com
 
-checksums           rmd160  ea2a5fb50885f70463f2b5ae951f3e816e699212 \
-                    sha256  ec5524d612dcd28a9652b00ef66ac69badc4e69191edf477d559152afbee6972 \
-                    size    204563
+checksums           rmd160  5798efbc90240c2749d26754e9ac092dd2f29a7e \
+                    sha256  446ef5f81c90ee15adab6e5d6e9b7a64872eca468076c151fda997eea759e07c \
+                    size    223132
 
-python.versions     38 39 310 311 312
+python.versions     311 312 313 314 315
 
 conflicts           ${subport}-devel
 
@@ -33,12 +33,13 @@ foreach pver [list {*}${python.versions} ""] {
     subport py${pver}-nmrglue-devel {
         PortGroup       github 1.0
 
-        github.setup    jjhelmus nmrglue e249dbe33809351e11c
-        version         20231130-[string range ${github.version} 0 7]
+        github.setup    jjhelmus nmrglue 0e2ce1c1b6c3cc50fa54e1a8abd5810037cee287
+        github.tarball_from archive
+        version         20261210-[string range ${github.version} 0 7]
         revision        0
-        checksums       rmd160  b89c462a460314cc2a46a1ac948e02f601f9619c \
-                        sha256  b0f2857b72d1d7fa81c4f53171e0d673af1a8bb1db45f6268c5b22547a3539f6 \
-                        size    14920408
+        checksums       rmd160  40ec50cbb05f2030b479e8bbddce4a9d42f462d2 \
+                        sha256  b1fb96ff3c49d78e7b0301f78280fddddc56c414e60d8567beabb03f16ae6026 \
+                        size    14946677
 
         conflicts       py${pver}-nmrglue
 

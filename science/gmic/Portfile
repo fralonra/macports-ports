@@ -2,22 +2,47 @@
 
 PortSystem          1.0
 
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           conflicts_build 1.0
+PortGroup           github 1.0
+PortGroup           legacysupport 1.1
+
+# https://trac.macports.org/ticket/70676
+# https://trac.macports.org/ticket/74683
+# fatal error: use of undeclared identifier 'AT_FDCWD'
+legacysupport.newest_darwin_requires_legacy 13
+
+proc setup_legacysupport {} {
+    global prefix os.platform os.major subport
+
+    if {${os.platform} eq "darwin" && ${os.major} <= [option legacysupport.newest_darwin_requires_legacy]} {
+        ui_info "${subport}: legacysupport: enabled, adding compiler/linker flags"
+
+        build.args-replace      OPT_CFLAGS="" OPT_CFLAGS="[legacysupport::get_cpp_flags]"
+        build.args-append       OPT_LIBS="-L${prefix}/lib [legacysupport::get_library_link_flags]"
+    } else {
+        ui_info "${subport}: legacysupport: disabled, no action needed"
+    }
+}
 
 if {${subport} eq "gmic-gimp" || ${subport} eq "gmic-qt"} {
     PortGroup       cmake           1.1
     PortGroup       qt5             1.0
     PortGroup       active_variants 1.1
+
+    # Keep blank line, to avoid warning from port lint
 } else {
     PortGroup       makefile        1.0
 
     patchfiles      patch-src-Makefile.diff
 }
 
-name                gmic
-version             3.3.3
+github.setup        GreycLab gmic 4.1.1 v.
+github.tarball_from releases
 revision            0
+
+# stealth update
+dist_subdir         ${name}/${version}_${revision}
+
 license             CeCILL
 categories          science graphics
 maintainers         {mps @Schamschula} openmaintainer
@@ -32,14 +57,10 @@ long_description    G'MIC stands for GREYC's Magic Image Converter. It is \
                     data as image sequences or 3D volumetric images.
 
 homepage            https://gmic.eu
-master_sites        https://gmic.eu/files/source/
 
-# stealth update; remove for next release
-dist_subdir         ${dist_subdir}/${version}_1
-
-checksums           rmd160  079d8614d170c423a9965c28da0f3abc91856010 \
-                    sha256  903937d6475878df1e2130eee32d1fd93c4597bd2ef7f94e1d9775da1839645d \
-                    size    18007438
+checksums           rmd160  c771c8268a2eb50a6c2a6774e2cf1d51951195f0 \
+                    sha256  75edac80b2ea682612fb59f746f27a699e63ea478a0ab4cc35548922508a53cc \
+                    size    20859822
 
 distfiles           ${name}_${version}${extract.suffix}
 
@@ -56,12 +77,13 @@ depends_lib         port:curl \
                     port:tiff \
                     port:zlib
 
-compiler.blacklist              {clang < 902}
-compiler.cxx_standard           2011
+compiler.cxx_standard           2017
 
 # Uses more memory per compile process than we can accommodate on our
 # automated build system. See https://github.com/dtschump/gmic/issues/325
 #use_parallel_build              no
+# See: https://trac.macports.org/ticket/72933
+build.mem_per_job   2048
 
 subport ${name}-qt {
     description-append          (GUI application)
@@ -87,7 +109,7 @@ subport ${name}-lib {
 if {${subport} eq ${name}} {
     description-append          (Stand-alone binary).
 
-    depends_build-append        port:pkgconfig
+    depends_build-append        path:bin/pkg-config:pkgconfig
 
     depends_lib-append          port:${name}-lib
 
@@ -124,6 +146,8 @@ if {${subport} eq ${name}} {
     build.args-append           NO_STDLIB=Yes \
                                 OPT_CFLAGS=""
 
+    setup_legacysupport
+
     post-destroot {
         delete ${destroot}${prefix}/include/gmic_libc.h
         delete ${destroot}/plug-ins
@@ -138,12 +162,10 @@ if {${subport} eq ${name}} {
         }
     }
 
-    livecheck.url               https://gmic.eu/files/source/
-    livecheck.regex             ${name}_(\[0-9.\]+)${extract.suffix}
 } elseif {${subport} eq "${name}-clib"} {
     set soversion               1
 
-    depends_build-append        port:pkgconfig
+    depends_build-append        path:bin/pkg-config:pkgconfig
 
     build.dir                   ${worksrcpath}/src
     build.target                libc
@@ -175,6 +197,8 @@ if {${subport} eq ${name}} {
                                 OPT_CFLAGS="" \
                                 SOVERSION=${soversion}
 
+    setup_legacysupport
+
     destroot {
         xinstall -m 0644 ${worksrcpath}/src/gmic_libc.h                 ${destroot}${prefix}/include
         xinstall -m 0644 ${worksrcpath}/src/libcgmic.a                  ${destroot}${prefix}/lib
@@ -186,7 +210,7 @@ if {${subport} eq ${name}} {
 } elseif {${subport} eq "${name}-lib"} {
     set soversion               1
 
-    depends_build-append        port:pkgconfig
+    depends_build-append        path:bin/pkg-config:pkgconfig
 
     build.dir                   ${worksrcpath}/src
     build.target                lib
@@ -218,6 +242,8 @@ if {${subport} eq ${name}} {
                                 OPT_CFLAGS="" \
                                 SOVERSION=${soversion}
 
+    setup_legacysupport
+
     destroot {
         xinstall -m 0644 ${worksrcpath}/src/gmic.h                      ${destroot}${prefix}/include
         xinstall -m 0644 ${worksrcpath}/src/libgmic.a                   ${destroot}${prefix}/lib
@@ -245,7 +271,8 @@ if {${subport} eq ${name}} {
     configure.args-append       -DENABLE_DYNAMIC_LINKING=ON \
                                 -DENABLE_LTO=OFF \
                                 -DENABLE_SYSTEM_GMIC=OFF \
-                                -DGMIC_PATH=${worksrcpath}/src
+                                -DGMIC_PATH=${worksrcpath}/src \
+                                -DGMIC_LIB_PATH=${prefix}lib
 
     qt5.depends_build_component qttools
 
@@ -258,6 +285,8 @@ if {${subport} eq ${name}} {
     require_active_variants     ${name} x11
 
     platforms {darwin >= 12}
+
+    setup_legacysupport
 
     if {${os.platform} eq "darwin" && ${os.major} < 17} {
         patchfiles-append       patch-gmic-qt-CMakeLists.txt.diff

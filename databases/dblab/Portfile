@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/danvergara/dblab 0.20.0 v
-github.tarball_from archive
+go.setup            github.com/danvergara/dblab 0.55.3 v
+go.toolchain_min    1.27
 revision            0
 
 description         Interactive client for PostgreSQL and MySQL
@@ -22,15 +22,17 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  c1b88508013041f23b2744e6f9c4c4315407887f \
-                    sha256  762b736513ae37f68ca711610cc373bbedaa143b43c1d92af7a190ba05be654f \
-                    size    1301351
+checksums           rmd160  0866976b7a29af8fc22e168bf7889c088c4fc314 \
+                    sha256  525bbfa80bf3a19584bb3850ba1cbd6ab13c89a3e893b3f760e04b9e5ee385ba \
+                    size    5684140
 
 # Allow Go to fetch deps at build time
 go.offline_build no
 
-build.cmd           make
-build.target        build
+# The Makefile's build target only wraps go build and passes no ldflags, so
+# build directly and stamp the version, which otherwise reports "unknown".
+build.env-append    CGO_ENABLED=0
+build.args-append   -ldflags \"-X main.version=${version}\" -o ${name} .
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/

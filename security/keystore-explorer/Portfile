@@ -1,56 +1,59 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
-PortGroup               java 1.0
 PortGroup               github 1.0
+PortGroup               gradle 1.0
 
-github.setup            lhaeger keystore-explorer 5.4.4_1 macports-
-version                 5.4.4
-revision                1
+github.setup            kaikramer keystore-explorer 5.7.1 v
+github.tarball_from     archive
+revision                0
 
-categories              security
-supported_archs         x86_64
-license                 GPL-3
-maintainers             {@lhaeger gmx.net:lothar.haeger} openmaintainer
+categories              security java
+license                 GPL-3+
+homepage                https://keystore-explorer.org
+maintainers             {sethm.id.au:dev @McDaMastR} \
+                        openmaintainer
 
-description             KeyStore Explorer is a free GUI replacement for the Java command-line utilities keytool and jarsigner
-long_description        ${description} with the following features: \
-                        \n* Create, load, save and convert between various KeyStore types: JKS, JCEKS, PKCS#12, BKS (V1 and V2) and UBER \
-                        \n* Change KeyStore and KeyStore entry passwords \
-                        \n* Delete or rename KeyStore entries \
-                        \n* Cut/copy/paste KeyStore entries \
-                        \n* Append certificates to key pair certificate chains \
-                        \n* Generate RSA, ECC and DSA key pairs with self-signed X.509 certificates \
-                        \n* Apply X.509 certificate extensions to generated key pairs and Certificate Signing Requests (CSRs) \
-                        \n* View X.509 Certificate, CRL and CRL entry X.509 V3 extensions \
-                        \n* Import and export keys and certificates in many formats: PKCS#12, PKCS#8, PKCS#7, DER/PEM X.509 certificate files, Microsoft PVK, SPC, PKI Path, OpenSSL \
-                        \n* Generate, view and sign CSRs in PKCS #10 and SPKAC formats \
-                        \n* Sign JAR files \
-                        \n* Configure a CA Certs KeyStore for use with KeyStore operations
+description             A free GUI replacement for keytool and jarsigner
+long_description        KeyStore Explorer is an open source GUI replacement \
+                        for the Java command-line utilities keytool and \
+                        jarsigner.  KeyStore Explorer presents their \
+                        functionality, and more, via an intuitive graphical \
+                        user interface.
 
-homepage                https://keystore-explorer.org/
+gradle.major            9
+# <https://github.com/kaikramer/keystore-explorer/issues/866>
+java.version            25
+java.fallback           openjdk25
 
-checksums               rmd160  17cc046dbdf5646dfd280ab02decd3953398a2b8 \
-                        sha256  c539067c94c47280e666fac6255e3f15d0b00a110920ebd3e77e631b41b608fe \
-                        size    8231142
+checksums               rmd160  a52d0c335412527b856117cf93122fa3a332637b \
+                        sha256  77f95e9838d8525941107af84b2a01d035fed472e8fdc8365fbc88220ec13669 \
+                        size    7620377
 
-java.version            1.8+
-java.fallback           openjdk8
+gradle.build_tasks      appbundler
+build.dir               ${worksrcpath}/kse
 
-use_configure           no
-
-depends_build-append    port:gradle
-
-build.env-append        GRADLE_USER_HOME=${worksrcpath}/kse
-build.cmd               ${prefix}/bin/gradle
-build.args              --no-daemon -i -p ${worksrcpath}/kse
-build.target            clean appbundler
+test.run                yes
 
 destroot {
-    copy "${worksrcpath}/kse/build/appBundle/KeyStore Explorer.app" ${destroot}${applications_dir}
-}
+    set destappdir  ${destroot}${applications_dir}
+    set destdocdir  ${destroot}${prefix}/share/doc/${name}
+    set destjavadir ${destroot}${prefix}/share/java
 
-# run livecheck against upstream
-livecheck.version       ${version}
-livecheck.url           https://github.com/kaikramer/keystore-explorer/tags
-livecheck.regex         archive/refs/tags/v${github.livecheck.regex}\\.tar\\.gz
+    xinstall -d ${destappdir}
+    copy \
+        "${worksrcpath}/kse/build/appBundle/KeyStore Explorer.app" \
+        ${destappdir}
+
+    xinstall -d ${destjavadir}
+    ln -s \
+        "${applications_dir}/KeyStore Explorer.app/Contents/Java/kse.jar" \
+        ${destjavadir}
+
+    xinstall -d ${destdocdir}
+    xinstall -W ${worksrcpath} -m 644 \
+        CONTRIBUTING.md \
+        LICENSE \
+        README.md \
+        ${destdocdir}
+}

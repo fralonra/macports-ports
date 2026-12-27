@@ -3,13 +3,14 @@
 PortSystem              1.0
 PortGroup               golang 1.0
 
-go.setup                github.com/kubernetes/kompose 1.24.0 v
+go.setup                github.com/kubernetes/kompose 1.39.0 v
+go.offline_build        no
+go.toolchain_min        1.24.0
 revision                0
 maintainers             {emcrisostomo @emcrisostomo} \
+                        {gmail.com:herby.gillot @herbygillot} \
                         openmaintainer
-platforms               darwin
 categories              devel
-supported_archs         x86_64
 
 description             Go from Docker Compose to Kubernetes
 
@@ -17,15 +18,12 @@ long_description        {*}${name} is a tool to help users who are \
                         familiar with docker-compose move to Kubernetes \
                         kompose takes a Docker Compose file and translates \
                         it into Kubernetes resources.
-homepage                http://kompose.io/
+homepage                https://kompose.io/
 license                 Apache-2
 
-checksums               rmd160  df807b8354a26307fdba3b61ecd34ce4f06d6f79 \
-                        sha256  ff425a5711027d66d69669969800fa6ee0974239b6061a3847ead3d9f1789cb5 \
-                        size    344151
-
-# Allow deps to fetched at build time
-go.offline_build no
+checksums               rmd160  96219d4a72c786a058fec00f0ae99fd1494c6ada \
+                        sha256  10520140fb3854fc19471c32d994e4479850e2fa2e44f88e07d6877872c00baf \
+                        size    17997939
 
 build.cmd               make
 build.target            bin

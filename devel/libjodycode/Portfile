@@ -1,14 +1,15 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           github 1.0
+PortGroup           codeberg 1.0
+PortGroup           legacysupport 1.1
 PortGroup           makefile 1.0
 
-github.setup        jbruchon libjodycode 3.1 v
+codeberg.setup      jbruchon libjodycode 4.3.1 v
 revision            0
-checksums           rmd160  521a8c7eada622e8569e5bd3d6add6cf1fb40a99 \
-                    sha256  7e07cad7931602b6de2130d0ad82cc964d2f5dae17853e7e54f50b91fc205960 \
-                    size    27359
+checksums           rmd160  a7a21b6185c34a1a6651f7fa786b3df7b9f50f92 \
+                    sha256  c70befd45aabef1718f61dc9aa59051e5f20be6d26e33264fd895fd3507b50a7 \
+                    size    52749
 
 categories          devel
 license             MIT
@@ -19,13 +20,11 @@ long_description    ${name} is a software code library containing code \
                     Jody Bruchon such as imagepile, jdupes, winregfs, \
                     and zeromerge.
 
-# The following patch adds the absolute path to -install_name, along
-# with version numbers to -compatibility_version and -current version.
-# This patch also renames the compiled library and symlinks to .dylib
-# rather than .so.
-patchfiles-append   Makefile.patch
-
 compiler.c_standard 2011
+
+# 10.11, sys/clonefile.h
+legacysupport.newest_darwin_requires_legacy \
+                    15
 
 # Disable use of Intel extensions, as they also require aligned_alloc.
 # And latter only available for 10.14+ x86_64 anyway.

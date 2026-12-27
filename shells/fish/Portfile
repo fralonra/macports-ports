@@ -5,14 +5,20 @@ PortGroup               github 1.0
 PortGroup               cmake 1.1
 PortGroup               legacysupport 1.0
 
-github.setup            fish-shell fish-shell 3.7.0
+github.setup            fish-shell fish-shell 4.10.0
 revision                0
-checksums               rmd160  3f1a905801932f0a868b4c07e461e490a39d894a \
-                        sha256  df1b7378b714f0690b285ed9e4e58afe270ac98dbc9ca5839589c1afcca33ab1 \
-                        size    2961912
+
+checksums               rmd160  debf3297e111fff18e9782290a5f307517ef5016 \
+                        sha256  bb9e3147840f6160f0e45c495981ae78409e699df1f99df81f93f0b408482e98 \
+                        size    2703184
+
 
 name                    fish
+conflicts               fish3
+installs_libs           no
 license                 GPL-2
+# python brings in openssl3 via curl, but fish does not link against openssl3
+license_noconflict      py315-sphinx
 categories              shells
 maintainers             {@akierig fastmail.de:akierig} openmaintainer
 
@@ -25,6 +31,8 @@ distname                ${name}-${version}
 use_xz                  yes
 
 depends_build-append    port:gettext \
+                        port:rust \
+                        port:cargo \
                         path:bin/pkg-config:pkgconfig
 
 depends_lib-append      port:gettext-runtime \
@@ -32,41 +40,17 @@ depends_lib-append      port:gettext-runtime \
                         port:ncurses \
                         port:pcre2
 
-patchfiles              patch-share_config_fish.diff
-
-post-patch {
-    reinplace "s|@@PREFIX@@|${prefix}/bin|g"     "${worksrcpath}/share/config.fish"
-
-    # skip failing tests for now, future updates should try enabling them
-    file rename "${worksrcpath}/tests/checks/sigint.fish" "${worksrcpath}/tests/checks/sigint.fish.skip"
-}
-
-compiler.cxx_standard   2011
-compiler.thread_local_storage yes
-
-# doxygen appears to only regenerate html files and is not needed to install man pages
-configure.args-append   -DBUILD_DOCS=OFF
-
 configure.args-append   -DFISH_USE_SYSTEM_PCRE2=ON \
-                        -DMAC_CODESIGN_ID=OFF
+                        -DMAC_CODESIGN_ID=OFF \
+                        -DCMAKE_INSTALL_SYSCONFDIR=${prefix}/etc \
+                        -DCMAKE_BUILD_TYPE=Release
 
-platform darwin 8 {
-    #/opt/local/var/macports/build/_opt_myports_shells_fish/fish/work/fish-3.0.2/src/env.cpp:436:31: error: invalid conversion from 'char*' to 'int'
-    configure.cxxflags-append -D__DARWIN_UNIX03
-
-    depends_test-append port:bash
-    test.env-append     SHELL=${prefix}/bin/bash
+variant docs description {Installs fish man pages and documentation} {
+    depends_build-append    port:py315-sphinx
+    configure.args-append   -DSPHINX_EXECUTABLE=${prefix}/bin/sphinx-build-3.15
 }
 
-depends_test-append     port:py311-pexpect
-# other possible options are ansi, dtterm, rxvt, vt52, vt100, vt102, xterm
-test.env-append         TERM=nsterm
-test.run                yes
-test.target             test
-
-pre-test {
-    append portsandbox_profile " (allow process-exec (literal \"/bin/ps\") (with no-profile))"
-}
+default_variants +docs
 
 notes "
 To set MacPorts' ${name} as default login shell, run:

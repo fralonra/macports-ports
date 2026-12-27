@@ -3,10 +3,10 @@
 PortSystem          1.0
 PortGroup           python 1.0
 PortGroup           select 1.0
-PortGroup           github 1.0
 
-github.setup        Kozea CairoSVG 2.7.1
 name                py-cairosvg
+python.rootname     CairoSVG
+version             2.9.1
 revision            0
 
 categories-append   graphics
@@ -21,16 +21,15 @@ long_description    CairoSVG is a SVG converter based on Cairo. It can export SV
 
 homepage            https://cairosvg.org
 
-checksums           rmd160  f965dbba4307492104ffba0716ad4c550d055d59 \
-                    sha256  7f7c4cf6c313e35f0e3856a4a5960a025eb7657da0e00dc832b590d09c59c108 \
-                    size    8340473
+distname            cairosvg-${version}
 
-python.versions     38 39 310 311 312
+checksums           rmd160  8ccbb8d08a25cae18de3c2897869d291672ee544 \
+                    sha256  861bc28ad97ce4f537d50eb3d6ee97a7afcccec9c61ac25c4e7d073fe409aec7 \
+                    size    41256
+
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-pytest-runner
-
     depends_lib-append  \
                     port:py${python.version}-cairocffi \
                     port:py${python.version}-cssselect2 \
@@ -51,5 +50,3 @@ when you execute the commands without a version suffix, e.g. 'cairosvg', run:
 port select --set ${select.group} [file tail ${select.file}]
 "
 }
-
-github.livecheck.regex  {([^"rba]+)}

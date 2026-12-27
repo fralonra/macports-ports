@@ -6,10 +6,10 @@ PortGroup                       clang_dependency 1.0
 # Increase the revision of p5-www-curl whenever the version of curl gets updated.
 
 name                            curl
-version                         8.5.0
-checksums                       rmd160  47b80f4a164c18d95a9af6ffc42576ebe546ea85 \
-                                sha256  42ab8db9e20d8290a3b633e7fbb3cec15db34df65fd1015ef8ac1e4723750eeb \
-                                size    2658520
+version                         8.24.0
+checksums                       rmd160  d9bc9d3ce0db1a50d0a4e16619edc91e961fd42d \
+                                sha256  fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174 \
+                                size    3043492
 
 categories                      net www
 platforms                       darwin freebsd
@@ -37,43 +37,36 @@ if {${name} eq ${subport}} {
 
     revision                    0
 
-    depends_build               port:pkgconfig
+    depends_build               path:bin/pkg-config:pkgconfig
 
-    depends_lib                 port:brotli \
-                                port:libidn2 \
-                                port:libpsl \
-                                port:zlib \
-                                port:zstd
-
-    patchfiles                  configure.patch
+    depends_lib                 port:zlib
 
     configure.args              --disable-silent-rules \
                                 --enable-ipv6 \
+                                --without-brotli \
                                 --without-gnutls \
                                 --without-gssapi \
                                 --without-libgsasl \
-                                --without-librtmp \
+                                --without-libidn2 \
+                                --without-libpsl \
                                 --without-libssh2 \
                                 --without-mbedtls \
                                 --without-nghttp2 \
+                                --without-nghttp3 \
+                                --without-ngtcp2 \
                                 --without-openssl \
                                 --without-ssl \
-                                --without-secure-transport \
                                 --without-wolfssl \
+                                --without-zstd \
                                 --disable-ares \
                                 --disable-ldap \
                                 --disable-ldaps \
-                                --with-brotli \
-                                --with-libidn2=${prefix} \
                                 --with-zlib=${prefix} \
-                                --with-zstd \
                                 ac_cv_prog_AWK=/usr/bin/awk
 
     configure.cflags-append     -mmacosx-version-min=${macosx_deployment_target}
 
     configure.checks.implicit_function_declaration.whitelist-append strchr
-
-    configure.env               PKG_CONFIG_PATH=${prefix}
 
     if {${os.platform} eq "darwin" && ${os.major} < 10} {
         depends_build-append    port:cctools
@@ -101,61 +94,57 @@ if {${name} eq ${subport}} {
 
     test.run                    yes
     test.target                 test-full
+    test.args                   -j${build.jobs} TFLAGS=-j${build.jobs}
 
     global merger_dont_diff
     set merger_dont_diff "${prefix}/include/curl/curlbuild.h"
+
+    pre-activate {
+        # Curl bundles and installs wcurl starting with 8.14.0.
+        if {![catch {registry_active wcurl}]} {
+            ui_msg "Deactivating wcurl because it is now installed by curl."
+            registry_deactivate_composite wcurl "" [list ports_nodepcheck 1]
+        }
+    }
 
     post-destroot {
         set docdir ${prefix}/share/doc/${name}
         xinstall -d ${destroot}${docdir}/html/libcurl ${destroot}${docdir}/pdf/libcurl \
             ${destroot}${prefix}/share/aclocal
         xinstall -m 0644 -W ${worksrcpath} \
-            CHANGES \
+            CHANGES.md \
             COPYING \
             README \
             RELEASE-NOTES \
             ${destroot}${docdir}
         xinstall -m 0644 -W ${worksrcpath}/docs \
-            ALTSVC.md \
             BINDINGS.md \
-            BUFREF.md \
             BUGS.md \
             CIPHERS.md \
             CODE_OF_CONDUCT.md \
-            CODE_STYLE.md \
-            CONNECTION-FILTERS.md \
             CONTRIBUTE.md \
             CURL-DISABLE.md \
+            DEPENDENCIES.md \
             DEPRECATE.md \
-            DYNBUF.md \
-            FAQ \
+            FAQ.md \
             FEATURES.md \
             GOVERNANCE.md \
             HELP-US.md \
             HISTORY.md \
-            HSTS.md \
             HTTP-COOKIES.md \
-            INTERNALS.md \
-            KNOWN_BUGS \
-            MAIL-ETIQUETTE \
-            PARALLEL-TRANSFERS.md \
+            KNOWN_BUGS.md \
+            MAIL-ETIQUETTE.md \
             ROADMAP.md \
             SECURITY-ADVISORY.md \
             SSL-PROBLEMS.md \
             SSLCERTS.md \
             THANKS \
-            TODO \
+            TODO.md \
             TheArtOfHttpScripting.md \
             URL-SYNTAX.md \
             VERSIONS.md \
-            WEBSOCKET.md \
             VULN-DISCLOSURE-POLICY.md \
             ${destroot}${docdir}
-        if {[variant_isset http2]} {
-            xinstall -m 0644 -W ${worksrcpath}/docs \
-                HTTP2.md \
-                ${destroot}${docdir}
-        }
         if {[variant_isset http3]} {
             xinstall -m 0644 -W ${worksrcpath}/docs \
                 HTTP3.md \
@@ -170,10 +159,20 @@ if {${name} eq ${subport}} {
         configure.args-replace  --disable-ares --enable-ares
     }
 
-    variant darwinssl conflicts gnutls mbedtls ssl wolfssl description {Allow secure connections using Apple OS native TLS} {
+    variant brotli description {Support brotli compression} {
+        depends_lib-append      port:brotli
+        configure.args-replace  --without-brotli --with-brotli
+    }
+
+    variant sectrust conflicts darwinssl mbedtls wolfssl description {Use Apple SecTrust for native certificate verification with OpenSSL or GnuTLS} {
+        configure.args-append   --with-apple-sectrust
+    }
+
+    variant darwinssl conflicts gnutls mbedtls sectrust ssl wolfssl description {Compatibility variant preserving macOS native trust/keychain behavior via OpenSSL} {
+        depends_lib-append      path:lib/libssl.dylib:openssl
         configure.args-delete   --without-ssl
-        configure.args-replace  --without-secure-transport --with-secure-transport
-        configure.args-append   --without-ca-bundle
+        configure.args-replace  --without-openssl --with-openssl
+        configure.args-append   --with-apple-sectrust --without-ca-bundle
     }
 
     variant gnutls conflicts darwinssl mbedtls ssl wolfssl description {Allow secure connections using GNU TLS} {
@@ -181,11 +180,16 @@ if {${name} eq ${subport}} {
                                 path:share/curl/curl-ca-bundle.crt:curl-ca-bundle
         configure.args-delete   --without-ssl
         configure.args-replace  --without-gnutls --with-gnutls
-        configure.args-append   --with-ca-bundle=${prefix}/share/curl/curl-ca-bundle.crt
+        if {[variant_isset sectrust]} {
+            # curl tries a CA bundle before SecTrust, so leave it out.
+            configure.args-append   --without-ca-bundle
+        } else {
+            configure.args-append   --with-ca-bundle=${prefix}/share/curl/curl-ca-bundle.crt
+        }
     }
 
     variant mbedtls conflicts darwinssl gnutls ssl wolfssl description {Allow secure connections using mbed TLS (formerly PolarSSL)} {
-        depends_lib-append      port:mbedtls \
+        depends_lib-append      port:mbedtls3 \
                                 path:share/curl/curl-ca-bundle.crt:curl-ca-bundle
         configure.args-delete   --without-ssl
         configure.args-replace  --without-mbedtls --with-mbedtls
@@ -211,27 +215,27 @@ if {${name} eq ${subport}} {
         configure.args-replace  --without-gssapi --with-gssapi
     }
 
-    variant http2 description {Support HTTP/2 with nghttp2} {
+    variant http2 description {Support HTTP/2} {
         depends_lib-append      port:nghttp2
         configure.args-replace  --without-nghttp2 --with-nghttp2=${prefix}
     }
 
-    # HTTP/2 support is desirable but nghttp2 requires C++14. Some users
-    # use a bootstrap MacPorts installation to provide a newer curl for
-    # a primary MacPorts installation and requiring those users to build
-    # a C++14 compiler for that is undesirable. Also, newer clangs use
-    # cmake, which uses curl, so it would introduce a dependency cycle.
-    # So enable this variant by default only on systems that have a
-    # suitable compiler in Xcode.
-    if {${os.platform} ne "darwin" || ${os.major} >= 14} {
-        default_variants-append +http2
-    }
-
-    variant http3 requires gnutls description {Support HTTP/3 with nghttp3 and ngtcp2} {
+    variant http3 description {Support HTTP/3 with nghttp3 and ngtcp2} {
         depends_lib-append      port:nghttp3 \
                                 port:ngtcp2
-        configure.args-append   --with-nghttp3=${prefix} \
-                                --with-ngtcp2=${prefix}
+        if {[variant_isset ssl]} {
+            depends_lib-append  port:ngtcp2-openssl
+        }
+        if {[variant_isset gnutls]} {
+            depends_lib-append  port:ngtcp2-gnutls
+        }
+        configure.args-replace  --without-nghttp3 --with-nghttp3=${prefix} \
+                                --without-ngtcp2 --with-ngtcp2=${prefix}
+    }
+
+    variant idn description {Support internationalized domain names} {
+        depends_lib-append      port:libidn2
+        configure.args-replace  --without-libidn2 --with-libidn2=${prefix}
     }
 
     variant openldap description {Support performing Lightweight Directory Access Protocol queries with OpenLDAP} {
@@ -240,9 +244,11 @@ if {${name} eq ${subport}} {
         configure.args-replace  --disable-ldaps --enable-ldaps
     }
 
-    variant rtmp description {Support RTMP media streams} {
-        depends_lib-append      port:rtmpdump
-        configure.args-replace  --without-librtmp --with-librtmp
+    # Curl's psl support does not require its idn support but the libpsl port
+    # depends on the libidn2 port so we might as well enable curl's idn support.
+    variant psl requires idn description {Use the public suffix list to avoid privacy-leaking "supercookies"} {
+        depends_lib-append      port:libpsl
+        configure.args-replace  --without-libpsl --with-libpsl
     }
 
     variant sftp_scp description {Support SFTP/SCP connections via libssh2} {
@@ -255,11 +261,54 @@ if {${name} eq ${subport}} {
                                 path:share/curl/curl-ca-bundle.crt:curl-ca-bundle
         configure.args-delete   --without-ssl
         configure.args-replace  --without-openssl --with-openssl
-        configure.args-append   --with-ca-bundle=${prefix}/share/curl/curl-ca-bundle.crt
+        if {[variant_isset sectrust]} {
+            # curl tries a CA bundle before SecTrust, so leave it out.
+            configure.args-append   --without-ca-bundle
+        } else {
+            configure.args-append   --with-ca-bundle=${prefix}/share/curl/curl-ca-bundle.crt
+        }
     }
+
+    variant zstd description {Support zstd compression} {
+        depends_lib-append      port:zstd
+        configure.args-replace  --without-zstd --with-zstd
+    }
+
+    default_variants +brotli +http2 +idn +psl +zstd
 
     if {![variant_isset darwinssl] && ![variant_isset gnutls] && ![variant_isset mbedtls] && ![variant_isset wolfssl]} {
         default_variants-append +ssl
+    }
+
+    pre-fetch {
+        if {([variant_isset sectrust] || [variant_isset darwinssl]) && ${os.platform} ne "darwin"} {
+            ui_error "The +sectrust and +darwinssl variants are only supported on Darwin."
+            return -code error "unsupported platform"
+        }
+
+        if {[variant_isset sectrust] && ![variant_isset ssl] && ![variant_isset gnutls]} {
+            ui_error "+sectrust requires either the +ssl or +gnutls variant."
+            return -code error "+sectrust requires either the +ssl or +gnutls variant."
+        }
+
+        if {[variant_isset http3] && ![variant_isset ssl] && ![variant_isset gnutls]} {
+            ui_error "+http3 requires either the +ssl or +gnutls variant."
+            return -code error "+http3 requires either the +ssl or +gnutls variant."
+        }
+    }
+
+    if {[variant_isset mbedtls]} {
+        notes-append {
+            The selected TLS library does not support TLS 1.3; you may want to\
+            use one that does by choosing the +ssl, +gnutls, or +wolfssl variant.
+        }
+    }
+
+    if {[variant_isset darwinssl]} {
+        notes-append {
+            The +darwinssl variant now uses OpenSSL with Apple SecTrust because\
+            upstream removed Secure Transport support in curl 8.15.0.
+        }
     }
 
     livecheck.type              regex
@@ -297,17 +346,17 @@ subport curl-ca-bundle {
 
     # The approximate time (in seconds since the epoch) when the port maintainer
     # updated the certdata.txt file in this port. (The output of "date +%s".)
-    set certdata_updated        1690233032
+    set certdata_updated        1798031296
     # The upstream commit in which certdata.txt was last updated.
-    set certdata_commit         60b731ed0b92d1f2f7d80dfc54f71fcfecb8ff49
+    set certdata_commit         51de121838451145b3e9c29d40ad8bbea66d32d6
     # The date (in YYYYMMDD format) that commit was pushed.
-    set certdata_date           20230721
+    set certdata_date           20261117
     set certdata_file           certdata.txt
     # Using tar.bz2 would be preferable because it's smaller but upstream has
     # disabled the creation of all but zip archives:
     # https://bugzilla.mozilla.org/show_bug.cgi?id=1596135
     set certdata_extract_suffix .zip
-    set certdata_distfile       certdata-${certdata_date}-${certdata_commit}${certdata_extract_suffix}
+    set certdata_distfile       mozilla-central-${certdata_commit}${certdata_extract_suffix}
     set certdata_path           security/nss/lib/ckfw/builtins/${certdata_file}
 
     # Only try to fetch from upstream shortly after the port is updated,
@@ -322,13 +371,12 @@ subport curl-ca-bundle {
     distfiles-append            ${certdata_distfile}:certdata
 
     checksums-append            ${certdata_distfile} \
-                                rmd160  1102ce76dd1bf44a153cc6cae3a790dcae9e9fda \
-                                sha256  c4c7820155d24950586d71cdf9a1bdf9ec868116aee5c87c0389d082d0173572 \
-                                size    286425
+                                rmd160  d7e1a2a551887e7fd47d71ab8dd7296b776ac73b \
+                                sha256  47b6bbd1ce55ff5baa27ec34b1284800abba1fca14c0a44b9b1f3a75ea6c0054 \
+                                size    283213
 
     extract.only                ${curl_distfile}
-    extract.post_args-append    ${worksrcdir}/Makefile \
-                                ${worksrcdir}/scripts/mk-ca-bundle.pl
+    extract.post_args-append    ${worksrcdir}/scripts/mk-ca-bundle.pl
 
     post-extract {
         system -W ${workpath} "unzip -q -a [shellescape ${distpath}/${certdata_distfile}]"
@@ -336,11 +384,11 @@ subport curl-ca-bundle {
         file mkdir ${worksrcpath}/lib
     }
 
-    patchfiles                  patch-no-autodownload.diff
-
     use_configure               no
 
-    build.target                ca-bundle
+    build.cmd                   scripts/mk-ca-bundle.pl
+    build.args                  -n lib/ca-bundle.crt
+    build.target
 
     destroot {
         set ca_bundle_dir ${prefix}/share/curl

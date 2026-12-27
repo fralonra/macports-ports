@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-debtcollector
-version             2.5.0
+version             3.1.0
 revision            0
 
 maintainers         nomaintainer
@@ -27,18 +27,16 @@ long_description    A collection of Python deprecation patterns and \
                     developers using libraries (or potentially \
                     applications) about future deprecations.
 homepage            https://docs.openstack.org/debtcollector/latest/
-checksums           rmd160  46f841d202dbb52713d31ada0562b4a2ffa52485 \
-                    sha256  dc9d1ad3f745c43f4bbedbca30f9ffe8905a8c028c9926e61077847d5ea257ab \
-                    size    31334
+checksums           rmd160  12a6b748f2155db6fe5523ba2a08a8abaf208eeb \
+                    sha256  278a45608cf16e79c0ae10851d869185c6b78f86610df8f27a451a18c1fec732 \
+                    size    32951
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314
 
 if {${subport} ne ${name}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
                     port:py${python.version}-pbr
 
     depends_run-append \
-                    port:py${python.version}-six \
                     port:py${python.version}-wrapt
 }

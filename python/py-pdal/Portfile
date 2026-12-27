@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pdal
-version             3.3.0
+version             3.5.5
 revision            0
 
 categories-append   gis
@@ -17,45 +17,36 @@ long_description    {*}${description} allows you to process data with PDAL\
                     control Python interaction with PDAL. Additionally, you\
                     can use it to fetch schema and metadata from PDAL operations.
 
-homepage            https://www.pdal.io
+homepage            https://pdal.org
 
-checksums           rmd160  50fb67708b007a4276f9d35898748a0031dcd1eb \
-                    sha256  08481ced6e3d1cbdf391282b4f450b84a566cebb077e680f4658c03ccbcb24c0 \
-                    size    246265
+checksums           rmd160  4151a5ac24815b7a19d4ffc74e2a4fe645aedb91 \
+                    sha256  2743ff09e368f092e821f3bd52c390a4fc4948d816384dcde818125fd68179b9 \
+                    size    31899
 
-python.versions     38 39 310 311 312
-python.pep517       no
+python.versions     311 312 313 314 315
+
+patchfiles          patch_pyproject_pybind11.diff
 
 if {${name} ne ${subport}} {
-    PortGroup       cmake 1.1
-
     compiler.cxx_standard \
                     2017
 
     depends_build-append \
-                    port:py${python.version}-setuptools \
-                    port:py${python.version}-scikit-build \
-                    port:pybind11 \
-                    port:ninja
+                    path:bin/cmake:cmake \
+                    port:ninja \
+                    port:py${python.version}-pybind11 \
+                    port:py${python.version}-scikit-build-core
 
     depends_lib-append \
                     port:pdal \
                     port:py${python.version}-numpy
 
     depends_test-append \
-                    port:py${python.version}-meshio
+                    port:py${python.version}-meshio \
+                    port:py${python.version}-pandas
 
     build.env-append \
-                    pybind11_DIR=${prefix}/share/cmake/pybind11
-    build.dir       ${worksrcpath}
-    build.post_args
-
-    destroot.dir    ${worksrcpath}
-    destroot.target install
-
-    pre-configure {
-        file delete -force {*}[glob -nocomplain ${worksrcpath}/_skbuild/linux*]
-    }
+                    pybind11_DIR=${python.pkgd}/pybind11/share/cmake/pybind11
 
     test.run        yes
  }

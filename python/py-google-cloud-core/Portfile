@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-google-cloud-core
+python.rootname     google_cloud_core
+version             2.9.2
+revision            0
+
+categories-append   www
+license             Apache-2
+maintainers         {mps @Schamschula} openmaintainer
+description         Google Cloud API client core library
+long_description    {*}${description}
+homepage            https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-core
+
+supported_archs     noarch
+platforms           {darwin any}
+
+checksums           rmd160  8a249d55011ebe6dd0e51681fb0f1c62b7cbf5dd \
+                    sha256  e89f2fc35ceae247803940c17fec20ee447a270f4f945a1d44c708c392adf49b \
+                    size    47203
+
+python.versions     311 312 313 314 315
+
+if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-google-api-core \
+                    port:py${python.version}-google-auth
+}

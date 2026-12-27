@@ -4,33 +4,29 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tomlkit
-version             0.12.3
+version             0.15.3
 revision            0
+
 categories-append   devel
 platforms           {darwin any}
 license             MIT
 supported_archs     noarch
-
-python.versions     37 38 39 310 311 312
-
 maintainers         {gmail.com:davidgilman1 @dgilman} {judaew @judaew} \
                     openmaintainer
 
 description         Style preserving TOML library
 long_description    {*}${description}
-homepage            https://github.com/sdispater/tomlkit
 
-checksums           rmd160  d09f01f6103a57ba296e65b38118fb51042e4ad4 \
-                    sha256  75baf5012d06501f07bee5bf8e801b9f343e7aac5a92581f20f80ce632e6b5a4 \
-                    size    190967
+homepage            https://github.com/python-poetry/tomlkit
+
+checksums           rmd160  ee10462111f6c3ed7e329f8856c20503776f49f6 \
+                    sha256  b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81 \
+                    size    204435
+
+python.versions     310 311 312 313 314 315
+python.pep517_backend poetry
 
 if {${name} ne ${subport}} {
-    python.pep517   yes
-    python.pep517_backend \
-                    poetry
-
-    depends_build-append \
-                    port:py${python.version}-setuptools
     depends_test-append \
                     port:py${python.version}-yaml
 

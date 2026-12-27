@@ -4,25 +4,24 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-docstring_parser
-version             0.15
+version             0.18.0
 revision            0
+
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
 description         Parse Python docstrings
 long_description    {*}${description} Currently support ReST, Google, Numpydoc-style \
                     and Epydoc docstrings.
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/rr-/docstring_parser
 
-python.versions     37 38 39 310 311
+supported_archs     noarch
+platforms           {darwin any}
 
-checksums           rmd160  37d0e71011ddbf67d9f26db1ce6151bc997e87d8 \
-                    sha256  48ddc093e8b1865899956fcc03b03e66bb7240c310fac5af81814580c55bf682 \
-                    size    26768
+checksums           rmd160  6646b012b9843b3ca372d4f810c2a1ca14a76356 \
+                    sha256  292510982205c12b1248696f44959db3cdd1740237a968ea1e2e7a900eeb2015 \
+                    size    29341
 
-if {${name} ne ${subport}} {
-    python.pep517   yes
-    python.pep517_backend \
-                    poetry
-}
+python.versions     310 311 312 313 314 315
+
+python.pep517_backend \
+                    hatch

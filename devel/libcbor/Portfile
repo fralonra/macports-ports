@@ -4,24 +4,25 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cmake 1.1
 
-github.setup        PJK libcbor 0.9.0 v
+github.setup        PJK libcbor 0.14.1 v
+github.tarball_from archive
 revision            0
 
 categories          devel
-maintainers         {@trodemaster netjibbing.com:blake} \
-                    openmaintainer
+maintainers         {@trodemaster icloud.com:manuals-unread2u} openmaintainer
+
 license             MIT
 description         library for parsing and generating CBOR
-long_description    ${description}, the general-purpose schema-less binary data format.
+long_description    {*}${description}, the general-purpose schema-less binary data format.
 
-checksums           rmd160  d72faf995f0bad0dd2658931c7cd77cca49e1123 \
-                    sha256  eb554e6b196455516547270c4de2ecca4bfe8b22af669b43a2fc05937387b273 \
-                    size    275428
-
+checksums           rmd160  65c3aadb3da929f3eff99420ff4b7a5968bc5dfe \
+                    sha256  a8f3aa5c75a4e1e2c639a4928036a3a53fd1682037033db0964935965bd5f5da \
+                    size    318312
+                    
 configure.args-append    -DBUILD_SHARED_LIBS=ON
 
 variant tests description {enable tests} {
-    depends_test-append         port:cmocka
+    depends_build-append        port:cmocka
     configure.args-append       -DWITH_TESTS=ON
     configure.pre_args-replace  -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=ON \
                                 -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=OFF

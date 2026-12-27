@@ -4,29 +4,31 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-charset-normalizer
-version             3.3.2
+version             3.5.2
 revision            0
+
 categories-append   devel
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     35 36 37 38 39 310 311 312
-python.pep517       yes
+python.versions     36 310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
 description         A library that helps you read text from an unknown charset encoding.
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://github.com/ousret/charset_normalizer
 
-checksums           rmd160  be202e7ac541c5c30866c8b563400d2a4dfda0ae \
-                    sha256  f30c3cb33b24454a82faecaf01b19c18562b1e89558fb6c56de4d9118a032fd5 \
-                    size    104809
+distname            charset_normalizer-${version}
+
+checksums           rmd160  2c19359db9a8c1f184c568a9590e829320421301 \
+                    sha256  39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef \
+                    size    172659
 
 if {${name} ne ${subport}} {
-    if {${python.version} < 37} {
+    if {${python.version} == 36} {
         version             2.0.12
         revision            0
         distname            ${python.rootname}-${version}
@@ -35,6 +37,13 @@ if {${name} ne ${subport}} {
                             size    79105
         python.pep517       no
         depends_lib-append  port:py${python.version}-setuptools
+    } else {
+        patchfiles          patch-pyproject.toml.diff
+
+        depends_build-append \
+                            port:py${python.version}-setuptools_scm
+
+        test.run        yes
     }
 
     livecheck.type      none

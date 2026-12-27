@@ -4,8 +4,9 @@ PortSystem          1.0
 
 name                nginx-devel
 set propername      nginx
-version             1.25.3
+version             1.31.11
 revision            0
+
 categories          www mail
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
@@ -18,20 +19,15 @@ long_description    Nginx ("engine x") is an HTTP and reverse proxy server, a ma
                     server, and a generic TCP/UDP proxy server.
 
 homepage            https://nginx.org/
-master_sites        https://nginx.org/download:nginx \
-                    https://github.com/simpl/ngx_devel_kit/archive/:devel_kit_module \
-                    https://github.com/leev/ngx_http_geoip2_module/archive/:geoip2_module \
-                    https://github.com/openresty/headers-more-nginx-module/archive/:h_more_module \
-                    https://github.com/openresty/lua-nginx-module/archive/:lua_module \
-                    https://codeload.github.com/arut/nginx-rtmp-module/tar.gz/:rtmp_module
+master_sites        https://nginx.org/download:nginx
 
 distfiles           ${propername}-${version}${extract.suffix}:nginx
 checksums           ${propername}-${version}${extract.suffix} \
-                    rmd160  7852045dec950a92734bd04a340ed6633ba3a26d \
-                    sha256  64c5b975ca287939e828303fa857d22f142b251f17808dfe41733512d9cded86 \
-                    size    1216580
+                    rmd160  b4c0795a1d25520f5112e916e29a92d7455c3708 \
+                    sha256  70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e \
+                    size    1391900
 
-depends_lib         port:pcre \
+depends_lib         port:pcre2 \
                     port:zlib
 
 worksrcdir          ${propername}-${version}
@@ -71,10 +67,6 @@ configure.args-append \
                     --http-fastcgi-temp-path=${nginx_rundir}/fastcgi_temp \
                     --http-uwsgi-temp-path=${nginx_rundir}/uwsgi_temp \
                     --with-compat
-
-# pcre2 breaks the lua module (https://trac.macports.org/ticket/65150)
-configure.args-append \
-                    --without-pcre2
 
 # remove --disable-dependency-tracking
 configure.universal_args-delete   --disable-dependency-tracking
@@ -138,7 +130,8 @@ if {${subport} eq ${name}} {
 subport ${name}-geoip2 {
     set geoipext_filename   ngx_http_geoip2_module
     set geoipext_version    3.4
-    revision                1
+    revision                0
+    master_sites-append     https://github.com/leev/ngx_http_geoip2_module/archive/:geoip2_module
     set geoipext_distname   ${geoipext_filename}-${geoipext_version}
     distfiles-append        ${geoipext_version}.tar.gz:geoip2_module
     checksums-append        ${geoipext_version}.tar.gz \
@@ -157,14 +150,15 @@ subport ${name}-geoip2 {
 
 subport ${name}-headers_more {
     set ngx_h_more_filename     headers-more-nginx-module
-    set ngx_h_more_version      0.34
-    revision                    1
+    set ngx_h_more_version      0.42
+    revision                    0
+    master_sites-append         https://github.com/openresty/headers-more-nginx-module/archive/:h_more_module
     set ngx_h_more_distname     ${ngx_h_more_filename}-${ngx_h_more_version}
     distfiles-append            v${ngx_h_more_version}.tar.gz:h_more_module
     checksums-append            v${ngx_h_more_version}.tar.gz \
-                                rmd160  d437b7f755b5584548a94354f9b82dcd84e906d6 \
-                                sha256  0c0d2ced2ce895b3f45eb2b230cd90508ab2a773299f153de14a43e44c1209b3 \
-                                size    28827
+                                rmd160  241df8abb386be13379e45a26fd0b2a9f5f473de \
+                                sha256  6f0e023e40149b19c8f9548a648ac53ac010e27829aee109abe88106609c041f \
+                                size    31371
 
     configure.args-append       --add-dynamic-module=${workpath}/${ngx_h_more_distname}
 
@@ -177,14 +171,15 @@ subport ${name}-headers_more {
 subport ${name}-lua {
     depends_lib-append      port:luajit-openresty
     set ngx_lua_filename    lua-nginx-module
-    set ngx_lua_version     0.10.25
+    set ngx_lua_version     0.10.31
     revision                0
+    master_sites-append     https://github.com/openresty/lua-nginx-module/archive/:lua_module
     set ngx_lua_distname    ${ngx_lua_filename}-${ngx_lua_version}
     distfiles-append        v${ngx_lua_version}.tar.gz:lua_module
     checksums-append        v${ngx_lua_version}.tar.gz \
-                            rmd160  e7bc5b1b399ce847946e6e7fa0a1d844824867be \
-                            sha256  bc764db42830aeaf74755754b900253c233ad57498debe7a441cee2c6f4b07c2 \
-                            size    725616
+                            rmd160  19a25ae4c220518b5c3e1a5c87f60a0db2d205f7 \
+                            sha256  123d8203e74bf66f71437c7b3fa070bf8d24e6d332981bc18dc2db43303cc741 \
+                            size    921425
 
     platforms {darwin >= 11}
 
@@ -214,7 +209,8 @@ subport ${name}-lua {
 subport ${name}-rtmp {
     set rtmp_filename       nginx-rtmp-module
     set rtmp_version        1.2.2
-    revision                1
+    revision                0
+    master_sites-append     https://codeload.github.com/arut/nginx-rtmp-module/tar.gz/:rtmp_module
     set rtmp_distname       ${rtmp_filename}-${rtmp_version}
     distfiles-append        v${rtmp_version}:rtmp_module
     checksums-append        v${rtmp_version} \
@@ -229,6 +225,31 @@ subport ${name}-rtmp {
     destroot {
         xinstall -d -m 0755 ${destroot}${nginx_moduledir}
         move ${worksrcpath}/objs/ngx_rtmp_module.so ${destroot}${nginx_moduledir}
+    }
+}
+
+subport ${name}-modsecurity {
+    set modsecurity_filename    ModSecurity-nginx
+    set modsecurity_version     1.0.6
+    revision                    0
+    master_sites-append         https://github.com/owasp-modsecurity/ModSecurity-nginx/releases/download/v${modsecurity_version}/:modsecurity_module
+    set modsecurity_distfiles   ${modsecurity_filename}-v${modsecurity_version}
+    set modsecurity_distname    ${modsecurity_distfiles}${extract.suffix}
+    distfiles-append            ${modsecurity_distname}:modsecurity_module
+    checksums-append            ${modsecurity_distname} \
+                                rmd160  9879d58088aa45e0f90b419c76abf94341e88e72 \
+                                sha256  0690db2e4243cade85848a3c9833d0e20e44707613681717f6ab3909f2d6aba3 \
+                                size    1321845
+
+    depends_build-append        port:mod_security3
+
+    configure.args-append       --add-dynamic-module=${workpath}/${modsecurity_distfiles}
+
+    nginx_set_portfile_var      nginx_modsecurity_mod_dirname   "${modsecurity_distfiles}"
+
+    destroot {
+        xinstall -d -m 0755 ${destroot}${nginx_moduledir}
+        move ${worksrcpath}/objs/ngx_http_modsecurity_module.so ${destroot}${nginx_moduledir}
     }
 }
 
@@ -254,13 +275,14 @@ variant degradation description {Allow to return 204 or 444 code for some locati
 
 variant devel_kit description {Enable ngx_devel_kit module (https://github.com/simpl/ngx_devel_kit)} {
     set devel_kit_filename  ngx_devel_kit
-    set devel_kit_version   0.3.2
+    set devel_kit_version   0.3.4
+    master_sites-append     https://github.com/simpl/ngx_devel_kit/archive/:devel_kit_module
     set devel_kit_distname  ${devel_kit_filename}-${devel_kit_version}
     distfiles-append        v${devel_kit_version}.tar.gz:devel_kit_module
     checksums-append        v${devel_kit_version}.tar.gz \
-                            rmd160  bd3e1d164e521988e50f18d97b3d58c14e97e953 \
-                            sha256  aa961eafb8317e0eb8da37eb6e2c9ff42267edd18b56947384e719b85188f58b \
-                            size    66551
+                            rmd160  ac8524f30b6c5d9b17fb954331face80486c3ed5 \
+                            sha256  14a28063294f645d457b1eb10e3c23bbba44398f1c5f021421b58b6f8ab31662 \
+                            size    66474
 
     configure.args-append     --add-module=${workpath}/${devel_kit_distname}
 }

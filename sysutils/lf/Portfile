@@ -3,7 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/gokcehan/lf 31 r
+go.setup            github.com/gokcehan/lf 42 r
+go.toolchain_min    1.25.0
 revision            0
 categories          sysutils
 maintainers         {judaew @judaew} openmaintainer
@@ -17,57 +18,62 @@ long_description    ${name} (as in \"list files\") is a terminal file manager \
                     external tools.
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  f7ec574e615f6be93f8865649200575b0e2694a9 \
-                    sha256  74269e2030bf33b0f858729a5aae42ff83991b43f04999b0de66ab3b1bc5bd36 \
-                    size    138747
+                        rmd160  1270d10aa9603b6f0853ab14a07d85690ac5c7a0 \
+                        sha256  7a8f7c2c86419270b713b6235dced7b9d0e68732e74a1e0f375f774fff4023ca \
+                        size    205836
 
 build.pre_args      -ldflags \"-s -w -X main.gVersion=${version}\"
 
 go.vendors          golang.org/x/text \
-                        lock    v0.7.0 \
-                        rmd160  bd2aafec6ceb2ea04c3904d2f7308916ca2b7a87 \
-                        sha256  9f3c2fc2967a7a81586f0af894f2a60ddcad5e7acda9713cd6b9cf2b39df010d \
-                        size    8361394 \
+                        lock    v0.40.0 \
+                        rmd160  75205b5abd0d36bd9508c4cf056b035a02e39739 \
+                        sha256  35fdb039fb974052bc42cd655ee47c141298f1a1962279828e921c6f7130a0d8 \
+                        size    6772390 \
                     golang.org/x/term \
-                        lock    v0.8.0 \
-                        rmd160  4ad52ddb467af2722834a7c9330616d97dc9fdb3 \
-                        sha256  5dc93dd1d75d29a136b2c18dbacc8a244067f8a8d585c93ae28d5144efe12c45 \
-                        size    14800 \
+                        lock    v0.45.0 \
+                        rmd160  2ff34ce76d39e5ca3ff919a7539d425debb3ebda \
+                        sha256  f71934454e5fc440c2eb43e9739cd9bd91c1014883faf65d65159717ff2bd875 \
+                        size    16446 \
                     golang.org/x/sys \
-                        lock    v0.8.0 \
-                        rmd160  e678fbf405f6f2de2dd29b0a8b71baec9f1f1321 \
-                        sha256  8c0922a390cb8c22c340d69aa24ecf3cd923b30ca28dc96965d32d4b3a4e917d \
-                        size    1436856 \
-                    github.com/rivo/uniseg \
-                        lock    v0.4.3 \
-                        rmd160  8549c36ce2cf42213bec9682642a6711ef4041f3 \
-                        sha256  7578a5eac90d671db12e8ffd6c808ec285af8751bdeaa6a59bddd4341698758a \
-                        size    452761 \
-                    github.com/mattn/go-runewidth \
-                        lock    v0.0.14 \
-                        rmd160  7186117475d80aff012960b61daefd53c7efeca6 \
-                        sha256  71e68e76e460aff1af8b58453a5a7b2278c42f6659c8c7b4321907bdf14ee6eb \
-                        size    18269 \
+                        lock    v0.47.0 \
+                        rmd160  1be59a8208fd6f7f4319b306138e77f215293e1a \
+                        sha256  2bed220513067f721fc7c19314bab58860c28397f5e48093a8fe35a27a915b06 \
+                        size    1551474 \
                     github.com/lucasb-eyer/go-colorful \
-                        lock    v1.2.0 \
-                        rmd160  a4183d0625e6c94474942cdc544c1061d35c4e34 \
-                        sha256  fbad1aade4444bf51409f5b6a008cc14c7a7cdd1af856841fc1170605fae3914 \
-                        size    970841 \
-                    github.com/gdamore/tcell \
-                        lock    v2.6.0 \
-                        rmd160  05335f252adb8a5af62ec2e867bd17fa6398015b \
-                        sha256  2f95d1ace48b96e0cf409de324a04eba10c3fbc46be5b6461b6e512ca6f93679 \
-                        size    173916 \
+                        lock    v1.4.0 \
+                        rmd160  96dc7dfa29a7e7f4e7b72ccedcd226efe0fbcb94 \
+                        sha256  990b1f3429d6beff3a51c7e534b95999874ea27a61b31b425b5a8ae994843c37 \
+                        size    986501 \
+                    github.com/gdamore/tcell/v3 \
+                        lock    v3.4.1 \
+                        rmd160  f6c603571acafdff9d861cfec0ffe3a051e16641 \
+                        sha256  8c82f2d1c59008a04f2322edca0c490b773d2c5c1f679588b9faaf1965d5ed63 \
+                        size    392441 \
                     github.com/gdamore/encoding \
-                        lock    v1.0.0 \
-                        rmd160  3ed8916f763a5b51db1bcc8bd3ad06cf3d12ec07 \
-                        sha256  4f470c7308790bea8a526ea26cecbaa22345aad8dc566821cda6175b3d241ee1 \
-                        size    10900 \
+                        lock    v1.0.1 \
+                        rmd160  7e73cab014fe3647552b67678a397ba5ce2475e9 \
+                        sha256  dc7a586abe34b2d9562ca2aed225a1db734cc8b548a89bb238e75251d9aa0344 \
+                        size    14814 \
+                    github.com/fsnotify/fsnotify \
+                        lock    v1.10.1 \
+                        rmd160  b588a8981513c3c51232591edc94fe223aee7e7c \
+                        sha256  e4a21cb263e96a4598bdfa662e315a0a227b8be58a6525f94c8b531afdbfe66e \
+                        size    76945 \
                     github.com/djherbis/times \
-                        lock    v1.5.0 \
-                        rmd160  57634e7e64f439bb1d312566710c3aedcda763f5 \
-                        sha256  557093602d616f1f3f8463d1f6935fb23f206135dd1503637b022fd07431a552 \
-                        size    7226
+                        lock    v1.6.0 \
+                        rmd160  74bbca79275e2c9a5c240f77e906b640b69543a7 \
+                        sha256  2b1e000f0c9408eb4d7735547a95e65860d6c2d7411ef70558db6b2b5d526f1f \
+                        size    8891 \
+                    github.com/clipperhouse/uax29/v2 \
+                        lock    v2.7.0 \
+                        rmd160  9cd62348ce0722d85ff21f2f91a05a68f877aa08 \
+                        sha256  66d66a451f74709ab74902e7bca146abf376dbf0bc701b713ee600e3d3d6a5b3 \
+                        size    320846 \
+                    github.com/clipperhouse/displaywidth \
+                        lock    v0.11.0 \
+                        rmd160  26a2f5e784f0414e55714156bab744b0d901c5c1 \
+                        sha256  d9587478830f552e284be30f010c2e57be7679d5c883a256b9df4b6889827347 \
+                        size    250271
 
 patchfiles          patch-config-file-in-prefix.diff
 
@@ -129,9 +135,10 @@ global plugin directory. If you are using Neovim, add the following line to
 your init.vim:
     set rtp+=${prefix}/share/vim/vimfiles/ftdetect
 
-lfcd it's a shell script for change working dir in your shell to the last dir
-in lf on exit (adapted from ranger). If you want to use this script, you need
-to source it in a similar way as with sourcing completion for shell above. You
-can find the script on the following path:
+lfcd is a shell script that changes the working directory in your shell to
+the last directory in lf on exit, a feature adapted from ranger. If you want
+to use this script, you need to source it in a smilar way as with sourcing
+completions for any given shell. You can find the script on the following
+path:
     ${prefix}/share/${name}
 "

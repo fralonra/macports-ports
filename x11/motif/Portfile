@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        thentenaar motif 2.6.0 v
+github.tarball_from archive
+revision            0
+
+categories          x11
+license             LGPL-2.1
+maintainers         {hentenaar.com:tim @thentenaar} openmaintainer
+description         The Motif toolkit for X11
+
+long_description    This is Motif, the legendary user interface toolkit \
+                    Originally provided by The Open Group and other vendors, \
+                    it lives on as an independent project.
+
+checksums           rmd160  68fad07c554c32c90b9156a60f1412a1be635084 \
+                    sha256  6ca1cb6fc3a697b5cdf22661519acd423375707e3490ea6143f47ecf9e079d7e \
+                    size    8541558
+
+use_autoconf        yes
+autoconf.cmd        autoreconf -fi
+configure.args      --disable-tests --disable-demos
+
+depends_build       port:autoconf \
+                    port:automake \
+                    port:byacc \
+                    port:flex \
+                    port:libtool \
+                    path:bin/pkg-config:pkgconfig \
+                    port:xbitmaps
+
+depends_lib         port:freetype \
+                    port:fontconfig \
+                    port:libiconv \
+                    path:include/turbojpeg.h:libjpeg-turbo \
+                    port:libpng \
+                    port:Xft2 \
+                    port:xorg-libice \
+                    port:xorg-libsm \
+                    port:xorg-libX11 \
+                    port:xorg-libXcursor \
+                    port:xorg-libXext \
+                    port:xorg-libXmu \
+                    port:xorg-libXrandr \
+                    port:xorg-libXt \
+                    port:xpm \
+                    port:xrender
+

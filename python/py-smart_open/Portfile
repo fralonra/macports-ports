@@ -4,23 +4,30 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-smart_open
-version             6.3.0
+version             7.5.1
 revision            0
 categories-append   textproc
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     37 38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314
 
 maintainers         {stromnov @stromnov} openmaintainer
 
 description         Utils for streaming large files (S3, HDFS, gzip, bz2...)
 long_description    {*}${description}
 
-homepage            https://github.com/RaRe-Technologies/smart_open
+homepage            https://github.com/piskvorky/smart_open
 
-checksums           rmd160  ec710c8c1376c1d5361efb5f17a6ed245787b691 \
-                    sha256  d5238825fe9a9340645fac3d75b287c08fbb99fb2b422477de781c9f5f09e019 \
-                    size    64942
+checksums           rmd160  c3c9babdbf7ddd281ebc284911b70daccde415c6 \
+                    sha256  3f08e16827c4733699e6b2cc40328a3568f900cb12ad9a3ad233ba6c872d9fe7 \
+                    size    54034
+
+if {${name} ne ${subport}} {
+    depends_build-append \
+                    port:py${python.version}-setuptools_scm
+
+    depends_lib-append \
+                    port:py${python.version}-wrapt
+}

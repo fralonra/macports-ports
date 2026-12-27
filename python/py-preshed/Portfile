@@ -2,18 +2,17 @@
 
 PortSystem                         1.0
 PortGroup           python         1.0
-PortGroup           github         1.0
 
 name                py-preshed
 # Don't upgrade past py-spaCy's highest supported version.
-github.setup        explosion preshed 4.0.0 v
+# spaCy 3.8.x requires preshed<3.1.0
+version             3.0.9
+epoch               1
 revision            0
 
-checksums           rmd160  3e2cbb41215cd3906384df2608a945bcbbf5a249 \
-                    sha256  11bb5368a045a8acebb661d30b5012c725c1543f59b56fc017eb1fc2a9dc9a32 \
-                    size    15942
-
-supported_archs     arm64 x86_64
+checksums           rmd160  9bba63f2433eb25b03ae8a5662152f5d421452a1 \
+                    sha256  721863c5244ffcd2651ad0928951a2c7c77b102f4e11a251ad85d37ee7621660 \
+                    size    14478
 
 license             MIT
 
@@ -22,22 +21,15 @@ maintainers         {jonesc @cjones051073} openmaintainer
 description         Cython hash tables that assume keys are pre-hashed
 long_description    {*}${description}
 
-# Exclude anything with non-numbers
-github.livecheck.regex {([0-9.]+)}
+homepage            https://github.com/explosion/preshed
 
-# Support python versions
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
+
+compiler.cxx_standard 2014
 
 if {${name} ne ${subport}} {
-
-    depends_build-append \
-        port:py${python.version}-setuptools
-
     depends_lib-append \
         port:py${python.version}-cython \
         port:py${python.version}-cymem \
         port:py${python.version}-murmurhash
-
-    depends_test-append \
-        port:py${python.version}-pytest
 }

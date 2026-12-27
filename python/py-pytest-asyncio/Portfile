@@ -2,17 +2,16 @@
 
 PortSystem          1.0
 PortGroup           python 1.0
-PortGroup           github 1.0
 
 name                py-pytest-asyncio
-version             0.23.2
+version             1.4.0
 revision            0
 
 categories-append   devel
 supported_archs     noarch
 platforms           {darwin any}
 license             Apache-2
-maintainers         {@jandemter demter.de:jan} {@catap korins.ky:kirill} openmaintainer
+maintainers         {@jandemter demter.de:jan} openmaintainer
 
 homepage            https://pytest-asyncio.readthedocs.io/
 
@@ -22,40 +21,28 @@ long_description    \
     slightly more difficult to test using normal testing tools. pytest-asyncio \
     provides useful fixtures and markers to make testing easier.
 
-checksums           rmd160  2c2e33ecef0496a0d05985992c1f38c0be3444aa \
-                    sha256  c16052382554c7b22d48782ab3438d5b10f8cf7a4bdcae7f0f67f097d95beecc \
-                    size    44174
+distname            pytest_asyncio-${version}
 
-python.pep517       yes
+checksums           rmd160  6eb3e945f07efb9e82b25819f6c6d229a1bb07bf \
+                    sha256  c6c0d2259945122819f171a32ecea2c349ead889ee28176caaf492143424be42 \
+                    size    58514
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    if {${python.version} < 38} {
-        version             0.21.1
-        revision            0
-
-        checksums           rmd160  29057d7a156c3d4d48a5835715c57c913f819c74 \
-                            sha256  40a7eae6dded22c7b604986855ea48400ab15b069ae38116e8c01238e9eeb64d \
-                            size    30492
-
-        livecheck.type  none
-    }
-
     depends_build-append    port:py${python.version}-setuptools_scm
 
     depends_lib-append      port:py${python.version}-pytest
 
-    if {${python.version} < 38} {
-        depends_lib-append  port:py${python.version}-typing_extensions
-
-        depends_test-append port:py${python.version}-typed-ast
+    if {${python.version} < 311} {
+        depends_lib-append  port:py${python.version}-backports.asyncio.runner
     }
 
-    depends_test-append     port:py${python.version}-flaky \
-                            port:py${python.version}-hypothesis \
-                            port:py${python.version}-mypy \
-                            port:py${python.version}-pytest-trio \
+    if {${python.version} < 313} {
+        depends_lib-append  port:py${python.version}-typing_extensions
+    }
+
+    depends_test-append     port:py${python.version}-hypothesis
 
     test.run                yes
     test.env-append         PYTHONPATH=${worksrcpath}

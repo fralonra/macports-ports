@@ -1,19 +1,22 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           legacysupport 1.1
+
+# strnlen, clock_gettime
+legacysupport.newest_darwin_requires_legacy 15
 
 name                chrony
-version             4.5
-revision            0
-checksums           rmd160  06386efdab7e0f4219b801e842fdc8ff25328129 \
-                    sha256  19fe1d9f4664d445a69a96c71e8fdb60bcd8df24c73d1386e02287f7366ad422 \
-                    size    620287
+version             4.9
+revision            1
+checksums           rmd160  dde0ab9b29ef9622b7a82cdab3eac423a234ed9f \
+                    sha256  4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0 \
+                    size    663809
 
 categories          sysutils net
-maintainers         nomaintainer
+maintainers         {@artkiver gmail.com:artkiver} openmaintainer
 description         A versatile implementation of the Network Time Protocol (NTP)
 license             GPL-2
-platforms           darwin
 long_description    Chrony can synchronise the system clock with NTP servers, \
                     reference clocks (e.g. GPS receiver), and manual input \
                     using wristwatch and keyboard. It can also operate as an \
@@ -105,7 +108,6 @@ post-activate {
 }
 
 startupitem.create      yes
-startupitem.netchange   yes
 startupitem.executable  ${prefix}/sbin/chronyd -n
 
 livecheck.regex         "chrony-(\\d+(?:\\.\\d+)*)\\${extract.suffix}"

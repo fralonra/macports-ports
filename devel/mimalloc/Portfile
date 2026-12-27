@@ -8,13 +8,13 @@ PortGroup           legacysupport 1.1
 # arc4random, strndup
 legacysupport.newest_darwin_requires_legacy 10
 
-github.setup        microsoft mimalloc 2.1.2 v
+github.setup        microsoft mimalloc 3.7.3 v
 github.tarball_from archive
 
-revision            1
+revision            0
 categories          devel
 license             MIT
-maintainers         {outlook.com:mohd.akram @mohd-akram} openmaintainer
+maintainers         {makr @mohd-akram} openmaintainer
 
 description         mimalloc is a compact general purpose allocator with \
                     excellent performance
@@ -22,22 +22,24 @@ description         mimalloc is a compact general purpose allocator with \
 long_description    mimalloc is a general purpose allocator with excellent \
                     performance characteristics.
 
-checksums           rmd160  362b6ba6270889af10af46e41e469847a42b99a0 \
-                    sha256  2b1bff6f717f9725c70bf8d79e4786da13de8a270059e4ba0bdd262ae7be46eb \
-                    size    1163868
+checksums           rmd160  3966ec1c12de5e7572fc8c46f2d9b739fd126aff \
+                    sha256  c588f4c202a6e009258125f163b4964a435aa2c9abc0f158de2a7c8d2682e684 \
+                    size    2235644
 
 patchfiles          patch-cmake.diff
 
-compiler.cxx_standard   2017
 compiler.c_standard     2011
+compiler.cxx_standard   2017
+compiler.thread_local_storage   yes
 
 configure.args-append \
+                    -DMI_INSTALL_TOPLEVEL=ON \
+                    -DMI_BUILD_OBJECT=OFF \
                     -DMI_BUILD_TESTS=ON
 
 if {${os.platform} eq "darwin" && ${os.major} < 11} {
-    patchfiles-append \
-                    0001-prim.h-support-tls_slot-for-PPC.patch \
-                    0002-Easy-on-stress-testing-for-older-systems.patch
+    # Reduce stress for older systems
+    configure.cppflags-append   -DNTHREADS=8
     # Turning on MI_OSX_INTERPOSE breaks the build with undefined symbols:
     # https://trac.macports.org/ticket/67220
     # https://github.com/microsoft/mimalloc/issues/779

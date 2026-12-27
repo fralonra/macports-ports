@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/slackhq/nebula 1.8.0 v
-github.tarball_from archive
+go.setup            github.com/slackhq/nebula 1.12.0 v
+go.offline_build    no
+go.toolchain_min    1.27.3
 revision            0
 
 categories          net
@@ -23,11 +24,10 @@ long_description    Nebula is a scalable overlay networking tool with a focus \
                     It can be used to connect a small number of computers, \
                     but is also able to connect tens of thousands of computers.
 
-checksums           rmd160  e78390a8f0fad65b05f93023e43a1ae918fa0688 \
-                    sha256  678ad2bda47258cce8c2d14b3fa56d17c0ba4f894d75b75afab8937d64e12da7 \
-                    size    999238
+checksums           rmd160  72ca500d55cfecd4b0ec8b5ba53d82c600b7c7d3 \
+                    sha256  f4d33fbe0a57d2914b8cc94b463d3f170990f92f34251aaef1ca80fb5cd952b0 \
+                    size    1513787
 
-go.offline_build no
 build.env-append    BUILD_NUMBER="${version}"
 build.cmd           make
 build.target        bin

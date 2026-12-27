@@ -2,7 +2,7 @@
 
 PortSystem          1.0
 
-version             2.42.0
+version             2.108.0
 revision            0
 
 # Github CLI is failing to build on 10.12 and below.
@@ -18,6 +18,7 @@ if ${source_build} {
 
     go.setup        github.com/cli/cli ${version} v
     go.package      github.com/cli/cli/v2
+    go.toolchain_min 1.27
 } else {
     PortGroup       github 1.0
     PortGroup       legacysupport 1.1
@@ -54,13 +55,11 @@ if ${source_build} {
 
     use_parallel_build  no
 
-    checksums           rmd160  0c8364e7e8f3cabcebe37a94de3a8cb68f46667e \
-                        sha256  c25cddb83037f351468eb06ed1ac9cea0a25c8fdf4dcaf9b6eb509c10cedb395 \
-                        size    825997
+    checksums           rmd160  681322ada8df827ad92c445a7199098a81b308f1 \
+                        sha256  930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99 \
+                        size    15910173
 
-    github.tarball_from archive
-
-    dist_subdir     ${name}
+    dist_subdir         ${name}
 
     patch {
         # Do not override GOOS, GOARCH, GOARM and other environment variables
@@ -76,9 +75,9 @@ if ${source_build} {
 
     distname        gh_${version}_macOS_amd64
 
-    checksums       rmd160  6954adea038d4ea9d25970974940e4dd1b4489f3 \
-                    sha256  95ea4d2595d5635d64727f467af9fa6785321d62756bb69da13f6342ae29c6c5 \
-                    size    11427308
+    checksums       rmd160  260ceaeb9d0bf776781f049fe5eb80cb55140091 \
+                    sha256  6cbee34b495083414c5d24539741b1cd0628ac96f8ee1007ca205f1a4a3f50c4 \
+                    size    15944025
 
     use_configure   no
     use_zip         yes
@@ -91,10 +90,8 @@ destroot {
         # standard legacysupport tweaks don't work, since the install here is
         # from a binary tarball ... have to tweak the binary to use the legacy
         # support library, which in turn uses the System.B library.
-        # Add legacysupport for 10.11 and older for clock_gettime support
-        if {${os.major} <= 15} {
-            system -W ${destroot}${prefix}/bin "install_name_tool -change /usr/lib/libSystem.B.dylib ${prefix}/lib/libMacportsLegacySupport.dylib gh"
-        }
+        # Add legacysupport for all non-source versions for utimensat() support
+        system -W ${destroot}${prefix}/bin "install_name_tool -change /usr/lib/libSystem.B.dylib ${prefix}/lib/libMacportsLegacySystem.B.dylib gh"
     }
 
     set docdir ${prefix}/share/doc/${name}

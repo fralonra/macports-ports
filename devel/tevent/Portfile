@@ -1,0 +1,47 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           legacysupport 1.1
+
+# renameat
+legacysupport.newest_darwin_requires_legacy 13
+
+name                tevent
+version             0.17.4
+categories          devel
+license             LGPL-3+
+maintainers         nomaintainer
+description         event system
+long_description    Tevent is an event system based on the talloc memory \
+                    management library. It is the core event system used in \
+                    Samba.
+
+homepage            https://tevent.samba.org
+
+master_sites        https://www.samba.org/ftp/${name}
+
+checksums           rmd160  4d062dba345fc5b6cc28e8b9dcb6429d5bc98f75 \
+                    sha256  ffe5eff04c26fba4f710942635a4e520f9000c96cf1ad0c7cab16a516d93c852 \
+                    size    913976
+
+set py_ver          3.14
+set py_ver_nodot    [string map {. {}} ${py_ver}]
+
+depends_build       path:bin/pkg-config:pkgconfig \
+                    port:cmocka \
+                    port:python${py_ver_nodot}
+
+depends_lib         port:talloc
+
+patchfiles          patch-samba-install.diff
+
+# Missing required TLS support in pthread library
+compiler.thread_local_storage   yes
+
+configure.args      --bundled-libraries=NONE \
+                    --disable-python
+
+configure.python    ${prefix}/bin/python${py_ver}
+
+build.env           PYTHON=${configure.python}
+destroot.env        PYTHON=${configure.python}

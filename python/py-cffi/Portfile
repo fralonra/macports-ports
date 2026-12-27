@@ -5,12 +5,12 @@ PortGroup           python 1.0
 PortGroup           compiler_wrapper 1.0
 
 name                py-cffi
-version             1.16.0
-revision            0
+version             2.1.1
+revision            1
 categories-append   devel
 license             MIT
 
-python.versions     27 35 36 37 38 39 310 311 312
+python.versions     27 310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -22,28 +22,42 @@ long_description    Foreign Function Interface for Python calling C code. \
 
 homepage            https://cffi.readthedocs.org/
 
-checksums           rmd160  f3302f109d1d851fa459aef31f3ea1281c26751e \
-                    sha256  bcb3ef43e58665bbda2fb198698fcae6776483e0c4a631aa5647806c25e02cc0 \
-                    size    512873
+checksums           rmd160  26e614e4d2ef94f981e625c5357e36d38c8f8653 \
+                    sha256  dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be \
+                    size    530807
 
 if {${name} ne ${subport}} {
-    patchfiles-append   patch-setup.py.diff
+    patchfiles-append \
+                    patch-setup.py.diff
+
+    # Upstream fix for fatal call failures on ARM; included in next release
+    # See: https://github.com/python-cffi/cffi/issues/264
+    # See: https://github.com/python-cffi/cffi/pull/265
+    patchfiles-append \
+                    patch-fix-arm-variadic-calls.diff
 
     # ticket 61804
-    compiler.blacklist-append *gcc-3.* *gcc-4.*
+    compiler.blacklist-append \
+                    *gcc-3.* *gcc-4.*
 
     depends_build-append \
-                        port:py${python.version}-setuptools
-    depends_lib-append  port:libffi \
-                        port:py${python.version}-pycparser
+                    port:py${python.version}-setuptools
+    depends_lib-append \
+                    port:libffi \
+                    port:py${python.version}-pycparser
+    depends_test-append \
+                    port:py${python.version}-pytest
 
-    if {${python.version} < 38} {
+    if {${python.version} == 27} {
         version     1.15.1
         revision    0
         checksums   md5 f493860a6e98cd0c4178149568a6b4f6 \
                     rmd160 9cc1d96670ad9df27e3be8dc3132e439347542ea \
                     sha256 d400bfb9a37b1351253cb402671cea7e89bdecc294e8016a707f6d1d8ac934f9
+        patchfiles  patch-setup.py27.diff
     }
 
-    livecheck.type      none
+    test.run        yes
+
+    livecheck.type  none
 }

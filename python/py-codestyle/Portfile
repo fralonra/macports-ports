@@ -10,7 +10,7 @@ python.rootname     pycodestyle
 # CAUTION: Updates tend to break port `py-flake8` due to strict version caps.
 # Please DO NOT update without cross-checking version compatibility and
 # perform updates in a coordinated way.
-version             2.11.1
+version             2.15.0
 revision            0
 
 categories-append   devel
@@ -27,15 +27,13 @@ long_description    \
 
 homepage            https://pycodestyle.readthedocs.io
 
-checksums           rmd160  7a58276b83c071f130e3ae0055b8e6a4dfb50962 \
-                    sha256  41ba0e7afc9752dfb53ced5489e89f8186be00e599e712660695b7a75ff2663f \
-                    size    38974
+checksums           rmd160  cb8e3ad75eeb080ba57e9fd0580c86e591d676f9 \
+                    sha256  318f5db083869b4c4dad922d0b11124fb27ab181b6730b93371da671e31bd50e \
+                    size    39765
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_lib-append      port:py${python.version}-setuptools
-
     depends_run-append      port:${python.rootname}_select
 
     select.group            ${python.rootname}

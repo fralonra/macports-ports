@@ -1,0 +1,27 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-vcrpy
+version             10.0.0
+revision            0
+
+license             MIT
+maintainers         {mps @Schamschula} openmaintainer
+description         This is a Python version of Ruby’s VCR library.
+long_description    {*}${description} VCR.py simplifies and speeds up tests that make \
+                    HTTP requests.
+homepage            https://github.com/kevin1024/vcrpy
+
+checksums           rmd160  414620f1081e1b43745c567734b8552706448e11 \
+                    sha256  6a83f2fd75f12fb87758d19cea1e8af91cc59b18b84052f6ae1858db97d06b77 \
+                    size    141971
+
+python.versions     311 312 313 314 315
+
+if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-wrapt \
+                    port:py${python.version}-yaml
+}

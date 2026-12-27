@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/fyne-io/fyne 2.3.5 v
+go.setup            github.com/fyne-io/fyne 2.8.1 v
 go.package          fyne.io/fyne/v2
-github.tarball_from archive
+go.toolchain_min    1.22.0
 revision            0
 
 homepage            https://fyne.io
@@ -23,9 +23,9 @@ license             BSD
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  6c39839289a01770a93a56309345553325bfd572 \
-                    sha256  44cf5b3a39faa52d8022cb60b9b031a2e76a9be20ca2d8ad00f71724c72e9b55 \
-                    size    11876853
+checksums           rmd160  fe2dd25af46dea67ad8d3f8b570648ca8d912e9a \
+                    sha256  3065892c9c5e0a84b70744c61dbb4ccc7fe24e2f9c7412ec883e40cb8be27c56 \
+                    size    10417674
 
 depends_run-append  port:go
 

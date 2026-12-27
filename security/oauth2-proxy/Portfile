@@ -3,9 +3,9 @@
 PortSystem              1.0
 PortGroup               golang 1.0
 
-go.setup                github.com/oauth2-proxy/oauth2-proxy 7.5.1 v
+go.setup                github.com/oauth2-proxy/oauth2-proxy 7.15.6 v
 go.offline_build        no
-github.tarball_from     archive
+go.toolchain_min    1.26.0
 revision                0
 
 homepage                https://oauth2-proxy.github.io/oauth2-proxy
@@ -23,9 +23,9 @@ license                 MIT
 maintainers             {gmail.com:herby.gillot @herbygillot} \
                         openmaintainer
 
-checksums               rmd160  301e70e84dd017c7a7ccefba664d7bb42f940e2d \
-                        sha256  97de086ba98ce884da77d4031537f72496a059d14c60977c46824c24010096c8 \
-                        size    1283412
+checksums               rmd160  3f496740875add6291e7c4e5cfd72886b01e3238 \
+                        sha256  7a24bf731e10d5db9149d7186576bc1286c5d084d3a9536ebece2e53b341b8a9 \
+                        size    1859000
 
 set o2p_conf_dir        ${prefix}/etc/${name}
 set o2p_log_dir         ${prefix}/var/log/${name}

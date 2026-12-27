@@ -4,26 +4,24 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Module-Build-Tiny 0.047
+perl5.setup         Module-Build-Tiny 0.053 ../../authors/id/L/LE/LEONT
 revision            0
-maintainers         nomaintainer
 license             {Artistic-1 GPL}
+maintainers         nomaintainer
 description         Module::Build::Tiny - A tiny replacement for Module::Build
-long_description    Many Perl distributions use a Build.PL file instead of a Makefile.PL \
-                    file to drive distribution configuration, build, test and installation. \
-                    Traditionally, Build.PL uses Module::Build as the underlying build system. \
-                    This module provides a simple, lightweight, drop-in replacement.
+long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  c0c5493e854231df64e161f834c2e883b5e546a2 \
-                    sha256  71260e9421b93c33dd1b3e7d0cf15f759c0ca7c753fa840279ec3be70f8f8c9d \
-                    size    22193
+checksums           rmd160  ce317d33ac4a0e5f92858e3cefec137a63413f71 \
+                    sha256  3726d622da6f655e88fdf89e4fd597709c44970b47de65082003e8d86b5e193a \
+                    size    23043
 
 if {${perl5.major} != ""} {
     depends_lib-append \
         port:p${perl5.major}-cpan-meta \
+        port:p${perl5.major}-cpan-requirements-dynamic \
         port:p${perl5.major}-extutils-config \
         port:p${perl5.major}-extutils-helpers \
         port:p${perl5.major}-extutils-install \

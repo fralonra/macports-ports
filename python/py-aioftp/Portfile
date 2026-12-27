@@ -4,24 +4,23 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-aioftp
-version             0.22.3
+version             0.28.3
 revision            0
+
 categories-append   net
 license             Apache-2
 maintainers         {mps @Schamschula} openmaintainer
 description         ftp client/server for asyncio
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/aio-libs/aioftp
 
-python.versions     38 39 310 311 312
+supported_archs     noarch
+platforms           {darwin any}
 
-checksums           rmd160  0d11d9b19c9ff73aacbf39e4c987600459074a09 \
-                    sha256  baa2b13186aa01622e4b82f27c2f48f4dafb48e457a6b18fcda99a925e0dc270 \
-                    size    62210
+checksums           rmd160  aee52bbf7e8f346a507b91cf8cb52697fd47ac18 \
+                    sha256  f054f3af285b4958621220f04ce755e58907140181e95efa859369091c92d040 \
+                    size    70933
 
-if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-}
+python.versions     311 312 313 314 315
+
+patchfiles          patch-pyproject.toml.diff

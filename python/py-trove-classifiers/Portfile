@@ -4,11 +4,10 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-trove-classifiers
-version             2024.1.8
+python.rootname     trove_classifiers
+version             2026.9.21.13
 revision            0
 
-supported_archs     noarch
-platforms           {darwin any}
 license             Apache-2
 maintainers         {mps @Schamschula} openmaintainer
 
@@ -16,13 +15,14 @@ description         Canonical source for classifiers on PyPI (pypi.org).
 long_description    {*}${description}
 homepage            https://github.com/pypa/trove-classifiers
 
-checksums           rmd160  b590e40a6482fe41ce1b0d53761158bf52b4ac58 \
-                    sha256  6e36caf430ff6485c4b57a4c6b364a13f6a898d16b9417c6c37467e59c14b05a \
-                    size    15943
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     37 38 39 310 311 312
+checksums           rmd160  7f6fec2b9fc92910d5c6633173dcd933f69bbfc0 \
+                    sha256  0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71 \
+                    size    17085
 
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \

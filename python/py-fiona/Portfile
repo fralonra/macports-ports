@@ -4,12 +4,12 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-fiona
-version             1.9.5
+version             1.10.1
+revision            4
 categories-append   gis
 license             BSD
 
-python.versions     37 38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -21,27 +21,22 @@ long_description    Fiona provides uncomplicated Python interfaces \
 
 homepage            https://github.com/Toblerity/Fiona
 
-checksums           md5 e5b533bdfc5cc48fba7257e1c0285552 \
-                    rmd160 8708aa5419f4c01eb2edfd74d5dfa33b369b1198 \
-                    sha256 99e2604332caa7692855c2ae6ed91e1fffdf9b59449aa8032dd18e070e59a2f7 \
-                    size   409295
+checksums           rmd160  2bfb5995f240cb85c19eacdbff51881fb7dc3280 \
+                    sha256  b00ae357669460c6491caba29c2022ff0acfcbde86a95361ea8ff5cd14a86b68 \
+                    size    444606
 
 if {${name} ne ${subport}} {
+    compiler.cxx_standard 2011
+
+    patchfiles-append   patch-pyproject.toml.diff
 
     depends_build-append \
-                        port:py${python.version}-cython \
-                        port:py${python.version}-numpy
+                        port:py${python.version}-cython
 
     depends_lib-append  port:py${python.version}-attrs \
                         port:py${python.version}-certifi \
                         port:py${python.version}-click \
                         port:py${python.version}-click-plugins \
                         port:py${python.version}-cligj \
-                        port:py${python.version}-munch \
                         port:gdal
-    if {${python.version} < 310} {
-        depends_lib-append  port:py${python.version}-importlib-metadata
-    }
-
-    patchfiles          pyproject.toml.patch 
 }

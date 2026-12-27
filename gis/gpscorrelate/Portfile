@@ -4,23 +4,22 @@ PortSystem           1.0
 PortGroup            active_variants 1.1
 PortGroup            github 1.0
 
-github.setup         dfandrich gpscorrelate 2.0
+github.setup         dfandrich gpscorrelate 2.4
+revision             0
+github.tarball_from  archive
 categories           gis graphics
-platforms            darwin
 license              GPL-2
 maintainers          {@sikmir gmail.com:sikmir} openmaintainer
 description          GPS Photo Correlation
 long_description     Writes location data to EXIF tags using GPX files.
 homepage             https://dfandrich.github.io/gpscorrelate/
 
-checksums            rmd160  0c5c7eeeacb6d22dc6cf24e2935eb9e405089440 \
-                     sha256  ae768f00b4f3d7cac91809c6e3f80903bd6406c45cca77afae7ad12eba15d5af \
-                     size    270590
+checksums            rmd160  946b7217e863df0a1de46fd183f717fa9c992678 \
+                     sha256  4039fb7cd3594ca04be2bfdf88946db3078eeaf6d6114993f45d7a932792c760 \
+                     size    434413
 
-depends_build-append bin:xsltproc:libxslt \
-                     port:docbook-xml-4.2 \
-                     port:docbook-xsl-nons \
-                     port:pkgconfig
+depends_build-append port:pkgconfig \
+                     port:desktop-file-utils
 
 depends_lib-append   port:exiv2 \
                      port:gettext \
@@ -29,12 +28,22 @@ depends_lib-append   port:exiv2 \
 
 require_active_variants gtk3 x11
 
+compiler.cxx_standard   2011
+
 use_configure          no
+build.target           gpscorrelate gpscorrelate-gui
 
 build.args-append      prefix=${prefix} \
-                       CFLAGS="-Wall -O2 -DENABLE_NLS" \
-                       LDFLAGS="-Wall -O2 -lm -lintl" \
-                       XSLTPROC="--nonet"
+                       CFLAGS="-Wall -Wextra -Werror -Wno-error=deprecated-declarations -O3 -DENABLE_NLS=1" \
+                       CXXFLAGS="-Wall -Wextra -Werror -Wno-error=deprecated-declarations -O3 -DENABLE_NLS=1 -std=c++11" \
+                       LDFLAGS="-O3 -lintl"
+
+compiler.cxx_standard  2011
 
 destroot.args-append   prefix=${prefix}
-destroot.target-append install-po
+destroot.target        install-gpscorrelate-gui install-po
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/bin
+    xinstall -m 0755 ${worksrcpath}/gpscorrelate ${destroot}${prefix}/bin
+}

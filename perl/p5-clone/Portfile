@@ -4,19 +4,24 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Clone 0.46
+perl5.setup         Clone 0.53 ../../authors/id/A/AT/ATOOMIC
 revision            0
-maintainers         nomaintainer
-description         This is a Perl extension for recursively copying Perl datatypes.
 license             {Artistic-1 GPL}
-long_description    ${description}
+maintainers         nomaintainer
+description         Clone - recursively copy Perl datatypes
+long_description    {*}${description}
 
-checksums           rmd160  f448979229734aa48f922efaec9340ee38cb108b \
-                    sha256  aadeed5e4c8bd6bbdf68c0dd0066cb513e16ab9e5b4382dc4a0aafd55890697b \
-                    size    138722
+checksums           rmd160  e9cdced706f5d852692cdb31290d2d68664c00fb \
+                    sha256  2ca900d6806fa5df15d3a90cfe4c3551378cc6789fb272d51a8e5d527c89ea26 \
+                    size    228018
 
 if {${perl5.major} != ""} {
     depends_build-append \
-                    port:p${perl5.major}-b-cow \
-                    port:p${perl5.major}-test-simple
+                    port:p${perl5.major}-b-cow
+    # unknown xattrs make older BSD tar fail
+    # https://trac.macports.org/ticket/73560
+    if {${os.platform} eq "darwin" && ${os.major} <= 18} {
+        depends_extract port:libarchive
+        extract.post_args | ${prefix}/bin/bsdtar -xf -
+    }
 }

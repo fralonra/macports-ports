@@ -3,19 +3,19 @@
 PortSystem          1.0
 
 name                npm10
-version             10.3.0
+version             10.9.10
 revision            0
 categories          devel
 platforms           any
 supported_archs     noarch
-license             MIT
+license             Artistic-2
 maintainers         {ciserlohn @ci42} openmaintainer
 description         node package manager
 long_description    npm is a package manager for node. \
                     You can use it to install and publish your node programs. \
                     It manages dependencies and does other cool stuff.
 
-conflicts           npm3 npm4 npm5 npm6 npm7 npm8 npm9
+conflicts           npm3 npm4 npm5 npm6 npm7 npm8 npm9 npm11 npm12
 
 homepage            https://www.npmjs.com/
 
@@ -27,18 +27,17 @@ extract.suffix      .tgz
 
 # Please keep the sha1 - users can use it to validate sha values
 # published on npmjs.org for the package
-checksums           rmd160  65ccea715dcb86b253295eeaf36000f01faedc26 \
-                    sha1    554e1f13e4c09d581ad27cdc4a92f085ab74ce1a \
-                    sha256  ec92e7332e3f7aef6feb2b3c9585fde534cd56905cf26e77debc69e4e2b44892 \
-                    size    2463603
+checksums           rmd160  6d7261f39c472b8e3b9025517c6f99f978f40ca3 \
+                    sha256  85c03f7b5f268caef87476e11ea3ce49635e8f16cc967aa48d66684ca6516aae \
+                    size    2670940
 
 worksrcdir          "package"
 
-depends_lib         path:bin/node:nodejs20
+depends_lib         path:bin/node:nodejs22
 
 platform darwin {
     if {${os.major} < 13} {
-        depends_lib-replace path:bin/node:nodejs18 path:bin/node:nodejs14
+        depends_lib-replace path:bin/node:nodejs22 path:bin/node:nodejs14
     }
 }
 
@@ -49,15 +48,18 @@ patchfiles          patch-lib-commands-update.js.diff \
 
 post-patch {
     foreach f [concat ${worksrcpath}/bin/npm-cli.js \
+                   ${worksrcpath}/bin/npm-prefix.js \
                    ${worksrcpath}/bin/npx-cli.js \
                    ${worksrcpath}/node_modules/@npmcli/arborist/bin/index.js \
-                   ${worksrcpath}/node_modules/color-support/bin.js \
+                   ${worksrcpath}/node_modules/@npmcli/installed-package-contents/bin/index.js \
+                   ${worksrcpath}/node_modules/@npmcli/metavuln-calculator/node_modules/pacote/bin/index.js \
                    ${worksrcpath}/node_modules/cross-spawn/node_modules/which/bin/node-which \
                    ${worksrcpath}/node_modules/cssesc/bin/cssesc \
-                   ${worksrcpath}/node_modules/mkdirp/bin/cmd.js \
+                   ${worksrcpath}/node_modules/glob/dist/esm/bin.d.mts \
+                   ${worksrcpath}/node_modules/glob/dist/esm/bin.mjs \
                    ${worksrcpath}/node_modules/node-gyp/bin/node-gyp.js \
                    ${worksrcpath}/node_modules/nopt/bin/nopt.js \
-                   ${worksrcpath}/node_modules/pacote/lib/bin.js \
+                   ${worksrcpath}/node_modules/pacote/bin/index.js \
                    ${worksrcpath}/node_modules/qrcode-terminal/bin/qrcode-terminal.js \
                    ${worksrcpath}/node_modules/semver/bin/semver.js \
                    ${worksrcpath}/node_modules/which/bin/which.js] {
@@ -88,4 +90,4 @@ ${prefix}/lib/node_modules/ until you manually delete them.
 
 livecheck.type      regex
 livecheck.url       https://registry.npmjs.org/npm
-livecheck.regex     {"latest":"(.*?)"}
+livecheck.regex     {"next-10":"(.*?)"}

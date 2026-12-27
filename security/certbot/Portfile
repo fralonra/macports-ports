@@ -4,39 +4,41 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           python 1.0
 
-github.setup        certbot certbot 2.8.0 v
+github.setup        certbot certbot 5.12.1 v
+github.tarball_from archive
 revision            0
+
 categories          security
 license             Apache-2
 maintainers         {mps @Schamschula} openmaintainer
 description         An ACME Let's Encrypt client that can obtain certs and extensibly \
                     update server configurations.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://certbot.eff.org/
 
-checksums           rmd160  087c1bd43b4dce58c242c663edaa764307b3b708 \
-                    sha256  1c3d4d3b21d898280e71892e7ebd8f0fb7cbde8bdcfc199fbd1e1d0848080029 \
-                    size    1344270
+supported_archs     noarch
+platforms           {darwin any}
 
-variant python38 conflicts python39 python310 python311 description {Use Python 3.8} {}
-variant python39 conflicts python38 python310 python311 description {Use Python 3.9} {}
-variant python310 conflicts python38 python39 python311 description {Use Python 3.10} {}
-variant python311 conflicts python38 python39 python310 description {Use Python 3.11} {}
+checksums           rmd160  d890a24828026b55b251e98ec429ef9dfa3637c3 \
+                    sha256  bbbe4c339e462a5212e8da5a7146a714c0fc76cb2973af2e8f5b6b7383a4d549 \
+                    size    2374267
 
-if {![variant_isset python38] && ![variant_isset python39] && ![variant_isset python310]} {
-    default_variants +python311
+variant python311 conflicts python312 python313 python314 description {Use Python 3.11} {}
+variant python312 conflicts python311 python313 python314 description {Use Python 3.12} {}
+variant python313 conflicts python311 python312 python314 description {Use Python 3.13} {}
+variant python314 conflicts python311 python312 python313 description {Use Python 3.14} {}
+
+if {![variant_isset python311] && ![variant_isset python312] \
+    && ![variant_isset python313]} {
+        default_variants +python314
 }
 
-foreach pv {311 310 39 38} {
+foreach pv {314 313 312 311} {
     if {[variant_isset python${pv}]} {
         python.default_version ${pv}
         break
     }
 }
-
-depends_build       port:py${python.version}-setuptools
 
 depends_lib-append  port:py${python.version}-acme \
                     port:py${python.version}-configargparse \
@@ -48,15 +50,20 @@ depends_lib-append  port:py${python.version}-acme \
                     port:py${python.version}-pyrfc3339 \
                     port:py${python.version}-tz
 
-build.dir           ${worksrcpath}/${name}
-
-post-patch {
-    reinplace "s|/etc/|${prefix}/etc/|" ${worksrcpath}/certbot/certbot/compat/misc.py
-    reinplace "s|/var/lib/|${prefix}/var/db/|" ${worksrcpath}/certbot/certbot/compat/misc.py
-    reinplace "s|/var/log/|${prefix}/var/log/|" ${worksrcpath}/certbot/certbot/compat/misc.py
-}
+configure.dir       ${worksrcpath}/${subport}
+build.dir           ${configure.dir}
 
 subport ${name} {
+    patchfiles      patch-certbot-src-certbot-_internal-plugins-nginx-constants.py.diff
+
+    post-patch {
+        reinplace "s|/etc/|${prefix}/etc/|" ${worksrcpath}/certbot/src/certbot/compat/misc.py
+        reinplace "s|/var/lib/|${prefix}/var/db/|" ${worksrcpath}/certbot/src/certbot/compat/misc.py
+        reinplace "s|/var/log/|${prefix}/var/log/|" ${worksrcpath}/certbot/src/certbot/compat/misc.py
+        reinplace "s|%PREFIX%|${prefix}|" \
+            ${worksrcpath}/certbot/src/certbot/_internal/plugins/nginx/constants.py
+    }
+
     variant docs description {Build man pages} {
         depends_lib-append \
             port:py${python.version}-repoze.sphinx.autointerface \
@@ -64,7 +71,7 @@ subport ${name} {
             port:py${python.version}-sphinx_rtd_theme
 
         post-build {
-            set env(doc_path) ${worksrcpath}/${name}/docs
+            set env(doc_path) ${worksrcpath}/certbot/docs
             set env(python_branch) ${python.branch}
             exec sh -c {cd $doc_path && sphinx-build-$python_branch -N -b man . _build/man} >@stdout
         }
@@ -72,9 +79,9 @@ subport ${name} {
         post-destroot {
             xinstall -d ${destroot}${prefix}/share/man/man1
             xinstall -d ${destroot}${prefix}/share/man/man7
-            xinstall -m 640 ${worksrcpath}//${name}/docs/_build/man/certbot.1 \
+            xinstall -m 640 ${configure.dir}/docs/_build/man/certbot.1 \
                 ${destroot}${prefix}/share/man/man1/
-            xinstall -m 640 ${worksrcpath}//${name}/docs/_build/man/certbot.7 \
+            xinstall -m 640 ${configure.dir}/docs/_build/man/certbot.7 \
                 ${destroot}${prefix}/share/man/man7/
         }
     }
@@ -92,7 +99,6 @@ subport ${name}-apache {
                         and installing certificates on an Apache webserver. To specify \
                         this plugin on the command line, simply include \"--apache\". \
                         https://certbot.eff.org/docs/using.html\#apache
-    build.dir           ${worksrcpath}/${name}-apache
 
     depends_lib-append  port:mod_perl2 \
                         port:py${python.version}-python-augeas
@@ -106,16 +112,8 @@ subport ${name}-nginx {
                         \"certbot --nginx rollback\"). You can use it by providing the \
                         \"--nginx\" flag on the commandline. \
                         https://certbot.eff.org/docs/using.html\#nginx
-    build.dir           ${worksrcpath}/${name}-nginx
 
     depends_lib-append  port:py${python.version}-parsing
-
-    patchfiles          patch-certbot-nginx-certbot_nginx-constants.py.diff
-
-    post-patch {
-        reinplace "s|%PREFIX%|${prefix}|" \
-        ${worksrcpath}/certbot-nginx/certbot_nginx/_internal/constants.py
-    }
 }
 
 #
@@ -129,7 +127,7 @@ subport ${name}-dns-cloudflare {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the Cloudflare API. \
                         https://certbot-dns-cloudflare.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-cloudflare
+
     depends_lib-append  port:py${python.version}-cloudflare
 }
 
@@ -139,7 +137,8 @@ subport ${name}-dns-digitalocean {
                         a dns-01 challenge (DNS01) by creating, and subsequently \
                         removing, TXT records using the DigitalOcean API. \
                         https://certbot-dns-digitalocean.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-digitalocean
+
+    depends_lib-append  port:py${python.version}-digitalocean
 }
 
 subport ${name}-dns-dnsimple {
@@ -148,7 +147,7 @@ subport ${name}-dns-dnsimple {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the DNSimple API. \
                         https://certbot-dns-dnsimple.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-dnsimple
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }
 
@@ -158,7 +157,7 @@ subport ${name}-dns-dnsmadeeasy {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the DNS Made Easy API. \
                         https://certbot-dns-dnsmadeeasy.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-dnsmadeeasy
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }
 
@@ -168,7 +167,7 @@ subport ${name}-dns-gehirn {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the Gehirn Infrastracture Service DNS API. \
                         https://certbot-dns-gehirn.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-gehirn
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }
 
@@ -178,7 +177,9 @@ subport ${name}-dns-google {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the Google Cloud DNS API. \
                         https://certbot-dns-google.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-google
+
+    depends_lib-append  port:py${python.version}-google-api-python-client \
+                        port:py${python.version}-google-auth
 }
 
 subport ${name}-dns-linode {
@@ -187,7 +188,7 @@ subport ${name}-dns-linode {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the Linode API. \
                         https://certbot-dns-linode.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-linode
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }
 
@@ -197,7 +198,6 @@ subport ${name}-dns-luadns {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the LuaDNS API. \
                         https://certbot-dns-luadns.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-luadns
 }
 
 subport ${name}-dns-nsone {
@@ -206,7 +206,7 @@ subport ${name}-dns-nsone {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the NS1 API. \
                         https://certbot-dns-nsone.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-nsone
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }
 
@@ -216,7 +216,7 @@ subport ${name}-dns-ovh {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the OVH API. \
                         https://certbot-dns-ovh.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-ovh
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }
 
@@ -226,7 +226,8 @@ subport ${name}-dns-rfc2136 {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using RFC 2136 Dynamic Updates. \
                         https://certbot-dns-rfc2136.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-rfc2136
+
+    depends_lib-append  port:py${python.version}-dnspython
 }
 
 subport ${name}-dns-route53 {
@@ -235,7 +236,8 @@ subport ${name}-dns-route53 {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the Amazon Web Services Route 53 API. \
                         https://certbot-dns-route53.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-route53
+
+    depends_lib-append  port:py${python.version}-boto3
 }
 
 subport ${name}-dns-sakuracloud {
@@ -244,6 +246,6 @@ subport ${name}-dns-sakuracloud {
                         dns-01 challenge (DNS01) by creating, and subsequently removing, \
                         TXT records using the Sakura Cloud DNS API. \
                         https://certbot-dns-sakuracloud.readthedocs.io/
-    build.dir           ${worksrcpath}/${name}-dns-sakuracloud
+
     depends_lib-append  port:py${python.version}-dns-lexicon
 }

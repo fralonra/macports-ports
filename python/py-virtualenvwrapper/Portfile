@@ -5,8 +5,8 @@ PortGroup           python 1.0
 PortGroup           select 1.0
 
 name                py-virtualenvwrapper
-version             4.8.4
-revision            1
+version             6.1.1
+revision            0
 
 supported_archs     noarch
 platforms           {darwin any}
@@ -24,24 +24,26 @@ long_description    virtualenvwrapper is a set of extensions to Ian \
 
 homepage            https://virtualenvwrapper.readthedocs.io/
 
-checksums           rmd160  1d7791e2df3689b44e3293757825bd89405c2af1 \
-                    sha256  51a1a934e7ed0ff221bdd91bf9d3b604d875afbb3aa2367133503fee168f5bfa \
-                    size    334920
+checksums           rmd160  b6ad59f90ed7a4f62298ef85ddf7640931058c78 \
+                    sha256  112e7ea34a9a3ce90aaea54182f0d3afef4d1a913eeb75e98a263b4978cd73c6 \
+                    size    95964
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_lib-append  port:py${python.version}-pbr \
-                        port:py${python.version}-setuptools \
-                        port:py${python.version}-stevedore \
-                        port:py${python.version}-virtualenv \
-                        port:py${python.version}-virtualenv-clone
+    depends_build-append \
+                    port:py${python.version}-setuptools_scm
+
+    depends_lib-append \
+                    port:py${python.version}-stevedore \
+                    port:py${python.version}-virtualenv \
+                    port:py${python.version}-virtualenv-clone
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
         xinstall -d ${destroot}${docdir}
         xinstall -m 0644 -W ${worksrcpath} README.txt LICENSE \
-            ChangeLog AUTHORS ${destroot}${docdir}
+            ${destroot}${docdir}
     }
 
     depends_run-append  port:virtualenvwrapper_select

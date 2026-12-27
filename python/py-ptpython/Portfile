@@ -5,26 +5,24 @@ PortGroup               python 1.0
 PortGroup               select 1.0
 
 name                    py-ptpython
-version                 3.0.25
+version                 3.0.32
 revision                0
 
 supported_archs         noarch
 platforms               {darwin any}
 license                 BSD
-maintainers             {@catap korins.ky:kirill} openmaintainer
+maintainers             nomaintainer
 
 description             Python REPL build on top of prompt_toolkit
 long_description        {*}${description}
 
 homepage                https://github.com/prompt-toolkit/ptpython
 
-checksums               rmd160  66d6296142a63820cbe706bc5468827c956d519f \
-                        sha256  887f0a91a576bc26585a0dcec41cd03f004ac7c46a2c88576c87fc51d6c06cd7 \
-                        size    71126
+checksums               rmd160  72d088120705206531c057ac759155d826b77618 \
+                        sha256  11651778236de95c582b42737294e50a66ba4a21fa01c0090ea70815af478fe0 \
+                        size    74080
 
-python.versions         38 39 310 311 312
-
-python.pep517           yes
+python.versions         311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_lib-append  port:py${python.version}-appdirs \

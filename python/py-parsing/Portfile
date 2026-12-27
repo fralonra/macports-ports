@@ -5,8 +5,8 @@ PortGroup           python 1.0
 
 name                py-parsing
 python.rootname     pyparsing
-version             3.1.1
-revision            0
+version             3.3.3
+revision            1
 epoch               2
 
 categories-append   lang
@@ -25,32 +25,46 @@ long_description    The parsing module is an alternative approach to creating \
 
 homepage            https://github.com/pyparsing/pyparsing/
 
-checksums           rmd160  e940832a430965c7026176ee0316345be43b3bb3 \
-                    sha256  ede28a1a32462f5a9705e07aea48001a08f7cf81a021585011deba701581a0db \
-                    size    884814
+checksums           rmd160  c6e6366830bd568bd50fdb00b15355329ba3c684 \
+                    sha256  928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36 \
+                    size    1050487
 
-python.versions     27 35 36 37 38 39 310 311 312
+python.versions     27 35 36 310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     if {${python.version} <= 35} {
         version     2.4.7
+        revision    0
         checksums   rmd160  2dbbca645985bb7f4b4d7a36b6ba3958302adfb9 \
                     sha256  c203ec8783bf771a155b207279b9bccb8dea02d8f0c9e5f8ead507bc3246ecc1 \
                     size    649718
         depends_build-append \
                     port:py${python.version}-setuptools
     } else {
+        if {${python.version} <= 38} {
+            version     3.1.4
+            revision    0
+            checksums   rmd160  b9c5d15d75f99c63de72dd620b5e4921a88a8aeb \
+                        sha256  f86ec8d1a83f11977c9a6ea7598e8c27fc5cddfa5b07ea2241edbbde1d7bc032 \
+                        size    900231
+        } else {
+            depends_lib-append \
+                    port:py${python.version}-jinja2 \
+                    port:py${python.version}-railroad-diagrams
+        }
+
         python.pep517   yes
         python.pep517_backend   flit
     }
+
     if {${python.version} == 36} {
         # break circular dependency with py36-build
         python.add_dependencies no
-        depends_build-append   port:py-bootstrap-modules
+        depends_build-append   port:py36-bootstrap-modules
         depends_lib-append     port:python${python.version}
-        build.env-append    PYTHONPATH=${prefix}/share/py-bootstrap-modules
+        build.env-append    PYTHONPATH=${prefix}/share/py36-bootstrap-modules
         build.args      --skip-dependency-check
-        destroot.env-append PYTHONPATH=${prefix}/share/py-bootstrap-modules
+        destroot.env-append PYTHONPATH=${prefix}/share/py36-bootstrap-modules
     }
 
     test.run        yes

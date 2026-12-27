@@ -4,9 +4,9 @@ PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               makefile 1.0
 PortGroup               legacysupport 1.0
-PortGroup               compiler_blacklist_versions 1.0
 
-github.setup            felt tippecanoe 2.40.0
+github.setup            felt tippecanoe 2.79.0
+github.tarball_from     archive
 revision                0
 categories              gis
 license                 BSD
@@ -14,9 +14,15 @@ maintainers             {@sikmir disroot.org:sikmir} openmaintainer
 description             Build vector tilesets from large collections of GeoJSON features
 long_description        {*}${description}
 
-checksums               rmd160  a5bacb20ef9cf81cd8ebb5350051b9f4e7d4c0fe \
-                        sha256  5d7b539eb1a4cf5031c1a4c95eccd9730dea636aa526f98404ff9b432674bce7 \
-                        size    21571537
+checksums               rmd160  8bf30f8f706498a041bb33c4a291052e420a5af1 \
+                        sha256  b0fd9df49b6efc988288ea48774822c6de19eb48428017f27ee0b3b01d44f05d \
+                        size    25910834
+
+# https://github.com/felt/tippecanoe/issues/304
+if {${configure.build_arch} in [list i386 ppc]} {
+    configure.ldflags-append \
+                        -latomic
+}
 
 depends_lib-append      port:sqlite3 \
                         port:zlib
@@ -24,5 +30,6 @@ depends_lib-append      port:sqlite3 \
 destroot.args-append    PREFIX=${destroot}${prefix}
 
 compiler.blacklist-append {clang < 500}
+compiler.cxx_standard   2017
 
 test.run                yes

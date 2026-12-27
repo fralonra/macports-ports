@@ -1,0 +1,53 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+PortGroup           openssl 1.0
+
+github.setup        paullouisageneau libdatachannel 0.25.0 v
+github.tarball_from archive
+revision            0
+
+categories          net devel
+license             MPL-2
+maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    openmaintainer
+
+description         C/C++ WebRTC network library
+long_description    libdatachannel is a standalone implementation of WebRTC \
+                    Data Channels, WebRTC Media Transport, and WebSockets in \
+                    C++17 with C bindings.
+
+homepage            https://libdatachannel.org/
+
+checksums           rmd160  a80d24d6b120f2efb01320ebdb32c337de36aca7 \
+                    sha256  319a49bce81255bbac4ee28d1e3a8e12b1466030705319de4a4ed566541dc34a \
+                    size    52700232
+
+compiler.cxx_standard 2017
+
+# Older libc++ (macOS 12's SDK) takes {first, last} as an initializer_list of
+# iterators for std::seed_seq; construct it from the range explicitly.
+patchfiles-append   patch-src-impl-utils.cpp.diff
+
+depends_build-append \
+                    port:plog
+
+depends_lib-append  port:libjuice \
+                    port:libsrtp \
+                    port:libusrsctp
+
+configure.args-append \
+                    -DNO_EXAMPLES=ON \
+                    -DNO_TESTS=OFF \
+                    -DPREFER_SYSTEM_LIB=ON
+
+# The cmake PortGroup builds with the (empty) install rpath.
+pre-test {
+    system -W ${cmake.build_dir} "install_name_tool -add_rpath ${cmake.build_dir} tests"
+}
+
+test.run            yes
+test.cmd            ./tests
+test.target

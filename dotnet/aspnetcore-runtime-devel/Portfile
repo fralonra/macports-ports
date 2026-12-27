@@ -3,15 +3,14 @@
 PortSystem          1.0
 
 name                aspnetcore-runtime-devel
-set main_version    8.0.0
-# See patch version in https://dotnet.microsoft.com/en-us/download/dotnet/8.0
-set patch_version   7.23375.9
-version             ${main_version}-preview.${patch_version}
+set main_version    11.0.0
+# See patch version in https://dotnet.microsoft.com/download/dotnet/10.0
+set patch_version   rc.3.26522.148
+version             ${main_version}-${patch_version}
 revision            0
 categories          dotnet
 license             MIT
-maintainers         {@tsabirgaliev gmail.com:tair.sabirgaliev} \
-                    {@judaew judaew} openmaintainer
+maintainers         @BjarneDMat {@judaew judaew} openmaintainer
 
 description         ASP.NET Core is a cross-platform .NET framework for building modern \
                     cloud-based web applications on Windows, Mac, or Linux.
@@ -23,21 +22,21 @@ long_description    .NET is a free, cross-platform, open source developer platfo
                     to build for web, mobile, desktop, games, and IoT.
 
 homepage            https://dotnet.microsoft.com/
-platforms           {darwin any}
+platforms           {darwin any} {darwin >= 21}
 supported_archs     x86_64 arm64
 
 switch ${build_arch} {
     x86_64 {
         distname            aspnetcore-runtime-${version}-osx-x64
-        checksums           rmd160  52d8ecc8a0691eb32bc16e59a1a1ef27c3652467 \
-                            sha256  daf0785ad85eadbf13d408c0cf05262fce9e269d4492b2824adabf72ac664153 \
-                            size    40715535
+        checksums           rmd160  8150efcf07352b5f54d3b8de0d8337a12a8aaf65 \
+                            sha256  1a1bc16d4772165ccbead86165c1847c31b5b5ea91e7caaf6fa6c11fd995dd4c \
+                            size    50081149
     }
     arm64 {
         distname            aspnetcore-runtime-${version}-osx-arm64
-        checksums           rmd160  587eb6bcf5285de871772d64207535db40641266 \
-                            sha256  85ebd8c4abcb67aca5380ae33a20e3c5e3c7ea242949130c68575bb488a5e26f \
-                            size    38839832
+        checksums           rmd160  6b2b59e21c1ae00bce844828afd326c65c35e5cf \
+                            sha256  f91bdf64cde24abce03c6b484ecbc065548e1aa8bcf1d33745e6db144ea9c7ef \
+                            size    46887415
     }
     default {
         known_fail yes
@@ -48,14 +47,15 @@ switch ${build_arch} {
     }
 }
 
-master_sites        https://dotnetcli.azureedge.net/dotnet/aspnetcore/Runtime/${version}/
+master_sites        https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/${version}/
 
 worksrcdir          ${name}-${version}
 extract.mkdir       yes
 
 use_configure       no
 
-depends_run         port:dotnet-cli
+depends_run         port:dotnet-cli \
+                    port:dotnet-runtime-devel
 
 build {}
 
@@ -67,10 +67,7 @@ destroot {
     move ${worksrcpath}${runtime_dir}/${version} ${destroot}${dotnet_home}${runtime_dir}
 }
 
-notes ".NET 8 has become a steady version so please use `aspnetcore-runtime-8` port instead.
-The maintenance of this port will be suspended until a new preview version is released."
-
 livecheck.version   [join [lrange [split ${patch_version} .] 0 0] .]
 livecheck.type      regex
-livecheck.url       https://dotnet.microsoft.com/en-us/download/dotnet/8.0
-livecheck.regex     "ASP.NET Core Runtime ${main_version}-preview.(\\d)"
+livecheck.url       https://dotnet.microsoft.com/download/dotnet/10.0
+livecheck.regex     "ASP.NET Core Runtime ${main_version}-(\\d)"

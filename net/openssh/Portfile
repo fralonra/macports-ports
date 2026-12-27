@@ -2,16 +2,14 @@
 
 PortSystem          1.0
 
-PortGroup           compiler_blacklist_versions 1.0
-
 name                openssh
-version             9.6p1
+version             10.6p2
 revision            0
 categories          net
 maintainers         {@artkiver gmail.com:artkiver} openmaintainer
 license             BSD
 installs_libs       no
-conflicts           lsh pkixssh
+conflicts           pkixssh
 
 description         OpenSSH secure login server
 
@@ -28,9 +26,9 @@ long_description    OpenSSH is a FREE version of the SSH protocol suite of \
 
 homepage            https://www.openbsd.org/openssh/
 
-checksums           rmd160  097d033a5f4aeb86baa0b69b0667b94de18cf70b \
-                    sha256  910211c07255a8c5ad654391b40ee59800710dd8119dd5362de09385aa7a777c \
-                    size    1857862
+checksums           rmd160  003e811f5bd04cc51b7ff6f47b7daa62b5a02ba5 \
+                    sha256  9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b \
+                    size    2355372
 
 master_sites        openbsd:OpenSSH/portable \
                     ftp://ftp.cise.ufl.edu/pub/mirrors/openssh/portable/ \
@@ -48,35 +46,13 @@ if {${name} eq ${subport}} {
         depends_build-append port:cctools
     }
 
-    patch.pre_args      -p1
-    patchfiles          launchd.patch \
-                        agent.patch \
-                        pam.patch \
-                        patch-sandbox-darwin.c-apple-sandbox-named-external.diff \
-                        patch-sshd.c-apple-sandbox-named-external.diff \
-                        macports-config.patch \
+    patch.pre_args-replace  -p0 -p1
+    patchfiles          macports-config.patch
 
     # We need a couple of patches
-    # - pam.patch
-    #   getpwnam(3) on OS X always returns "*********" in the pw_passwd field even
-    #   when run as root, so it can't be used for authentication. This patch just
-    #   forces the use of PAM regardless of the configuration.
-    # - patch-*-apple-sandbox-named-external.diff
-    #   Use Apple's sandbox_init(3) in addition to standard privilege separation.
-    #   This requires a sandbox profile (which we provide) and the sandbox_init(3)
-    #   call before the chroot(2) to privsep-path (${prefix}/var/empty), or it will
-    #   fail to load the sandbox description and libsandbox.1.dylib.
     # - macports-config.patch
     #   Changes the default configuration from the upstream-provided one by popular
     #   request.
-    # - agent.patch
-    #   Adds -l flag to ssh-agent to work with launchd.
-
-    post-patch {
-        # reinplace prefix in path to sandbox definition added by
-        # patch-sandbox-darwin.c-apple-sandbox-named-external.diff
-        reinplace "s|@PREFIX@|${prefix}|g" ${worksrcpath}/sandbox-darwin.c
-    }
 
     # We are patching configure.ac
     use_autoreconf          yes
@@ -84,13 +60,6 @@ if {${name} eq ${subport}} {
     # strnvis(3) isn't actually "broken".  OpenBSD decided to be special and flip
     # the order of arguments to strnvis and considers everyone else to be broken.
     configure.cppflags-append -DBROKEN_STRNVIS=1
-
-    # Use Apple's sandboxing feature
-    configure.cppflags-append   -D__APPLE_SANDBOX_NAMED_EXTERNAL__ \
-                                -D__APPLE_API_STRICT_CONFORMANCE
-
-    # Support Apple's launchd in ssh-agent
-    configure.cppflags-append -D__APPLE_LAUNCHD__
 
     configure.ldflags-append  -Wl,-search_paths_first
     configure.args      --with-ssl-dir=${prefix} \
@@ -131,6 +100,10 @@ if {${name} eq ${subport}} {
             compiler.blacklist-append   *gcc* cc {clang < 421}
         } elseif {(${os.major} >= 22 && ${configure.build_arch} eq "x86_64")} {
             compiler.blacklist-append   {clang >= 1403 < 1500}
+        } elseif {${os.major} >= 27} {
+            # Apple has deprecated sandbox.h in favor of a newer App Sandbox API, see
+            # https://developer.apple.com/documentation/security/app-sandbox#//apple_ref/doc/uid/TP40011183
+            configure.args-append   --with-sandbox=no
         }
     }
 
@@ -145,10 +118,6 @@ if {${name} eq ${subport}} {
         # switch default port to avoid conflict with system sshd
         reinplace "s|#Port 22|Port 2222|g" ${destroot}${prefix}/etc/ssh/sshd_config
 
-        # install sandbox definition
-        xinstall -m 755 -d ${destroot}${prefix}/share/${name}
-        xinstall -m 644 ${filespath}/com.openssh.sshd.sb ${destroot}${prefix}/share/${name}
-
         file rename "${destroot}${prefix}/etc/ssh/sshd_config" "${destroot}${prefix}/etc/ssh/sshd_config.example"
         file rename "${destroot}${prefix}/etc/ssh/ssh_config" "${destroot}${prefix}/etc/ssh/ssh_config.example"
     }
@@ -160,6 +129,11 @@ if {${name} eq ${subport}} {
         if {![file exists "${prefix}/etc/ssh/ssh_config"]} {
             copy "${prefix}/etc/ssh/ssh_config.example" "${prefix}/etc/ssh/ssh_config"
         }
+    }
+
+    pre-test {
+        ui_msg "Tests require a cooperating server named 'somehost'."
+        ui_msg "Failure to connect to it results in a hang."
     }
 
     variant xauth description {Build with support for xauth} {
@@ -201,7 +175,6 @@ if {${name} eq ${subport}} {
         depends_lib-append      port:libfido2
     }
 
-
     platform darwin {
         # create link to /usr/include/pam because 'security' was renamed to 'pam'
         # in OS X.
@@ -216,19 +189,10 @@ if {${name} eq ${subport}} {
         }
     }
 
-    platform darwin 9 {
-        # 10.5/ppc doesn't like the sandbox file we supply
-        configure.cppflags-delete -D__APPLE_SANDBOX_NAMED_EXTERNAL__
-    }
-
     startupitem.create  yes
     startupitem.name    OpenSSH
     startupitem.start   \
         "if \[ -x ${prefix}/sbin/sshd \]; then
-            if \[ ! -f ${prefix}/etc/ssh/ssh_host_dsa_key \]; then
-                ${prefix}/bin/ssh-keygen -t dsa -f \\
-                ${prefix}/etc/ssh/ssh_host_dsa_key -N \"\" -C `hostname`
-            fi
             if \[ ! -f ${prefix}/etc/ssh/ssh_host_rsa_key \]; then
                 ${prefix}/bin/ssh-keygen -t rsa -f \\
                 ${prefix}/etc/ssh/ssh_host_rsa_key -N \"\" -C `hostname`
@@ -258,7 +222,6 @@ subport ssh-copy-id {
     long_description    {*}${description}
 
     # Make sure to not create multiple copies of the same distfile.
-    distname            openssh-${version}
     dist_subdir         openssh
 
     use_configure       no
@@ -270,6 +233,33 @@ subport ssh-copy-id {
     }
 }
 
+notes-append "
+Future deprecation notice
+-------------------------
+
+ * scp(1): begin deprecating the -R flag, which is used to perform a
+   remote-to-remote copy by executing scp on a remote host. This
+   option is a fragile optimisation that is difficult to use because
+   it requires credentials on the remote host. It also creates
+   security risks if the shell quoting rules on the remote system
+   where the copy is performed differ from the client's expectations.
+
+   From OpenSSH 10.6, this option will continue to work but will
+   cause a deprecation warning to be emitted to standard error. In
+   a future release, the option will be ignored and will leave in
+   place the default remote-to-remote copy behaviour (copy via the
+   host running scp).
+
+ * sshd(8): support for platforms that do not allow file descriptor
+   passing and that also require root privilege for PTY allocation
+   will be removed in a future release. Affected platforms are known
+   to include SCO OpenServer 5 and QNX 6 but may include other
+   similarly old operating systems. This deprecation can be avoided
+   if the user community for these platforms is able to assist us in
+   building alternatives, such as avoiding the need for root in PTY
+   allocation.
+"
+
 livecheck.type      regex
 livecheck.url       https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/
-livecheck.regex     openssh-(\[5-9\]+.\[0-9\]+p\[0-9\]+)[quotemeta ${extract.suffix}]
+livecheck.regex     openssh-(\[0-9\]+.\[0-9\]+p\[0-9\]+)[quotemeta ${extract.suffix}]

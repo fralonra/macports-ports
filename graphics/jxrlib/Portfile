@@ -1,0 +1,33 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        mircomir jxrlib 1.4.9
+revision            0
+categories          graphics
+license             BSD
+maintainers         nomaintainer
+github.tarball_from archive
+
+description         jxrlib is JPEG XR Image Codec reference implementation library
+long_description    {*}${description}
+
+patchfiles          0001-Add-ability-to-build-using-cmake.patch
+
+checksums           rmd160  c1df6818ec58faf94297762bd1227c49e42aac58 \
+                    sha256  b6d0e3d030f0f386eb7a01e70316e77522158b8ccb23a867d33fc1cc400a0f85 \
+                    size    354546
+
+patch.pre_args-replace \
+                    -p0 \
+                    -p1
+
+post-patch {
+    reinplace       s|@VERSION@|${version}|g \
+                    ${worksrcpath}/CMakeLists.txt
+}
+
+# Exclude pre-release versions.
+livecheck.regex     archive/refs/tags/(\[0-9.\]+)\.tar\.gz

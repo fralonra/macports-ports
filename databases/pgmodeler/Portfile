@@ -1,11 +1,11 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           cmake   1.1
 PortGroup           github  1.0
 PortGroup           qt6     1.0
-PortGroup           compiler_blacklist_versions 1.0
 
-github.setup        pgmodeler pgmodeler 1.0.6 v
+github.setup        nullptrlabs pgmodeler 2.0.1 v
 github.tarball_from archive
 revision            0
 
@@ -20,36 +20,35 @@ description         PostgreSQL Database Modeler
 long_description    pgModeler - {*}${description} - is an open source data \
                     modeling tool designed for PostgreSQL.
 
-checksums           rmd160  874a2a4316b55d8b69b27da00aa7311ebc4f84cb \
-                    sha256  cfc80f9311e6c3863b80fdf9891793f00da3362f5c016331831e7b35b4681ab9 \
-                    size    3482968
+checksums           rmd160  d69669b2fc34039f9f475e7fdc035f9bd53a556f \
+                    sha256  a9ce089ee1567589d866e94d5c731b833e5f3b217939fd4413d3acaba8f8473f \
+                    size    9280283
 
+# 2.0 builds with CMake, as C++17 against Qt 6.6 or later
 compiler.cxx_standard \
-                    2011
-# src/databaseexplorerwidget.cpp:1761:88: error: chosen constructor is explicit in copy-initialization
-compiler.blacklist-append \
-                    {clang < 700}
+                    2017
 
-patchfiles          patch-${name}.pri.diff
+set pg_version      15
+
+# On macOS, upstream hard-codes EnterpriseDB's PostgreSQL and the SDK's
+# libxml2; point them at MacPorts'
+patchfiles          patch-DefaultPaths.cmake.diff
 
 post-patch {
-    reinplace "s|@@PREFIX@@|${prefix}|g" ${worksrcpath}/${name}.pri
+    set f ${worksrcpath}/DefaultPaths.cmake
+    reinplace "s|@@PGSQL_INC@@|${prefix}/include/postgresql${pg_version}|" ${f}
+    reinplace "s|@@PGSQL_LIB@@|${prefix}/lib/postgresql${pg_version}/libpq.dylib|" ${f}
+    reinplace "s|@@PREFIX@@|${prefix}|g" ${f}
 }
 
 depends_lib-append  port:libxml2 \
-                    port:postgresql15
+                    port:postgresql${pg_version}
 
 qt6.depends_lib     qtsvg
 
-configure.cmd       [option qt6.dir]/bin/qmake
-
+cmake.build_type    Release
 configure.args-append \
-                    -r CONFIG+=release ${name}.pro
-configure.pre_args-replace \
-                    --prefix=${prefix} PREFIX=${applications_dir}/${name}.app/Contents
+                    -DPGM_PREFIX=${applications_dir}/${name}.app/Contents
 
 github.livecheck.regex \
                     {([0-9.]+)}
-
-destroot.args-append \
-                    INSTALL_ROOT=${destroot}

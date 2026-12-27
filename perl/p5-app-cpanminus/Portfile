@@ -5,19 +5,19 @@ PortGroup           perl5 1.0
 PortGroup           select 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         App-cpanminus 1.7047 ../../authors/id/M/MI/MIYAGAWA
-revision            1
+perl5.setup         App-cpanminus 1.7049 ../../authors/id/M/MI/MIYAGAWA
+revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         get, unpack, build and install modules from CPAN
+description         App::cpanminus - get, unpack, build and install modules from CPAN
 long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  998754d5b99c185490dcd2e8039a74d1f66b9fa0 \
-                    sha256  963e63c6e1a8725ff2f624e9086396ae150db51dd0a337c3781d09a994af05a5 \
-                    size    316779
+checksums           rmd160  fbe2a64cf37cf0a3e5718af53e15bf2725efff29 \
+                    sha256  b9ffb88e62a06aa91bd7d5a28ef6bdbb942608aea90e3969aa29b33640035214 \
+                    size    317962
 
 select.group        cpanm
 select.file         ${filespath}/cpanm-${perl5.major}

@@ -4,10 +4,9 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cmake 1.1
 
-github.setup        luvit luv 1.45.0-0
-revision            1
+github.setup        luvit luv 1.53.0-1
+revision            0
 categories          devel
-platforms           darwin
 license             Apache-2
 maintainers         {l2dy @l2dy} openmaintainer
 
@@ -17,11 +16,11 @@ long_description    libuv bindings for luajit and lua. This library makes \
 
 github.tarball_from releases
 
-checksums           rmd160  0ac20e8507492a548e1a87b7c80ba42ff9592efd \
-                    sha256  fa6c46fb09f88320afa7f88017efd7b0d2b3a0158c5ba5b6851340b0332a2b81 \
-                    size    1468792
+checksums           rmd160  38a83469d2dae5823f1427c2f5515b290a7ccd72 \
+                    sha256  569b488d5d31609ea466a6c70e008a42661ec773ea1584d3d766d46280ab7cf4 \
+                    size    1583773
 
-depends_lib         port:libuv \
+depends_lib         path:lib/pkgconfig/libuv.pc:libuv \
                     port:lua
 
 # If Lua engine is LuaJIT, prefer lua.h from LUAJIT_INCLUDE_DIR over

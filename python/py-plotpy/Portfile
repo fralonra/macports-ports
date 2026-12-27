@@ -1,0 +1,32 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-plotpy
+version             2.13.0
+revision            0
+
+license             BSD
+maintainers         {reneeotten @reneeotten} openmaintainer
+
+description         Curve and image plotting tools for Python/Qt applications
+long_description    {*}${description}
+
+homepage            https://github.com/PlotPyStack/plotpy/
+
+checksums           rmd160  e43974f7ea80aabc876c829f0505021a8ce8a5f0 \
+                    sha256  b82fa64be05c4b6fae9d0fdcf2431634856c7efa716766c8e79fb438a65249ed \
+                    size    8296445
+
+python.versions     313 314 315
+
+if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-guidata \
+                    port:py${python.version}-Pillow \
+                    port:py${python.version}-pythonqwt \
+                    port:py${python.version}-scikit-image \
+                    port:py${python.version}-scipy \
+                    port:py${python.version}-tifffile
+}

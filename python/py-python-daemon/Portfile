@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-python-daemon
-version             2.2.4
+version             3.1.2
 revision            0
 
 categories-append   devel
@@ -24,19 +24,19 @@ long_description  \
 
 homepage            https://pagure.io/python-daemon/
 
-checksums           rmd160  2447e4d6f1fe6fa0d4c9b5cd5751d12ba86bc27d \
-                    sha256  57c84f50a04d7825515e4dbf3a31c70cc44414394a71608dee6cfde469e81766 \
-                    size    80775
+distname            python_daemon-${version}
 
-python.versions     37 38
+checksums           rmd160  56c100158f65ac0bbca79eaf52ab942e29a91230 \
+                    sha256  f7b04335adc473de877f5117e26d5f1142f4c9f7cd765408f0877757be5afbf4 \
+                    size    71576
+
+python.versions     312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
-                    port:py${python.version}-docutils
+                    port:py${python.version}-docutils \
+                    port:py${python.version}-changelog-chug
 
     depends_lib-append \
                     port:py${python.version}-lockfile
-
-    patchfiles      patch-setup.py.diff
 }

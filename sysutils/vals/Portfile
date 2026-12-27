@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/variantdev/vals 0.32.0 v
+go.setup            github.com/helmfile/vals 0.53.0 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.27.3
 revision            0
 
 description         \
@@ -23,11 +23,9 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  d25a6c5325b6ca6a0d0b07d3ef42624ce74a28a9 \
-                    sha256  c64af496b424424c697feb18a077511e4971931decfe04ff1cbcd4040548077a \
-                    size    91065
-
-build.cmd           "go mod tidy && go build"
+checksums           rmd160  68e5c2bdc253c72bfa909459b09fff572d0d7b15 \
+                    sha256  bb97d5c021ce02940f5f05f3f732532e6d7819ec05bc8a189ff0ed3d3a55188f \
+                    size    208303
 
 build.pre_args-append \
     -ldflags \" -X main.version=${github.tag_prefix}${version} \"

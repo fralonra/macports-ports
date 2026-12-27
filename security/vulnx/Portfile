@@ -1,0 +1,34 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/projectdiscovery/vulnx 2.1.0 v
+go.offline_build    no
+go.toolchain_min    1.26.10
+revision            0
+
+description         Modern CLI for exploring vulnerability data
+
+long_description    \
+    Modern CLI for exploring vulnerability data with powerful search, \
+    filtering, and analysis capabilities
+
+categories          security
+installs_libs       no
+license             MIT
+maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    openmaintainer
+
+checksums           rmd160  bf38843a07476e8ed3df3ec44537bddb305f5a79 \
+                    sha256  10255d08ee85fec2eac021508734302648fbdf375152689356367947dc366ab1 \
+                    size    1710020
+
+build.pre_args-append \
+    -ldflags \" -s -w -X ${go.package}/v2/cmd/${name}/clis.Version=${version} \"
+
+build.args          ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}

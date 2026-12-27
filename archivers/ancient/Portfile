@@ -4,12 +4,11 @@ PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               legacysupport 1.1
 
-github.setup            temisu ancient 2.1.1 v
+github.setup            temisu ancient 2.3.0 v
 revision                0
-
-checksums               rmd160  d2562af8bd2375d4ba06f74acf7349cb754f7cec \
-                        sha256  6f63e2765866925f1b188baee958d4518720bd0009ab4f50b390ea5028649ec2 \
-                        size    117915
+checksums               rmd160  4a411d28f43ca0d70b786f698609cbc558a111a6 \
+                        sha256  5d1d71f0fb8c69955bb4ec01ed9ffd2b5bf546b10463030dda85d949ea422bc9 \
+                        size    125979
 
 license                 BSD
 categories              archivers
@@ -21,8 +20,9 @@ long_description        {*}${description}
 github.tarball_from     archive
 
 depends_build-append    port:autoconf-archive \
-                        port:pkgconfig
+                        path:bin/pkg-config:pkgconfig
 
+# No release tarball; no configure script in repo.
 use_autoreconf          yes
 autoreconf.args         -fvi
 

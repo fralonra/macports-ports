@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/bitnami-labs/sealed-secrets 0.24.5 v
+go.setup            github.com/bitnami/sealed-secrets 0.41.2 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.27.3
 name                kubeseal
 revision            0
 
@@ -19,9 +19,9 @@ maintainers         @tux-o-matic \
                     {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  76548b0ed310eee4544e8f2718366baef1d2118f \
-                    sha256  db085ebf46232ea5bebfde0b71965906631118941c3e641e756732f412130c2e \
-                    size    1311827
+checksums           rmd160  5c744bf9142ad8c5b3a5d72dd35ec09c8d634286 \
+                    sha256  bed6baabc691745a851a89b58e9c3cbeb1981e3ca32d596826143590e9862caa \
+                    size    1346217
 
 build.cmd           make
 build.target        ${name}

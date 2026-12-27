@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-spanish
-version             66059
+version             78069
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Spanish
 long_description    Support for Spanish.
 
-checksums           texlive-lang-spanish-66059-run.tar.xz \
-                    rmd160  fb60af540529fe79d8e44b5fa487d2a0f1463462 \
-                    sha256  2d9beaf073fe50af6f2379668a2e4bf953611e3070e4dcd73a970972809f0bca \
-                    size    10950364 \
-                    texlive-lang-spanish-66059-doc.tar.xz \
-                    rmd160  29527e24cb2901bfcabe3959b722be3c2867eb85 \
-                    sha256  1bdedeca9c344ce4ed38ac0faba4a01ac1513304f9bb69b301ead1bff1f2e98c \
-                    size    10865900 \
-                    texlive-lang-spanish-66059-src.tar.xz \
-                    rmd160  286e51950825ef37272014214836bc63d9b02c2a \
-                    sha256  ac9c138b1a37e0a9c99447a737583a24d5e74c25d31e8d277a66dbc326a60ffe \
-                    size    66164
+checksums           texlive-lang-spanish-78069-run.tar.xz \
+                    rmd160  b7affc303b8bb745238138d9447984b7fd511791 \
+                    sha256  d7fe5a337463cb5c10240bd094f0d2dbb2782783091bb921c6f3a975e7d155a9 \
+                    size    672468 \
+                    texlive-lang-spanish-78069-doc.tar.xz \
+                    rmd160  94ff5a427dd48f87ef4efa7a51765cda326d9381 \
+                    sha256  d60dcc31b71ad2ae8b44de0391052b07df493ed3c68826248c02d68a3c8d43f9 \
+                    size    12091292 \
+                    texlive-lang-spanish-78069-src.tar.xz \
+                    rmd160  3f812b7971bba3c5dcd7038475b2a29f67d03ab6 \
+                    sha256  8602097368df11e6373ca5ea08c387342f98ed17d2be2a76f10c64691a45dc79 \
+                    size    66248
 
 depends_lib         port:texlive-basic
 

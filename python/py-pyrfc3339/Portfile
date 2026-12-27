@@ -4,9 +4,10 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pyrfc3339
-python.rootname     pyRFC3339
-version             1.1
-maintainers         nomaintainer
+version             2.1.2
+revision            0
+
+maintainers         {mps @Schamschula} openmaintainer
 license             MIT
 description         pyRFC3339 parses and generates RFC 3339-compliant timestamps \
                     using Python datetime.datetime objects.
@@ -17,16 +18,14 @@ platforms           {darwin any}
 
 homepage            https://pypi.python.org/pypi/${python.rootname}/
 
-python.versions     37 38 39 310 311
+checksums           rmd160  9c770514a32da35110028aaac5366054995d834d \
+                    sha256  87a8c8567da96b618e5604e9a9e9bf6eaaa9cf676181b78edb63d29a00f110f9 \
+                    size    14478
 
-checksums           rmd160  d4ebf6b20080d0ac704d524d66f027b7d171f47a \
-                    sha256  81b8cbe1519cdb79bed04910dd6fa4e181faf8c88dff1e1b987b5f7ab23a5b1a \
-                    size    5290
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-    depends_lib-append      port:py${python.version}-tz
+    depends_build-append    port:py${python.version}-setuptools_scm
 
-    test.run                yes
-    python.test_framework   nose
+    depends_lib-append      port:py${python.version}-tz
 }

@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/dolthub/dolt 1.18.1 v
-github.tarball_from archive
-revision            0
+go.setup            github.com/dolthub/dolt 2.8.3 v
+go.toolchain_min    1.27.3
+go.offline_build    no
 
 description         \
     Dolt is Git for Data - It's like Git and MySQL had a baby!
@@ -23,14 +23,13 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  c4e819daaa552dabc7e969c6acf7d3116a35c4d6 \
-                    sha256  55aaae262dc7931ba4f7f95596495fd76024813406cabf994d924ac87e5a7f44 \
-                    size    6818033
-
-go.offline_build no
+checksums           rmd160  5e49eae6559e21588341a0f82c0770c61a9cd4fb \
+                    sha256  9c31135a044ac15bb2462d09317c9f3b4df75e824a434f175a062bff2b5d1d43 \
+                    size    12799729
 
 build.dir           ${worksrcpath}/go
 build.target        ./cmd/dolt
+depends_lib-append  path:lib/pkgconfig/icu-uc.pc:icu
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/go/${name} ${destroot}${prefix}/bin/

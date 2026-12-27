@@ -4,18 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Net-Curl 0.55
+perl5.setup         Net-Curl 0.60 ../../authors/id/S/SY/SYP
 revision            0
 license             MIT
 maintainers         nomaintainer
 description         Net::Curl - Perl interface for libcurl
 long_description    {*}${description}
 
-platforms           darwin
-
-checksums           rmd160  770a2db6e074a5f561eef5b15d4f187e6cfb0729 \
-                    sha256  3c281bd0010c718d40fca87b6ec33cc2c1adc7eb4331c7935442deca41d6b95c \
-                    size    109785
+checksums           rmd160  f62511fe20510ebdd61178b03b9c9aedda9ef04f \
+                    sha256  f1a84e8ef4fde7759c8913b87c8b6582b795345d7012cae52392a8e1500433f8 \
+                    size    111492
 
 if {${perl5.major} != ""} {
     depends_lib-append \

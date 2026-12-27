@@ -3,10 +3,10 @@
 PortSystem                  1.0
 
 name                        e2fsprogs
-version                     1.47.0
-checksums                   rmd160  265632437032fcc27d07fac6e700315c7fb1b93f \
-                            sha256  6667afde56eef0c6af26684974400e4d2288ea49e9441bf5e6229195d51a3578 \
-                            size    9637717
+version                     1.47.4
+checksums                   rmd160  9dae6fb6ad398ec6ba546e773492854b62937ddd \
+                            sha256  2cec05f39c20ee621f14926195664e66e6017190ac8e4bbdb16d86082e43c5da \
+                            size    10106395
 
 categories                  sysutils
 maintainers                 {ryandesign @ryandesign} openmaintainer
@@ -23,12 +23,14 @@ homepage                    https://e2fsprogs.sourceforge.net
 master_sites                sourceforge:project/e2fsprogs/e2fsprogs/v${version}
 
 depends_build               port:gettext \
-                            port:pkgconfig
+                            path:bin/pkg-config:pkgconfig
+
 depends_lib                 port:gettext-runtime
 
 patchfiles-append           patch-lib__Makefile.darwin-lib.diff
 
-configure.args-append       --enable-bsd-shlibs
+configure.args-append       --enable-bsd-shlibs \
+                            --disable-fuse2fs
 
 configure.checks.implicit_function_declaration.whitelist-append strchr
 
@@ -44,6 +46,7 @@ if {${subport} eq ${name}} {
                                 --disable-uuidd
 
     depends_lib-append          port:ossp-uuid \
+                                port:libarchive \
                                 port:libcomerr \
                                 port:libmagic
 

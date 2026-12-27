@@ -4,7 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-typeguard
-version             2.13.3
+version             4.4.4
+revision            0
+
 platforms           {darwin any}
 supported_archs     noarch
 license             MIT
@@ -15,15 +17,18 @@ long_description    {*}${description}
 
 homepage            https://github.com/agronholm/typeguard
 
-checksums           rmd160  f5e7cb07b9374a2537a56ace96f02459c2371716 \
-                    sha256  00edaa8da3a133674796cf5ea87d9f4b4c367d77476e185e80251cc13dfbb8c4 \
-                    size    40604
+checksums           rmd160  22ea88fcf9106bd5aec0032feffb8c8f2fc8efdf \
+                    sha256  3a7fd2dffb705d4d0efaed4306a704c89b9dee850b688f060a8b1615a79e5f74 \
+                    size    75203
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \
                     port:py${python.version}-setuptools_scm
+
+    depends_lib-append \
+                    port:py${python.version}-typing_extensions
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
@@ -31,6 +36,4 @@ if {${name} ne ${subport}} {
         xinstall -m 0644 -W ${worksrcpath} LICENSE README.rst \
             ${destroot}${docdir}
     }
-
-    livecheck.type  none
 }

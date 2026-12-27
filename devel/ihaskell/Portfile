@@ -3,14 +3,14 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        IHaskell IHaskell 725d900414462da0f1859334a482e80c7a9e33d9
+github.setup        IHaskell IHaskell e5de44ead97f8a4a192a0a675ff6488aa0dccd40
 name                [string tolower ${github.project}]
 # current version in https://github.com/gibiansky/IHaskell/blob/master/ihaskell.cabal
-version             20221009
+version             20260706
 revision            0
+github.tarball_from archive
 
 categories          devel haskell
-platforms           darwin
 license             MIT
 maintainers         nomaintainer
 
@@ -26,19 +26,18 @@ long_description    IHaskell is a kernel for the Jupyter project, \
                     wiki also has more extensive documentation of \
                     IHaskell features.
 
-checksums           rmd160  df9754871afc876b05964f5aca92f40c818008f1 \
-                    sha256  0cf2eddca34c93b8bce0933deb3e29af29aad510cc95082cfa01e23f4fccc236 \
-                    size    635584
+checksums           rmd160  2c8c264a4b04a73af9a841cc30058f4522a9b814 \
+                    sha256  9089f7be94e3404e0d3ab73238409a73530beededc4530c8c5584df70228c8c3 \
+                    size    806761
 
 # use these to specify python versions, python3 required
 # use ${prefix}/var/macports/sources/rsync.macports.org/macports/release/tarballs/ports/_resources/port1.0/group/python-1.0.tcl
-set python3_version 310
+set python3_version 314
 set python3_branch [string index ${python3_version} 0].[string range ${python3_version} 1 end]
 
 # See https://github.com/gibiansky/IHaskell#mac,
 # https://github.com/gibiansky/IHaskell/blob/master/requirements.txt
-depends_lib-append  \
-                    path:lib/pkgconfig/pango.pc:pango \
+depends_lib-append  path:lib/pkgconfig/pango.pc:pango \
                     port:ghc \
                     port:libmagic \
                     port:python${python3_version} \
@@ -54,6 +53,8 @@ depends_lib-append  \
                     port:py${python3_version}-widgetsnbextension \
                     port:zmq
 
+depends_run-append  port:hlint
+
 # relative paths to ${prefix}
 set ihaskell_libdir ${prefix}/lib/${name}
 set ihaskell_datadir \
@@ -67,6 +68,9 @@ post-extract {
         ${destroot}${prefix}/${ihaskell_datadir}/html \
         ${destroot}${prefix}/${ihaskell_datadir}/jupyterlab-ihaskell/labextension \
         ${destroot}${prefix}/${jupyter_dir}
+
+    destroot.keepdirs-append \
+        ${destroot}${prefix}/${ihaskell_datadir}/jupyterlab-ihaskell/labextension
 
     # Fix for cabal data-files hardcoded path in binary
     # See:
@@ -95,16 +99,11 @@ pre-destroot {
         ${name}_datadir=${destroot}${prefix}/${ihaskell_datadir} \
 }
 
-
-
 variant stack \
     description {Use stack to build.} {}
 
 if { [variant_isset "stack"] } {
     PortGroup       haskell_stack 1.0
-
-    haskell_stack.system_ghc \
-                    yes
 
     post-extract {
         # append configure-options to stack.yaml
@@ -138,10 +137,12 @@ extra-include-dirs:\\
         }
 
         # run ihaskell to install the IPython files into destroot
+        set ghc_libdir [exec sh -c "env ${destroot.env} ghc --print-libdir"]
         system -W ${worksrcpath} \
             "env ${destroot.env} \
                     ${destroot}${prefix}/bin/ihaskell install \
-                    --prefix=${destroot}${prefix}"
+                        --ghclib=${ghc_libdir} \
+                        --prefix=${destroot}${prefix}"
 
         shared_library_chase \
                     ${destroot}${prefix}/bin/ihaskell \
@@ -177,22 +178,15 @@ Jupyter notebook (due to a Cabal path issue):
 } else {
     PortGroup       haskell_cabal 1.0
 
-    depends_build-append \
-                    port:git
+    build.target
+    build.post_args-append \
+                    --allow-newer=base,containers,time,template-haskell,ghc-prim,bytestring,these \
+                    --allow-older=these
 
-    build.target    exe:ihaskell \
-                    --allow-newer
-
-    # fix: `fatal: detected dubious ownership in repository at …`
-    destroot.asroot yes
-    pre-destroot {
-        foreach d [glob -nocomplain ${haskell_cabal.build_dir}/src/*] {
-            if {[file isdirectory ${d}] && [file isdirectory ${d}/.git]} {
-                system -W ${haskell_cabal.build_dir}/src \
-                    "chown -R root:wheel ${d}"
-            }
-        }
-    }
+    destroot.target     exe:${name}
+    destroot.post_args-append \
+                    --allow-newer=base,containers,time,template-haskell,ghc-prim,bytestring,these \
+                    --allow-older=these
 
     post-destroot {
         # install the data-files into destroot (see ${name}.cabal)
@@ -202,15 +196,12 @@ Jupyter notebook (due to a Cabal path issue):
         }
 
         # run ihaskell to install the IPython files into destroot
+        set ghc_libdir [exec sh -c "env ${destroot.env} ghc --print-libdir"]
         system -W ${worksrcpath} \
             "env ${destroot.env} \
                     ${destroot}${prefix}/bin/ihaskell install \
-                    --prefix=${destroot}${prefix}"
-
-        # shared_library_chase \
-        #             ${destroot}${prefix}/bin/ihaskell \
-        #             ${ihaskell_libdir} \
-        #             {@rpath/libHS.+\.dylib}
+                        --ghclib=${ghc_libdir} \
+                        --prefix=${destroot}${prefix}"
 
         # delete any destroot path appearing in text or json files
         fs-traverse f ${destroot}${prefix} {
@@ -223,6 +214,14 @@ Jupyter notebook (due to a Cabal path issue):
                 }
             }
         }
+    }
+
+    post-activate {
+        # install the jupyter kernel
+        system -W ${worksrcpath} \
+            "env ${destroot.env} \
+                    jupyter-${python3_branch} kernelspec-${python3_branch} \
+                        install ${prefix}/${jupyter_dir}/kernels/haskell"
     }
 }
 

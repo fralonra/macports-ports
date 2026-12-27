@@ -4,16 +4,13 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-flask-cors
-python.rootname     Flask-Cors
-version             4.0.0
+python.rootname     flask_cors
+version             6.0.5
 revision            0
 
 categories-append   www
-supported_archs     noarch
-platforms           {darwin any}
 license             MIT
 maintainers         nomaintainer
-
 description         Cross Origin Resource Sharing (CORS) support for Flask
 long_description    A Flask extension for handling Cross Origin Resource \
                     Sharing (CORS), making cross-origin AJAX \
@@ -27,21 +24,24 @@ long_description    A Flask extension for handling Cross Origin Resource \
                     to enable credential'ed requests, and please make \
                     sure you add some sort of CSRF protection before \
                     doing so!
-
 homepage            https://flask-cors.corydolphin.com/
 
-checksums           rmd160  60edfbb63b2f6eba44ee073f8c2b465c87251293 \
-                    sha256  f268522fcb2f73e2ecdde1ef45e2fd5c71cc48fe03cffb4b441c6d1b40684eb0 \
-                    size    29934
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     38 39 310 311
+checksums           rmd160  c82a283a5152796c07328c943c04ad132984e1ad \
+                    sha256  30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601 \
+                    size    101386
+
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools
+                    port:py${python.version}-setuptools_scm
 
     depends_lib-append \
-                    port:py${python.version}-flask
+                    port:py${python.version}-flask \
+                    port:py${python.version}-werkzeug
 
     depends_test-append \
                     port:py${python.version}-packaging
@@ -52,6 +52,6 @@ if {${name} ne ${subport}} {
         set docdir ${prefix}/share/doc/${subport}
         xinstall -d ${destroot}${docdir}
         xinstall -m 0644 -W ${worksrcpath} README.rst \
-            LICENSE ${destroot}${docdir}
+            ${destroot}${docdir}
     }
 }

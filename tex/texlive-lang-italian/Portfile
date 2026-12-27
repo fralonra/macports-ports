@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-italian
-version             62890
+version             78069
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Italian
 long_description    Support for Italian.
 
-checksums           texlive-lang-italian-62890-run.tar.xz \
-                    rmd160  bd905068207e3f2cb3b28ece167caecc90378277 \
-                    sha256  f4f27da19431e199cfd34f19b81c4a78e6f8348b98544d413aee7e6c432628a2 \
-                    size    10752952 \
-                    texlive-lang-italian-62890-doc.tar.xz \
-                    rmd160  ef38690f2635604f3da0cbd72cced2bba6d1dfc5 \
-                    sha256  9643e8bcef079f1fa78985a8fdf617fb205e6cd3be87f55e14893d23051ee602 \
-                    size    10648272 \
-                    texlive-lang-italian-62890-src.tar.xz \
-                    rmd160  1d62d433baa21dbc3de53ab93cede0fb3f4e8d97 \
-                    sha256  edc8ee0c289773521cdc7a06ec9f07def3c25b407a62fc010513bb77aafbc63f \
-                    size    99920
+checksums           texlive-lang-italian-78069-run.tar.xz \
+                    rmd160  bfe0b0f791cae53a59f84510e1941a98fa5da7ba \
+                    sha256  c0d5cea6dfb417d37edaa5df6fa2db636e89c2464d30bcad86aad89e419eda73 \
+                    size    37380 \
+                    texlive-lang-italian-78069-doc.tar.xz \
+                    rmd160  6d681b8d89dcf7d490049d03c49163c9b20fae5b \
+                    sha256  bd2a55fcc1ada1356d5109f59bb733cbcd71bdc6b360e8f88bab5525176f3227 \
+                    size    11060416 \
+                    texlive-lang-italian-78069-src.tar.xz \
+                    rmd160  b64d6737df8a8edf7af96195598e05967386cfdd \
+                    sha256  8fc4c2e1a5591bd2ee96dd0e238b771ed5d8eeac799a58323fd20b0af16810ba \
+                    size    150512
 
 depends_lib         port:texlive-basic
 

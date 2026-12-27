@@ -3,9 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/tailscale/tailscale 1.56.1 v
+go.setup            github.com/tailscale/tailscale 1.106.6 v
 go.package          tailscale.com
-github.tarball_from archive
+go.offline_build    no
+go.toolchain_min    1.27.1
 revision            0
 
 homepage            https://tailscale.com
@@ -22,22 +23,19 @@ license             BSD
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  cc53c665ff87f44218c1e72225cc8c4cc588f08c \
-                    sha256  56b7d25c704e3c22e9e20dcb55695cd9c816878d2c172a73c64aac42e460fd41 \
-                    size    2311243
+checksums           rmd160  6e7f3d611f7f9ec2c3da0cae545720d906b8c635 \
+                    sha256  cf9175a76c7167d0bd11d95b084cd896925ed04c48536df7031004345362e18d \
+                    size    6251034
 
 startupitem.create  yes
 startupitem.executable \
                     ${prefix}/bin/${name}d
 
-# Allow Go to fetch deps at build time
-go.offline_build no
-
 build.pre_args-append \
     -ldflags \" \
-        -X tailscale.com/version.Long=${version}    \
-        -X tailscale.com/version.Short=${version}   \
-        -X tailscale.com/version.GitCommit=non-git  \
+        -X tailscale.com/version.longStamp=${version}    \
+        -X tailscale.com/version.shortStamp=${version}   \
+        -X tailscale.com/version.gitCommitStamp=non-git  \
     \"
 
 build.args-append   -o _build ./cmd/${name} ./cmd/${name}d
@@ -49,6 +47,21 @@ post-extract {
 destroot {
     xinstall -m 0755 \
         {*}[glob ${worksrcpath}/_build/*] ${destroot}${prefix}/bin/
+
+    xinstall -d ${destroot}${prefix}/share/bash-completion/completions
+    system -W ${destroot} \
+        ".${prefix}/bin/${name} completion bash > \
+         .${prefix}/share/bash-completion/completions/${name}"
+
+    xinstall -d ${destroot}${prefix}/share/fish/vendor_completions.d
+    system -W ${destroot} \
+        ".${prefix}/bin/${name} completion fish > \
+         .${prefix}/share/fish/vendor_completions.d/${name}.fish"
+
+    xinstall -d ${destroot}${prefix}/share/zsh/site-functions
+    system -W ${destroot} \
+        ".${prefix}/bin/${name} completion zsh > \
+         .${prefix}/share/zsh/site-functions/_${name}"
 }
 
 notes "
@@ -56,3 +69,5 @@ After launching the Tailscale service for the first time using the steps below (
 
     ${name} up
 "
+
+github.livecheck.regex {([0-9.]+)}

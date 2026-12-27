@@ -2,15 +2,13 @@
 
 PortSystem          1.0
 PortGroup           cmake 1.1
-PortGroup           compiler_blacklist_versions 1.0
-PortGroup           gitea 1.0
+PortGroup           codeberg 1.0
 PortGroup           legacysupport 1.1
 
 # clock_gettime
 legacysupport.newest_darwin_requires_legacy 15
 
-gitea.domain        git.skyjake.fi
-gitea.setup         skyjake the_Foundation 1.7.0 v
+codeberg.setup      skyjake the_Foundation 1.14.3 v
 revision            0
 categories          devel
 license             BSD
@@ -19,16 +17,16 @@ maintainers         {@sikmir disroot.org:sikmir} openmaintainer
 description         Opinionated C11 library for low-level functionality
 long_description    {*}${description}
 
-checksums           rmd160  ef510b94deb04e1f06e4856579eab2ce1e9acc64 \
-                    sha256  c0b4b8b8ec583419d3fdec98a0850385deced9bfa3a7b39474ef06600bfb9dc8 \
-                    size    218322
+checksums           rmd160  5ae6273d460aaa70dd685c7a474df6746ff350d0 \
+                    sha256  73adb80efdaf81239b5c5fd06bd992a0ed9b498b637c5eaa4b74b06c90cabc02 \
+                    size    263558
 
 depends_build-append \
                     port:pkgconfig
 depends_lib-append  port:curl \
                     port:libunistring \
                     path:lib/libssl.dylib:openssl \
-                    port:pcre \
+                    port:pcre2 \
                     port:zlib
 
 worksrcdir          the_foundation

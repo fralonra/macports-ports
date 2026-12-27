@@ -3,12 +3,11 @@
 PortSystem          1.0
 
 name                aspnetcore-runtime-6
-version             6.0.26
+version             6.0.36
 revision            0
 categories          dotnet
 license             MIT
-maintainers         {@tsabirgaliev gmail.com:tair.sabirgaliev} \
-                    {@judaew judaew} openmaintainer
+maintainers         {@judaew judaew} openmaintainer
 
 description         ASP.NET Core is a cross-platform .NET framework for building modern \
                     cloud-based web applications on Windows, Mac, or Linux.
@@ -20,21 +19,21 @@ long_description    .NET is a free, cross-platform, open source developer platfo
                     to build for web, mobile, desktop, games, and IoT.
 
 homepage            https://dotnet.microsoft.com/
-platforms           {darwin any}
+platforms           {darwin any} {darwin >= 19}
 supported_archs     x86_64 arm64
 
 switch ${build_arch} {
     x86_64 {
         distname            aspnetcore-runtime-${version}-osx-x64
-        checksums           rmd160  ac483b51ff5dc6899f22f42f73d07ef6c07d75af \
-                            sha256  5f35c68952da745802843e6333cdfddbbe72190f2a3b8060e4776510cd5a6382 \
-                            size    39202189
+        checksums           rmd160  61b76f89cb52d5dee18b2d75cbeeab8aea4d2672 \
+                            sha256  e1f169181445ead8985504605652123ad09f9e9631bf69f6096444582aaf54d8 \
+                            size    39218699
     }
     arm64 {
         distname            aspnetcore-runtime-${version}-osx-arm64
-        checksums           rmd160  0ec3d350165607078ea525dde2d81f381b7cb06e \
-                            sha256  a143d17acc7edd0d3aed1d32b3fbb3ba2874b58d41f94e3d16354b29837ed0b9 \
-                            size    36952043
+        checksums           rmd160  837721623ec2b3a880b9935652896cee85ce7cd7 \
+                            sha256  73999842a03350858d6e5639ea18ec10ba31f985b7948868b81c40bf18323630 \
+                            size    37030891
     }
     default {
         known_fail yes
@@ -45,7 +44,7 @@ switch ${build_arch} {
     }
 }
 
-master_sites        https://dotnetcli.azureedge.net/dotnet/aspnetcore/Runtime/${version}/
+master_sites        https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/${version}/
 
 worksrcdir          ${name}-${version}
 extract.mkdir       yes
@@ -66,5 +65,5 @@ destroot {
 }
 
 livecheck.type      regex
-livecheck.url       https://dotnet.microsoft.com/en-us/download/dotnet/6.0
+livecheck.url       https://dotnet.microsoft.com/download/dotnet/6.0
 livecheck.regex     "ASP.NET Core Runtime (\\d+(?:\\.\\d+)*)"

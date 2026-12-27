@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-greek
-version             66513
+version             78101
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Greek
 long_description    Support for Greek.
 
-checksums           texlive-lang-greek-66513-run.tar.xz \
-                    rmd160  419b4ea4281f71732dc9905185cf62efc7c82ffd \
-                    sha256  eb7a113213b9f8e7ed0a39191ee8c6830249476523d787a86b047bcc032e5658 \
-                    size    78223928 \
-                    texlive-lang-greek-66513-doc.tar.xz \
-                    rmd160  3e9e4ad1b10a68081473fe3d67ebf0ba72db84a9 \
-                    sha256  a32d00843c6b0a7b61d27c6f22857eb2342c0d53c131a4bbfa82e0709527c196 \
-                    size    9506084 \
-                    texlive-lang-greek-66513-src.tar.xz \
-                    rmd160  d03b0acc223aa008f1c66034dc16f69048f54f6c \
-                    sha256  fc2d482be0a1dbc4824b9ecbd8c06e550275894497d1cb9cc7de2238276fdc5d \
-                    size    105084
+checksums           texlive-lang-greek-78101-run.tar.xz \
+                    rmd160  df514040fcba6184a17e23eee8f7817282582f17 \
+                    sha256  4b9e0c5f7be9bdc0f60b2d0640214e97d4052b6945e3231ccf770ba3b14870e6 \
+                    size    67393468 \
+                    texlive-lang-greek-78101-doc.tar.xz \
+                    rmd160  7e32bf5868a941bad753395acfedf7de99098ce5 \
+                    sha256  96e1010b3c99103e93da4314952598dba2fc50a2a69beb0421a7a81c5ce6a06b \
+                    size    10337380 \
+                    texlive-lang-greek-78101-src.tar.xz \
+                    rmd160  1841135fee4ac70f467bb376fe27c9922d593b70 \
+                    sha256  f29645e6c6525b31e1c23daf80e3076c34e14003d370cc3ee8051f00a6f0e705 \
+                    size    105492
 
 depends_lib         port:texlive-basic
 

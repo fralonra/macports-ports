@@ -1,16 +1,16 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:et:sw=4:ts=4:sts=4
 
-PortSystem      1.0
-PortGroup       github 1.0
-PortGroup       xcode 1.0
+PortSystem              1.0
+PortGroup               github 1.0
+PortGroup               xcode 1.0
 
-github.setup    transmission transmission 4.0.5
-revision        0
-categories      net aqua
-maintainers     {khindenburg @kurthindenburg} openmaintainer
-license         MIT GPL-2
+github.setup            transmission transmission 4.1.5
+revision                0
+categories              net aqua
+maintainers             {khindenburg @kurthindenburg} {i0ntempest @i0ntempest} openmaintainer
+license                 MIT GPL-2
 
-description     Lightweight BitTorrent client
+description             Lightweight BitTorrent client
 long_description \
     Transmission is a free, lightweight BitTorrent client. \
     It features a simple, intuitive interface on top of an \
@@ -19,65 +19,68 @@ long_description \
     Linux/NetBSD/FreeBSD/OpenBSD (GTK+ interface) and BeOS \
     (native interface). This is the Cocoa version.
 
-homepage        https://transmissionbt.com
+homepage                https://transmissionbt.com
 
-github.tarball_from \
-                releases
-use_xz          yes
+github.tarball_from     releases
+use_xz                  yes
 
-checksums       rmd160  afe8124820daa9d8eb44c808b0d583463bcd263a \
-                sha256  fd68ff114a479200043c30c7e69dba4c1932f7af36ca4c5b5d2edcb5866e6357 \
-                size    9745756
+checksums               rmd160  30c327c39038d69fe24130606616bb6d7b82adee \
+                        sha256  187b86e72850fad36d0cc29ec8a7e7983668c497c674c09247be881efe386105 \
+                        size    12216596
 
-patchfiles      patch-xcodebuild.diff
+platforms               macosx
 
-platforms       macosx
-
-depends_lib-append      port:gettext \
-                        port:libdeflate \
-                        port:libevent \
+depends_build-append    port:libdeflate \
+                        port:libevent
+depends_lib-append      port:gettext-runtime \
                         port:curl \
                         path:lib/libssl.dylib:openssl
 
-xcode.target            Transmission
+xcode.scheme            Transmission
 xcode.configuration     Release
+xcode.build.settings-append \
+                        ENABLE_USER_SCRIPT_SANDBOXING=NO
 
-# Hardened Runtime on 10.14 is not compatible with AdHoc signing
-if {${os.major} == 18} {
-    xcode.build.settings-append \
-                ENABLE_HARDENED_RUNTIME=NO
+build.pre_args-append   -derivedDataPath ${worksrcpath}/DerivedData
+
+compiler.cxx_standard   2020
+
+# Hardened Runtime causes crash when loading unsigned libs
+xcode.build.settings-append \
+                        ENABLE_HARDENED_RUNTIME=NO \
+                        CODE_SIGN_IDENTITY=-
+
+patchfiles              patch-xcodebuild.diff
+
+# Icon Composer .icon resources require Xcode 26; the PNG AppIcon is still bundled.
+if {[vercmp ${xcodeversion} 26.0] < 0} {
+    patchfiles-append   patch-legacy-appicon.diff
 }
 
-pre-patch {
-    reinplace -E "s%third-party/(curl|libevent|openssl|libdeflate)/(include|lib)%@@PREFIX@@/\\2%g" \
-        ${worksrcpath}/Transmission.xcodeproj/project.pbxproj
+# The data-based Quick Look extension requires macOS 12. Keep the legacy plugin
+# for older deployment targets, since xcode PortGroup overrides the target globally.
+if {[vercmp ${macosx_deployment_target} 12.0] < 0} {
+    patchfiles-append   patch-disable-quicklook-extension.diff
 }
 
 post-patch {
+    reinplace -E "s%third-party/(curl|libevent|openssl|libdeflate)/(include|lib)%@@PREFIX@@/\\2%g" \
+        ${worksrcpath}/Transmission.xcodeproj/project.pbxproj
     reinplace -E "s|@@PREFIX@@|${prefix}|g" ${worksrcpath}/Transmission.xcodeproj/project.pbxproj
     # Disable Sparkle without messing with xib files
     system -W ${worksrcpath}/macosx/ "/usr/libexec/PlistBuddy -c \"Delete :SUFeedURL\" Info.plist"
     system -W ${worksrcpath}/macosx/ "/usr/libexec/PlistBuddy -c \"Set :SUEnableAutomaticChecks bool false\" Defaults.plist"
-    if {${os.major} <= 18} {
-        # 10.14 and older do not have any of python3, python3.7, and python2
-        reinplace "s|command -v python2|command -v python2.7|" ${worksrcpath}/Transmission.xcodeproj/project.pbxproj
-        # systemTealColor not available in 10.14 SDK
-        if {[vercmp ${macosx_sdk_version} 10.14] <= 0} {
-            reinplace "s|systemTealColor|systemBlueColor|g" ${worksrcpath}/macosx/MessageWindowController.mm
-        }
-    }
 }
 
 variant daemon description {Builds headless daemon} {
-    xcode.target-append transmission-daemon
-    xcode.target-append transmission-remote
-    xcode.target-append transmission-create
-    xcode.target-append transmission-edit
-    xcode.target-append transmission-show
+    xcode.scheme-append transmission-daemon \
+                        transmission-remote \
+                        transmission-create \
+                        transmission-edit \
+                        transmission-show
 }
 
 destroot {
-    system -W ${worksrcpath}/build/Release "/usr/bin/codesign --verify Transmission.app || /usr/bin/codesign --deep --force --sign - Transmission.app"
     file copy ${worksrcpath}/build/${xcode.configuration}/Transmission.app \
         ${destroot}${applications_dir}/Transmission.app
 
@@ -93,8 +96,10 @@ destroot {
    }
 }
 
-set minxcodever 10.0
-set minosver 10.13
+# PowerManager uses macOS 12 SDK declarations (first shipped with Xcode 13.1).
+# The main app uses unguarded macOS 11 UI APIs, including SF Symbols.
+set minxcodever 13.1
+set minosver 11.0
 if {([vercmp $xcodeversion ${minxcodever}] < 0) || ([vercmp ${macosx_deployment_target} ${minosver}] < 0)} {
     known_fail yes
     pre-fetch {
@@ -105,4 +110,4 @@ if {([vercmp $xcodeversion ${minxcodever}] < 0) || ([vercmp ${macosx_deployment_
 }
 
 # Ignore betas - can't use extract.suffix
-livecheck.regex     (\[0-9.\]+).tar
+livecheck.regex     (\\d+\.\\d+\.\\d+\).tar

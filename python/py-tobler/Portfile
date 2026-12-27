@@ -4,42 +4,47 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tobler
-version             0.11.2
+version             0.15.0
 revision            0
 
 categories-append   gis
+license             BSD
+maintainers         nomaintainer
+description         Spatial interpolation, Dasymetric Mapping, & Change of Support (tobler)
+long_description    The PySAL tobler is a library for areal interpolation and dasymetric mapping.
+homepage            https://pysal.org/tobler/
 
 platforms           {darwin any}
 supported_archs     noarch
-license             BSD
-maintainers         nomaintainer
 
-description         Spatial interpolation, Dasymetric Mapping, & Change of Support (tobler)
-long_description    The PySAL tobler is a library for areal interpolation and dasymetric mapping.
+checksums           rmd160  f9da3cb739b5e1f763685ec4e5150f4f2dc69a3d \
+                    sha256  b7daad7782704e8111432d7e8198023290fe5db7d3dfbde255e429003bc94691 \
+                    size    12200298
 
-homepage            https://pysal.org/tobler/
-
-checksums           rmd160  c13fc13eec8250ec06df806f36cc2c4e7645230c \
-                    sha256  b6771b2dfa9d877139cd8dc77586cb83e7741b176586817fbe8b427d87b50ad0 \
-                    size    19157948
-
-python.versions     39 310 311
-python.pep517       yes
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
                     port:py${python.version}-setuptools_scm
 
     depends_run-append \
+                    port:py${python.version}-geopandas \
+                    port:py${python.version}-joblib \
+                    port:py${python.version}-libpysal \
                     port:py${python.version}-numpy \
                     port:py${python.version}-pandas \
-                    port:py${python.version}-geopandas \
                     port:py${python.version}-rasterio \
+                    port:py${python.version}-rasterstats \
                     port:py${python.version}-scipy \
                     port:py${python.version}-statsmodels \
-                    port:py${python.version}-rasterstats \
-                    port:py${python.version}-libpysal \
-                    port:py${python.version}-tqdm \
-                    port:py${python.version}-joblib
+                    port:py${python.version}-tqdm
+
+    if {${python.version} <= 312} {
+        version     0.14.1
+        revision    0
+
+        checksums   rmd160  c3e785ab09da23408c783136d0ca5accd2fc3f66 \
+                    sha256  4cbb188fccdb291a8df5b47be69b4062713674840139d66e5cb5f8ec3d2b107d \
+                    size    12200597
+    }
 }

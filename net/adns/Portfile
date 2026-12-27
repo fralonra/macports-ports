@@ -1,36 +1,43 @@
-PortSystem 1.0
-PortGroup        legacysupport 1.1
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem      1.0
+PortGroup       legacysupport 1.1
 
 # clock_gettime
 legacysupport.newest_darwin_requires_legacy 15
 
-name             adns
-version          1.6.0
-revision         1
-categories       net
-maintainers      nomaintainer
-description      asynchronous DNS client library
+name            adns
+version         1.7.0
+revision        0
+categories      net
+maintainers     nomaintainer
+description     asynchronous DNS client library
 long_description \
     adns is a resolver library for C (and C++) programs, and a \
     collection of useful DNS resolver utilities.
-homepage         https://www.chiark.greenend.org.uk/~ian/adns/
+homepage        https://www.chiark.greenend.org.uk/~ian/adns/
 
-license          GPL-3
+license         GPL-3
 
-master_sites     ${homepage}ftp/ \
-                 ftp://ftp.chiark.greenend.org.uk/users/ian/adns/
+master_sites    ${homepage}ftp/ \
+                ftp://ftp.chiark.greenend.org.uk/users/ian/adns/
 
-checksums        rmd160  bfed1dc9adec78f73b34b6d02ee986eb43ef2e7f \
-                 sha256  fb427265a981e033d1548f2b117cc021073dc8be2eaf2c45fd64ab7b00ed20de \
-                 size 323474
+checksums       rmd160  be0a169c573cedcc9454be26b706dd1349de40f8 \
+                sha256  2ffabc4853bb1c70e29e6585ea15dfef8b2bdb86b6ccaad0a3b8c92b5d526d1b \
+                size    324862
 
-patchfiles       patch-configure.diff
+patchfiles      patch-configure.diff \
+                patch-nextid-getentropy.diff
 
-configure.ldflags-prepend -L../src
+configure.ldflags-prepend \
+                -L../src
+
+destroot.args   prefix=${destroot}${prefix}
+destroot.post_args
  
-test.run         yes
-test.target      check
+test.run        yes
+test.target     check
 
-livecheck.type   regex
-livecheck.url    [lindex ${master_sites} 0]
-livecheck.regex  ${name}-(\\d+(?:\\.\\d+)*)
+livecheck.type  regex
+livecheck.url   [lindex ${master_sites} 0]
+livecheck.regex ${name}-(\\d+(?:\\.\\d+)*)

@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-wsproto
-version             1.0.0
+version             1.3.2
 revision            0
 
 categories-append   net www
@@ -16,17 +16,15 @@ maintainers         nomaintainer
 description         WebSockets state-machine based protocol implementation
 long_description    {*}${description}
 
-homepage            https://github.com/python-hyper/wsproto
+homepage            https://python-hyper.org/projects/wsproto
 
-checksums           rmd160  75d221dfd371b1a4490b80dde90b778c00e50440 \
-                    sha256  868776f8456997ad0d9720f7322b746bbe9193751b5b290b7f924659377c8c38 \
-                    size    53423
+checksums           rmd160  8796cc7cceeb62c8314277a1d8e390eae4d85fb1 \
+                    sha256  b86885dcf294e15204919950f666e06ffc6c7c114ca900b060d6e16293528294 \
+                    size    50116
 
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-
     depends_lib-append      port:py${python.version}-h11
 
     test.run                yes

@@ -5,7 +5,6 @@ PortGroup           golang 1.0
 
 name                direnv
 categories          devel sysutils
-platforms           darwin
 license             MIT
 
 maintainers         {michaelld @michaelld} openmaintainer
@@ -20,7 +19,7 @@ long_description    \
 
 homepage            https://direnv.net/
 
-go.setup            github.com/direnv/direnv 2.33.0 v
+go.setup            github.com/direnv/direnv 2.38.2 v
 revision            0
 
 destroot {
@@ -28,29 +27,30 @@ destroot {
 }
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  3e0c6233f6c9dcde6cd8928d28915716f3865eb2 \
-                        sha256  a081224fba92d4f0a2f393af8d83bfa3395c6085f65d5613fbc5e48620b1b8a6 \
-                        size    90794
+                        rmd160  7ef11393945547a278d7f4fc547c19fa192f2424 \
+                        sha256  02c5e873e9ebcf2798513f7dd3775e5b8aace99bfa1e0c1b93091b6d4cbcaffb \
+                        size    119628
 
 # see ${WORKSRCPATH}/gopath/src/github.com/direnv/direnv/go.sum
 # pick the most recent version of each and verify downloading and building
+
 go.vendors          golang.org/x/sys \
-                        lock    v0.6.0 \
-                        rmd160  eed022d31d3cd2b2a5c7d1bad325b6667db1d831 \
-                        sha256  28b3d661c0b094ccb133bb2f30a2db8fcd64be036f4fc42ee6c2ab4b00867bd3 \
-                        size    1435230 \
+                        lock    v0.48.0 \
+                        rmd160  da444762c01e32fdc55021f225d24d7dcc6df2ea \
+                        sha256  59772c80fdc72cec509c5797a316a8acb2e5ec4428b3e556e19f30f223d6198a \
+                        size    1554657 \
                     golang.org/x/mod \
-                        lock    v0.13.0 \
-                        rmd160  995441ddb549ed539535e747368a5e127e866921 \
-                        sha256  c08f2ff1b105ebfd0d0686e8290c7a86670d4706fa783f2b3457423e5478d013 \
-                        size    122050 \
+                        lock    v0.41.0 \
+                        rmd160  f81b240f81024550374b8139c706028746d3d68e \
+                        sha256  132dd3390f436b8a019feb908bc17c70adcdfdabf42f97ebb5489a3385e18f75 \
+                        size    129478 \
                     github.com/mattn/go-isatty \
-                        lock    v0.0.20 \
-                        rmd160  ef20ccdf87de8b704c0c7118625b2beb31d8f1b4 \
-                        sha256  397549e98cf5d40df585f31dc7902f017c37be88c64311dd2b4aeccab4009949 \
-                        size    4717 \
+                        lock    v0.0.24 \
+                        rmd160  06eb44028c6d8e99905f1ffbdb75a35de0ade2f2 \
+                        sha256  8b1e834f93ebe2e7f607a82bb236c8ec7bdbf2a58fe9ba29cf148d309c8ae227 \
+                        size    4960 \
                     github.com/BurntSushi/toml \
-                        lock    v1.3.2 \
-                        rmd160  d34d7e7532c67412d48f3777a5bba8cd5a04b0cd \
-                        sha256  ba788b5f21507f40faa972bc86cb87d8929c798959f7402152d86120ac357d05 \
-                        size    119417
+                        lock    v1.6.0 \
+                        rmd160  ee9250da7143a9cf859c12d8c40c6977eb60155a \
+                        sha256  68a2fb378f023b562792f70079c48d68e25e58bdbe0914d4b3f21d70a692beb3 \
+                        size    141986

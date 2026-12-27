@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pytest-qt
-version             4.3.1
+version             4.5.0
 revision            0
 
 categories-append   devel
@@ -14,15 +14,17 @@ license             MIT
 maintainers         {reneeotten @reneeotten} openmaintainer
 
 description         pytest plugin for Qt (PyQt5/PyQt6 and PySide2/PySide6) application testing
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://github.com/pytest-dev/pytest-qt
 
-checksums           rmd160  14a5f854ba8a0434121b3757e5378fcda756a3f5 \
-                    sha256  0256041af78082dfc08e22ccf860aaa878d8029557f03f4bfc2007fc291b1e61 \
-                    size    125223
+distname            pytest_qt-${version}
 
-python.versions     38 39 310 311 312
+checksums           rmd160  03cd7c2cb200d06fb9b4270c4c611a75c9768459 \
+                    sha256  51620e01c488f065d2036425cbc1cbcf8a6972295105fd285321eb47e66a319f \
+                    size    128702
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \

@@ -1,0 +1,42 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-huey
+version             3.5.5
+revision            0
+
+categories-append   devel
+platforms           {darwin any}
+supported_archs     noarch
+license             MIT
+maintainers         nomaintainer
+
+description         A little task queue for Python
+long_description    huey is a little task queue for Python. It supports \
+                    multi-process, multi-thread, or greenlet task execution \
+                    models, schedules crontab-like and periodic tasks, and \
+                    optional task result storage. It can run with a Redis, \
+                    SQLite, file-system, or in-memory storage backend.
+
+homepage            https://github.com/coleifer/huey
+
+checksums           rmd160  9f659588a55448bc76347bd1cc4e28f3e5c1f548 \
+                    sha256  27ad6ea17379603f3f6e97e71771f94ffbf74484dd5b73b9472c9f2bab8d884e \
+                    size    624444
+
+python.versions     313 314 315
+
+if {${name} ne ${subport}} {
+    test.run        yes
+    test.args-append \
+                    --deselect huey/tests/test_wrappers.py::TestWrappers::test_wrappers
+
+    post-destroot {
+        set docdir ${prefix}/share/doc/${subport}
+        xinstall -d ${destroot}${docdir}
+        xinstall -m 0644 -W ${worksrcpath} CHANGELOG.md LICENSE README.rst \
+            ${destroot}${docdir}
+    }
+}

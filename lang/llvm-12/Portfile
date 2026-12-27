@@ -1,8 +1,6 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem                            1.0
-PortGroup select                      1.0
-PortGroup compiler_blacklist_versions 1.0
 PortGroup active_variants             1.1
 PortGroup cmake                       1.1
 PortGroup legacysupport               1.0
@@ -16,11 +14,8 @@ legacysupport.use_static yes
 legacysupport.newest_darwin_requires_legacy 13
 
 categories              lang
-platforms               darwin
 license                 NCSA
 maintainers             {jeremyhu @jeremyhu}
-
-platforms               {darwin < 23}
 
 set llvm_version        12
 version                 12.0.1
@@ -34,9 +29,9 @@ distname                llvm-project-${version}.src
 use_xz                  yes
 
 name                    llvm-${llvm_version}
-revision                3
-subport                 clang-${llvm_version} {revision 3}
-subport                 lldb-${llvm_version}  {revision 3}
+revision                5
+subport                 clang-${llvm_version} {revision 6}
+subport                 lldb-${llvm_version}  {revision 5}
 dist_subdir             llvm
 set suffix              mp-${llvm_version}
 set sub_prefix          ${prefix}/libexec/llvm-${llvm_version}
@@ -51,19 +46,15 @@ compiler.fallback       clang macports-clang-9.0
 cmake.install_prefix    ${sub_prefix}
 cmake.build_type        Release
 
-# clean up some cmake-PG added values we don't want to use, because we want @rpaths
-cmake.install_rpath
-
 configure.pre_args-delete \
-    -DCMAKE_INSTALL_NAME_DIR=${cmake.install_prefix}/lib \
-    -DCMAKE_INSTALL_RPATH=${cmake.install_prefix}/lib
+    -DCMAKE_INSTALL_NAME_DIR="${cmake.install_prefix}/lib"
 
 configure.pre_args-replace \
     -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=ON \
     -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=OFF
 
 configure.pre_args-replace \
-    -DCMAKE_SYSTEM_PREFIX_PATH="${prefix}\;/usr" \
+    -DCMAKE_SYSTEM_PREFIX_PATH="${prefix}\;${cmake.install_prefix}\;/usr" \
     -DCMAKE_SYSTEM_PREFIX_PATH="${cmake.install_prefix}\;${prefix}\;/usr"
 
 configure.args-append \
@@ -74,7 +65,6 @@ configure.args-append \
     -DLLVM_ENABLE_FFI=ON \
     -DFFI_INCLUDE_DIR=${prefix}/include \
     -DFFI_LIBRARY_DIR=${prefix}/lib
-
 
 # cctools is needed to handle objects from newer clang toolchains
 if {[string match macports-clang-* ${configure.compiler}]} {
@@ -102,8 +92,8 @@ platform darwin {
     }
 }
 
-patch.dir ${workpath}/${distname}
-patch.pre_args  -p1
+patch.dir               ${workpath}/${distname}
+patch.pre_args-replace  -p0 -p1
 
 patchfiles-append \
     0001-MacPorts-only-clang-use-MP-omp-locations.patch \
@@ -123,8 +113,13 @@ patchfiles-append \
     0019-10.6-and-less-use-emulated-TLS-before-10.7.patch \
     0025-lldb-add-defines-needed-for-older-SDKs.patch \
     0026-compiler-rt-parallel-D106305.patch \
+    0028-lldb-Add-cstdio-include-to-fix-a595b931f1f91897317a4.patch \
+    0029-xray-allow-xray_trampoline_x86_64.S-to-build-with-Xc.patch \
+    0030-compiler-rt-Move-.cfi_start-after-the-symbol-label-d.patch \
+    1234-stop-on-linker-error.patch \
     patch-lldb-stdc-macros-134877.diff \
-    patch-lldb-fix-swig-lvalue-2128646.diff
+    patch-lldb-fix-swig-lvalue-2128646.diff \
+    patch-xcode-15.diff
 
 if {${os.platform} eq "darwin" && ${os.major} < 14} {
     patchfiles-append \
@@ -160,7 +155,6 @@ post-patch {
 }
 
 if {${subport} eq "llvm-${llvm_version}"} {
-
     homepage            https://llvm.org/
     description         llvm is a next generation compiler infrastructure
     long_description    The LLVM Core libraries provide a modern source- and \
@@ -170,17 +164,17 @@ if {${subport} eq "llvm-${llvm_version}"} {
                         around a well specified code representation known as \
                         the LLVM intermediate representation ("LLVM IR").
 
-    depends_lib-append  port:libedit port:libffi port:ncurses path:lib/libxar.dylib:xar port:zlib
-    depends_run-append  port:llvm_select
-
-    select.group        llvm
-    select.file         ${filespath}/mp-${subport}
+    depends_lib-append  port:libedit port:libffi port:libxml2 \
+                        port:ncurses path:lib/libxar.dylib:xar port:zlib
+    depends_run-append  port:llvm_select-${llvm_version}
 
     configure.args-append \
         -DLLVM_ENABLE_PROJECTS="polly"
 }
 
 if {${subport} eq "clang-${llvm_version}"} {
+
+    platforms           {darwin < 25}
 
     homepage            https://clang.llvm.org/
     description         C, C++, Objective C and Objective C++ compiler
@@ -196,11 +190,8 @@ if {${subport} eq "clang-${llvm_version}"} {
                         library to parse C/C++ code.
 
     depends_lib-append  port:libxml2 port:libomp port:llvm-${llvm_version}
-    depends_run-append  port:clang_select port:ld64 port:cctools
+    depends_run-append  port:clang_select-${llvm_version} port:ld64 port:cctools
     depends_skip_archcheck-append ld64
-
-    select.group        clang
-    select.file         ${filespath}/mp-${subport}
 
     # CMAKE_LINKER is used to determine the value for HOST_LINK_VERSION
     configure.args-append \
@@ -250,20 +241,16 @@ if {${subport} eq "clang-${llvm_version}"} {
 }
 
 if {${subport} eq "lldb-${llvm_version}"} {
-
     homepage            https://lldb.llvm.org/
     description         the LLVM debugger
     long_description    lldb is the "LLVM native" debugger.
 
-    depends_lib-append  port:libedit port:libffi port:ncurses path:lib/libxar.dylib:xar port:zlib
+    depends_lib-append  port:libedit port:libffi port:ncurses port:python${py_ver_nodot} path:lib/libxar.dylib:xar port:zlib
     depends_lib-append  port:llvm-${llvm_version} port:clang-${llvm_version}
     depends_build-append port:swig-python path:bin/doxygen:doxygen
-    depends_run-append  port:lldb_select
+    depends_run-append  port:lldb_select-${llvm_version}
 
-    select.group        lldb
-    select.file         ${filespath}/mp-${subport}
-
-    platforms {darwin >= 16} {darwin < 23}
+    platforms {darwin >= 16}
 
     configure.args-append \
         -DLLDB_CODESIGN_IDENTITY=- \
@@ -359,6 +346,16 @@ post-destroot {
             macos-setup-codesign.sh \
             ${lldb_scripts_destdir}
     }
+
+    if {${subport} eq "clang-${llvm_version}"} {
+        # move libc++ libraries out of default location to prevent accidental linkage
+        set libcxx_dir ${destroot}${sub_prefix}/lib/libc++
+        xinstall -d ${libcxx_dir}
+        foreach f [glob -nocomplain ${destroot}${sub_prefix}/lib/libc++*.*] {
+            ui_debug "Moving ${f} to ${libcxx_dir}"
+            move ${f} ${libcxx_dir}
+        }
+    }
 }
 
 if {${subport} eq "clang-${llvm_version}"} {
@@ -384,7 +381,6 @@ if {${subport} eq "clang-${llvm_version}"} {
     if {${os.major} >= 11} {
         default_variants    +analyzer
     }
-
 
     if { ${cxx_stdlib} eq "libc++" && ${os.major} < 13 } {
         variant defaultlibcxx description {default to -stdlib=libc++ if not otherwise specified}  {
@@ -444,11 +440,25 @@ if {${subport} eq "clang-${llvm_version}"} {
     if { ${cxx_stdlib} eq "libstdc++" } {
         default_variants-append +libstdcxx
     }
+
+    post-configure {
+        # -Wl,-syslibroot referencing the macOS SDK must not appear when linking
+        # runtime libraries for non-macOS platforms, which are cross-built and
+        # used for cross-platform support. The clang build will provide the
+        # proper -isysroot for the platform in these cases. Remove the macOS
+        # SDK.
+        foreach rtl {asan lsan stats tsan ubsan ubsan_minimal} {
+            foreach rtl_os {ios iossim} {
+                set link_txt_path "${workpath}/build/projects/compiler-rt/lib/${rtl}/CMakeFiles/clang_rt.${rtl}_${rtl_os}_dynamic.dir/link.txt"
+                if {[file exists "${link_txt_path}"]} {
+                    reinplace "s|-Wl,-syslibroot,${configure.sdkroot}||" "${link_txt_path}"
+                }
+            }
+        }
+    }
 }
 
-livecheck.type      regex
-livecheck.url       https://github.com/llvm/llvm-project/tags
-livecheck.regex     llvmorg-(${llvm_version}.\[\\d.\]+).tar.gz
+livecheck.type      none
 
 # Note 1:
 

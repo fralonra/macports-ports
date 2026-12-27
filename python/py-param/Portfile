@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-param
-version             2.0.1
+version             2.6.0
 revision            0
+
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
 description         Param is a library providing Parameters.
@@ -13,23 +14,30 @@ long_description    {*}${description} Python attributes extended to have feature
                     type and range checking, dynamically generated values, documentation \
                     strings, default values, etc., each of which is inherited from \
                     parent classes if not specified in a subclass.
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/holoviz/param
 
-checksums           rmd160  b824eb477e972499a028f6ab2797d711890a95d4 \
-                    sha256  7943a04607822efd46e96e1827dc5fa929a2fc3b1fe9fc7b7dca7d17a8031a5b \
-                    size    168175
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     38 39 310 311 312
+checksums           rmd160  d2e61e909c999992de9c15f7ef8b7a7b7e8e4cb2 \
+                    sha256  23b36fa5ccf4fc65d6d8a4dfbb17e4ab240e4808f33ad3f80eed8602e3acb282 \
+                    size    369518
 
-if {${name} ne ${subport}} {
-    python.pep517   yes
-    python.pep517_backend \
+python.versions     310 311 312 313 314 315
+
+python.pep517_backend \
                     hatch
 
+if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-hatch-vcs \
-                    port:py${python.version}-numpy \
-                    port:py${python.version}-pyobjc
+                    port:py${python.version}-hatch-vcs
+
+    if {${python.version} eq 310} {
+        version     2.4.2
+        revision    0
+
+        checksums   rmd160  829b67201d432236e44acbf53735e374f12276cc \
+                    sha256  40ca94b72c97bf1998325738e002d589ce31a7cfb4cc56549f05daa6ccf98043 \
+                    size    225945
+    }
 }

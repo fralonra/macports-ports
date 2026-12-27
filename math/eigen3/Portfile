@@ -4,93 +4,63 @@ PortSystem          1.0
 PortGroup           compilers 1.0
 PortGroup           cmake 1.1
 PortGroup           gitlab 1.0
+PortGroup           muniversal 1.1
 
 name                eigen3
-license             {MPL-2 LGPL-2.1+} LGPL-3+
+gitlab.setup        libeigen eigen 3.4.1
+revision            0
+
 categories          math science
-maintainers         {eborisch @eborisch} {@barracuda156 gmail.com:vital.had} \
-                    openmaintainer
+license             {MPL-2 LGPL-2.1+ Apache-2 BSD Minpack}
+maintainers         nomaintainer
+
 description         A C++ template library for linear algebra: vectors, \
                     matrices, and related algorithms.
 long_description    {*}${description}
 
-depends_build-append    port:pkgconfig
+homepage            https://libeigen.gitlab.io
 
-if {${subport} eq ${name}} {
-    gitlab.setup        libeigen eigen 3.4.0
-    revision            1
-    conflicts           eigen3-devel
-
-    checksums           rmd160  4b70962c6c1454d0909ed04776c812a78ffdce03 \
-                        sha256  b4c198460eba6f28d34894e3a5710998818515104d6e74e5cc331ce31e46e626 \
-                        size    2143091
-
-    # Backport of: https://gitlab.com/libeigen/eigen/-/commit/4d05765345e7e4a984d600039f797e2fede924f3
-    patchfiles-append   patch-ppc.diff
-}
-
-subport eigen3-devel {
-    gitlab.setup        libeigen eigen a2cf99ec
-    # For when there is no current development version (other than rolling snapshot)
-    version             3.4-tracking-20240104
-    revision            0
-    epoch               3
-    gitlab.livecheck.branch 3.4
-
-    conflicts           eigen3
-
-    long_description    {*}${description} This (-devel) version tracks \
-                        development of the current (3.4) branch.
-
-    checksums           rmd160  39c1b4626571a4d012b329b17e4ea3c1fe4991d5 \
-                        sha256  a5b8c126532890dc51144a6319fbeb575a43071fa0f468a6b97252a9ecb832db \
-                        size    2215530
-
-    compilers.setup     require_fortran
-}
-
-# Exclude pre-release versions
-gitlab.livecheck.regex {([0-9.]+)}
-
-homepage            http://eigen.tuxfamily.org/
-
-variant doc description \
-    {Place local documentation into <prefix>/share/doc/eigen3/html} {
-        depends_build-append    path:bin/doxygen:doxygen \
-                                port:texlive-latex \
-                                path:bin/dot:graphviz
-        build.target-append     doc
-}
-
-variant blas description \
-    {Build eigen's blas (libeigen_blas*) : needs +gccNN, +g95, or +gfortran} {
-        PortGroup               muniversal 1.0
-
-        build.target-append     blas
-        universal_variant       yes
-        configure.universal_args ""
-}
-
+checksums           rmd160  d9e19bc11df8b106f0e93271785474d335df8052 \
+                    sha256  8bb7280b7551bf06418d11a9671fdf998cb927830cf21589b394382d26779821 \
+                    size    2157363
 
 compiler.cxx_standard   2011
 
-configure.env-append    PKG_CONFIG_LIBDIR=${prefix}/lib/pkgconfig
-cmake.out_of_source     yes
+# Eigen's source code specifically checks the version of Apple Clang.
+compiler.blacklist-append   {clang < 900}
 
-test.run            yes
-test.target         check
-test.env-append     EIGEN_MAKE_ARGS=-j{build.jobs} \
-                    EIGEN_CTEST_ARGS=-j{build.jobs}
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
 
-# Enable parallel builds
+configure.env-append \
+                    PKG_CONFIG_LIBDIR=${prefix}/lib/pkgconfig
+
+configure.args-append \
+                    -DEIGEN_BUILD_BLAS=OFF \
+                    -DEIGEN_BUILD_LAPACK=OFF \
+                    -DEIGEN_BUILD_DOC_DEFAULT=OFF
+
 build.env-append    EIGEN_MAKE_ARGS=-j{build.jobs}
 
-### END CMAKE SUPPORT
+variant doc description {Place local documentation into <prefix>/share/doc/eigen3/html} {
+    depends_build-append    path:bin/doxygen:doxygen \
+                            port:texlive-latex \
+                            path:bin/dot:graphviz
 
-# Setup compilers support / requirements
+    configure.args-replace  -DEIGEN_BUILD_DOC_DEFAULT=OFF \
+                            -DEIGEN_BUILD_DOC_DEFAULT=ON
+}
+
+variant blas description {Build eigen's blas (libeigen_blas*)} {
+    universal_variant       yes
+    configure.universal_args ""
+
+    configure.args-replace \
+                    -DEIGEN_BUILD_BLAS=OFF -DEIGEN_BUILD_BLAS=ON \
+                    -DEIGEN_BUILD_LAPACK=OFF -DEIGEN_BUILD_LAPACK=ON
+}
 
 if {[variant_isset blas]} {
-    compilers.choose    cc cxx cpp fc f77 f90
     compilers.setup     require_fortran
 } elseif {[variant_isset doc]} {
     compilers.choose    cc cxx cpp
@@ -102,9 +72,11 @@ if {[variant_isset blas]} {
     compilers.setup
 }
 
-### Extra phases
+test.run            yes
+test.target         check
+test.env-append     EIGEN_MAKE_ARGS=-j{build.jobs} \
+                    EIGEN_CTEST_ARGS=-j{build.jobs}
 
-# Install licenses and (if +doc) documentation
 pre-destroot {
     set build_suffix {}
     if {![info exists universal_archs_to_use]} {
@@ -117,21 +89,14 @@ pre-destroot {
     }
 
     foreach sfx ${build_suffix} {
-        set docdir ${destroot}${sfx}${prefix}/share/doc/eigen3
-        xinstall -d ${docdir}
-
-        foreach item [glob -directory ${worksrcpath} COPYING.*] {
-            xinstall -m 644 -W ${worksrcpath} ${item} ${docdir}
-        }
-
         # Install documentation if requested
-        if {[variant_isset doc]} {
-            if {[string equal ${sfx} [lindex ${build_suffix} 0]]} {
+        if {[variant_isset doc] && [string equal ${sfx} [lindex ${build_suffix} 0]]} {
+                set docdir ${destroot}${prefix}/share/doc/eigen3
+                xinstall -d ${docdir}
                 # The documentation created is slightly different for each arch
                 # which makes muniversal hiccup. Just copy one set of docs
                 # into destroot directories.
                 file copy ${cmake.build_dir}${sfx}/doc/html ${docdir}
-            }
         }
 
         if {[variant_isset blas]} {
@@ -144,6 +109,11 @@ pre-destroot {
 }
 
 post-destroot {
+    # Install license information
+    set docdir ${destroot}${prefix}/share/doc/eigen3
+    xinstall -d ${docdir}
+    xinstall -m 0644 {*}[glob ${worksrcpath}/COPYING.*] ${docdir}
+
     # Grab extra items install doesn't out of unsupported
     foreach n {README.txt bench} {
         file copy ${worksrcpath}/unsupported/${n} \
@@ -153,12 +123,24 @@ post-destroot {
     # Install FindEigen3.cmake file, if it is provided.
     xinstall -d ${destroot}${cmake_share_module_dir}
     if {[file exists ${worksrcpath}/cmake/FindEigen3.cmake]} {
-        xinstall -m 444 ${worksrcpath}/cmake/FindEigen3.cmake \
+        xinstall -m 0444 ${worksrcpath}/cmake/FindEigen3.cmake \
             ${destroot}${cmake_share_module_dir}
     }
 }
+
+gitlab.livecheck.regex {(3\.[0-9.]+)}
 
 notes "
 This product includes software developed by the University of Chicago, as\
 Operator of Argonne National Laboratory.
 "
+
+# remove after February 18, 2027
+subport eigen3-devel {
+    PortGroup       obsolete 1.0
+
+    version         3.4-tracking-20241122
+    revision        0
+    epoch           3
+    replaced_by     eigen3
+}

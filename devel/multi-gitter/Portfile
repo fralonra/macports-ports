@@ -3,7 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/lindell/multi-gitter 0.32.0 v
+go.setup            github.com/lindell/multi-gitter 0.64.0 v
+go.offline_build    no
+go.toolchain_min    1.26
 revision            0
 
 description         A CLI to update multiple Git repositories in bulk
@@ -17,22 +19,19 @@ long_description    {*}${description}. ${name} allows you to make changes in \
                     completed successfully.
 
 categories          devel
+installs_libs       no
+license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
-license             Apache-2
-installs_libs       no
 
-checksums           rmd160  cb33a583f41e1be19d5010ea8038e8975680322d \
-                    sha256  5583be9213802e0e34ee88355c457174148e7e2a1fc1f8bb13b40389e34f5bba \
-                    size    278481
-
-github.tarball_from archive
-
-# Allow Go to fetch dependencies at build time
-go.offline_build no
+checksums           rmd160  b6e6911c87ea06016c1971c5abe0a9c06a626448 \
+                    sha256  82cbb58888eeba869702ea60b508d964e093da3b14beb5bf1b93e9cd5aa013f1 \
+                    size    334930
 
 build.pre_args-append \
-                    -ldflags \"-X main.version=${github.tag_prefix}${version}\"
+                    -ldflags \"-X main.version=${github.tag_prefix}${version} \
+                     -X main.commit=2d807f49c5a3156b6c0555bac1cb4ed43ff47806 \
+                     -X main.date=2026-03-24T16:49:00.0000000Z\"
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/

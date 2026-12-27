@@ -3,11 +3,10 @@
 PortSystem          1.0
 PortGroup           java 1.0
 PortGroup           python 1.0
+PortGroup           github 1.0
 
-name                jython
-version             2.7.3
+github.setup        jython jython 2.7.5 v
 categories          lang python java
-platforms           darwin
 supported_archs     noarch
 maintainers         {amake @amake} openmaintainer
 license             PSF
@@ -31,13 +30,13 @@ python.default_version 27
 set jython_home     ${prefix}/share/java/${name}
 
 variant installer description {Use installer, rather than building from source} {
-    master_sites    https://search.maven.org/remotecontent?filepath=org/python/jython-installer/${version}
+    github.tarball_from releases
 
     distfiles       ${name}-installer-${version}.jar
 
-    checksums       rmd160  bdb7823205e80d487e415dc5e75d59303070a483 \
-                    sha256  3ffc25c5257d2028b176912a4091fe048c45c7d98218e52d7ce3160a62fdc9fc \
-                    size    89408837
+    checksums       rmd160  8a79123c1a4bd19ae317cced0b2c98e0f13264d7 \
+                    sha256  71e83782279f61ab03d0b498921093b8e1ae7e2e450206dba614c7cd34c2d340 \
+                    size    100268828
 
     extract.only
 
@@ -62,18 +61,17 @@ default_variants +installer
 # Install from source.
 # This block must come after the installer variant definition.
 if {![variant_isset installer]} {
-    PortGroup       github 1.0
-    github.setup    jython jython ${version} v
+    github.tarball_from archive
 
-    checksums       rmd160  52929a497d0729c7f3fea1fc8c848de2abf46bf7 \
-                    sha256  aca039f72328667602c06bf4785fcaa8083e502b8de52a74e6f46df39037171b \
-                    size    51470331
+    checksums       rmd160  1b1be0a4ea90b1a2c6dcbfc82ce4e6fe91860354 \
+                    sha256  fca93f436d871bca775223ca859965c80a1211632b1e1e22ea14026b7f38533b \
+                    size    59451104
     # Remove during next update
     dist_subdir   ${name}/${version}_2
 
     # Jython built with JDK 9 or later won't run on Java 8
     # https://github.com/macports/macports-ports/pull/8425#discussion_r488342820
-    java.version    1.8
+    java.version    1.8+
 
     # Use Ant 1.10.x for Java 8 compatibility
     depends_build-append \

@@ -5,8 +5,9 @@ PortGroup           github 1.0
 PortGroup           cmake 1.1
 PortGroup           boost 1.0
 
-github.setup        systemed tilemaker 2.4.0 v
-revision            2
+github.setup        systemed tilemaker 3.2.0 v
+github.tarball_from archive
+revision            0
 
 categories          gis
 license             FTWPL
@@ -17,12 +18,12 @@ long_description    {*}${description}
 
 installs_libs       no
 
-checksums           rmd160  bc0f9002a6499b88780abdcb8bef2871e2edd174 \
-                    sha256  228545ac07814dab7e1a043bb1752f7407471240e9ca09f0b2eac026dcf567b0 \
-                    size    42973680
+checksums           rmd160  7381efd8539506e0765ef7e01c50433b9209f9ec \
+                    sha256  7f8a49412e6e0fbe8d9230ccf8ec8a9be442c9d765d4bd6a63465ca82c087f75 \
+                    size    43860516
 
 depends_build-append \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig
 
 depends_lib-append \
                     port:lua \
@@ -34,8 +35,9 @@ depends_lib-append \
 
 compiler.thread_local_storage \
                     yes
+# https://github.com/systemed/tilemaker/issues/883
 compiler.cxx_standard \
-                    2014
+                    2017
 
 post-destroot {
     set mandir ${destroot}${prefix}/share/man/man1

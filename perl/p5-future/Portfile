@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Future 0.50 ../../authors/id/P/PE/PEVANS
+perl5.setup         Future 0.54 ../../authors/id/P/PE/PEVANS
 revision            0
 maintainers         nomaintainer
 license             {Artistic-1 GPL}
@@ -14,15 +14,13 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  d11e527dacb6da2188c235170b0760cae688c26c \
-                    sha256  c035e3d9e69a3af144b33ac834dee9e65ad360f2a51db9f158dc342ecddd5f44 \
-                    size    101758
+checksums           rmd160  b9690973e75b1a1b9689aff662dc691c969edc0c \
+                    sha256  9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967 \
+                    size    107359
 
 if {${perl5.major} != ""} {
-    depends_build-append \
-                    port:p${perl5.major}-test2-suite
-
     depends_lib-append \
+                    port:p${perl5.major}-scalar-list-utils \
                     port:p${perl5.major}-test-simple \
                     port:p${perl5.major}-time-hires
 

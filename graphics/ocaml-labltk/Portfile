@@ -1,49 +1,47 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
 PortSystem          1.0
 PortGroup           ocaml 1.1
 PortGroup           github 1.0
 
-github.setup        garrigue labltk 8.06.10
+github.setup        garrigue labltk 8.06.16
+revision            1
+checksums           rmd160  b3649b6e321d575bbb342648cc7c684e669c915a \
+                    sha256  f816031d6fa024a7ff8cf768205ff24c528ae2c69eca86ad7d7b5ddab4e16022 \
+                    size    385188
+
 name                ocaml-labltk
-revision            0
 categories          graphics devel ocaml
 license             {LGPL-2.1 OpenSSLException}
 maintainers         nomaintainer
 description         OCaml interface to the Tcl/Tk GUI framework
 long_description    LablTk is an interface to the Tcl/Tk GUI framework. It \
                     allows to develop GUI applications in a speedy and type \
-                    safe way. A legacy Camltk interface is included. The \
-                    OCamlBrowser library viewer is also part of this project.
+                    safe way. A legacy Camltk interface is included.
 
 homepage            https://garrigue.github.io/labltk/
+github.tarball_from archive
 
-platforms           darwin
-
-checksums           rmd160  12d8d219a42dcf93093f52f57868a380e878489e \
-                    sha256  16a547afb9e638fa7fce971fbdac5e4350d2234353de170317f64f8661410a74 \
-                    size    371922
-
-# in searching for headers and libraries, search ${prefix} first
-patchfiles-append   patch-configure.diff
-post-patch {
-    reinplace "s|__MACPORTS_PREFIX__|${prefix}|g" ${worksrcpath}/configure
-}
+# The legacy OCamlBrowser tool needs a large port to OCaml 5.5's restructured
+# typedtree and has no upstream 5.5 fix; build only the Tk library.
+patchfiles-append   patch-no-ocamlbrowser.diff
 
 depends_lib-append  port:tcl \
                     port:tk
 
-configure.pre_args  -libdir ${prefix}/lib/ocaml \
-                    --verbose \
+configure.pre_args  --libdir ${prefix}/lib/ocaml \
                     --tk-no-x11 \
-                    -tklibs -L${prefix}/lib -tkdefs -I${prefix}/include
+                    --tkdefs -I${prefix}/include \
+                    --tklibs -L${prefix}/lib \
+                    --verbose
 
 use_parallel_build  no
 
 pre-destroot {
-    xinstall -m 755 -d ${destroot}${prefix}/lib/ocaml/stublibs
+    xinstall -m 0755 -d ${destroot}${prefix}/lib/ocaml/stublibs
 }
 
-build.target-append opt
+build.target        library libraryopt
 destroot.destdir    INSTALLDIR=${destroot}${prefix}/lib/ocaml/labltk \
                     INSTALLBINDIR=${destroot}${prefix}/bin \
                     STUBLIBDIR=${destroot}${prefix}/lib/ocaml/stublibs

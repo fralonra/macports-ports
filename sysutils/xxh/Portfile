@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github  1.0
 PortGroup           python  1.0
 
-github.setup        xxh xxh 0.8.12
+github.setup        xxh xxh 0.8.16
 github.tarball_from archive
 revision            0
 
@@ -23,19 +23,22 @@ supported_archs     noarch
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  6fdbc6c36bcf9ef5360b21098dc0819020fcf791 \
-                    sha256  77aba1a85dd83d3c61a490e9f6801421028a4182e4b644bfaed9cb23ee2134dc \
-                    size    1816907
+checksums           rmd160  0040a90e4bf8defcee351a8a8261c0f5dfb06fba \
+                    sha256  a8100a831049be3131146da6a26d8cdb2fb15afc8d637521fcbdba37a3429a50 \
+                    size    1817112
 
-python.default_version  310
-
-depends_build-append    port:py${python.version}-setuptools \
+python.default_version  314
 
 depends_lib-append      port:py${python.version}-pexpect    \
                         port:py${python.version}-yaml
 
+post-build {
+    reinplace -E "s|#!python|#!${python.bin}|" \
+        ${worksrcpath}/build/scripts-${python.branch}/${name}
+}
+
 test.run            yes
-test.env-append     PYTHONPATH=${worksrcpath}/build/lib
+python.test_framework
 test.cmd            ${worksrcpath}/build/scripts-${python.branch}/xxh --version
 
 github.livecheck.regex  {([0-9.]+)}

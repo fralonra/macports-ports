@@ -4,13 +4,15 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-aiodns
-version             3.1.1
+version             4.0.4
+revision            0
+
 categories-append   devel
 license             MIT
 platforms           {darwin any}
 supported_archs     noarch
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 maintainers         {ipglider.org:miguel @ipglider} openmaintainer
 
@@ -21,19 +23,15 @@ long_description    aiodns provides a simple way for doing asynchronous DNS \
 
 homepage            https://github.com/saghul/aiodns
 
-checksums           rmd160  6c6d1c3e718d113663891b1c597b3e3a4af817f2 \
-                    sha256  1073eac48185f7a4150cad7f96a5192d6911f12b4fb894de80a088508c9b3a99 \
-                    size    7363
+checksums           rmd160  5ef458804bf9c542c7b93bf016aabe51315829da \
+                    sha256  cb10e0c0d2591636716ad2fe402e977c16d71bdaf76bb8cb49e8a6633596f736 \
+                    size    29918
 
 if {${name} ne ${subport}} {
-    if {${python.version} == 37} {
-        version     3.0.0
-        revision    0
-        checksums   rmd160  765d4c5baba48593d74c99b47d6e6cae6e804afb \
-                    sha256  946bdfabe743fceeeb093c8a010f5d1645f708a241be849e17edfb0e49e08cd6 \
-                    size    6743
-    }
-
-    depends_build-append    port:py${python.version}-setuptools
     depends_run-append      port:py${python.version}-pycares
+
+    test.run        yes
+    depends_test-append \
+                    port:py${python.version}-pycares \
+                    port:py${python.version}-pytest-asyncio
 }

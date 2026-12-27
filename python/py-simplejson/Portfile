@@ -4,14 +4,12 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-simplejson
-version             3.19.2
+version             3.20.2
 revision            0
 categories-append   www
-platforms           darwin
 license             MIT
 
-python.versions     27 35 36 37 38 39 310 311 312
-python.pep517       yes
+python.versions     27 310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -25,15 +23,11 @@ long_description    simplejson is a simple, fast, complete, correct and \
 
 homepage            https://simplejson.readthedocs.org/
 
-checksums           rmd160  176a484575b9af54f5f11d093ae44de01de2e59a \
-                    sha256  9eb442a2442ce417801c912df68e1f6ccfcd41577ae7274953ab3ad24ef7d82c \
-                    size    85311
+checksums           rmd160  412465f4880905ece39e80ea31abd86ef71ce56a \
+                    sha256  5fe7a6ce14d1c300d80d08695b7f7e633de6cd72c80644021874d985b3393649 \
+                    size    85784
 
 if {${name} ne ${subport}} {
-    if {${python.version} < 37} {
-        python.pep517   no
-    }
-
     post-destroot {
         set docdir ${destroot}${prefix}/share/doc/${subport}
         xinstall -d ${docdir}

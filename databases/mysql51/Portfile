@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           deprecated 1.0
 
 # Support ended 2013-12
-deprecated.upstream_support no
+deprecated.eol_version yes
 
 name                mysql51
 set name_mysql      ${name}
@@ -41,7 +41,7 @@ if {${subport} eq ${name}} {
     distname            mysql-${version}
     use_parallel_build  yes
 
-    patch.pre_args      -p1
+    patch.pre_args-replace  -p0 -p1
     patchfiles          patch-Makefile.in.diff \
                         patch-scripts-mysql_secure_installation.sh.diff
 

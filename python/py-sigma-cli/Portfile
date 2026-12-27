@@ -1,0 +1,35 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-sigma-cli
+python.rootname     sigma_cli
+version             4.2.0
+revision            0
+
+license             LGPL-2.1+
+maintainers         {mps @Schamschula} openmaintainer
+description         Sigma Command Line Interface (conversion, check etc.) based on pySigma
+long_description    {*}${description}
+homepage            https://github.com/SigmaHQ/sigma-cli
+
+supported_archs     noarch
+platforms           {darwin any}
+
+checksums           rmd160  0d619c8b1ca9308d0320181c0876ec6b6153ecde \
+                    sha256  da9113177c9cced45c7bc02de5d2175c9550372d249ff2e363848c1219d451f4 \
+                    size    53740
+
+python.versions     311 312 313 314 315
+
+python.pep517_backend \
+                    poetry
+
+if {${name} ne ${subport}} {
+    depends_lib-append  \
+                    port:py${python.version}-click \
+                    port:py${python.version}-colorama \
+                    port:py${python.version}-prettytable \
+                    port:py${python.version}-pysigma
+}

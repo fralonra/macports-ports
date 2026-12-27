@@ -3,33 +3,33 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-name                discount
+github.setup        Orc discount 3.0.2.0 v
+github.tarball_from archive
+revision            0
 categories          textproc
 maintainers         {landonf @landonf} openmaintainer
 description         C implementation of the Markdown markup language
-long_description    ${description}.
+long_description    {*}${description}.
 homepage            https://www.pell.portland.or.us/~orc/Code/discount/
 
-github.setup        Orc discount 2.2.7d v
-revision            0
-checksums           rmd160  324e14590aa71dcefe2859fff678dcbdd78377eb \
-                    sha256  eb9f6629dadddb44c3111267b82e51d5fb8364e228cc3533fe937d8a99e0155b \
-                    size    133382
+checksums           rmd160  a576400c4cf95e1211d1332e599bbe4bcdb21bae \
+                    sha256  99f6db36d3fff6c99acd21d4c6096176d4ac8785eab319d0faf77ad995b8b7c5 \
+                    size    144283
 
 license             BSD
 
-github.tarball_from archive
-
 configure.cmd       ./configure.sh
-configure.args-append --shared --pkg-config
+configure.args-append \
+                    --shared --pkg-config
 
 use_parallel_build  no
 
 post-build {
     system -W ${worksrcpath} "install_name_tool -id ${prefix}/lib/libmarkdown.dylib libmarkdown.dylib"
+    system -W ${worksrcpath} "install_name_tool -change libmarkdown.dylib ${prefix}/lib/libmarkdown.dylib markdown"
 }
 
 post-destroot {
     file rename ${destroot}${prefix}/bin/markdown \
-                ${destroot}${prefix}/bin/discount-markdown
+                ${destroot}${prefix}/bin/${name}-markdown
 }

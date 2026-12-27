@@ -4,10 +4,10 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           legacysupport 1.1
 
-github.setup        neomutt neomutt 20230517
+github.setup        neomutt neomutt 20260616
+github.tarball_from archive
 revision            0
 categories          mail
-platforms           darwin
 license             GPL-2+
 maintainers         {l2dy @l2dy} openmaintainer
 
@@ -21,12 +21,12 @@ long_description    Mutt is a small but very powerful text-based MIME \
                     groups of messages.
 homepage            https://neomutt.org
 
-checksums           rmd160  1b6597e0c0b79999022f0e455db8a733ecbe402a \
-                    sha256  e6cf6f6d86a036bb793e1bae5e55ef8fbd306a1f49e9c160bd574ee95b5a3550 \
-                    size    3792562
+checksums           rmd160  de66cd688898eb143dfcd68f09557ab0625173f7 \
+                    sha256  2c34fdd2166d5765e6bfdc21d1248bc4e92ddc0a33537b9418c17cd90e2dda80 \
+                    size    4201879
 
 depends_build-append \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig
 depends_lib         path:bin/perl:perl5 \
                     path:lib/libssl.dylib:openssl \
                     port:gettext \
@@ -43,7 +43,7 @@ post-patch {
               docs/gen-map-doc
 
     reinplace -W ${worksrcpath} "s|/usr/bin/|${prefix}/bin/|g" \
-              contrib/smime_keys \
+              smime/smime_keys \
               docs/manual.xml.head
     reinplace -W ${worksrcpath} "s|/usr/libexec/|${prefix}/libexec/|g" \
               docs/manual.xml.head
@@ -60,6 +60,12 @@ configure.args      --disable-doc \
                     --with-ssl=${prefix} \
                     --with-zlib=${prefix} \
                     --zstd
+
+# enriched.c: error: ‘for’ loop initial declaration used outside C99 mode
+# Passing -std=c99 is not enough though:
+# index/index.c: error: initializer element is not constant
+compiler.blacklist-append \
+                    *gcc-4.0 *gcc-4.2
 
 # disable ccache, build issues with autosetup
 configure.ccache     no

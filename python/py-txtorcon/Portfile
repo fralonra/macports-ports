@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-txtorcon
-version             20.0.0
+version             26.6.0
 platforms           {darwin any}
 supported_archs     noarch
 license             MIT
@@ -18,13 +18,8 @@ long_description    {*}${description}
 
 homepage            https://txtorcon.readthedocs.org
 
-checksums           rmd160  bfe72404f5a649addd8b60d0fafe92e1e99dc25f \
-                    sha256  122cd081786396f57718adda1c1a5eb01b8e9a4832fcd140918b45c10359377a \
-                    size    306139
+checksums           rmd160  2fc317ba22ffba518f1bd4c89628aaa6d9ada3d9 \
+                    sha256  0408f063a9fcb8df529daca57bb7373ea0f5b4ebaffcd5103754b7c561773f68 \
+                    size    312699
 
-python.versions     38 39 310 311
-
-if {${name} ne ${subport}} {
-    depends_build-append \
-                        port:py${python.version}-setuptools
-}
+python.versions     310 311 312 313 314

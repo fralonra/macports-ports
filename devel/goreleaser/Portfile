@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/goreleaser/goreleaser 1.23.0 v
+go.setup            github.com/goreleaser/goreleaser 2.20.7 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.27.0
 revision            0
 
 homepage            https://goreleaser.com
@@ -21,25 +21,23 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  5f64b0c3da58b067e544034ed4a8fdb58961faeb \
-                    sha256  b99d67f6f089c8f0711f4837b888042ad8841dc068f861c4612aec0ac520f399 \
-                    size    940672
+checksums           rmd160  ef2764ecfd54f7794a9e61cd49d984cb797254cf \
+                    sha256  ce7b7c775b58ea8061011c46494d746ae4b5f2183293fb33282b9f9f218a1eb0 \
+                    size    2882137
 
-set build_script    ${worksrcpath}/_build.sh
+livecheck.regex     {archive/refs/tags/v([0-9]+(?:\.[0-9]+)*)\.tar\.gz}
 
-build.cmd           ${build_script}
-build.pre_args      {}
-build.args          {}
+build.args-append   \
+    -ldflags \" -X main.version=${version} -X main.builtBy=macports \"
 
-post-extract {
-    set bs [open "${build_script}" w+]
-    puts ${bs} "#!/bin/sh"
-    puts ${bs} "set -x"
-    puts ${bs} "${go.bin} build -trimpath -ldflags \" -s -w -X main.version=${version} -X main.builtBy=macports \" && \\"
-    puts ${bs} "./scripts/completions.sh"
-    close ${bs}
+post-build {
+    file mkdir ${worksrcpath}/completions ${worksrcpath}/manpage
 
-    file attributes ${build_script} -permissions 0755
+    foreach _shell {bash fish zsh} {
+        system -W ${worksrcpath} "./${name} completion ${_shell} > ./completions/${name}.${_shell}"
+    }
+
+    system -W ${worksrcpath} "./${name} man > ./manpage/${name}.1"
 }
 
 destroot {
@@ -56,4 +54,7 @@ destroot {
     set zsh_comp_dir ${destroot}${prefix}/share/zsh/site-functions
     xinstall -d ${zsh_comp_dir}
     copy ${worksrcpath}/completions/${name}.zsh ${zsh_comp_dir}/_${name}
+
+    xinstall -m 0444 \
+        ${worksrcpath}/manpage/${name}.1 ${destroot}${prefix}/share/man/man1/
 }

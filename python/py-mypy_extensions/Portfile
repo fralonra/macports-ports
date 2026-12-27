@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-mypy_extensions
-version             1.0.0
+version             1.2.0
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
@@ -15,12 +15,9 @@ long_description    The “mypy_extensions” module defines experimental extens
 
 homepage            https://github.com/python/mypy_extensions
 
-checksums           rmd160  d451b8641d87c05525f75d265b0411a17ee13e43 \
-                    sha256  75dbf8955dc00442a438fc4d0666508a9a97b6bd41aa2f0ffe9d2f2725af0782 \
-                    size    4433
+checksums           rmd160  8af7dddd9abf8ce124f48407ab440f2f71b44b21 \
+                    sha256  c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51 \
+                    size    6566
 
-python.versions     37 38 39 310 311 312
-
-if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-}
+python.versions     310 311 312 313 314 315
+python.pep517_backend   flit

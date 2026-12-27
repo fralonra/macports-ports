@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/go-acme/lego 4.14.2 v
-github.tarball_from archive
+go.setup            github.com/go-acme/lego 5.10.3 v
+go.offline_build    no
+go.toolchain_min    1.26.0
 revision            0
 
 homepage            https://go-acme.github.io/lego
@@ -24,16 +25,13 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-# Do not restrict Go from downloading dependencies at build time.
-go.offline_build no
-
 build.cmd           make
 build.pre_args      VERSION=v${version}
 build.args          build
 
-checksums           rmd160  bf93500747e2f80f44f964ba539fb8fab2276b2f \
-                    sha256  30118c803167d7711b0a40741eef53f7a2ff40b87f4cef936adb916b09ccf3a5 \
-                    size    672197
+checksums           rmd160  924bd3d698614802b7228389265d9a9834300b8c \
+                    sha256  03843879c15b7cf37085da7848889d6d27131a62d71f8fdaa0d026da1236833a \
+                    size    1428239
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/dist/${name} ${destroot}${prefix}/bin/

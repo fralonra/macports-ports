@@ -1,11 +1,12 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
 PortSystem      1.0
 PortGroup       muniversal 1.0
 PortGroup       clang_dependency 1.0
 
 name            readline
-set milestone   8.2
-set patchlevel  001
+set milestone   8.3
+set patchlevel  006
 version         ${milestone}.${patchlevel}
 distname        ${name}-${milestone}
 categories      devel
@@ -40,13 +41,33 @@ while {$i <= $lastpatch} {
 }
 
 checksums        ${patchname}-001 \
-                 rmd160  1e3ed3a965558298487eec2b3bf582723f608b7c \
-                 sha256  bbf97f1ec40a929edab5aa81998c1e2ef435436c597754916e6a5868f273aff7 \
-                 size    1198 \
+                 rmd160  b4b13ea2054821670c2f3564a216628fdef0eaea \
+                 sha256  21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de \
+                 size    1846 \
+                 ${patchname}-002 \
+                 rmd160  a646e94887501df60ead94aa022c27534382a33b \
+                 sha256  e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472 \
+                 size    1613 \
+                 ${patchname}-003 \
+                 rmd160  919d83234f8dcb858288b5cd491b852b9b62df56 \
+                 sha256  72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29 \
+                 size    2284 \
+                 ${patchname}-004 \
+                 rmd160  5617fe6a796ce1bf3c3446c5576b1a4463822299 \
+                 sha256  1f189c4566aa35950964647b9ec3be1a821e42b86048129c63eb7f9d4d2f5a74 \
+                 size    2112 \
+                 ${patchname}-005 \
+                 rmd160  a63777390c90be7917d244793257af6bb126308b \
+                 sha256  5481adbe161c9f6ba972c74db9e18c7aa351d3df3035cc4a673a1aa06247d1c6 \
+                 size    2511 \
+                 ${patchname}-006 \
+                 rmd160  0fd498ad9106642c710f854c7ecf005a1fe3ec1a \
+                 sha256  4ebd261a608287796e171af0ea9af5a1e3122e46672accda2484b6698c47c1a4 \
+                 size    1422 \
                  ${distname}${extract.suffix} \
-                 rmd160  1865998241027e94ba2d55bd628eb67b245d20d5 \
-                 sha256  3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35 \
-                 size    3043952
+                 rmd160  62130aa4285c1175e4a08dd6673ca874945a35a6 \
+                 sha256  fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc \
+                 size    3419642
 
 if {${os.platform} eq "darwin" && ${os.major} < 11 && ${cxx_stdlib} eq "libc++"} {
     # This port is in the dependency chain for clang 3.7 and later

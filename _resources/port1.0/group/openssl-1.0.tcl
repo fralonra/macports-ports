@@ -69,7 +69,7 @@ proc openssl::depends_portname {} {
 }
 
 proc openssl::known_branches {} {
-    return [list no_version 1.0 1.1 3]
+    return [list no_version 1.0 1.1 3 4]
 }
 
 proc openssl::check_branch {} {
@@ -179,8 +179,8 @@ proc openssl::configure_build {} {
                         pkgconfig {
                             ui_debug "openssl: -> Setting openssl pkgconfig configuration"
                             configure.pkg_config_path-prepend [openssl::pkgconfig_dir]
-                            depends_build-delete port:pkgconfig
-                            depends_build-append port:pkgconfig
+                            depends_build-delete path:bin/pkg-config:pkgconfig port:pkgconfig
+                            depends_build-append path:bin/pkg-config:pkgconfig
                         }
                         build_flags {
                             ui_debug "openssl: -> Setting openssl build flags configuration"

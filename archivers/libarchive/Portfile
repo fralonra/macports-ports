@@ -5,7 +5,12 @@ PortGroup clang_dependency 1.0
 PortGroup github 1.0
 PortGroup muniversal 1.0
 
-github.setup    libarchive libarchive 3.7.2 v
+github.setup    libarchive libarchive 3.8.12 v
+
+checksums       rmd160  5c41bb932299cf9e0bb9d1124acc55347f209322 \
+                sha256  eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950 \
+                size    6834248
+
 github.tarball_from releases
 
 categories      archivers
@@ -19,9 +24,6 @@ long_description \
     also write shar archives.
 
 use_xz          yes
-checksums       rmd160 d50be9e63483a8f3068e9642538d71ca59910601 \
-                sha256 04357661e6717b6941682cde02ad741ae4819c67a260593dfb2431861b251acb \
-                size   5237056
 
 homepage        https://libarchive.org/
 
@@ -30,12 +32,8 @@ depends_lib     port:bzip2 port:zlib port:libxml2 port:xz \
                 port:lz4 port:zstd \
                 port:libb2
 
-patchfiles      fix_pc_file.patch
-
-platform darwin 8 {
-    patchfiles-append   patch-libarchive-3.5-fix-tests-tiger.diff \
-                        STAILQ_FOREACH.patch
-}
+patchfiles      fix_pc_file.patch \
+                patch-libarchive-fix-tests.diff 
 
 depends_build   port:pkgconfig
 
@@ -44,6 +42,10 @@ configure.args  --enable-bsdtar=shared --enable-bsdcpio=shared \
                 --without-openssl --with-lzo2 --with-zstd
 
 configure.checks.implicit_function_declaration.whitelist-append strchr
+
+# Apple gcc-4.2 crashes (Bus error) in archive_write_pax_header
+# https://trac.macports.org/ticket/74268
+compiler.blacklist-append *gcc-4.0 apple-gcc-4.2 gcc-4.2
 
 post-destroot {
     xinstall -d ${destroot}${prefix}/libexec/${subport}

@@ -4,28 +4,22 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Compress-Raw-Zlib 2.206 ../../authors/id/P/PM/PMQS
+perl5.setup         Compress-Raw-Zlib 2.226 ../../authors/id/P/PM/PMQS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         The Compress::Raw::Zlib module provides a Perl \
-                    interface to the zlib compression library
+description         Compress::Raw::Zlib - Low-Level Interface to zlib or zlib-ng compression library
 long_description    {*}${description}
 
-checksums           rmd160  40a11c42421e6371cbe1c4a9d6928f781a5c0264 \
-                    sha256  46785a6a383a1c843895b7f9f25d5d759e7c305159f9d1e04a3604eb74c77374 \
-                    size    481767
+checksums           rmd160  d93a9df58853f55799c6b6b19f2ce53afecab910 \
+                    sha256  80dc104a733976eba40dbe9272cd32ebf183195204e0bdd30e214a37d2ac42cb \
+                    size    559574
 
 if {${perl5.major} ne ""} {
-    depends_build-append \
-                    port:p${perl5.major}-test-cpan-meta \
-                    port:p${perl5.major}-test-cpan-meta-json \
-                    port:p${perl5.major}-test-pod
-
     # run all tests
     test.env-append COMPRESS_ZLIB_RUN_ALL=1
 
     perl5.link_binaries no
 }
 
-# builds using embedded zlib source version 1.2.13, no external dependency required
+# builds using embedded zlib source version 1.4, no external dependency required

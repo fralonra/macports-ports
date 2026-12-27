@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-skyfield
-version             1.46
+version             1.55
 revision            0
+
 categories          python
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
@@ -13,20 +14,18 @@ description         Skyfield is a pure-Python astronomy package that makes it ea
                     generate high precision research-grade positions for planets and \
                     Earth satellites.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://rhodesmill.org/skyfield/
 
-checksums           rmd160  e06eacf359b10aad2470a11867446b788aac62bb \
-                    sha256  27a54edbc46232a11019bcd88a9b74d36770aff26ff8ee631b90a81ba0be93e4 \
-                    size    399475
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     38 39 310 311
+checksums           rmd160  162f08a448e8594b4e82868cebeca21ea0914145 \
+                    sha256  05dce8aafbff3f007f01cabcd2eb1858c43d7465f58c13d22c5a828a6d2fc14b \
+                    size    347730
+
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append  \
                     port:py${python.version}-astropy \
                     port:py${python.version}-beautifulsoup4 \

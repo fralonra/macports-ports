@@ -1,5 +1,6 @@
 [host_machine]
 system = 'darwin'
+subsystem = 'macos'
 cpu_family = 'ppc64'
 cpu = 'ppc64'
 endian = 'big'
@@ -7,3 +8,4 @@ endian = 'big'
 [binaries]
 pkgconfig = '@@PREFIX@@/bin/pkg-config'
 cmake = '@@PREFIX@@/bin/cmake'
+llvm-config = 'llvm-config'

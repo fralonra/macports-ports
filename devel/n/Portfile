@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        tj n 9.2.0 v
-revision            1
+github.setup        tj n 12.0.0 v
+github.tarball_from archive
+revision            0
 categories          devel
 maintainers         {@akierig fastmail.de:akierig} \
                     openmaintainer
@@ -17,9 +18,9 @@ description         A simple tool to interactively manage Node.js versions
 
 long_description    {*}${description}
 
-checksums           rmd160  fe484ece99bd2af407f589442ea30807c8e031d6 \
-                    sha256  c165a4ff5b6f9b3cb992d3330741ffc99fee7b3a7141c7673697a28a5cb9d34e \
-                    size    34686
+checksums           rmd160  ccf58324660ce46002a6fefd3b88a1b05806c5aa \
+                    sha256  3fbcf08440f25df6b1fd415c5f7fb860ef6c76a3c3d8e72c5bfa73b24f45bf84 \
+                    size    40665
 
 use_configure       no
 

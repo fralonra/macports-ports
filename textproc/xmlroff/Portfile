@@ -6,7 +6,9 @@ PortGroup           xmlcatalog 1.0
 
 name                xmlroff
 github.setup        xmlroff xmlroff 0.6.3 v
-revision            5
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
+revision            6
 categories          textproc
 maintainers         nomaintainer
 license             BSD
@@ -32,7 +34,6 @@ depends_lib-append  path:lib/pkgconfig/cairo.pc:cairo \
                     path:lib/pkgconfig/gdk-pixbuf-2.0.pc:gdk-pixbuf2 \
                     path:lib/pkgconfig/glib-2.0.pc:glib2 \
                     path:lib/pkgconfig/gtk+-2.0.pc:gtk2 \
-                    path:lib/pkgconfig/icu-uc.pc:icu \
                     path:lib/pkgconfig/librsvg-2.0.pc:librsvg \
                     port:libxml2 \
                     port:libxslt \

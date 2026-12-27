@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-luatex
-version             66513
+version             78219
 revision            0
 
 categories          tex
@@ -13,25 +13,25 @@ license             Copyleft Permissive
 description         TeX Live: LuaTeX packages
 long_description    Packages for LuaTeX, a TeX engine using Lua as an embedded scripting and extension language, with native support for Unicode, OpenType/TrueType fonts, and both PDF and DVI output. The LuaTeX engine itself (and plain formats) are in collection-basic.
 
-checksums           texlive-luatex-66513-run.tar.xz \
-                    rmd160  d92474a0ca32325176999539bd6103daac773342 \
-                    sha256  49f00bf6f66df1344a31f93039f055e225d11c8be5760638b9db7fb687bce6c5 \
-                    size    23398536 \
-                    texlive-luatex-66513-doc.tar.xz \
-                    rmd160  0c5f4720fce4c4b05a6f3faa2408404734f82399 \
-                    sha256  ecb928d786debb9e64406033fede1c0c3ae87f8285a6370860a42e6d2dd6e100 \
-                    size    20667232 \
-                    texlive-luatex-66513-src.tar.xz \
-                    rmd160  5b6371470be1df5c60100ef3b32b9ab8c5426171 \
-                    sha256  f8ae4365416b56bd3c680cbe6fdf87a8456fc2709d84ac9952a5584843321eec \
-                    size    387432
+checksums           texlive-luatex-78219-run.tar.xz \
+                    rmd160  40c1fd7cd7e86f1fc18518a8a97478943dfacb52 \
+                    sha256  7aa7130ecb5d57c7c80335287f64bf5aac06dc136655ed349a64c4e2267b802e \
+                    size    6011056 \
+                    texlive-luatex-78219-doc.tar.xz \
+                    rmd160  da0a860859ae2c57206e933be911ae9248a5939b \
+                    sha256  9dab5ec74e7999035a17db215597c8ffd5d6acfd1b26044e5d488bc7ce56baa6 \
+                    size    30207224 \
+                    texlive-luatex-78219-src.tar.xz \
+                    rmd160  baaa8170ce35bdb1392f6eba710c8f56f60926ce \
+                    sha256  8a175ca186ab7fc1fdd15034b8a9b8d03d16d984f4f5c10207cadf5d1dde33a5 \
+                    size    836872
 
 depends_lib         port:texlive-basic
 
 texlive.formats      \
-    {1 optex luatex - {optex.ini}}
+    {1 optex luahbtex - {optex.ini}}
 
-texlive.binaries    checkcites luaotfload-tool optex
+texlive.binaries    checkcites luaotfload-tool optex texfindpkg
 
 
 texlive.texmfport

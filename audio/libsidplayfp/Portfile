@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        libsidplayfp libsidplayfp 3.3.0 v
+revision            0
+categories          audio devel
+license             GPL-2+
+maintainers         {makr @mohd-akram} openmaintainer
+
+description         C64 music player library
+
+long_description    libsidplayfp is a C64 music player library which integrates \
+                    the reSID SID chip emulation into a cycle-based emulator \
+                    environment, constantly aiming to improve emulation of the \
+                    C64 system and the SID chips.
+
+checksums           rmd160  ed18d0486f04c6a94ad694919bfdd8717d52d566 \
+                    sha256  8386ecfd8dbdc1a3e6c47e91566e5104c3386b3d772712bd0dc08ef8dbcaf9fb \
+                    size    775419
+
+depends_build       path:bin/pkg-config:pkgconfig
+
+depends_lib         port:libresidfp
+
+compiler.cxx_standard   2011
+
+configure.args      --without-usbsid
+
+github.livecheck.regex  {([0-9.]+)}

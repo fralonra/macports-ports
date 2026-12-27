@@ -4,7 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                diffoscope
-version             222
+version             329
+revision            0
+
 categories          sysutils python
 platforms           {darwin any}
 supported_archs     noarch
@@ -23,14 +25,14 @@ long_description    diffoscope will try to get to the bottom of what makes \
 
 homepage            https://diffoscope.org/
 
-checksums           rmd160  1d91698559acf0aecc9b67237ab06820d686e3d5 \
-                    sha256  ffb90a9f6000c9b27763eb58bcdd9e3681fccec857e6807d4568680a3801098e \
-                    size    3145249
+checksums           md5 2bfe34b75ba04c22d50d4290589a7f11 \
+                    rmd160 825e16135735d2f43a85c6194d35928cdb22bbbe \
+                    sha256 940ee30d8d98231f4d4855e36caf96e9eec9ec3d3cb359b744687b369b2b54d9 \
+                    size   3189514
 
-python.default_version 310
+python.default_version 314
 
-depends_build-append \
-                    port:py${python.version}-setuptools
+patchfiles          patch-locale.diff
 
 depends_lib-append  port:py${python.version}-libarchive-c \
                     port:py${python.version}-magic
@@ -40,12 +42,8 @@ depends_run-append  port:gnutar \
                     bin:gzip:gzip \
                     bin:cpio:cpio
 
-patchfiles          patch-locale.diff \
-                    patch-tests__tests-source__py.diff
-
-depends_test-append \
-                    port:py${python.version}-py \
-                    port:py${python.version}-pytest \
-                    port:py${python.version}-black
-
 test.run            yes
+
+depends_test-append port:py${python.version}-black
+
+test.env-append     PATH=${python.prefix}/bin:$env(PATH)

@@ -4,7 +4,9 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           tree_sitter 1.0
 
-github.setup        alex-pinkus tree-sitter-swift 0.3.6
+github.setup        alex-pinkus tree-sitter-swift 0.7.4
+
+github.tarball_from archive
 revision            0
 
 description         A tree-sitter parser for Swift
@@ -15,9 +17,9 @@ categories          devel
 license             MIT
 maintainers         {amake @amake} openmaintainer
 
-checksums           rmd160  a3fd6a9b8000a203c7f6475657971e658b605afc \
-                    sha256  1a08f9d21a5e0a1cfb73e0cdb04cf80c5a4dc75625c3fa7783fd2573cf6407f0 \
-                    size    78051
+checksums           rmd160  29a6deed55ef288c33ca5721109350d461690e8d \
+                    sha256  3e451bde981f0110cdc2028b5b4a9dd7752fe77778f1a22607ddbf752ae7efd3 \
+                    size    146050
 
 worksrcdir          ${worksrcdir}/src
 

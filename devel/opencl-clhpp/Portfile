@@ -1,0 +1,33 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               github 1.0
+PortGroup               cmake 1.1
+
+github.setup            KhronosGroup OpenCL-CLHPP 2026.12.21 v
+github.tarball_from     archive
+name                    [string tolower ${github.project}]
+revision                0
+
+categories              devel
+license                 Apache-2
+platforms               any
+supported_archs         noarch
+maintainers             {i0ntempest @i0ntempest} openmaintainer
+
+description             OpenCL C++ API headers and CMake package
+long_description        Khronos C++ bindings for the OpenCL host API.
+
+checksums               rmd160  b4d5a212f1b325c1c6170a6f64b2b9b29b2ec912 \
+                        sha256  188f7dce0c5d1392252a50eb49ab878852a367029c0d78af4129c99584b19a5c \
+                        size    136329
+
+depends_lib-append      port:opencl-headers
+
+compiler.cxx_standard   2011
+cmake.build_type        Release
+
+configure.args-append   -DBUILD_DOCS=OFF \
+                        -DBUILD_EXAMPLES=OFF \
+                        -DBUILD_TESTING=OFF \
+                        -DOPENCL_CLHPP_BUILD_TESTING=OFF

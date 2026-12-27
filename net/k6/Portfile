@@ -3,9 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/k6io/k6 0.48.0 v
+go.setup            github.com/k6io/k6 2.4.0 v
 go.package          go.k6.io/k6
-github.tarball_from archive
+go.offline_build    no
+go.toolchain_min    1.26
 revision            0
 
 homepage            https://k6.io
@@ -25,11 +26,9 @@ maintainers         {l2dy @l2dy} \
                     {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  46c2bb271624ff69f2b593cadb586f9c8a10c7da \
-                    sha256  da769e645a053980159e5b247bae92f99d320977fcf5681c7dbcc6f1e9e84109 \
-                    size    9297159
-
-build.env-delete    GO111MODULE=off
+checksums           rmd160  d422d1fbf5c009ed8885a2ef1d1c1a479062175f \
+                    sha256  0eb3c64b3debee94d46a19ae895c10de6385b5f4b2a2c24956d49aabc1808bd1 \
+                    size    11521114
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
@@ -44,3 +43,5 @@ destroot {
     xinstall -d ${destroot}${sharedir}/
     copy ${worksrcpath}/examples ${destroot}${sharedir}/
 }
+
+github.livecheck.regex {([0-9.]+)}

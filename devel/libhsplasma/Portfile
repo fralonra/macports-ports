@@ -1,16 +1,20 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem                  1.0
-PortGroup                   cmake 1.0
+PortGroup                   cmake 1.1
+PortGroup                   github 1.0
+PortGroup                   openssl 1.0
 
-name                        libhsplasma
-version                     0.0-20111023
-revision        5
+github.setup                H-uru libhsplasma 2025.11.04
+version                     0.0-20251104
+revision                    0
+checksums                   rmd160  6cbbbd762ee958176415c7d464fd1b3d565d5554 \
+                            sha256  54c921f34f9b4597f50876e3bf1e80a0bc9c85adac6c350173436d54f885b633 \
+                            size    1438119
+
 categories                  devel
-platforms                   darwin
-maintainers                 ryandesign
+maintainers                 {ryandesign @ryandesign}
 license                     GPL-3+
-homepage                    https://code.google.com/p/libhsplasma/
 
 description                 library for reading Plasma game engine files
 
@@ -19,26 +23,24 @@ long_description            libHSPlasma is a library for reading files used \
                             acquired by Cyan Worlds), such as those in the \
                             games Myst V: End of Ages and Myst Online: URU Live
 
-fetch.type                  git
-git.url                     https://github.com/H-uru/libhsplasma.git
-git.branch                  7b8df5940eeecfcd91ab3922a65303a0cadf3e24
+github.tarball_from         archive
 
-depends_lib                 port:zlib \
-                            path:include/turbojpeg.h:libjpeg-turbo \
-                            path:lib/libssl.dylib:openssl \
-                            port:python26
+compiler.cxx_standard       2017
 
-patchfiles                  patch-endian.diff
+set python_branch           3.14
+set python_version          [string map {. ""} ${python_branch}]
 
-configure.args-append       -DDISABLE_PYTHON:BOOL=OFF \
-                            -DPYTHON_EXECUTABLE:FILEPATH=${prefix}/bin/python2.6 \
-                            -DPYTHON_LIBRARY:FILEPATH=${prefix}/lib/libpython2.6.dylib
+depends_lib                 path:include/turbojpeg.h:libjpeg-turbo \
+                            port:libpng \
+                            port:python${python_version} \
+                            port:string_theory \
+                            port:zlib
 
-set pyhsplasma              ${frameworks_dir}/Python.framework/Versions/2.6/lib/python2.6/PyHSPlasma.so
+openssl.branch              3
 
-post-destroot {
-    system "install_name_tool -id ${pyhsplasma} ${destroot}${pyhsplasma}"
-}
+configure.args-append       -DCMAKE_CATCH_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST \
+                            -DPYTHON_EXECUTABLE:FILEPATH=${prefix}/bin/python${python_branch} \
+                            -DPYTHON_LIBRARY:FILEPATH=${prefix}/lib/libpython${python_branch}.dylib
 
 if {[variant_isset debug]} {
     configure.optflags -O1
@@ -56,7 +58,8 @@ variant commdebug2 description {Debug network communications (low-level)} {
     configure.cxxflags-append   -DCOMMDEBUG2
 }
 
-livecheck.type              regex
-livecheck.url               https://github.com/H-uru/libhsplasma/commits/master.atom
+test.run                    yes
+test.target                 test
+
 livecheck.version           [regsub {(....)(..)(..)} [lindex [split ${version} -] 1] {\1-\2-\3}]
 livecheck.regex             {<updated>([0-9-]+)T}

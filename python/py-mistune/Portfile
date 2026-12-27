@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-mistune
-version             2.0.5
+version             3.4.0
 revision            0
 
 categories-append   devel textproc
@@ -12,7 +12,7 @@ supported_archs     noarch
 platforms           {darwin any}
 license             BSD
 
-python.versions     27 37 38 39 310 311
+python.versions     27 310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -21,14 +21,26 @@ long_description    {*}${description}
 
 homepage            https://github.com/lepture/mistune
 
-checksums           rmd160  fa8b43558dfa42429dafc89984e4e65f92687213 \
-                    sha256  0246113cb2492db875c6be56974a7c893333bf26cd92891c85f63151cee09d34 \
-                    size    75854
+checksums           rmd160  0fc0bbab6eeadd194478870d08b59942fab4b8f8 \
+                    sha256  2eaf7952af928ca8d33b779762effc1da517b62c6ad85ec8ca957e3b07b9782a \
+                    size    136772
 
 if {${name} ne ${subport}} {
     if {${python.version} == 27} {
-        depends_build-append port:py${python.version}-setuptools
-    } else {
-        python.pep517       yes
+        version     0.8.4
+        epoch       2
+        revision    0
+        checksums   rmd160  b63b71998bac291a54fc94f11700aa806bccb92d \
+                    sha256  59a3429db53c50b5c6bcc8a07f8848cb00d7dc8bdb431a4ab41920d201d4756e \
+                    size    58322
+        depends_build-append \
+                    port:py${python.version}-setuptools
+    } elseif {${python.version} < 311} {
+        depends_lib-append \
+                    port:py${python.version}-typing_extensions
     }
+
+    test.run        yes
+
+    livecheck.type  none
 }

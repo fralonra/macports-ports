@@ -3,21 +3,20 @@
 PortSystem      1.0
 
 PortGroup       legacysupport 1.1
-PortGroup       compiler_blacklist_versions 1.0
 
 name            sbcl
 
 # Note to maintainers:
 #
-# Please bump the revision of math/maxima (and when it exists
-# math/maxima-devel) and fricas when this port changes.
-version         2.4.0
+# Please bump the revisions of math/maxima, math/fricas and possibly
+# math/maxima-devel when this port changes.
+version         2.6.10
 revision        0
 epoch           1
 
 categories      lang
 license         BSD
-maintainers     {easieste @easye} {@catap korins.ky:kirill} openmaintainer
+maintainers     {easieste @easye} openmaintainer
 
 description     The Steel Bank Common Lisp system
 
@@ -33,12 +32,24 @@ long_description \
 homepage        http://www.sbcl.org
 
 # https://bugs.launchpad.net/sbcl/+bug/2033284
-patchfiles      0001-fix-building-when-root-directory-contain-non-ASCII-c.patch \
-                0002-add-MacPorts-XDG_DATA_DIRS.patch
+patchfiles      \
+    0001-fix-building-when-root-directory-contain-non-ASCII-c.patch \
+    0002-add-MacPorts-XDG_DATA_DIRS.patch \
 
-checksums       rmd160  6dc78af458b04a70a992dce6ee26327c56fea1bb \
-                sha256  83d8b74f08d2254c59b9790bc1f669e09099457b884720ececbf45f4b46d1776 \
-                size    7695124
+# https://github.com/sbcl/sbcl/pull/64
+patchfiles-append \
+    0004-fix-pthread-macOS.patch
+
+# <https://github.com/macports/macports-ports/pull/29636>
+# TCP_KEEPCNT and TCP_KEEPINTVL are only implemented
+# starting with macOS Mavericks.
+if {${os.platform} eq "darwin" && ${os.major} < 13} {
+    patchfiles-append   0006-unbreak-bsd-sockets.patch
+}
+
+checksums           rmd160  e2f8304f900e1d72319b2790009d13b17aa7e43d \
+                    sha256  c23eac1d0aa9ae0add7eb741f3c91b816f5ce216147f37b99da1578e5261b17c \
+                    size    9109639
 
 if {${name} eq ${subport}} {
     master_sites \
@@ -56,15 +67,16 @@ subport sbcl-devel {
     PortGroup   github  1.0
 
     github.setup \
-                sbcl sbcl 9c63b7eaeb9e53cb4f73709d9d397f4ad4a939f9
-    version     20240106
+                sbcl sbcl 411fb247c2e0d8e713ccd32729ce70c07783fec4
+    version     20240924
     revision    0
 
     conflicts   sbcl
 
-    checksums   rmd160  c442a1bdb9061f4eaa4248f2f9895177fcb525b2 \
-                sha256  b774aaf314515c4c55b59cf674eda985f57983470836917dd21bdbff39de17ab \
-                size    9801341
+    checksums   rmd160  e7d661a26319cc88e9fe3fb4ea53cb2af11550e2 \
+                sha256  c93da098c5937a23bf93c991206f42a25fe0a32adb098b17d276d53d3c63f712 \
+                size    10289958
+    github.tarball_from archive
 
     pre-build {
         system -W ${worksrcpath} "echo '\"${version}\"' > version.lisp-expr"
@@ -100,6 +112,13 @@ post-patch {
     }
 }
 
+# <https://trac.macports.org/ticket/72571> notes need for explicit compiler macos-13 (Ventura)
+# TODO:  get more testing coverage for what exactly works on macos-13
+platform darwin 22 {
+    depends_build-append   port:clang-18
+    configure.compiler     macports-clang-18
+}
+
 # SBCL records used compiler inside lib/sbcl/sbcl.mk which may lead to not working sb-grovel
 if { [string match macports-clang-* ${configure.compiler}] } {
     depends_run-append \
@@ -132,22 +151,15 @@ build.target    make.sh
 build.args-append \
                 --prefix=${prefix}
 
-# unfortunately sbcl-bootstrap doesn't support macOS Sonoma yet, use ECL instead
-# See: https://trac.macports.org/ticket/68271
-if {${os.major} >= 23} {
-    depends_build-append \
-                path:bin/ecl:ecl
+variant bootstrap_ecl description { Use ECL to bootstrap compilation instead of SBCL binary. } {}
 
-    build.args-append \
-                --xc-host=${prefix}/bin/ecl
+if { ![variant_isset bootstrap_ecl]  } {
+    depends_build-append           port:sbcl-bootstrap
+    depends_skip_archcheck-append  sbcl-bootstrap
+    build.args-append              --xc-host=${prefix}/libexec/sbcl-bootstrap/bin/sbcl
 } else {
-    depends_build-append \
-                port:sbcl-bootstrap
-    depends_skip_archcheck-append \
-                sbcl-bootstrap
-
-    build.args-append \
-                --xc-host=${prefix}/libexec/sbcl-bootstrap/bin/sbcl
+    depends_build-append           path:bin/ecl:ecl
+    build.args-append              --xc-host=${prefix}/bin/ecl
 }
 
 if {${configure.build_arch} eq "i386"} {
@@ -178,6 +190,11 @@ post-build {
 
 if {![variant_isset threads]} {
     default_variants +fancy
+}
+
+# 30-OCT-2026 bootstrap-sbcl currently doesn't work on arm64-macos27 c.f. <https://trac.macports.org/ticket/74439>
+if { ${macos_version_major} eq "27" && ${configure.build_arch} eq "arm64" } {
+        default_variants-append +bootstrap_ecl 
 }
 
 variant html conflicts pdf description {Installs documentation in HTML and Info formats.} {

@@ -3,18 +3,18 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/golangci/golangci-lint 1.55.2 v
-github.tarball_from archive
+go.setup            github.com/golangci/golangci-lint 2.16.0 v
 revision            0
 
 homepage            https://golangci-lint.run
 
-description         Linters Runner for Go.
+description         Fast linters runner for Go.
 
 long_description    \
-    GolangCI-Lint is a linters aggregator. It's fast: on average 5 times \
-    faster than gometalinter. It's easy to integrate and use, has nice output \
-    and has a minimum number of false positives. It supports Go modules.
+    GolangCI-Lint is a fast linters runner for Go that runs linters in \
+    parallel, uses caching, and supports YAML configuration. It includes \
+    over 100 linters, integrates with major IDEs, has minimal false \
+    positives, and supports multiple output formats.
 
 categories          devel
 installs_libs       no
@@ -23,17 +23,36 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     {@steenzout} \
                     openmaintainer
 
-checksums           rmd160  18dd6cfb1ef4dab7f1aa24d1e905653c53e493ec \
-                    sha256  708cec4950fa532ccf63509a05fb7b4d77fb5f2a3186900208f8bde68119e6ac \
-                    size    1687534
+checksums           rmd160  91a2c1212cc3917cfff7636331d648b383209c6f \
+                    sha256  06ae7c50ba351b53dab67ea7373b8b5bde3e3ad3039bcd0c26b4a9d978ed1d8d \
+                    size    5546774
 
-build.args          ./cmd/golangci-lint
+# date is the release commit's date; refresh it on every update.
+build.args          -trimpath \
+                    -ldflags="-X main.version=v${version} -X main.commit=v${version} -X main.date=20260820" \
+                    ./cmd/golangci-lint
 
 # FIXME: This port currently can't be built without allowing go mod to fetch
 # dependencies during the build phase. See
 # https://trac.macports.org/ticket/61192
 go.offline_build no
+go.toolchain_min    1.26.0
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/${name}
+
+    xinstall -d ${destroot}${prefix}/share/bash-completion/completions
+    system -W ${destroot} \
+        ".${prefix}/bin/${name} completion bash > \
+         .${prefix}/share/bash-completion/completions/${name}"
+
+    xinstall -d ${destroot}${prefix}/share/fish/vendor_completions.d
+    system -W ${destroot} \
+        ".${prefix}/bin/${name} completion fish > \
+         .${prefix}/share/fish/vendor_completions.d/${name}.fish"
+
+    xinstall -d ${destroot}${prefix}/share/zsh/site-functions
+    system -W ${destroot} \
+        ".${prefix}/bin/${name} completion zsh > \
+         .${prefix}/share/zsh/site-functions/_${name}"
 }

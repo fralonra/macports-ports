@@ -1,11 +1,15 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem 1.0
+PortGroup deprecated 1.0
+
+# EOL 2026-11-11
+deprecated.upstream_support no
 
 name                postgresql14-doc
-conflicts           postgresql96-doc postgresql10-doc postgresql11-doc postgresql12-doc \
-    postgresql13-doc
-version             14.10
+conflicts           postgresql96-doc postgresql10-doc postgresql11-doc \
+                    postgresql12-doc postgresql13-doc postgresql15-doc
+version             14.25
 revision            0
 categories          databases
 platforms           any
@@ -14,19 +18,19 @@ maintainers         {jwa @jyrkiwahlstedt}
 license             Permissive
 description         Documentation for the PostgreSQL database version 14
 long_description    PostgreSQL is Object-Relational Database Management System.\
-                It supports almost all SQL constructs, including transactions, \
-                subselects, and user-defined types and functions. Write-ahead \
-                logging means increased performance while retaining data \
-                integrity. This is the documentation.
+                    It supports almost all SQL constructs, including transactions, \
+                    subselects, and user-defined types and functions. Write-ahead \
+                    logging means increased performance while retaining data \
+                    integrity. This is the documentation.
 
 homepage            https://www.postgresql.org/
 master_sites        postgresql:source/v${version}
 distname            postgresql-${version}
 set rname           postgresql14
 
-checksums           rmd160  b2e001d5c5115df81627e6625b2a4549f4fd9ad5 \
-                    sha256  c99431c48e9d470b0d0ab946eb2141a3cd19130c2fb4dc4b3284a7774ecc8399 \
-                    size    22298652
+checksums           rmd160  c254db37866f6aa54413ce891e9ca2bbe7f811a7 \
+                    sha256  09af980eb3a5d0a8ad7a34b95031b1988bbcd430c87700a62d6234c0ed97ae4c \
+                    size    23149874
 
 use_bzip2           yes
 dist_subdir         ${rname}

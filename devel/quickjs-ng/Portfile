@@ -1,0 +1,40 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           legacysupport 1.1
+PortGroup           cmake 1.1
+
+github.setup        quickjs-ng quickjs 0.18.0 v
+github.tarball_from archive
+revision            0
+name                ${github.author}
+categories          devel
+homepage            https://quickjs-ng.github.io/quickjs/
+license             MIT
+conflicts           ${github.project} ${github.project}-devel
+maintainers         {i0ntempest @i0ntempest} openmaintainer
+
+description         a small, embeddable, but mighty JavaScript engine
+long_description    ${name} is a small and embeddable JavaScript engine. It aims to support\
+                    the latest ECMAScript specification.
+
+checksums           rmd160  628c4c35b04fc051f7bc0b519120208c85bdd59c \
+                    sha256  28bcd89aa3683fd2a946537e5ce3f11cc46b5cbf3383c7561aaef3df5ff9f1dd \
+                    size    910210
+
+# _clock_gettime
+legacysupport.newest_darwin_requires_legacy \
+                    15
+
+compiler.c_standard 2011
+# fatal error: 'stdatomic.h' file not found
+compiler.blacklist-append \
+                    {clang < 700}
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/lib/pkgconfig
+    xinstall -m 0644 ${filespath}/${github.project}.pc ${destroot}${prefix}/lib/pkgconfig
+    reinplace "s|@@PREFIX@@|${prefix}|" ${destroot}${prefix}/lib/pkgconfig/${github.project}.pc
+    reinplace "s|@@VERSION@@|${version}|" ${destroot}${prefix}/lib/pkgconfig/${github.project}.pc
+}

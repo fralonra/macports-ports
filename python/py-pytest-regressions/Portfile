@@ -4,7 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pytest-regressions
-version             2.5.0
+python.rootname     pytest_regressions
+version             2.11.0
 revision            0
 
 categories-append   devel
@@ -18,21 +19,18 @@ long_description    {*}${description}
 
 homepage            https://github.com/ESSS/pytest-regressions
 
-checksums           rmd160  1a537650dd57b0b88bdd3f7607d7ee29add3c386 \
-                    sha256  818c7884c1cff3babf89eebb02cbc27b307856b1985427c24d52cb812a106fd9 \
-                    size    113615
+checksums           rmd160  ec4be307f09a9ec5854c7ff573cbe82b514c865d \
+                    sha256  d4a86092f979eb25d2403c51b2b61039781c4c7c7a364a56b9fa838872a650f7 \
+                    size    117474
 
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
                     port:py${python.version}-setuptools_scm
 
     depends_run-append \
                     port:py${python.version}-pytest \
                     port:py${python.version}-pytest-datadir \
                     port:py${python.version}-yaml
-
-    livecheck.type  none
 }

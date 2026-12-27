@@ -3,11 +3,11 @@
 PortSystem              1.0
 PortGroup               github 1.0
 
-github.setup            samtools bcftools 1.19
+github.setup            samtools bcftools 1.25
 revision                0
-checksums               rmd160  f4d2f72bdf005165a565419d3e069201f416f9d0 \
-                        sha256  782b5f1bc690415192231e82213b3493b047f45e630dc8ef6f154d6126ab3e68 \
-                        size    7906216
+checksums               rmd160  e07f1cbec26bfa176fec39cf8383a27bea7458df \
+                        sha256  f96e583d2315998645bb56756f1c8f230c489512db2655b0f623198ebc8a2d99 \
+                        size    8386781
 
 categories              science
 maintainers             {ryandesign @ryandesign} openmaintainer

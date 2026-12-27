@@ -1,14 +1,10 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:filetype=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           legacysupport 1.1
-
-# wcsdup function is not available in Snow Leopard
-legacysupport.newest_darwin_requires_legacy 10
 
 name                unrar
 set my_name         ${name}src
-version             6.2.12
+version             7.3.3
 categories          archivers
 maintainers         nomaintainer
 license             Restrictive/Distributable
@@ -23,9 +19,9 @@ homepage            https://www.rarlab.com/
 master_sites        ${homepage}rar/
 distname            ${my_name}-${version}
 
-checksums           rmd160  539296f8f366a1100beea43ac48f171ebdb58758 \
-                    sha256  a008b5f949bca9bb4ffa1bebbfc8b3c14b89df10a10354809b845232d5f582e5 \
-                    size    246918
+checksums           rmd160  e8e183b67d1ae64d75fb19b1d8e5b26ad5c5811e \
+                    sha256  d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970 \
+                    size    284027
 
 patchfiles          patch-makefile.unix.diff
 
@@ -33,17 +29,22 @@ worksrcdir          ${name}
 
 use_configure       no
 
-variant universal {}
-
-if {[tbool configure.ccache]} {
-    configure.cxx "ccache ${configure.cxx}"
-}
+variant universal   {}
 
 # error: unknown type name 'constexpr'
 compiler.cxx_standard \
                     2011
 configure.cxxflags-append \
                     -std=c++11
+
+# error: invalid cpu feature string for builtin
+# uses newer intrinsic functions
+compiler.blacklist  {clang < 900}
+
+# Should go after blacklists.
+if {[tbool configure.ccache]} {
+    configure.cxx "ccache ${configure.cxx}"
+}
 
 set cxx_stdlibflags {}
 if {[string match *clang* ${configure.cxx}] && ${configure.cxx_stdlib} ne ""} {

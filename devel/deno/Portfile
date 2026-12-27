@@ -2,8 +2,14 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
+PortGroup           deprecated 1.0
 
-github.setup        denoland deno 1.39.3 v
+# https://github.com/denoland/deno/issues/37030
+# only 2.9.x LTS releases every month until October 2027
+deprecated.upstream_support \
+                    no
+
+github.setup        denoland deno 2.9.10 v
 github.tarball_from releases
 revision            0
 
@@ -29,14 +35,19 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 supported_archs     arm64 x86_64
 
+# 2.7.x taregts macOS Sierra
+# but 2.9.x taregts macOS Monterey
+# building from source is too complicated, legacysupport doesn't help
+platforms           {darwin >= 21}
+
 checksums           ${name}-x86_64-apple-darwin.zip \
-                    rmd160  ddf66a88bd314fa752b611ec69fb8d247cac4029 \
-                    sha256  1789e040e3489face88dba28a0ce6ef3d65c7e1cade1274d1061915c879ff4e4 \
-                    size    42489362 \
+                    rmd160  f42f6b5070a664b17d97f4ee50f03d40664bfd62 \
+                    sha256  23cf3f22b41bed39eb3b417f75420125241a6813f82d2e13c582b3d7da54f26c \
+                    size    44117220 \
                     ${name}-aarch64-apple-darwin.zip \
-                    rmd160  77eb45ce107a6dfb304806d29a52eed729cfbba5 \
-                    sha256  38aec46e326eb09a1dd779fcf74a6020c074b7f3785f5fb0eaa83ec28f9a5c20 \
-                    size    41195737
+                    rmd160  1668a29ae865173ab246c540e60989332128e259 \
+                    sha256  ca251cc3a3e5372d6e3e45fe897f618b85b810996d23397d5c07c2581e7d0b85 \
+                    size    39611127
 
 if {${build_arch} eq "arm64"} {
     set release_arch aarch64

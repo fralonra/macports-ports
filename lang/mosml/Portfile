@@ -8,8 +8,9 @@ github.setup        kfl mosml 13c581aec46eea134e478f2e2b6456278e36ecce
 version             2.10.1
 revision            0
 categories          lang devel ml
+platforms           {darwin < 24}
 license             GPL-2+
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 
 description         Moscow ML is an implementation of Standard ML (SML)
 long_description    Moscow ML is a light-weight implementation of Standard ML \
@@ -45,13 +46,13 @@ build.dir           ${worksrcpath}/src
 build.target        world
 
 subport ${name}-dynlibs {
-    revision        0
+    revision        1
 
     PortGroup       openssl 1.0
 
     openssl.branch  1.1
 
-    set pgs_v       14
+    set pgs_v       15
 
     depends_lib-append \
                     port:gd2 \

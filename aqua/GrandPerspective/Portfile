@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           xcode 1.0
 
 name                GrandPerspective
-version             3.4.2
+version             3.8.3
 set version_unsc    [string map {. _} ${version}]
 license             GPL-2+
 categories          aqua sysutils
@@ -22,9 +22,9 @@ distname            ${name}-${version_unsc}-src
 extract.suffix      .tgz
 worksrcdir          ${name}-${version_unsc}
 
-checksums           rmd160  50bc401702d14621329fe8c496050bf5b5b5e472 \
-                    sha256  5ee7fc5327b504a4f6a670f96a08a0d9ed9f2f93193f93da79dcaf0eef7c44a6 \
-                    size    1951418
+checksums           rmd160  efd47f1217ba96ddf5adf3bfbeac2d57b966ffdd \
+                    sha256  8d2e43dbf196055f640043f68704d35137f8d0a0780e6481007a9cce52958b1b \
+                    size    2108995
 
 build.dir           ${worksrcpath}/src
 
@@ -40,8 +40,8 @@ if {[vercmp $xcodeversion 5.0] >= 0} {
 }
 
 destroot {
-	copy "${build.dir}/build/${xcode.configuration}/${name}.app" \
-		${destroot}${applications_dir}
+    copy "${build.dir}/build/${xcode.configuration}/${name}.app" \
+        ${destroot}${applications_dir}
 }
 
 livecheck.version   ${version_unsc}

@@ -3,12 +3,12 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-set version         0.20.0
+set version         0.34.1
 revision            0
 
-checksums           rmd160  057d1ee189055af41b1e02c43ebaaef9194bfd54 \
-                    sha256  fbe469b4b3d70a171a94cc86e4aa32b4e3ccef65ba2440421d3bd3ffeff66eb2 \
-                    size    15477176
+checksums           rmd160  f2ba8a9aecf92807209f14fc881d6b53351c19e4 \
+                    sha256  7bcab5705296acc74cafadcc7038f764b5ac796fa8e62398cb992691869c926a \
+                    size    18384321
 
 # the last IPFS which can be build 1.17.13
 if {${os.platform} eq "darwin" && ${os.major} <= 16} {
@@ -24,6 +24,7 @@ if {${os.platform} eq "darwin" && ${os.major} <= 16} {
 go.setup            github.com/ipfs/kubo ${version} v
 go.author           go
 go.project          ipfs
+github.tarball_from archive
 name                ipfs
 
 description         Global, versioned, peer-to-peer filesystem

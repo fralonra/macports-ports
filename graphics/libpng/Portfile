@@ -4,18 +4,18 @@ PortSystem              1.0
 PortGroup               muniversal 1.0
 
 name                    libpng
-version                 1.6.40
+version                 1.6.59
 revision                0
-checksums               rmd160  0dbddad609ece7020f8d1670cd86a85c3f85f750 \
-                        sha256  535b479b2467ff231a3ec6d92a525906fb8ef27978be4f66dbe05d3f3a01b3a1 \
-                        size    1021332
+checksums               rmd160  758024555b638a5bfa5fe236ef6df33284996fc2 \
+                        sha256  d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389 \
+                        size    1074540
 
 set branch              [join [lrange [split ${version} .] 0 1] ""]
 categories              graphics
 maintainers             {ryandesign @ryandesign}
 license                 zlib
 platforms               darwin openbsd freebsd sunos linux
-homepage                http://www.libpng.org/pub/png/libpng.html
+homepage                https://www.libpng.org/pub/png/libpng.html
 use_xz                  yes
 
 description             Library for manipulating PNG images
@@ -31,8 +31,7 @@ long_description        Libpng was written as a companion to the PNG \
                         understand. Currently, this library only supports C. \
                         Support for other languages is being considered.
 
-master_sites            sourceforge:project/${name}/${name}${branch}/${version} \
-                        ftp://ftp.simplesystems.org/pub/libpng/png/src/${name}${branch}/
+master_sites            sourceforge:project/${name}/${name}${branch}/${version}
 
 depends_lib             port:zlib
 

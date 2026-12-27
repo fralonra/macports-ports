@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-poetry-plugin-export
-version             1.6.0
+version             1.10.2
 revision            0
 
 categories          python
@@ -19,13 +19,12 @@ homepage            https://python-poetry.org
 
 distname            poetry_plugin_export-${version}
 
-checksums           rmd160  9b7844090b1f443ebb0f68a1f1d85d59c1fc867b \
-                    sha256  091939434984267a91abf2f916a26b00cff4eee8da63ec2a24ba4b17cf969a59 \
-                    size    29265
+checksums           rmd160  46c47f1391ea325eeb8c38cf3accb25cbb99a042 \
+                    sha256  36c344f5876e55489b4c1001b6151eccc86eb02ec1d2f21b132cfe190dc736b1 \
+                    size    37574
 
-python.versions     38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    python.pep517       yes
     python.pep517_backend poetry
 }

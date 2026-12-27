@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/cashapp/hermit 0.38.0 v
+go.setup            github.com/cashapp/hermit 0.56.1 v
+go.toolchain_min    1.26.0
 go.offline_build    no
-github.tarball_from archive
 revision            0
 
 homepage            https://cashapp.github.io/hermit
@@ -24,15 +24,20 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b5cfbc73bef3cec6ae3d281502793a1802727502 \
-                    sha256  4586c1957665bc6859547e44fe026f58cf527e9c40f7c1dc564a69ff8862d901 \
-                    size    1166465
+checksums           rmd160  9b534a99696201860b4b1cd88f640d0046915336 \
+                    sha256  5522cecffb059e9a55ad68e9093f37fdfe0b0b1a3f3b136143e29e91d2e6aa70 \
+                    size    1270488
 
-build.cmd           make
+# 0.52.3 replaced the Makefile with a Justfile, whose build recipe is a single
+# go build followed by a gzip. Build directly rather than depend on just.
+build.env-append    CGO_ENABLED=0
 build.pre_args-append \
-                    CHANNEL=stable VERSION=${github.tag_prefix}${version}
-build.args          build
+                    -ldflags \" \
+                        -X main.version=${github.tag_prefix}${version} \
+                        -X main.channel=stable \
+                    \"
+build.args-append   -o ${name} ./cmd/${name}
 
 destroot {
-    xinstall -m 0755 ${worksrcpath}/bin/${name} ${destroot}${prefix}/bin/
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
 }

@@ -1,20 +1,18 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           github 1.0
+PortGroup           codeberg 1.0
 PortGroup           python 1.0
 
-github.setup        mikf gallery-dl 1.26.6 v
-github.tarball_from releases
-distname            gallery_dl-${github.version}
+codeberg.setup      mikf gallery-dl 1.32.23 v
 
 categories          net
-maintainers         {@akierig fastmail.de:akierig} openmaintainer
+maintainers         {sub-pop.net:link @subpop} openmaintainer
 revision            0
 
-checksums           rmd160  87f932ddc0a3f389d1afc02508091c02c6acb5b0 \
-                    sha256  420bf0c47f306f0c5f8d969e6bcf6c20db476d25f222ae571a95948baace5fe9 \
-                    size    487990
+checksums           rmd160  191712a7a917ce0ff333cd6690f410dbd5f9c4ba \
+                    sha256  0c9b7a05a0419870b0b2c2e48a24f3437f9479f64438ffeb5af8ce4ee0989c1a \
+                    size    1355346
 
 description         command-line program to download image galleries and \
                     collections from several image hosting sites
@@ -23,25 +21,30 @@ long_description    ${name} is a {*}${description}. It is a cross-platform tool 
                     capabilities.
 
 supported_archs     noarch
+platforms           {darwin any}
 license             GPL-2
-python.default_version 312
 
-depends_build-append port:py${python.version}-setuptools
+# python version should be kept in sync with yt-dlp
+python.default_version \
+                    314
+
+depends_build-append \
+                    port:py${python.version}-setuptools
 
 depends_lib-append  port:py${python.version}-brotli \
                     port:py${python.version}-requests \
                     port:py${python.version}-socks
 
-variant ffmpeg description {Add ffmpeg dependency to enable Pixiv Ugoira to WebM conversion} {
-    depends_run-append path:bin/ffmpeg:ffmpeg
-}
+default_variants    +yt-dlp
 
-variant youtubedl description {Add youtube-dl dependency to enable video downloads} {
-     depends_run-append port:youtube-dl
+variant ffmpeg description {Add ffmpeg dependency to enable Pixiv Ugoira to WebM conversion} {
+    PortGroup       ffmpeg 1.0
+    ffmpeg.version  8
 }
 
 variant ytdlp description {Add yt-dlp dependency to enable video downloads} {
-     depends_run-append port:yt-dlp
+    depends_run-append \
+                    port:yt-dlp
 }
 
 post-destroot {

@@ -1,140 +1,315 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           clang_dependency 1.0
 PortGroup           github 1.0
-PortGroup           makefile 1.0
-PortGroup           muniversal 1.1
 
 name                legacy-support
 categories          devel
-platforms           darwin
 
-maintainers         {jonesc @cjones051073} openmaintainer
+maintainers         {mascguy @mascguy} \
+                    {fwright.net:fw @fhgwright} \
+                    openmaintainer
 license             MIT BSD APSL-2
 
-description         Installs wrapper headers to add missing functionality to legacy OSX versions.
+description         Installs wrapper headers and a runtime library to add \
+                    missing functionality to legacy OSX versions.
 long_description    {*}${description}
 
-# To roll back to 1.0.13 release due to issues with 1.1.0. Must now stay.
+# Introduced to roll back to 1.0.13 release due to issues with 1.1.0.
+# Must now stay.
 epoch               1
 
+github.setup        macports macports-legacy-support 1.6.0 v
+revision            0
+github.tarball_from archive
+checksums           rmd160  31a3da79134cf4e7e25b80b078bba0f62b157e0b \
+                    sha256  6f87dc81a051092b3ba106024795c955cade1d7b807e66695d80b8cca730084b \
+                    size    419666
+
 # Primary release version
-set release_ver     1.1.1
+set release_ver     ${github.version}
 
 # Binary compatibility version
 set compat_ver      1.0.0
 
-subport ${name} {
-    conflicts           ${name}-devel
-    github.setup        macports macports-legacy-support ${release_ver} v
-    revision            0
-    checksums           rmd160  e4b78b21c8bfd7fbb3aa8003da90932e83d53dc4 \
-                        sha256  cbd73bdd6261368a521c24f73fbd20e2f96ff3d49b3d1e1291a9de77e4914ba8 \
-                        size    72245
+# Name and prefix for -devel subports
+set devel_name      ${name}-devel
 
-    # Remove this once the above release_ver works on 10.4
-    if {${os.platform} eq "darwin" && ${os.major} < 9} {
-        set release_ver     1.0.13
-        github.setup        macports macports-legacy-support ${release_ver} v
-        revision            0
-        checksums           rmd160  1afccf82bccb721d31ed63c1dfddbb36436af004 \
-                        sha256  56dfbbca8b82f941856cdac38354b4fd504d4b7bed2c7b9b6b14a784cc59c6aa \
-                        size    65296
-    }
+# Most files need to be handed off from old port to new subports.
+# This tracks when this is needed, and what the relevant versions are.
+# "Old" in this case refers to monolithic versions, prior to partitioning.
+# The release case is currently commented out to avoid a silly lint complaint.
+set need_handoff    false
+###set old_release_ver 1.5.2
+set old_devel_ver   20261009
+
+subport ${name} {
+    # Conflicts until a new-format release
+    # The -devel conflict is only for older -devel versions
+    conflicts           ${devel_name} ${devel_name}-headers ${devel_name}-libs
+    set so_curversion   ${release_ver}
 }
 
-subport ${name}-devel {
-    conflicts           ${name}
-    github.setup        macports macports-legacy-support 707aab751ce95cb394dc09593a5027e97473740e
-    version             20230915
+if {${subport} ne ${name}} {
+    github.setup        macports macports-legacy-support \
+                        6772b312cb20287b4d97e029bf4e0b636e9c2465
+    github.tarball_from archive
+    version             20261211
     revision            0
     livecheck.type      none
-    checksums           rmd160  e4b78b21c8bfd7fbb3aa8003da90932e83d53dc4 \
-                        sha256  cbd73bdd6261368a521c24f73fbd20e2f96ff3d49b3d1e1291a9de77e4914ba8 \
-                        size    72245
+    checksums           rmd160  534cba0d7fa34c5593aaa07a01a3797f3fc80760 \
+                        sha256  38d2ff79cae72ff113c2eaafe01551690cc729eef142202d0866a054a9886b3b \
+                        size    419898
     set v_split         [split ${release_ver} .]
-    set release_ver     [lindex ${v_split} 0].[lindex ${v_split} 1].99
+    set so_curversion   [lindex ${v_split} 0].[lindex ${v_split} 1].99
 }
 
-# Until this can be fixed disable parallel builds...
-# https://build.macports.org/builders/ports-10.10_x86_64-builder/builds/141962/steps/install-port/logs/stdio
-use_parallel_build  no
-
-post-extract {
-    # until upstream can be fixed, do not include atexit symbols
-    # under certain circumstances, infinite recursive loops can form
-    delete ${worksrcpath}/src/macports_legacy_atexit.c
+subport ${devel_name} {
+    description         Wrapper port for new ${devel_name}-headers and \
+                        ${devel_name}-libs subports.
+    long_description    {*}${description}
+    # Although this subport doesn't need any distfiles, clearing the
+    # distfiles parameter keeps "port bump" from working conveniently.
+    # We're going to need the distfiles for the other subports, anyway,
+    # so leave it as is.
+    build               {}
+    # We need to install something in destroot to avoid an error
+    destroot.cmd        mkdir -p
+    destroot.target     ${destroot}${prefix}/share
+    destroot.keepdirs   ${destroot}${prefix}/share
+    destroot.destdir
+    depends_run         port:${devel_name}-headers port:${devel_name}-libs
+    # List of dependent subports
+    set devel_deps      "${devel_name}-headers ${devel_name}-libs\
+                         ${devel_name}-symlib"
 }
 
-set max_darwin_reexport 19
-set max_darwin_optool   20
+# Assume we'll run tests
+test.run            yes
 
-build.env-append    LD=ld \
-                    "LIPO=/usr/bin/lipo" \
-                    PLATFORM=${os.major} \
-                    MAX_DARWIN_REEXPORT=${max_darwin_reexport} \
-                    SOCURVERSION=${release_ver} \
+subport ${devel_name}-headers {
+    description         Wrapper headers and added headers for ${devel_name}
+    long_description    {*}${description}
+    # Conflicts until a new-format release
+    conflicts           ${name}
+    platforms           {darwin any}
+    supported_archs     noarch
+    # Avoid compiler selection for unused compiler
+    configure.compiler  cc
+    build               {}
+    destroot.target     install-headers
+    # Nothing to test here
+    test.run            no
+    set need_handoff    true
+}
+
+subport ${devel_name}-libs {
+    description         Shared and static libraries for ${devel_name}
+    long_description    {*}${description}
+    # Conflicts until a new-format release
+    conflicts           ${name}
+    build.target        all
+    destroot.target     install-lib
+    test.target         test_all_unv
+    set need_handoff    true
+
+    # No dependency is needed for ordinary purposes, but a dependency on
+    # -headers is needed to make trace mode see it as a genuine dependency.
+    #
+    # Since this dependency interferes with no-install testing, we provide
+    # a variant to disable it.  Installing with this variant set is disallowed,
+    # since it is pointless and breaks trace mode.
+    #
+    variant testmode description \
+        {Disable headers dependency for no-install testing} {
+        pre-install {
+            ui_error "Variant +testmode should not be installed."
+            return -code error "Illegal variant"
+        }
+    }
+    if {![variant_isset testmode]} {
+        depends_lib         port:${devel_name}-headers
+    }
+}
+
+subport ${devel_name}-symlib {
+    description         Empty linker-symbol version of ${devel_name} \
+                        shared library
+    long_description    {*}${description}
+    license             Permissive
+    build.target        symlib
+    destroot.target     install-symlib
+    test.target         test_symlib_unv
+
+    # Avoid useless libSystem reference if allowable.
+    # This is a fatal link error on macOS 11+, even with -ffreestanding.
+    if {${os.major} < 20} {
+        build.env-append    SYMLIBNOSTDLIB="-nostdlib"
+    }
+}
+
+# This port doesn't use C++ at all, except for two very limited tests
+# that are manual-only.  Disabling cxx_stdlib avoids unnessary compiler
+# constraints on some platforms.
+#
+configure.cxx_stdlib
+
+# Simple make-based setup, with natural universal support
+use_configure       no
+universal_variant   yes
+
+# The universal variants aren't very expensive, and defaulting to
+# +universal avoids the accidental use of the -universal variants,
+# breaking universal dependents.
+if {${subport} ne ${name}} {
+    default_variants-append +universal
+}
+
+# Set up proper arch list for build, destroot, and test
+if {![variant_isset universal]} {
+    set archs       ${configure.build_arch}
+} else {
+    set archs       ${configure.universal_archs}
+}
+
+# Set up the needed portion of the standard environment, plus our ARCHS
+build.env-append    ARCHS=${archs} \
+                    CC=${configure.cc} \
+                    CXX=${configure.cxx} \
+                    PREFIX=${prefix}
+
+# For some reason, omitting the unnecessary LDFLAGS definition causes
+# a benign discrepancy in some otherwise reproducible builds on 11.x.
+# For maximum consistency of installed content, we keep this for the
+# release version for now.  This can be removed as of the next release.
+#
+if {${subport} eq ${name}} {
+    build.env-append    LDFLAGS=${configure.ldflags}
+}
+
+# Use same env for destroot and test (before adding version defs)
+destroot.env        {*}${build.env}
+test.env            {*}${build.env}
+
+# Define the version
+build.env-append    SOCURVERSION=${so_curversion} \
                     SOCOMPATVERSION=${compat_ver}
 
-# install Tiger-specific fixes
+# Enable parallel tests
+default test.jobs   ${build.jobs}
+test.pre_args      -j${test.jobs} ${test.target}
+
+# Include Tiger-specific additions
 platform darwin 8 {
-    # there is no system copyfile.h, so find local copy
-    configure.cflags-append -isystem${worksrcpath}/tiger_only/include
-    post-destroot {
-        # use Tiger version of copyfile.h
-        delete ${destroot}${prefix}/include/LegacySupport/copyfile.h
-        # Copy all tiger specific 'binaries' and includes
-        tiger_copy ${worksrcpath}/tiger_only/bin      ${destroot}${prefix}/bin/
-        tiger_copy ${worksrcpath}/tiger_only/include  ${destroot}${prefix}/include/LegacySupport/
+    if {${subport} eq ${name}} {
+        build.target-append     tiger-bins
+        destroot.target-append  install-tiger
+    }
+    if {${subport} eq "${devel_name}-libs"} {
+        build.target-append     tiger-libs
+        destroot.target-append  install-tiger-libs
+    }
+    if {${subport} eq "${devel_name}-symlib"} {
+        build.target-append     tiger-libs
+        destroot.target-append  install-tiger-symlib
+    }
+
+    # Work around linker/install_name_tool weirdness on ppc64
+    # This isn't needed for ppc, but doesn't hurt.
+    # It *does* hurt for x86, hence the condition.
+    if {${os.arch} eq "powerpc"} {
+        build.env-append    TIGERLDCC="/usr/bin/cc"
+    }
+
+    subport ${devel_name}-progs {
+        description         Installs updated programs for 10.4
+        long_description    {*}${description}
+        # Conflicts until a new-format release
+        conflicts           ${name}
+        build.target        tiger-progs
+        destroot.target     install-tiger-progs
+        # No current tests for this
+        test.run            no
+        set need_handoff    true
+    }
+    if {${subport} eq ${name}} {
+        # Conflicts until a new-format release
+        conflicts-append ${name}-progs
+    }
+    if {${subport} eq ${devel_name}} {
+        depends_run-append  port:${devel_name}-progs
+        lappend             devel_deps ${devel_name}-progs
+    }
+
+    # Avoid troublesome Xcode 2.5 linker on 10.4
+    if {${subport} ne ${devel_name}
+        && ${subport} ne "${devel_name}-headers"} {
+        configure.compiler  apple-gcc-4.2
     }
 }
 
-foreach arch ${muniversal.architectures} {
-    build.env.${arch}-append    FORCE_ARCH=${arch}
+# Include Leopard-specific additions
+platform darwin 9 {
+    if {${subport} eq ${name} || ${subport} eq "${devel_name}-libs"} {
+        build.target-append     leopard-bins
+        destroot.target-append  install-leopard
+    }
 }
 
-test.env            {*}${build.env}
-test.run            yes
-test.target         test
-
-proc tiger_copy {from to} {
-    fs-traverse f [glob -directory ${from} *] {
-        if {[file isdirectory ${f}]} {
-            set base_dir [file tail ${f}]
-            xinstall -d ${to}${base_dir}
-            tiger_copy ${f} ${to}${base_dir}
-        } else {
-            ui_debug "Copying ${f} to ${to}"
-            copy ${f} ${to}
+# Deactivate any sufficiently old version of a specified port
+proc deactivate_old {port maxver} {
+    if {![catch {lindex [registry_active ${port}] 0} installed]} {
+        set _version [lindex $installed 1]
+        if {[vercmp $_version ${maxver}] <= 0} {
+            registry_deactivate_composite ${port} "" [list ports_nodepcheck 1]
         }
     }
 }
 
-# The legacy-support build cannot create the LegacySupportSystem library directly
-# on newer systems as the reexport link option to /usr/lib/libSystem.B.dylib
-# does not work, due to the file system library cache added in macOS11.
-# Fallback to using optool here. Optool also currently not working on arm.
-if { ${build_arch} ne "arm64" && ${os.major} > ${max_darwin_reexport} && ${os.major} <= ${max_darwin_optool} } {
-    depends_build-append port:optool
-    post-destroot {
-        set legSupp   ${prefix}/lib/libMacportsLegacySupport.dylib
-        set legSystem ${prefix}/lib/libMacportsLegacySystem.B.dylib
-        if {![file exists ${destroot}${legSystem}]} {
-            copy ${destroot}${legSupp} ${destroot}${legSystem}
-            system "${prefix}/bin/optool install -c reexport -p /usr/lib/libSystem.B.dylib -t ${destroot}${legSystem}"
-        } else {
-            ui_warn "${destroot}${legSystem} already exists."
+# Here we apply any needed "deactivate hacks"
+if {${need_handoff}} {
+    pre-activate {
+        # Uncomment the release case upon a new-format release
+        ###deactivate_old ${name} ${old_release_ver}
+        deactivate_old ${devel_name} ${old_devel_ver}
+    }
+}
+
+if {${subport} eq ${devel_name}} {
+    # Activate -devel-* subports (this version) when -devel shim is activated.
+    # Use post-activate so that it follows pre-deactivate on an upgrade.
+    post-activate {
+        global user_options
+        set reg_options [dict create {*}[array get user_options]]
+        foreach dep ${devel_deps} {
+            # Duplicate the universal setting, except for -headers
+            if {[variant_isset universal]
+                 && ![string match "*-headers" "${dep}"]} {
+                set variants +universal
+            } else {
+                set variants ""
+            }
+            catch {registry_activate ${dep} ${version} ${revision} ${variants} \
+                                     ${reg_options}}
+        }
+    }
+
+    # Deactivate -devel-* subports when -devel shim is deactivated
+    post-deactivate {
+        foreach dep ${devel_deps} {
+            deactivate_old ${dep} 99999999
         }
     }
 }
 
-if {![file exists ${prefix}/libexec/mpstats]} {
+if {${subport} eq ${name} && ![file exists ${prefix}/libexec/mpstats]} {
     notes "
-    To help make sure your system continues to be well represented by MacPorts, especially\
-    if your system is not one of the latest macOS releases, please consider installing mpstats.\
-    It will periodically send an anonymous synopsis of your OS settings and installed ports.\
-    The information provided by this is useful to help determine how resources are allocated.
+    To help make sure your system continues to be well-represented by\
+    MacPorts, especially if your system is not one of the latest macOS\
+    releases, please consider installing mpstats.  It will periodically\
+    send an anonymous synopsis of your OS settings and installed ports.\
+    The information provided by this is useful to help determine how\
+    resources are allocated.
 
     You can install mpstats like this:    sudo port install mpstats
     "

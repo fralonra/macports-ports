@@ -1,0 +1,43 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+
+PortGroup               github 1.0
+PortGroup               openssl 1.0
+
+github.setup            rhash RHash 1.4.7 v
+github.tarball_from     archive
+revision                0
+categories              sysutils
+license                 BSD
+maintainers             nomaintainer
+long_description        RHash (Recursive Hasher) is a console utility for \
+                        calculation and verification of magnet links and various \
+                        message digests, including CRC32, CRC32C, MD4, MD5, SHA1, \
+                        SHA256, SHA512, SHA3, AICH, ED2K, DC++ TTH, BitTorrent BTIH, \
+                        Tiger, GOST R 34.11-94, GOST R 34.11-2012, RIPEMD-160, HAS-160, \
+                        EDON-R, and Whirlpool.
+description             Utility for calculation and verification of magnet links and various message digests.
+
+checksums               rmd160  729c0e2f02a0103391cb101d1db71e6bb2bf8739 \
+                        sha256  fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6 \
+                        size    481015
+
+compiler.c_standard   2011
+compiler.cxx_standard 2014
+
+configure.args-append   --enable-openssl-runtime \
+                        --disable-gettext \
+                        --enable-lib-static
+
+# Remove after rhash 1.4.7
+patchfiles              0001-Correctly-align-install_name-on-macOS-with-Linux.patch
+
+destroot.target-append  install-lib-headers install-pkg-config
+destroot.args-append    PREFIX=${prefix}
+
+github.livecheck.regex {([0-9.]+)}
+
+post-destroot {
+    ln -s librhash.1.dylib ${destroot}${prefix}/lib/librhash.dylib
+}

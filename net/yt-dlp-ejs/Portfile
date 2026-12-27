@@ -1,0 +1,82 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+PortGroup           github 1.0
+
+name                yt-dlp-ejs
+homepage            https://github.com/yt-dlp/ejs
+
+github.setup        yt-dlp ejs 0.9.0
+github.tarball_from releases
+distname            yt_dlp_ejs-${version}-py3-none-any
+extract.suffix      .whl
+extract.only
+
+revision            0
+categories          net
+license             public-domain ISC MIT
+
+maintainers         {@akierig fastmail.de:akierig} \
+                    {@ryandesign ryandesign}
+
+checksums           rmd160  9848266bfa665bb96cdc1318ba1343ee031b78a7 \
+                    sha256  26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b \
+                    size    48415
+
+description         ${name} is an external JavaScript utility for \
+                    yt-dlp that supports multiple JS runtimes.
+long_description    {*}${description} It enables yt-dlp to solve \
+                    JavaScript challenges for YouTube and other sites.
+
+supported_archs     noarch
+platforms           {darwin any}
+
+variant python311 conflicts python312 python313 python314 python315 description {Use Python 3.11} {}
+variant python312 conflicts python311 python313 python314 python315 description {Use Python 3.12} {}
+variant python313 conflicts python311 python312 python314 python315 description {Use Python 3.13} {}
+variant python314 conflicts python311 python312 python313 python315 description {Use Python 3.14} {}
+variant python315 conflicts python311 python312 python313 python314 description {Use Python 3.15} {}
+
+if {![variant_isset python311] && ![variant_isset python312] && ![variant_isset python313] && ![variant_isset python314] && ![variant_isset python315]} {
+    default_variants +python314
+}
+
+if {[variant_isset python311]} {
+    python.default_version  311
+} elseif {[variant_isset python312]} {
+    python.default_version  312
+} elseif {[variant_isset python313]} {
+    python.default_version  313
+} elseif {[variant_isset python314]} {
+    python.default_version  314
+} elseif {[variant_isset python315]} {
+    python.default_version  315
+}
+
+depends_run-append  port:deno
+
+# https://github.com/denoland/deno/issues/37030
+# https://trac.macports.org/ticket/73995
+# Deno will be abandoned after October 2027
+# For now, just keep it for supported systems only
+if {${os.major} <= 20} {
+    depends_run-delete port:deno
+    depends_run-append path:bin/qjs:quickjs
+
+    notes "
+    If you are using macOS 11 (Big Sur) or older, you will need to pass the
+    '--js-runtimes quickjs:${prefix}/bin/qjs' flag or add the appropriate
+    changes to your yt-dlp configuration file. For example, you can run
+    this command to set up the default configuration file:
+
+    echo --js-runtimes quickjs:${prefix}/bin/qjs >> ~/yt-dlp.conf
+    "
+}
+
+python.pep517_backend
+
+build {}
+
+destroot.target         ${distpath}/${distfiles}
+

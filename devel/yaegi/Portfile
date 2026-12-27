@@ -3,8 +3,12 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/traefik/yaegi 0.15.1 v
-github.tarball_from archive
+go.setup            github.com/traefik/yaegi 2.0.2 v
+# 2.0 is a new major version; its Go module is github.com/traefik/yaegi/v2.
+go.package          github.com/traefik/yaegi/v2
+go.toolchain_min    1.26.0
+# 2.0 has 21 module dependencies; fetch them at build time.
+go.offline_build    no
 revision            0
 
 description         \
@@ -24,22 +28,13 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b215255629baadb63ff8caf531c148b68cff0ca4 \
-                    sha256  4f0894158f6331153522f48065db9c87237462e08c14652c84a65e3d28e6368b \
-                    size    2216861
+checksums           rmd160  26e324489f4f0ba0710eab78e6ef793905d27271 \
+                    sha256  e7871da819519f1be9540fad32dba9931575437151ef7ba5df4796e7d46221bb \
+                    size    40867661
 
-build.cmd           make
-build.target        install
-
-patch {
-    # Explicitly embed the version into the build command in the Makefile,
-    # instead of trying to dynamically determine it from the current git tag.
-    # We are using a tarball, and not a checked-out git repository, so querying
-    # for git tag will fail.
-    reinplace -E "s|\\$\\$\\(git describe --tags\\)|v${version}|" \
-        ${worksrcpath}/Makefile
-}
+# 2.0 has no Makefile; build the interpreter command directly.
+build.args-append   -o ${name} ./cmd/yaegi
 
 destroot {
-    xinstall -m 0755 ${gopath}/bin/${name} ${destroot}${prefix}/bin/
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
 }

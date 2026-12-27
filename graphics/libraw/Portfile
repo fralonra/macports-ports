@@ -3,12 +3,12 @@
 PortSystem          1.0
 
 name                libraw
-version             0.21.2
+version             0.22.3
 revision            0
 
-checksums           rmd160  7fe2461241ec66e0b63fdeffdc76d2033ade2b48 \
-                    sha256  fe7288013206854baf6e4417d0fb63ba4ed7227bf36fff021992671c2dd34b03 \
-                    size    1639305
+checksums           rmd160  879e786e8aaab140d88e6eb3eb167fd1dacb4764 \
+                    sha256  789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4 \
+                    size    1689119
 
 description         Library for RAW image manipulation
 long_description    A library for reading RAW files obtained from digital photo \

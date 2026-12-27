@@ -6,14 +6,14 @@ PortGroup           gitlab 1.0
 # this port can optionally be built with cmake (but then tests are run in a different way)
 #PortGroup          cmake 1.1
 
-gitlab.setup        remikz nccmp 1.9.1.0
+gitlab.setup        remikz nccmp 1.11.0.1
 revision            0
-checksums           rmd160  d3eb0a8d2b55c93f42832e74dedab358f42fa243 \
-                    sha256  44768ebdc5633207fbf1a7e087767782c6811f600c6a6c91b5829fb7787064ae \
-                    size    312482
+checksums           rmd160  e914ec3fcf511ecd21e46ca8da8e0caf62c7ccaf \
+                    sha256  0ea4c9825dcf2bbc80a62c2a3083a0f65f0f004767f75cac673aec602c0cee6e \
+                    size    322974
 
 categories          science
-maintainers         {noaa.gov:dave.allured @Dave-Allured} openmaintainer
+maintainers         nomaintainer
 license             GPL-2
 description         Tool for comparing NetCDF files
 long_description    nccmp compares two NetCDF files bitwise, semantically or \

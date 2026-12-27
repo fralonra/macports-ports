@@ -3,20 +3,25 @@
 PortSystem          1.0
 PortGroup           octave 1.0
 
-octave.setup        ncarray 1.0.5
+octave.setup        github gnu-octave octave-ncarray 1.0.7
+github.tarball_from releases
+octave.module       ncarray
 revision            0
-platforms           darwin
-license             GPL-2+
+
+license             GPL-3+
 maintainers         {mps @Schamschula} openmaintainer
 description         Access a single or a collection of NetCDF files as a \
                     multi-dimensional array
-long_description    ${description}
+long_description    {*}${description}
 
-checksums           rmd160  091b2ce2250fd060877484b91bd591fcf9d5121e \
-                    sha256  1e14162d403feb0a988ba4cfdcf0be376ce08b85288c3c5b1bda6043315a43c7 \
-                    size    33877
+supported_archs     noarch
+platforms           {darwin any}
+
+distname            ncarray-${version}
+
+checksums           rmd160  129b661c436d4729667412d518d9d4d6ba581d18 \
+                    sha256  2a214b41c2f6f0c177474ee18b3a195c90fb2f3e0104e207b183bce19dc3243f \
+                    size    346047
 
 depends_lib-append  port:octave-netcdf \
                     port:octave-statistics
-
-supported_archs     noarch

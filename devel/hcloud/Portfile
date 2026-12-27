@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/hetznercloud/cli 1.41.1 v
+go.setup            github.com/hetznercloud/cli 1.72.1 v
 revision            0
 
 name                hcloud
@@ -15,9 +15,9 @@ description         ${name} is a command-line interface for Hetzner Cloud.
 long_description    {*}${description}
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  82629a5143cbf71220580b2c002bc9010c99e946 \
-                        sha256  3be5d3a55dc21a98323faa23caedf065c5669fe8918c868c733ad54d218fc8d5 \
-                        size    151774
+                        rmd160  0153ca293f235b70a163fe4664f5316b97533113 \
+                        sha256  cd56db106a191759d0c5dd0c5c6896b5dd80b7ee4582ed7939c36588bb600585 \
+                        size    333862
 
 build.pre_args-append   -ldflags \
     '-X ${go.package}/internal/version.Version=${version}'

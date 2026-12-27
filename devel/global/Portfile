@@ -3,14 +3,13 @@
 PortSystem          1.0
 
 name                global
-version             6.6.10
+version             6.6.15
 revision            0
-checksums           rmd160  95fae4c02a7c2acd99bba28fa87772edd16f3d02 \
-                    sha256  2dd1e6a945e93c01390fb941a4e694f4c71bbd7569d64149c04e927bbf4dcce8 \
-                    size    2999863
+checksums           rmd160  be833a586e8db24fd9ca1d1df6798a256e3128f8 \
+                    sha256  cf0937cb3ed521b2ab1acfa7aff45103040b860bb642c4c2f094ac3a3fe86024 \
+                    size    3023804
 
 categories          devel
-platforms           darwin
 maintainers         nomaintainer
 description         source code tag system
 license             GPL-3+
@@ -27,7 +26,7 @@ long_description    GNU GLOBAL is a source code tag system that works the \
 homepage            https://www.gnu.org/software/global/
 master_sites        gnu
 
-set python_branch   3.11
+set python_branch   3.14
 set python_version  [string map {"." ""} ${python_branch}]
 set python_bin      ${prefix}/bin/python${python_branch}
 

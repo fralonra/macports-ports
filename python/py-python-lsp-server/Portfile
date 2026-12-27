@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 PortGroup           select 1.0
 
+# please verify compatibility with py-spyder before updating
 name                py-python-lsp-server
-version             1.9.0
+version             1.15.0
 revision            0
 
 categories-append   devel
@@ -18,13 +19,15 @@ description         A Python implementation of the Language Server Protocol
 long_description    Fork of the python-language-server project, maintained by the Spyder \
                     IDE team and the community.
 
-checksums           rmd160  dff6a7650afd9f31c507b7a0f11813575ea470ed \
-                    sha256  dc0c8298f0222fd66a52aa3170f3a5c8fe3021007a02098bb72f7fd8df353d13 \
-                    size    111176
+distname            python_lsp_server-${version}
+
+checksums           rmd160  b9f94fb5d691be72415dff5dfba4eeb3cc101bde \
+                    sha256  85fa090262c3d1aef09b759d98811d6cb9ad5bbc58af15d588608ae8c1925801 \
+                    size    123773
 
 homepage            https://github.com/python-lsp/python-lsp-server/
 
-python.versions     38 39 310 311
+python.versions     311 312 313 314 315
 
 if {${subport} ne ${name}} {
     depends_build-append \

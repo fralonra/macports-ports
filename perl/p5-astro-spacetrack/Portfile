@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Astro-SpaceTrack 0.163 ../../authors/id/W/WY/WYANT
+perl5.setup         Astro-SpaceTrack 0.185 ../../authors/id/W/WY/WYANT
 revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
@@ -14,9 +14,9 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  3a008033da4de43fbf212d2843154660660955ec \
-                    sha256  77f7513b93417598074a60f5ea083635cca6c8be6646b2c8340998aeaf58518d \
-                    size    197611
+checksums           rmd160  43a0ce57601b39ca92273ef20055a007893e92e3 \
+                    sha256  b55816b32715b72769b5c5c7ea75706defbf429a3a3a84ae4fd3942ab621e078 \
+                    size    194013
 
 if {${perl5.major} != ""} {
     depends_lib-append \

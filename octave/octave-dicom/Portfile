@@ -3,18 +3,21 @@
 PortSystem          1.0
 PortGroup           octave 1.0
 
-octave.setup        dicom 0.6.0
+octave.setup        github gnu-octave octave-dicom 0.7.3 release-
+github.tarball_from releases
+octave.module       dicom
 revision            0
-license             GPL-2+
+
+license             GPL-3+
 maintainers         {mps @Schamschula} openmaintainer
 description         Digital communications in medicine (DICOM) file io.
 long_description    {*}${description}
 
-checksums           rmd160  369dba4a2bdfaeaa3d5883caade0e562baaaa707 \
-                    sha256  085b29a8f243494d4f83ea3a76e6f5ffe83e98f0e9b3db0f96eb3a91e0e3ea1d \
-                    size    892969
+distfiles           ${octave.module}-${version}${extract.suffix}
 
-depends_build       path:bin/cmake:cmake
+checksums           rmd160  1581d6752026a8fdca33f9faf15c092bfa228bdb \
+                    sha256  90986497be4e883a41ec54f73a633988b0868a8643d23b8f9f23220e3c2a9593 \
+                    size    914787
 
 depends_lib         port:gdcm
 

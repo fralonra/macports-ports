@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tropycal
-version             1.2.1
+version             1.5.2
 revision            0
+
 categories-append   science
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
@@ -14,15 +15,16 @@ description         Tropycal is a Python package intended to simplify the proces
                     storms and in real time, and is geared towards the research and \
                     operational meteorology sectors.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/tropycal/tropycal
 
-checksums           rmd160  8ca9559caf0e0a916337e2f4ab502a4efae70f80 \
-                    sha256  957450a5218a1f4ed9930d3e076ad4dc51212514742726797e91f2d16444481a \
-                    size    10075803
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     38 39 310 311
+checksums           rmd160  3c0f6b12ac66c5ee932a1f463cc8a3230f31d02d \
+                    sha256  95e24604d4644e192a534126a512b8f063a98a35ea5ab659e83c21be24ca36a8 \
+                    size    10084306
+
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \

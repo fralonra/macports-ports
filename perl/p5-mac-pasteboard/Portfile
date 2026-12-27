@@ -4,16 +4,14 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Mac-Pasteboard 0.104
+perl5.setup         Mac-Pasteboard 0.106 ../../authors/id/W/WY/WYANT
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
 
-description         Manipulate Mac OS X pasteboards/clipboards
-long_description    ${name} is a perl module to ${description}.
+description         Mac::Pasteboard - Manipulate Mac OS X clipboards/pasteboards
+long_description    {*}${description}
 
-platforms           darwin
-
-checksums           rmd160  bec723748b3a1ae8b66580aab7e95412dc0db5e8 \
-                    sha256  c55a4431188bec4873212a7c308f835fd1f0e3ba1958173037b5e2d0100fca40 \
-                    size    225287
+checksums           rmd160  d812510ce0559f1626cacbce4dfe1fc0b5719a77 \
+                    sha256  f2f1e54ed69ebeaa2c8f62d1273f851ffc4853d05be73e13d4e9d53d8178a459 \
+                    size    186947

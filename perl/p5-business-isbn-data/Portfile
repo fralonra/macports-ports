@@ -4,19 +4,15 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Business-ISBN-Data 20240111.001 ../../authors/id/B/BD/BDFOY
+perl5.setup         Business-ISBN-Data 20261218.001 ../../authors/id/B/BR/BRIANDFOY
 license             Artistic-2
 maintainers         nomaintainer
-description         ISBN data required for use of Business::ISBN
-long_description    This package provides ISBN data used by the \
-                    Business::ISBN family of Perl modules to associate \
-                    countries with ISBN codes.  It has been made a separate \
-                    module so that it can be updated independently of the \
-                    Business::ISBN code.
+description         Business::ISBN::Data - data pack for Business::ISBN
+long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  2549d3ad37d8090ba06b075f12308ea5af503a56 \
-                    sha256  f0a4d431a53906eb90deb21f72f4bbbafeb5608afe3ba66bd0995af7ec005771 \
-                    size    33366
+checksums           rmd160  a80e65b63d37003063964ace32b62008c82d5757 \
+                    sha256  9cd84f01131945870771ec1e266294490db149023639cb44e8c674895c898e6f \
+                    size    39861

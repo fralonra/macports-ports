@@ -1,0 +1,23 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           ruby 1.0
+
+name                rb-protobuf
+ruby.branches       3.4 3.3 3.2 3.1
+ruby.setup          google-protobuf 4.37.0 gem {} rubygems
+categories-append   devel
+license             BSD
+maintainers         nomaintainer
+description         Protocol Buffers for Ruby
+long_description    Protocol Buffers are Google's data interchange format \
+                    for structured data serialization.
+homepage            https://developers.google.com/protocol-buffers
+checksums           rmd160  7c8e8aae590b951e3a25352eb595f936e19dc97e \
+                    sha256  405b47025fdb1cd733a5d9fe5e44d8221efa8ee0b3fc58830c4239bff63a6834 \
+                    size    346624
+
+if {${name} ne ${subport}} {
+    depends_run-append \
+                    port:protobuf-c
+}

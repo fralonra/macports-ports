@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        fwup-home fwup 1.17.2 v
+github.tarball_from releases
+revision            0
+checksums           rmd160  ba795a7534727cfe99a8309b8a0e59d98015d8a2 \
+                    sha256  6363e2b613593c1c678c2de9d4b0e48014351059a602480c8119b6af02312fc6 \
+                    size    1734163
+
+categories          sysutils
+license             Apache-2
+maintainers         {pguyot @pguyot} openmaintainer
+
+description         Configurable embedded Linux firmware update creator and runner
+
+long_description    fwup is a configurable image-based software update \
+                    utility for embedded Linux-based systems. It has two \
+                    modes of operation: creating compressed archives for \
+                    distributing updates, and applying updates on device.
+
+depends_build-append \
+                    port:pkgconfig
+
+depends_lib-append  port:libarchive \
+                    port:libconfuse
+
+configure.args      --disable-silent-rules

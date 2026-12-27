@@ -8,10 +8,10 @@ PortGroup       openssl         1.0
 legacysupport.newest_darwin_requires_legacy 10
 
 name            socat
-version         1.7.4.4
-revision        0
+version         1.8.1.3
+revision        2
 
-homepage        http://www.dest-unreach.org/socat
+homepage        http://www.dest-unreach.org/socat/
 
 description     netcat on steroids
 
@@ -29,14 +29,18 @@ maintainers     nomaintainer
 
 master_sites    ${homepage}/download/
 
-checksums       rmd160  11d0a7fa779555aafa66a69325c251d9cdf11392 \
-                sha256  fbd42bd2f0e54a3af6d01bdf15385384ab82dbc0e4f1a5e153b3e0be1b6380ac \
-                size    522127
+checksums       rmd160  0496d614da3f7294255492c533d9370510a2733f \
+                sha256  25bc6476292b2e614220989c77b0b6fca87bb2525d9747b31a6639b1fb602418 \
+                size    605749
 
 use_bzip2       yes
 
 depends_lib     port:readline \
                 port:tcp_wrappers
+
+patchfiles      socat-1.8.1.0-openssl4.patch
+patchfiles-append \
+                date.patch
 
 livecheck.type  regex
 livecheck.url   ${master_sites}

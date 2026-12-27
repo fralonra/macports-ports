@@ -5,30 +5,28 @@ PortGroup           python 1.0
 
 name                py-oslo-i18n
 python.rootname     oslo.i18n
-version             6.0.0
+version             6.9.0
 
 maintainers         nomaintainer
 license             Apache-2
 supported_archs     noarch
 platforms           {darwin any}
 
-description         Common utility type functions
-long_description    The oslo.utils library provides support for common \
-                    utility type functions, such as encoding, exception \
-                    handling, string manipulation, and time handling.
+description         Oslo Internationalization Utilities
+long_description    The oslo.i18n library contain utilities for \
+                    working with internationalization (i18n) features, \
+                    especially translation for text strings in an \
+                    application or library.
 homepage            https://docs.openstack.org/oslo.i18n/latest/
+distname            oslo_i18n-${version}
 
-checksums           rmd160  8ab90a815bc11184f78599d2f972d7c74242a0a2 \
-                    sha256  ed10686b75f7c607825177a669155f4e259ce39f6143a375f6359bbcaa4a35cd \
-                    size    47479
+checksums           rmd160  fd405359a3ff72f71903da3c43e088ce45bcc370 \
+                    sha256  574bcf21873b185068bcec951de1ec093158ffdff05a8055fd18ddcb69f69e65 \
+                    size    50369
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314
 
 if {${subport} ne ${name}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
                     port:py${python.version}-pbr
-
-    depends_run-append \
-                    port:py${python.version}-six
 }

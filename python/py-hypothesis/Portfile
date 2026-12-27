@@ -4,17 +4,13 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-hypothesis
-version             6.92.1
+version             6.170.0
 revision            0
+
 categories-append   devel
 platforms           {darwin any}
-supported_archs     noarch
 license             MPL-2
-
-python.versions     27 35 36 37 38 39 310 311 312
-
 maintainers         {khindenburg @kurthindenburg} \
-                    {@catap korins.ky:kirill} \
                     openmaintainer
 
 description         A library for property based testing
@@ -26,71 +22,30 @@ long_description \
 
 homepage            https://pypi.python.org/pypi/hypothesis
 
-checksums           rmd160  e7fb2a40bf218172ea322240c32c50aa70853c75 \
-                    sha256  fa755ded526e50b7e2f642cdc5d64519f88d4e4ee71d9d29ec3eb2f2fddf1274 \
-                    size    369856
+checksums           rmd160  479b92075ce5cd29d935e79e88e4d45164e42b18 \
+                    sha256  8a130d8a84819798d0bc217ac53b12ebe1f08c97ac35fae8e4ec97348d633427 \
+                    size    517248
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append  port:py${python.version}-setuptools
-    depends_lib-append    port:py${python.version}-attrs \
-                          port:py${python.version}-sortedcontainers
-
-    if {${python.version} eq 27} {
-        version             4.57.1
-        revision            0
-        epoch               1
-
-        checksums           rmd160  a7d04bf21c941fd427b0c1af5e9ab5bd87fc6610 \
-                            sha256  3c4369a4b0a1348561048bcda5f1db951a1b8e2a514ea8e8c70d36e656bf6fa0 \
-                            size    233528
-
-        depends_lib-append  port:py${python.version}-enum34
-
-        livecheck.type none
+    if {${os.platform} eq "darwin" && ${os.major} < 17} {
+        # Rust-free release:
+        version     6.155.7
+        revision    0
+        checksums   rmd160  50bc745f11506fa01622820ccaf47b7f18894a89 \
+                    sha256  d8d6091753d0669db3c90c5e5b346cb37c72f3dd9378c8413acb1fd5da63f7ea \
+                    size    478291
+    } else {
+        python.pep517_backend maturin
     }
 
-    if {${python.version} == 35} {
-        version             5.33.2
-        revision            0
-        checksums           rmd160  ba112a0d4a97ffaf0a0aa6e6ab2c135e0dd96d10 \
-                            sha256  5cc9073ee5a5c109c8d731a52c304729dbb6affed570eb7d35908bfdd937975e \
-                            size    267988
+    depends_lib-append \
+                    port:py${python.version}-sortedcontainers
 
-        livecheck.type none
-    }
-
-    if {${python.version} == 36} {
-        version             6.31.6
-        revision            0
-        checksums           rmd160  fa5b58a419eafda77d1b0fe21723034da51c76b3 \
-                            sha256  d54be6a80b160ad5ea4209b01a0d72e31d910510ed7142fa9907861911800771 \
-                            size    316859
-
-        livecheck.type none
-    }
-
-    if {${python.version} == 37} {
-        version             6.79.4
-        revision            0
-        checksums           rmd160  8b7784dd3cc735560db395c9f3bc272ad037db48 \
-                            sha256  e9a9ff3dc3f3eebbf214d6852882ac96ad72023f0e9770139fd3d3c1b87673e2 \
-                            size    355439
-
-        livecheck.type none
-    }
-
-    if {${python.version} == 38} {
-        version             6.80.0
-        revision            0
-        checksums           rmd160  c418f4d27f1b06534e74f0a9b68c1f3f453f32ac \
-                            sha256  75d74da36fd3837b5b3fe15211dabc7389e78d882bf2c91bab2184ccf91fe64c \
-                            size    352808
-
-        livecheck.type none
-    }
-
-    if {${python.version} > 36 && ${python.version} < 311} {
-       depends_lib-append   port:py${python.version}-exceptiongroup
+    if {${python.version} < 311} {
+        depends_lib-append \
+                    port:py${python.version}-exceptiongroup
     }
 
     # Leave for next major release
@@ -102,4 +57,6 @@ if {${name} ne ${subport}} {
     See https://hypothesis.readthedocs.io/en/latest/changes.html#v6-0-0\
     for more information."
     }
+
+    livecheck.type  none
 }

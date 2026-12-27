@@ -4,8 +4,9 @@ PortSystem          1.0
 
 PortGroup           golang 1.0
 
-go.setup            github.com/kubernetes/kops 1.28.2 v
-github.tarball_from archive
+go.setup            github.com/kubernetes/kops 1.37.0 v
+go.offline_build    no
+go.toolchain_min    1.27.3
 revision            0
 go.package          k8s.io/kops
 
@@ -18,18 +19,13 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  a60ce70caf86e5f354a97e4a2416ae1e7ed2430d \
-                    sha256  5b4ae2b6eacb95778feda38825d28f23c380ded67763f17edaebcab008f2cace \
-                    size    34257531
+checksums           rmd160  13d4463613f99e26d4013fc84e3914e8f946a752 \
+                    sha256  3e393baa5e8461429cca56118f4dd2c371735d7750429bf7792d4e83bb8feb93 \
+                    size    38117912
 
-depends_run-append  port:kubectl-1.28
+depends_run-append  port:kubectl-1.36
 
 build.cmd           make
-
-# This project uses vendored sources, which cannot be used with Go modules
-# and the proxy turned off.
-go.offline_build no
-
 build.target        kops
 
 # Do not build on macOS 10.11 and earlier

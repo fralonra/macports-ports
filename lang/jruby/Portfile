@@ -4,15 +4,23 @@ PortSystem          1.0
 PortGroup           java 1.0
 
 name                jruby
-version             9.4.5.0
+version             10.1.2.0
 revision            0
 
 java.version        1.8+
-java.fallback       openjdk21
+
+if {${os.platform} eq "darwin" && ${os.arch} eq "powerpc"} {
+    # If minimum required Java version is raised above 1.8,
+    # macOS powerpc should be pegged to the latest supported version.
+    java.fallback   openjdk8
+} else {
+    java.fallback   openjdk21
+}
 
 categories          lang ruby java
 license             {EPL-2 GPL-2 LGPL-2.1}
 supported_archs     noarch
+platforms           {darwin any}
 maintainers         {judaew @judaew} \
                     openmaintainer
 
@@ -29,9 +37,9 @@ master_sites        https://repo1.maven.org/maven2/org/jruby/jruby-dist/${versio
 distname            ${name}-dist-${version}-bin
 worksrcdir          ${name}-${version}
 
-checksums           rmd160  029a8342a3d88a1fcf0aba926689ee10d6842fb4 \
-                    sha256  a40f78c4641ccc86752e16b2da247fd6bc9fbcf9a4864cf1be36f7ff7b35684c \
-                    size    31735329
+checksums           rmd160  3900ad0a2e25c383a163dc5cf074a06beeaacc68 \
+                    sha256  6dcb361bc1df554803fdd0243dc7c7a42723ac88a4b6f66830026afe82db28a8 \
+                    size    48068148
 
 use_configure       no
 build {}

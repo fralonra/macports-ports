@@ -1,0 +1,26 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           perl5 1.0
+
+perl5.branches      5.28 5.30 5.32 5.34
+perl5.setup         ExtUtils-Builder-Compiler 0.039 ../../authors/id/L/LE/LEONT
+revision            0
+license             {Artistic-1 GPL}
+maintainers         {devans @dbevans} openmaintainer
+description         ExtUtils::Builder::Compiler - An interface around different compilers
+long_description    {*}${description}
+
+platforms           {darwin any}
+supported_archs     noarch
+
+checksums           rmd160  bf2dcb82f1366eebf4b5eaaca4d77fe5d5998b9f \
+                    sha256  39e9b020aed8b2e8b43b4fa83045e39e4b35e80e8135bc0bb3eeeb6b73bf579e \
+                    size    29970
+
+if {${perl5.major} != ""} {
+    depends_lib-append \
+                    port:p${perl5.major}-extutils-builder \
+                    port:p${perl5.major}-extutils-config \
+                    port:p${perl5.major}-perl-ostype
+}

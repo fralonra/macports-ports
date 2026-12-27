@@ -35,7 +35,13 @@ namespace eval  qt6             {}
 # please keep in order with the most recent Qt and OS versions with the lowest indices
 #
 set qt6::available_versions {
-    qt6     {6.4   {21 20 19 18}}
+    qt6     {6.12  {27 25 24 23}}
+    qt611   {6.11  {27 25 24 23}}
+    qt610   {6.10  {25 24 23}}
+    qt69    {6.9   {25 24 23}}
+    qt68    {6.8   {24 23}}
+    qt67    {6.7   {24 23 22 21}}
+    qt64    {6.4   {24 23 22 21 20 19 18}}
 }
 
 ####################################################################################################################################
@@ -43,21 +49,21 @@ set qt6::available_versions {
 ####################################################################################################################################
 
 proc qt6::is_blacklisted {qt_version} {
-    set is_bad_qt_version no
     foreach blacklist [option qt6.blacklist] {
         foreach {c v} ${blacklist} {
             if { [vercmp ${qt_version} $c $v] } {
-                set is_bad_qt_version yes
+                return yes
             }
         }
     }
-    return ${is_bad_qt_version}
+    return no
 }
 
 proc qt6::base {} {
     global os.major
+    variable available_versions
 
-    foreach {qt_base qt_info} ${qt6::available_versions} {
+    foreach {qt_base qt_info} ${available_versions} {
         if { ${os.major} ni [lindex ${qt_info} 1] } {
             # Qt does not support this OS
             continue
@@ -74,21 +80,27 @@ proc qt6::base {} {
 
     # no working Qt version has been found
 
-    set last_known_os       [lindex [lindex [lindex ${qt6::available_versions} 1] 1] 0]
-    set latest_qt_version   [lindex [lindex ${qt6::available_versions} 1] 0]
+    set last_known_os       [lindex [lindex [lindex ${available_versions} 1] 1] 0]
+    set latest_qt_version   [lindex [lindex ${available_versions} 1] 0]
     if { ${os.major} > ${last_known_os} && ![qt6::is_blacklisted ${latest_qt_version}] } {
         # the OS is newer than the one supported by the most recent version of Qt, and
         #     the latest Qt version has not been blacklisted
         # assume that a new OS has been released and the PG has not yet been updated
-        return [lindex ${qt6::available_versions} 0]
+        return [lindex ${available_versions} 0]
     }
     return ""
 }
 
 proc qt6::version {} {
-    array set qt_info [list {*}${qt6::available_versions}]
-    return [lindex $qt_info([option qt6.base]) 0]
+    variable available_versions
+    array set qt_info ${available_versions}
+    if {[info exists qt_info([option qt6.base])]} {
+        return [lindex $qt_info([option qt6.base]) 0]
+    } else {
+        return {}
+    }
 }
+
 proc qt6::read_only_option {opt action args} {
     if {${action} eq "set"} {
         return -code error "${opt} is read-only"
@@ -306,6 +318,42 @@ array set qt6::components {
         6.4
         7.0
         libexec/qt6/lib/QtQuick3DPhysics.framework/QtQuick3DPhysics
+        ""
+    }
+    qtgrpc {
+        6.5
+        7.0
+        libexec/qt6/lib/QtGrpc.framework/QtGprc
+        ""
+    }
+    qtlocation {
+        6.5
+        7.0
+        libexec/qt6/lib/QtLocation.framework/QtLocation
+        ""
+    }
+    qtquickeffectmaker {
+        6.5
+        7.0
+        libexec/qt6/qml/QtQuickEffectMaker/defaultnodes/basic/brightness_contrast.qen
+        ""
+    }
+    qtgraphs {
+        6.6
+        7.0
+        libexec/qt6/lib/QtGraphs.framework/QtGraphs
+        ""
+    }
+    qttaskfree {
+        6.11
+        7.0
+        libexec/qt6/lib/QtTaskTree.framework/QtTaskTree
+        ""
+    }
+    qtcanvaspainter {
+        6.11
+        7.0
+        libexec/qt6/lib/QtCanvasPainter.framework/Versions/A/QtCanvasPainter
         ""
     }
     sqlite-plugin {

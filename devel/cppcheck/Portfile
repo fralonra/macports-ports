@@ -3,7 +3,7 @@
 PortSystem                  1.0
 PortGroup                   github 1.0
 
-github.setup                danmar cppcheck 2.13.0
+github.setup                danmar cppcheck 2.21.1
 revision                    0
 
 categories                  devel
@@ -20,11 +20,11 @@ long_description            Cppcheck is an analysis tool for C and C++ code. Unl
 
 github.tarball_from         archive
 
-checksums                   rmd160  9401de0be38be32334869a425a11d844d968b015 \
-                            sha256  8229afe1dddc3ed893248b8a723b428dc221ea014fbc76e6289840857c03d450 \
-                            size    3643744
+checksums                   rmd160  d6da6a2e0aa35e76618327dc64a978c33c02925b \
+                            sha256  ba750bd872ad7c01f951ff2d9dc8c68ea5852654545ec7a62a4c318d690c8e22 \
+                            size    4029648
 
-set python_branch   3.11
+set python_branch   3.14
 set python_version  [string map {"." ""} ${python_branch}]
 set python_bin      ${prefix}/bin/python${python_branch}
 
@@ -45,6 +45,9 @@ post-patch {
 
 compiler.cxx_standard       2011
 compiler.thread_local_storage yes
+# settings.cpp:84:11: error: exception specification of explicitly defaulted
+# move constructor does not match the calculated one on macOS <10.15
+compiler.blacklist-append   {clang < 1200}
 
 use_configure               no
 
@@ -60,12 +63,6 @@ build.args                  CXX="${configure.cxx} [get_canonical_archflags cxx] 
                             MATCHCOMPILER=yes \
                             PREFIX=${prefix} \
                             PYTHON_INTERPRETER=${python_bin}
-
-# https://trac.macports.org/ticket/66418
-platform darwin 8 {
-    depends_build-append    port:gmake-apple
-    build.cmd               gmake-apple
-}
 
 test.run                    yes
 test.target                 test

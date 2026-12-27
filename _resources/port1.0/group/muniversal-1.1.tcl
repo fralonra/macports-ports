@@ -74,6 +74,10 @@ default muniversal.arch_flag {yes}
 options muniversal.arch_compiler
 default muniversal.arch_compiler {no}
 
+# if yes, append architecture flag to build compiler name
+options muniversal.arch_build_compiler
+default muniversal.arch_build_compiler  {${muniversal.arch_compiler}}
+
 ##########################################################################################
 # MacPorts options for different architectures
 ##########################################################################################
@@ -138,7 +142,7 @@ default muniversal.is_cross.ppc64   {[expr { ${os.arch} ne "powerpc" || !${os.cp
 # see https://wiki.osdev.org/Target_Triplet
 ##########################################################################################
 options triplet.vendor
-default triplet.vendor      {apple}
+default triplet.vendor      {[expr {${os.platform} eq "darwin" ? "apple" : "unknown"}]}
 
 options triplet.os
 default triplet.os          {${os.platform}${os.major}}
@@ -203,6 +207,31 @@ namespace eval muniversal {}
 # internal procedures
 ####################################################################################################################################
 
+# Check if a file is mach-o or an ar archive. Can be removed with
+# MacPorts 2.13 in favour of just calling fileIsBinary.
+proc muniversal::fileIsBinary {filename} {
+    if {[::fileIsBinary $filename]} {
+        return 1
+    }
+    if {[file isfile $filename]} {
+        set magic_len 8
+        set fd [open $filename rb]
+        set magic [read $fd $magic_len]
+        close $fd
+        # ar archive - ARMAG
+        if {$magic eq "!<arch>\n"} {
+            return 1
+        }
+        set magic [binary encode hex [string range $magic 0 3]]
+        # mach-o - MH_MAGIC, MH_CIGAM, MH_MAGIC_64, MH_CIGAM_64, FAT_MAGIC_64
+        set magic_list [list feedface cefaedfe feedfacf cffaedfe cafebabf]
+        if {$magic in $magic_list} {
+            return 1
+        }
+    }
+    return 0
+}
+
 # the diff utility in macOS Ventura does not have the same functionality as previous versions
 # see https://trac.macports.org/ticket/66103
 # see https://trac.macports.org/ticket/66163
@@ -225,7 +254,7 @@ proc muniversal::cpu64bit_capable {} {
     if {[option os.major] >= 11} {
         # 10.7 and later only support 64-bit hardware
         return 1
-    } elseif {[option os.major] >= 9 && ![catch {sysctl hw.cpu64bit_capable} result]} {
+    } elseif {![catch {sysctl hw.cpu64bit_capable} result]} {
         return $result
     } elseif {(![catch {sysctl hw.optional.x86_64} is_x86_64] && ${is_x86_64})
               || (![catch {sysctl hw.optional.64bitops} is_ppc64] && ${is_ppc64})} {
@@ -438,15 +467,19 @@ proc muniversal::merge {base1 base2 base prefixDir arch1 arch2 merger_dont_diff 
                     ui_debug "universal: merge: ${prefixDir}/${fl} is identical in ${base1} and ${base2}"
                 } else {
                     # actually try to merge the files
-                    # first try lipo, then libtool
-                    if { ! [catch {system "/usr/bin/lipo -create \"${dir1}/${fl}\" \"${dir2}/${fl}\" -output \"${dir}/${fl}\""}] } {
-                        # lipo worked
-                        ui_debug "universal: merge: lipo created ${prefixDir}/${fl}"
-                    } elseif { ! [catch {system "/usr/bin/libtool \"${dir1}/${fl}\" \"${dir2}/${fl}\" -o \"${dir}/${fl}\""}] } {
-                        # libtool worked
-                        ui_debug "universal: merge: libtool created ${prefixDir}/${fl}"
+                    if {[fileIsBinary ${dir1}/${fl}] && [fileIsBinary ${dir2}/${fl}]} {
+                        # first try lipo, then libtool
+                        if { ! [catch {system "/usr/bin/lipo -create \"${dir1}/${fl}\" \"${dir2}/${fl}\" -output \"${dir}/${fl}\""}] } {
+                            # lipo worked
+                            ui_debug "universal: merge: lipo created ${prefixDir}/${fl}"
+                        } elseif { ! [catch {system "/usr/bin/libtool \"${dir1}/${fl}\" \"${dir2}/${fl}\" -o \"${dir}/${fl}\""}] } {
+                            # libtool worked
+                            ui_debug "universal: merge: libtool created ${prefixDir}/${fl}"
+                        } else {
+                            return -code error "${prefixDir}/${fl} differs in ${base1} and ${base2} and cannot be merged"
+                        }
                     } else {
-                        # lipo and libtool have failed, so assume they are text files to be merged
+                        # not binaries, so assume they are text files to be merged
                         if {"${prefixDir}/${fl}" in ${merger_dont_diff}} {
                             # user has specified that diff does not work
                             # attempt to give each file a unique name and create a new file which includes one of the original depending on the arch
@@ -601,10 +634,10 @@ proc muniversal::merge {base1 base2 base prefixDir arch1 arch2 merger_dont_diff 
 
 # get default supported architectures then further restrict them depending on muniversal options
 rename portconfigure::choose_supported_archs portconfigure::choose_supported_archs_real
-proc portconfigure::choose_supported_archs {archs} {
+proc portconfigure::choose_supported_archs {args} {
     global  os.arch
 
-    set universal_archs_supported [portconfigure::choose_supported_archs_real ${archs}]
+    set universal_archs_supported [portconfigure::choose_supported_archs_real {*}$args]
 
     # user has specified that build platform must be able to run binaries for supported architectures
     if {[option muniversal.run_binaries]} {
@@ -724,7 +757,7 @@ proc parse_environment {command} {
         append_to_environment_value     ${command}  CXXCPP_FOR_BUILD    {*}"[portconfigure::configure_get_compiler cpp]"
         append_to_environment_value     ${command}  CPPFLAGS_FOR_BUILD  {*}[option configure.cppflags_for_build]
 
-        if { [option muniversal.arch_compiler] } {
+        if { [option muniversal.arch_build_compiler] } {
             if { [option configure.append_build_flags_to_compiler] } {
                 append_to_environment_value ${command}  CC_FOR_BUILD    {*}"[portconfigure::configure_get_compiler cc]  [portconfigure::configure_get_archflags cc] [option configure.cflags_for_build]"
                 append_to_environment_value ${command}  CXX_FOR_BUILD   {*}"[portconfigure::configure_get_compiler cxx] [portconfigure::configure_get_archflags cxx] [option configure.cxxflags_for_build]"
@@ -798,8 +831,8 @@ proc get_canonical_archflags {{tool cc}} {
 
 # make use of architecture dependent variations of patch files
 # N.B.: this is a candidate for inclusion in the base code
-rename portpatch::patch_main portpatch::patch_main_real
-proc portpatch::patch_main {args} {
+ditem_key ${org.macports.patch} procedure portpatch::patch_main_muniversal
+proc portpatch::patch_main_muniversal {args} {
     global UI_PREFIX
 
     set patches [list]
@@ -832,9 +865,9 @@ proc portpatch::patch_main {args} {
         return -code error [msgcat::mc "Patch files missing"]
     }
 
-    set gzcat "[findBinary gzip $portutil::autoconf::gzip_path] -dc"
-    set bzcat "[findBinary bzip2 $portutil::autoconf::bzip2_path] -dc"
-    catch {set xzcat "[findBinary xz $portutil::autoconf::xz_path] -dc"}
+    set gzcat "[findBinary gzip $::portutil::autoconf::gzip_path] -dc"
+    set bzcat "[findBinary bzip2 $::portutil::autoconf::bzip2_path] -dc"
+    catch {set xzcat "[findBinary xz $::portutil::autoconf::xz_path] -dc"}
 
     foreach patch $patchlist {
         ui_info "$UI_PREFIX [format [msgcat::mc "Applying %s"] [file tail $patch]]"
@@ -882,16 +915,15 @@ variant universal {
 
 foreach phase {patch configure build destroot test} {
     foreach part {pre procedure post} {
-
+        set override_procs [list]
         # wrap procedures (either user defined or MacPorts) with architecture specific code
-        foreach p [ditem_key [set org.macports.${phase}] ${part}] {
-            if {[info procs user${p}] ne ""} {
-                set proc_name user${p}
-            } else {
-                set proc_name ${p}
+        foreach proc_name [ditem_key [set org.macports.${phase}] ${part}] {
+            lappend override_procs ${proc_name}_muniversal
+            set ns [namespace qualifiers $proc_name]
+            if {![namespace exists $ns]} {
+                namespace eval $ns {}
             }
-            rename ${proc_name} ${proc_name}_orig
-            proc ${proc_name} {{args ""}} "
+            proc ${proc_name}_muniversal {args} "
                 global worksrcpath UI_PREFIX subport muniversal.current_arch
 
                 foreach arch \"\[option configure.universal_archs\]\" {
@@ -922,7 +954,7 @@ foreach phase {patch configure build destroot test} {
                         option  \${phase_map}.cmd \[muniversal::map_phase \${save-worksrcpath} \[option worksrcpath\] \[option \${phase_map}.cmd\]\]
                     }
 
-                    ${proc_name}_orig
+                    ${proc_name} {*}\${args}
 
                     if {\[option muniversal.arch_compiler\]} {
                         foreach tool {f77 f90 fc objc cc objcxx cxx} {
@@ -943,9 +975,10 @@ foreach phase {patch configure build destroot test} {
                 muniversal.build_arch
             "
         }
+        ditem_key [set org.macports.${phase}] ${part} ${override_procs}
     }
 }
-unset phase part p
+unset phase part proc_name override_procs
 
 # copy `worksrcpath` to architecture-dependent version
 # rename portextract::extract_finish portextract::extract_finish_real
@@ -997,9 +1030,9 @@ proc portextract::extract_finish {args} {
 }
 
 # copy `destroot` to architecture-dependent version
-rename portdestroot::destroot_start portdestroot::destroot_start_real
-proc portdestroot::destroot_start {args} {
-    portdestroot::destroot_start_real ${args}
+ditem_key ${org.macports.destroot} prerun portdestroot::destroot_start_muniversal
+proc portdestroot::destroot_start_muniversal {args} {
+    portdestroot::destroot_start {*}${args}
 
     foreach arch [option configure.universal_archs] {
         copy [option destroot] [option workpath]/destroot-${arch}
@@ -1008,8 +1041,8 @@ proc portdestroot::destroot_start {args} {
 }
 
 # merge architecture-dependent versions of `destroot`
-rename portdestroot::destroot_finish portdestroot::destroot_finish_real
-proc portdestroot::destroot_finish {args} {
+ditem_key ${org.macports.destroot} postrun portdestroot::destroot_finish_muniversal
+proc portdestroot::destroot_finish_muniversal {args} {
     global  workpath \
             muniversal.dont_diff \
             muniversal.combine \
@@ -1059,7 +1092,7 @@ proc portdestroot::destroot_finish {args} {
     muniversal::merge  ${workpath}/destroot-powerpc  ${workpath}/destroot-intel     ${workpath}/destroot-ppc-intel ""  powerpc x86    ${muniversal.dont_diff}  ${muniversal.combine} ${muniversal.equivalent} ${diffFormatProc}
     muniversal::merge  ${workpath}/destroot-arm64    ${workpath}/destroot-ppc-intel ${workpath}/destroot           ""  arm64 ppcintel ${muniversal.dont_diff}  ${muniversal.combine} ${muniversal.equivalent} ${diffFormatArmElse}
 
-    portdestroot::destroot_finish_real ${args}
+    portdestroot::destroot_finish {*}${args}
 }
 }
 }
@@ -1070,15 +1103,20 @@ proc portdestroot::destroot_finish {args} {
 
 # if base code not modified (i.e. not a universal build), append architecture flag to compiler name if requested
 proc muniversal::add_compiler_flags {} {
-    if { (![option universal_possible] || ![variant_isset universal]) && [option muniversal.arch_compiler]} {
+    global configure.build_arch
+    if {${configure.build_arch} ne {} && 
+        (![option universal_possible] || ![variant_isset universal]) &&
+        [option muniversal.arch_compiler]
+    } then {
         # configure.cpp is intentionally left out
         foreach tool {cxx objcxx cc objc fc f90 f77} {
-            configure.${tool}-append   {*}[option configure.${tool}_archflags.[option configure.build_arch]]
+            configure.${tool}-append   {*}[option configure.${tool}_archflags.${configure.build_arch}]
         }
     }
 
     if {[option universal_possible] && [variant_isset universal]} {
         if { [option os.platform] eq "darwin" && [option os.major] >= 22 } {
+            depends_build-delete port:diffutils-for-muniversal
             depends_build-append port:diffutils-for-muniversal
         }
     }

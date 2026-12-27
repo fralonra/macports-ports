@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                kid3
-version             3.9.4
+version             3.10.2
 revision            0
 
 categories          audio
@@ -24,9 +24,9 @@ master_sites        sourceforge:kid3
 distname            ${name}-${version}-Darwin-amd64
 use_dmg             yes
 
-checksums           rmd160  09823b61ee0defa500fc9171d501d84ddfe6fcc0 \
-                    sha256  b8668c493982bcbeade9b17244d440158b24f17149ac7f5988e086f65063207d \
-                    size    32071213
+checksums           rmd160  c50395e55fb662395f576c25ca6c6ff0e319f092 \
+                    sha256  11431916bb623141fafcb65fa18c8a421415926c9c4a2f10f7ac5fbed100c6b2 \
+                    size    36838545
 
 use_configure       no
 build {}

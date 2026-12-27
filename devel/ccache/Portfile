@@ -4,22 +4,24 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           legacysupport 1.1
+
 legacysupport.newest_darwin_requires_legacy 18
-legacysupport.use_mp_libcxx yes
+legacysupport.use_mp_libcxx                 yes
+legacysupport.use_mp_libcxx_headers         yes
 
 # src/third_party/blake3/CMakeLists.txt checks CMAKE_SIZEOF_VOID_P
 PortGroup           muniversal 1.0
 
-github.setup        ccache ccache 4.9 v
+github.setup        ccache ccache 4.14.4 v
 revision            0
-checksums           rmd160  d9c5ccf3279278156d9d57e4bab853fb0ddc7d8c \
-                    sha256  1ebc72324e3ab52af0b562bf54189d108e85eef6478d6304a345a3c2dc4018e0 \
-                    size    583744
+
+checksums           rmd160  c5eeb343e3f1b7a7341a1cc4fd2a478b7aa106e1 \
+                    sha256  0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b \
+                    size    573540
 
 categories          devel
 platforms           darwin freebsd
 license             GPL-3+
-
 maintainers         {ryandesign @ryandesign} openmaintainer
 
 description         object-file caching compiler wrapper
@@ -34,24 +36,33 @@ homepage            https://ccache.dev
 github.tarball_from releases
 use_xz              yes
 
-platform darwin 8 {
-    patchfiles-append  patch-ccache-no-posix-tiger.diff
-}
-
 compiler.c_standard 1999
 
 compiler.cxx_standard \
-                    2017
+                    2020
 
 depends_build-append \
+                    port:doctest \
                     bin:perl:perl5 \
                     path:bin/pkg-config:pkgconfig
 
 depends_lib-append  port:hiredis \
+                    port:xxhashlib \
                     port:zstd
 
-# Do not use ccache to build this port unless MacPorts tells it to.
-configure.args-append -DUSE_CCACHE=NO
+# Use bundled copies of these dependencies that aren't in MacPorts (or, in the
+# case of fmt, aren't in the standard location).
+configure.args-append \
+                    -DDEP_BLAKE3=BUNDLED \
+                    -DDEP_CPPHTTPLIB=BUNDLED \
+                    -DDEP_FMT=BUNDLED \
+                    -DDEP_NONSTDSPAN=BUNDLED \
+                    -DDEP_TLEXPECTED=BUNDLED \
+                    -DENABLE_TESTING=OFF
+
+# Do not download other required dependencies that couldn't be found.
+configure.args-append \
+                    -DDEPS=LOCAL
 
 configure.args-append -DENABLE_DOCUMENTATION=OFF
 
@@ -62,6 +73,12 @@ variant doc description {Enable documentation} {
     license_noconflict  asciidoctor
 }
 
-default_variants    +doc
+variant tests description {Enable tests} {
+    configure.args-replace \
+                    -DENABLE_TESTING=OFF \
+                    -DENABLE_TESTING=ON
 
-test.run            yes
+    test.run        yes
+}
+
+default_variants    +doc

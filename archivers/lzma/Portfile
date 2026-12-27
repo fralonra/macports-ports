@@ -1,20 +1,20 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem      1.0
-PortGroup       compiler_blacklist_versions 1.0
+PortGroup       github 1.0
 PortGroup       legacysupport 1.1
 PortGroup       makefile 1.0
 
 # utimensat
 legacysupport.newest_darwin_requires_legacy 16
 
-name            lzma
-version         23.01
+github.setup    ip7z 7zip 26.06
 revision        0
-checksums       rmd160  60a27abad278b37df47ab73f714092e7a07183ce \
-                sha256  317dd834d6bbfd95433488b832e823cd3d4d420101436422c03af88507dd1370 \
-                size    1322733
+checksums       rmd160  ea8de7276c629327cbc3ef7a385eb74055ed78b9 \
+                sha256  1d9da340870b12712e9068be178a4436fbad785486b62aed6e2aa88ea1e3bb65 \
+                size    1784871
 
+name            lzma
 categories      archivers
 license         public-domain
 maintainers     {ryandesign @ryandesign} openmaintainer
@@ -27,12 +27,17 @@ long_description \
     ratio and very fast decompression.
 
 homepage        https://www.7-zip.org/sdk.html
-master_sites    https://www.7-zip.org/a/
+github.tarball_from releases
 
 use_7z          yes
 distname        lzma[strsed ${version} {/\.//}]
 
 extract.mkdir   yes
+
+extract {
+    # Exclude precompiled binaries.
+    system -W ${worksrcpath} "${prefix}/bin/7za x [shellescape ${distpath}/${distfiles}] -x'!bin/*'"
+}
 
 post-extract {
     fs-traverse item [list ${worksrcpath}] {
@@ -40,25 +45,24 @@ post-extract {
             file attributes ${item} -permissions ag+rx
         }
     }
+
+   # DOS to UNIX line endings so we can patch.
+   reinplace "s|\r||g" ${worksrcpath}/CPP/7zip/7zip_gcc.mak
 }
 
 patchfiles      patch-7zip_gcc_mak.diff \
                 patch-lzma.1
 
 post-patch {
-    reinplace "s|#include <sys/sysmacros.h>|//#include <sys/sysmacros.h>|" \
-    ${worksrcpath}/CPP/7zip/Common/FileStreams.cpp \
-    ${worksrcpath}/CPP/7zip/UI/Common/UpdateCallback.cpp
     # needed for legacysupport
-    reinplace "s|LDFLAGS = $\(\LDFLAGS_STATIC\)\|LDFLAGS += $\(\LDFLAGS_STATIC\)\|" \
-    ${worksrcpath}/C/7zip_gcc_c.mak \
-    ${worksrcpath}/CPP/7zip/7zip_gcc.mak
+    reinplace -W ${worksrcpath} -E {s|LDFLAGS = \$\(LDFLAGS_STATIC\)|LDFLAGS += $(LDFLAGS_STATIC)|} \
+        C/7zip_gcc_c.mak \
+        CPP/7zip/7zip_gcc.mak
 
     reinplace "s|@CFLAGS@|${configure.cflags} [get_canonical_archflags cc]|g" \
         ${worksrcpath}/CPP/7zip/7zip_gcc.mak
     reinplace "s|@CXXFLAGS@|${configure.cxxflags} [get_canonical_archflags cxx]|g" \
         ${worksrcpath}/CPP/7zip/7zip_gcc.mak
-
 }
 
 # error: "SSE4.1 instruction set not enabled"
@@ -81,6 +85,11 @@ installs_libs   no
 destroot {
     xinstall ${worksrcpath}/CPP/7zip/Bundles/LzmaCon/_o/lzma \
         ${destroot}${prefix}/bin/lzma_alone
+    xinstall -d ${destroot}${prefix}/include/${name}-sdk
+    copy ${worksrcpath}/C ${worksrcpath}/CPP \
+        ${destroot}${prefix}/include/${name}-sdk
+    system -W ${destroot}${prefix}/include/${name}-sdk \
+        "find . -type f ! \\\( -name \"*.h\" -o -name \"*.hpp\" \\\) -delete"
     xinstall ${worksrcpath}/lzma.1 \
         ${destroot}${prefix}/share/man/man1/lzma_alone.1
 
@@ -92,8 +101,5 @@ destroot {
 }
 
 notes "
-The LZMA SDK program is installed as \"lzma_alone\", to avoid conflict with LZMA Utils
+The LZMA SDK program is installed as \"lzma_alone\" to avoid conflict with LZMA Utils.
 "
-
-livecheck.type  regex
-livecheck.regex {>(\d+(?:\.\d+)*)</td>}

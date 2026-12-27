@@ -4,21 +4,19 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Path-Tiny 0.144 ../../authors/id/D/DA/DAGOLDEN
+perl5.setup         Path-Tiny 0.152 ../../authors/id/D/DA/DAGOLDEN
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
 description         Path::Tiny - File path utility
-long_description    This module provide a small, fast utility for working with file paths. \
-                    It is friendlier to use than File::Spec and provides easy access to \
-                    functions from several other core file handling modules.
+long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  b3d12a9a88c4d31fbab9a6ac50fba953eccec4b4 \
-                    sha256  f6ea094ece845c952a02c2789332579354de8d410a707f9b7045bd241206487d \
-                    size    105730
+checksums           rmd160  e46b29ccf9f1fbcd0465a98294da52591eae4f61 \
+                    sha256  7a4f44d4ba238fea57064558a8615317f02795733bcd082a894d47d2ece0a080 \
+                    size    106613
 
 if {${perl5.major} != ""} {
     depends_build-append \
@@ -27,6 +25,5 @@ if {${perl5.major} != ""} {
 
     depends_lib-append \
                     port:p${perl5.major}-encode \
-                    port:p${perl5.major}-pathtools \
-                    port:p${perl5.major}-unicode-utf8
+                    port:p${perl5.major}-pathtools
 }

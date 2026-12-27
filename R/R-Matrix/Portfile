@@ -6,17 +6,26 @@ PortGroup           R 1.0
 R.recommended       yes
 
 # This is a recommended package. Keep it CRAN-sourced.
-R.setup             cran r-forge Matrix 1.6-4
+R.setup             cran r-forge Matrix 1.7-6
 revision            0
 categories-append   math
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 license             GPL-2+
+
 description         Sparse and dense matrix classes and methods
-long_description    {*}${description}. Recommended package.
-homepage-append     https://Matrix.R-forge.R-project.org
-checksums           rmd160  001ebb41ecce57a539bb0bf7d1bc0172747310d4 \
-                    sha256  70ca7bdaece68d4837da0523d067e1553947c3c81b0b55206223bb647617bb01 \
-                    size    2882754
+long_description    {*}${description}. Recommended package. \
+                    Other home page: https://Matrix.R-forge.R-project.org
+# homepage inteferes with livecheck.  Do not enable.  Portgroup bug, I think.
+#homepage            https://Matrix.R-forge.R-project.org
+
+checksums           rmd160  191f5b7a0132983345e0762f3095be4aaaef7242 \
+                    sha256  694239dbe47e659d6d39a49af95157f46bd94977c283df00c4e8a016601cf143 \
+                    size    2527103
+
+# R-Matrix uses bundled parts of SuiteSparse. The version used in 1.7-0
+# has a bug breaking it for < 10.7 (fixed in upstream already).
+# See: https://github.com/macports/macports-ports/commit/e485b0a0c8125cb9d8bcc6241a9c2016514188c8
+patchfiles          patch-pre-10.7-fix-math.diff
 
 # Notice that recommended packages must have all hard dependencies set explicitly.
 depends_lib-append  port:R-lattice
@@ -29,3 +38,6 @@ depends_test-append port:R-graph \
                     port:R-SparseM
 
 test.run            yes
+
+# Extra minus sign is needed in regex for this port.
+livecheck.regex     [quotemeta ${R.package}]_(\[0-9.-\]+).tar.gz

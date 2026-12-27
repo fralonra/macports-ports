@@ -3,7 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/ginuerzh/gost 2.11.5 v
+go.setup            github.com/go-gost/gost 3.3.3 v
+go.toolchain_min    1.26.3
 revision            0
 
 categories          net
@@ -12,17 +13,39 @@ maintainers         {judaew @judaew} openmaintainer
 
 description         GO Simple Tunnel - a simple tunnel written in golang.
 long_description    ${description}
-homepage            https://docs.ginuerzh.xyz/gost/en
+homepage            https://gost.run/en/
 
-checksums           rmd160  47d9a99e6b255d32a68bd86faee6fec35d58ea48 \
-                    sha256  7f732db6d2a42ca36cd1113346e4341c81c4eec9b8cab1b922e4220cf7deb811 \
-                    size    189845
+checksums           rmd160  17e22247e1dfec3056686a1839e351f0ade95078 \
+                    sha256  2c79c7675894cfd5849d646f037dc82e4278cd43439e3e0b0160fdf112269564 \
+                    size    107775
 
 # FIXME: This port currently can't be built without allowing go mod to fetch
-go.offline_build no
+# The vendors below cannot be fetched since their tarballs are .tar.xz instead
+# Could not retrieve tarball for golang.zx2c4.com/wintun; HTTP status=404
+# Could not retrieve tarball for golang.zx2c4.com/wireguard; HTTP status=404
+go.offline_build    no
 
 build.args          -o ${name} ./cmd/gost
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -m 0644 ${worksrcpath}/${name}.yml ${destroot}${prefix}/etc/${name}.yml.example
 }
+
+startupitem.create  yes
+startupitem.name    ${name}
+startupitem.logfile ${prefix}/var/log/${name}.log
+startupitem.start   "${prefix}/bin/${name} -C ${prefix}/etc/${name}.yml"
+startupitem.stop    "kill \$(cat ${prefix}/var/run/${name}.pid)"
+startupitem.pidfile manual ${prefix}/var/run/${name}.pid
+
+notes-append "
+A configuration must be created at
+    ${prefix}/etc/${name}.yml
+
+An example configuration is located at
+    ${prefix}/etc/${name}.yml.example
+"
+
+# Ignore nightly releases
+livecheck.url       ${github.homepage}/releases

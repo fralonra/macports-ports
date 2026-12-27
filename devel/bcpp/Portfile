@@ -1,7 +1,7 @@
 PortSystem 1.0
 
 name             bcpp
-version          20240111
+version          20261127
 categories       devel
 license          MIT
 maintainers      {toby @tobypeterson} openmaintainer
@@ -15,7 +15,7 @@ platforms        darwin
 master_sites     https://invisible-island.net/archives/${name}/ \
                  https://invisible-mirror.net/archives/${name}/
 extract.suffix   .tgz
-checksums        rmd160  196a29064333f082685e26c14b4995ff84589727 \
-                 sha256  b9c630296d767c2bdfc98aa6f4ecd9157b70becad713ce9e4ce99a42d4785aaa \
-                 size    156659
+checksums        rmd160  6faa92602c5c24e846afc0d4f4282d149e091253 \
+                 sha256  a56d35dd952b6d1408836cd93aae908b59a66d7f382abdcab2b06c009d331982 \
+                 size    158725
 configure.args   --mandir=${prefix}/share/man

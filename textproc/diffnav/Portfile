@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/dlvhdr/diffnav 0.14.0 v
+go.offline_build    no
+go.toolchain_min    1.26
+revision            0
+
+description         A git diff pager based on delta but with a file tree, à \
+                    la GitHub.
+
+long_description    {*}${description}
+
+categories          textproc devel
+installs_libs       no
+license             MIT
+maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    openmaintainer
+
+checksums           rmd160  d4194428e0e0dddb55655f4efc215f63c336336c \
+                    sha256  a9e707b20be3b3d96a98cb9de018e181906cdbd4fe46de806b626368ca0ebfa2 \
+                    size    687224
+
+build.pre_args-append \
+    -ldflags \"-X ${go.package}/pkg/version.Version=v${version}\"
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}

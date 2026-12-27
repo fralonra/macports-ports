@@ -8,12 +8,12 @@ PortGroup           muniversal 1.0
 name                clang-11-bootstrap
 
 version             11.1.0
-revision            5
+revision            6
 epoch               0
 
-platforms           darwin
+platforms           {darwin < 23}
 categories          lang
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 
 license             NCSA
 
@@ -33,6 +33,9 @@ checksums           rmd160  f566b4b75c8f30418f19069a9a84864ead766401 \
 # no Clang / LLVM for PowerPC yet
 supported_archs     arm64 i386 x86_64
 
+if {[vercmp [macports_version] >= 2.12.99]} {
+    extract.add_deps    no
+}
 depends_extract     port:xz-bootstrap
 depends_skip_archcheck-append \
                     xz-bootstrap
@@ -66,7 +69,7 @@ post-extract {
     ln -s ${workpath}/llvm-project/clang-tools-extra    ${worksrcpath}/tools/clang/tools/extra
 }
 
-patch.pre_args      -p1
+patch.pre_args-replace  -p0 -p1
 # all patches are available as git tree: https://github.com/catap/llvm-project/tree/clang-11-bootstrap
 patchfiles          0001-Define-EXC_MASK_CRASH-and-MACH_EXCEPTION_CODES-if-th.patch \
                     0002-MacPorts-Only-Don-t-embed-the-deployment-target-in-t.patch \
@@ -77,6 +80,7 @@ patchfiles          0001-Define-EXC_MASK_CRASH-and-MACH_EXCEPTION_CODES-if-th.pa
                     0007-dsymutil-fix-build-on-Leopard.patch \
                     0008-lib-Support-Unix-Path.inc-define-COPYFILE_CLONE-if-n.patch \
                     0009-MacPorts-Only-Fix-name-of-scan-view-executable-insid.patch \
+                    0009-x86-pad-for-align.diff \
                     0010-default-to-libcxx-on-all-systems.patch \
                     0011-Default-to-fragile-ObjC-runtime-when-targeting-darwi.patch \
                     0012-Fixup-libstdc-header-search-paths-for-older-versions.patch \
@@ -132,7 +136,6 @@ cmake.generator     {Unix Makefiles}
 # Install everything into libexec
 cmake.install_prefix \
                     ${prefix}/libexec/${name}
-cmake.install_rpath
 
 configure.pre_args-replace \
                     {*}[cmake::system_prefix_path] \

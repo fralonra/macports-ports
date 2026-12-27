@@ -4,27 +4,24 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-parsedatetime
-version             2.6
+version             2.8
 revision            0
 
-supported_archs     noarch
-platforms           {darwin any}
 license             Apache-2
 maintainers         nomaintainer
-
 description         Parse human-readable date/time text
 long_description    {*}${description}
 homepage            https://github.com/bear/parsedatetime
 
-checksums           rmd160  8f1586e283a4a85653a8998ed507f36b7118b92a \
-                    sha256  4cb368fbb18a0b7231f4d76119165451c8d2e35951455dfee97c62a87b04d455 \
-                    size    60114
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     37 38 39 310 311
+checksums           rmd160  f92a0ced9724d01d7442539636b5dda7e9b65ce5 \
+                    sha256  ca4bcf1b9c7b781b9de6fa96fd6fd6f61029bf19ea4bbe1989b9fc90a003b77e \
+                    size    109093
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     test.run        yes
 }

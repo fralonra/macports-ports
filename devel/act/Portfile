@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/nektos/act 0.2.57 v
-github.tarball_from archive
+go.setup            github.com/nektos/act 0.2.99 v
+go.offline_build    no
+go.toolchain_min    1.26.10
 revision            0
 
 description         Run your GitHub Actions locally
@@ -19,13 +20,9 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 platforms           darwin linux
 
-checksums           rmd160  a1d08014feb769d52235e3bb22b83921dd075dbc \
-                    sha256  7c903d270c82efcf31da5a339950a87b597f3c82635952f7bfd4d127667fb924 \
-                    size    9265161
-
-# Difficulty building with vendored libs.
-# Allow fetching libraries at build time:
-go.offline_build no
+checksums           rmd160  81c5310fe3fdaeb34b5fb7b86cab6fe510941b6d \
+                    sha256  4dd92764a93c82e8a6a088424677b8eac4f77456e52d3de2b91bb9b21f43232c \
+                    size    1165110
 
 build.cmd           make
 build.pre_args      VERSION=${version}

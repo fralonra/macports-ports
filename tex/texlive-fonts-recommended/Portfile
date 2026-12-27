@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-fonts-recommended
-version             65956
+version             78101
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Recommended fonts
 long_description    Recommended fonts, including the base 35 PostScript fonts, Latin Modern, TeX Gyre, and T1 and other encoding support for Computer Modern, in outline form.
 
-checksums           texlive-fonts-recommended-65956-run.tar.xz \
-                    rmd160  33012c50acdf0c76e9ed27deb52d527cb61e907f \
-                    sha256  897a7b0a68c429668bcf0e598d4dea618ac6ca3147612fb88ae504dda6bbe6f2 \
-                    size    114332444 \
-                    texlive-fonts-recommended-65956-doc.tar.xz \
-                    rmd160  2c96272f3e4c28096f3114cbb48c4e03b9c6e160 \
-                    sha256  23b837542a1279b9d20c49cb35d5cf957ffe49213d41c51d6f21b5730710a603 \
-                    size    19323180 \
-                    texlive-fonts-recommended-65956-src.tar.xz \
-                    rmd160  bfa3613c3bda78c87f991c5d6f521cc1a19e9dd3 \
-                    sha256  5282ce502f20ce73e53fcf80a2aa41555ac095044a1d75506d0f71feb69a041d \
-                    size    1613636
+checksums           texlive-fonts-recommended-78101-run.tar.xz \
+                    rmd160  486dd2ab62db6a8c2e7feae5dab2d3e6debc9774 \
+                    sha256  08aa22c05c9c67ea1d2f5ebda77cfef270ce846c20a71ec38feec3ae6184d5c4 \
+                    size    92611408 \
+                    texlive-fonts-recommended-78101-doc.tar.xz \
+                    rmd160  69d5953643a8d51b2976b13ddc431ec2e92555e5 \
+                    sha256  ca8ab9be69315f1b2fe413df0920ed475298fda73d4140feba4f4b396bd1ee6a \
+                    size    19228044 \
+                    texlive-fonts-recommended-78101-src.tar.xz \
+                    rmd160  9d6b239ad519119e12404745ed6260b8d2d3adb3 \
+                    sha256  2529e3c7c5ce12fbbcf5a86ab9358988ea79afe7b2eb9924326381737350491d \
+                    size    1566848
 
 depends_lib         port:texlive-basic
 

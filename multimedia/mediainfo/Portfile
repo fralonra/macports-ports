@@ -3,61 +3,60 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-# normally update mediainfolib port at the same time
-github.setup        MediaArea MediaInfo 23.03 v
-checksums           rmd160  72204fb2df9d1678b3eb4e44937886da8af17b4e \
-                    sha256  e386f113007feda0348693a8bddcfded4a981e931d6db37704431cd2a9af9905 \
-                    size    3322231
-
+# update along with mediainfolib
+github.setup        MediaArea MediaInfo 26.12 v
+github.tarball_from archive
 name                mediainfo
 categories          multimedia
-platforms           darwin
-maintainers         {ctreleaven @ctreleaven} openmaintainer
 license             BSD
+maintainers         {makr @mohd-akram} openmaintainer
 
-description         Identifies audio and video codecs in a media file. CLI
+description         technical and tag data for video and audio files
 
-long_description    MediaInfo supplies technical and tag information about a \
-                    video or audio file via command line utility
+long_description    MediaInfo is a convenient unified display of the most \
+                    relevant technical and tag data for video and audio files.
 
-homepage            https://mediaarea.net
+homepage            https://mediaarea.net/en/MediaInfo
+
+checksums           rmd160  34307716b65acf197b46d49e83e39ad7659ed0c1 \
+                    sha256  5b8201b2963a98e6a2441f18b7f02d73fdef05f8a652272cefc6a9b2f65e8251 \
+                    size    18252130
+
 installs_libs       no
 
-depends_build       port:pkgconfig
-depends_lib         port:zenlib port:zlib port:mediainfolib
+depends_build       path:bin/pkg-config:pkgconfig
+
+depends_lib         port:mediainfolib \
+                    port:zenlib \
+                    port:zlib
 
 if {${name} eq ${subport}} {
-    worksrcdir     ${worksrcdir}/Project/GNU/CLI
-} else {
-    worksrcdir     ${worksrcdir}/Project/GNU/GUI
+    worksrcdir      ${worksrcdir}/Project/GNU/CLI
 }
 
-#mediainfolib needs autoreconf, assume this does too
+compiler.cxx_standard   2011
+
 use_autoreconf      yes
-autoreconf.args-append  --force --install
 
-# make pkg-config act like on Linux, no '-I/opt/local/include' in cflags
-configure.env-append    PKG_CONFIG_SYSTEM_INCLUDE_PATH=${prefix}/include
-
-compiler.cxx_standard 2011
-
-subport MediaInfo-gui {
+subport mediainfo-gui {
     PortGroup           app 1.0
     PortGroup           wxWidgets 1.0
-    wxWidgets.use       wxWidgets-3.2
+
+    if {${os.platform} eq "darwin" && ${os.major} > 15} {
+        wxWidgets.use   wxWidgets-3.2
+    } elseif {${os.platform} eq "darwin" && ${os.major} > 11} {
+        wxWidgets.use   wxWidgets-3.0-cxx11
+    } else {
+        wxWidgets.use   wxGTK-3.0-cxx11
+    }
 
     revision            0
 
-    description         Identifies audio and video codecs in a media file. GUI
-    long_description    MediaInfo supplies technical and tag information about a \
-                        video or audio file via graphical utility
-
     depends_lib-append  port:${wxWidgets.port}
 
-    configure.args      --with-wx-config=${wxWidgets.wxconfig} \
-                        --with-wx-prefix=${wxWidgets.prefix}
+    worksrcdir          ${worksrcdir}/Project/GNU/GUI
 
-    compiler.cxx_standard 2011
+    configure.args      --with-wxdir=${wxWidgets.wxdir}
 
     app.executable      mediainfo-gui
     app.name            MediaInfo

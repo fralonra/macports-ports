@@ -4,21 +4,27 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-name                spglib
-github.setup        spglib spglib 1.16.3 v
+github.setup        spglib spglib 2.7.0 v
+github.tarball_from archive
 revision            0
 
 categories          science
-platforms           darwin
 maintainers         {nist.gov:joe.fowler @joefowler} openmaintainer
 license             BSD
 
 description         C library for finding and handling crystal symmetries.
-long_description    ${description} There are python, fortran, rust, and \
-    ruby interfaces. See port py-spglib.
+long_description    {*}${description} There are python, fortran, rust, and \
+                    ruby interfaces. See port py-spglib.
 
 homepage            https://spglib.github.io/spglib/
 
-checksums           rmd160  fc8a850c14cf43b11cbf865fd54bd4b2ad4e1d0b \
-                    sha256  ba3f4f3427c09a003d80d08d7f5d8e1666cc3bb56c0cd7656b34ecf38dd39246 \
-                    size    2004600
+checksums           rmd160  7b44286abbc06fc7dc56688c25fa1c9fde04bc1c \
+                    sha256  b22fc9abae9716c574fbc6d55cfc53ed654a714fccc5657a26ff5d18114bd8bd \
+                    size    2442495
+
+# Target "cmTC_0f9ca" requires the language dialect "C11".
+# Undefined symbols: "__ZN7testing8internal13PrintStringToERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPSo"
+compiler.c_standard     2011
+compiler.cxx_standard   2011
+
+configure.args      -DSPGLIB_WITH_TESTS=OFF

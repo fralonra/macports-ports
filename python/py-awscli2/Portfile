@@ -6,11 +6,12 @@ PortGroup           select 1.0
 PortGroup           github 1.0
 
 name                py-awscli2
-github.setup        aws aws-cli 2.15.3
+github.setup        aws aws-cli 2.43.2
+github.tarball_from archive
 revision            0
 
 categories          python devel
-platforms           {darwin any}
+platforms           {darwin >= 20}
 supported_archs     noarch
 license             Apache-2
 maintainers         {gmail.com:davidgilman1 @dgilman} openmaintainer
@@ -20,23 +21,15 @@ long_description    {*}${description}
 
 homepage            https://aws.amazon.com/cli/
 
-checksums           rmd160  bff74c756a549daffcd04168ff53090e62441cbb \
-                    sha256  718725d4cb5761128257aec4cb48a34b3edd0fd82820a843f441a9ec7f2efdeb \
-                    size    14605959
+checksums           rmd160  f346774d7891cb440ff24050e71d77710a2f6e55 \
+                    sha256  4b0474c71e24550ddb224391ec675be3bdaaf1ca1b60650f691caf6111ed0785 \
+                    size    23937928
 
-python.versions     38 39 310 311
-python.pep517       yes
+python.versions     311 312 313 314
 python.pep517_backend \
                     flit
 
 if {${name} ne ${subport}} {
-    if {${os.platform} eq "darwin" && ${os.major} <= 15} {
-        known_fail      yes
-        pre-fetch {
-            ui_error "${name} @${version} requires macOS 10.12 or later."
-            return -code error "incompatible macOS version"
-        }
-    }
     conflicts           py${python.version}-awscli
 
     depends_build-append \
@@ -45,7 +38,6 @@ if {${name} ne ${subport}} {
     depends_lib-append \
                         port:py${python.version}-awscrt \
                         port:py${python.version}-colorama \
-                        port:py${python.version}-cryptography \
                         port:py${python.version}-dateutil \
                         port:py${python.version}-distro \
                         port:py${python.version}-docutils \
@@ -64,8 +56,9 @@ if {${name} ne ${subport}} {
         copy -force ${filespath}/awscli2 ${worksrcpath}/py${python.version}-awscli2
     }
 
-    patch.pre_args      -p1
-    patchfiles          patch-requirements.diff
+    patch.pre_args-replace  -p0 -p1
+    patchfiles          patch-requirements.diff \
+                        0001-py-awscli2-Support-empty-PAGER.patch
 
     post-patch {
         reinplace \

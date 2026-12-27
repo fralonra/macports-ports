@@ -2,12 +2,10 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
-PortGroup           boost 1.0
 
-github.setup        vslavik xmlwrapp 0.8.1 v
+github.setup        vslavik xmlwrapp 0.10.0 v
 revision            1
 categories          devel
-platforms           darwin
 maintainers         nomaintainer
 license             BSD
 
@@ -19,19 +17,20 @@ long_description    ${name} is {*}${description}. \
                     part of the xmlwrapp package.
 
 homepage            https://vslavik.github.io/xmlwrapp/
+
+checksums           rmd160  0b496fd0acfe2dc8842f5de97232dc01d2381615 \
+                    sha256  12002ad2147cac7e6ca7b6a7e4c977e4ada6c97570a02696307bc05322ec9647 \
+                    size    1473902
 github.tarball_from releases
 
-depends_build       port:pkgconfig
+use_autoreconf      yes
 
-depends_lib         port:libxml2 \
-                    port:libxslt \
-                    port:xz \
-                    port:zlib
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
 
-checksums           rmd160  9c547cec156098a1c1277cefdbf66b10f6f1311d \
-                    sha256  79c198eef6b9191e7f9019586b48e14d57f1aaadd9b672a494aa9d67636f9993 \
-                    size    1470707
+depends_lib-append  port:libxml2 \
+                    port:libxslt
 
-configure.args      --disable-docs \
-                    --disable-silent-rules \
-                    --disable-tests
+compiler.cxx_standard   2011
+
+configure.args-append --disable-docs

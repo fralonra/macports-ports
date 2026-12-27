@@ -1,12 +1,12 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           cmake 1.1
 
 name                shapelib
-version             1.5.0
+version             1.6.3
 revision            0
-categories          graphics
-platforms           darwin
+categories          graphics gis
 maintainers         nomaintainer
 license             LGPL-2+
 
@@ -17,8 +17,12 @@ long_description    This software provides support for the ESRI ShapeFiles.
 homepage            http://shapelib.maptools.org
 master_sites        http://download.osgeo.org/shapelib/
 
-checksums           rmd160  822ab85994a1f51041c5ed2b7b5294ef5e02484b \
-                    sha256  1fc0a480982caef9e7b9423070b47750ba34cd0ba82668f2e638fab1d07adae1 \
-                    size    547686
+checksums           rmd160  d4e49e2cc3f3dace92c28d83654076d57b929945 \
+                    sha256  3ff5ead18ca6d2fe249f0e80b361e1ad6782165115268ed4a58c780a60c1e0eb \
+                    size    1049719
 
-configure.args      --disable-silent-rules
+# target_compile_features The compiler feature "cxx_std_14" is not known to CXX compiler
+compiler.cxx_standard   2014
+
+configure.args-append \
+                    -DBUILD_TESTING=OFF

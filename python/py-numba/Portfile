@@ -2,16 +2,14 @@
 
 PortSystem          1.0
 PortGroup           python 1.0
-PortGroup           compiler_wrapper 1.0
 
 name                py-numba
-version             0.58.1
+version             0.68.1
 revision            0
 categories-append   devel
 license             BSD
 
-python.versions     38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -23,25 +21,44 @@ long_description    Numba is an Open Source NumPy-aware optimizing compiler \
 
 homepage            https://numba.pydata.org/
 
-checksums           md5 7d1a104907dd98cce00b819c15a7882d \
-                    rmd160 ac8c9fc725b8d56a0eea60fa45ec150afa3116df \
-                    sha256 487ded0633efccd9ca3a46364b40006dbdaca0f95e99b8b83e778d1195ebcbaa \
-                    size   2623830
+checksums           rmd160  c29c81a7487106aa3699388e19ab7bd3997a78b0 \
+                    sha256  9de461812470173a14eeb7e0bbd27c897dffe835402a33861166842fc5f6ea57 \
+                    size    2858572
 
-variant tbb description "Add support for TBB" {
-    if {$subport ne $name} {
-        depends_lib-append  port:onetbb
-        build.env-append    TBBROOT=${prefix}/libexec/onetbb
+
+variant openmp description "Add OpenMP support" {
+    compiler.openmp_version 2.5
+
+    build.env-delete    NUMBA_DISABLE_OPENMP=1
+
+    if {[string match *clang* ${configure.compiler}]} {
+        depends_lib-append  port:libomp
+
+        patchfiles-append   patch-setup.py.diff
+
+        post-patch {
+            reinplace "s|__OPENMP_INC__|${prefix}/include/libomp|" setup.py
+            reinplace "s|__OPENMP_LIB__|${prefix}/lib/libomp|" setup.py
+        }
     }
 }
 
-if {${name} ne ${subport}} {
-    compiler.openmp_version 2.5
+variant tbb description "Add TBB support" {
+    build.env-delete    NUMBA_DISABLE_TBB=1
 
+    depends_lib-append  port:onetbb
+
+    build.env-append    TBBROOT=${prefix}
+}
+
+if {${name} ne ${subport}} {
     depends_lib-append  port:py${python.version}-llvmlite \
                         port:py${python.version}-numpy
 
-    if {${python.version} < 39} {
-        depends_lib-append  port:py${python.version}-importlib-metadata
-    }
+    build.env-append    NUMBA_DISABLE_TBB=1 \
+                        NUMBA_DISABLE_OPENMP=1
+
+    test.run            yes
+    test.env-append     PYTHONPATH=${destroot}${python.pkgd}
+    python.test_framework unittest
 }

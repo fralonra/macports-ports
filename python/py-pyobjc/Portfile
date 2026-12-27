@@ -3,16 +3,16 @@
 PortSystem          1.0
 PortGroup           python 1.0
 PortGroup           github 1.0
-PortGroup           compiler_blacklist_versions 1.0
-
-github.setup        ronaldoussoren pyobjc 10.1 v
-revision            0
-
-checksums           rmd160  4ed3e4de68817e52920dc72bc9d2a3e667c56b80 \
-                    sha256  079c59f41c75c36fbbbc9b72f49b6afdaeedbc503f6263c9c8d7542303d93c89 \
-                    size    25557538
 
 name                py-pyobjc
+github.setup        ronaldoussoren pyobjc 13.0 v
+github.tarball_from archive
+revision            0
+
+checksums           rmd160  c8e64dd79efa1144be4203b2af2d2f8d5e1745ed \
+                    sha256  bcb88e02c1bfcb5b43b2d9bd15a9707d4289d8e99bf22b29e5fd39641c544049 \
+                    size    15209340
+
 categories-append   devel
 license             MIT
 maintainers         openmaintainer {danchr @danchr}
@@ -28,41 +28,49 @@ long_description    The PyObjC project aims to provide a bridge between \
                     power provided by various Objective-C based toolkits \
                     and the Objective-C programmer transparent access to \
                     Python based functionality.
+
 homepage            https://pyobjc.readthedocs.io
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313 314 315
+
+use_parallel_build  no
 
 if {${name} ne ${subport}} {
-    depends_lib-append \
-                    port:py${python.version}-setuptools
-    depends_build-append \
-                    port:py${python.version}-sphinx \
-                    port:py${python.version}-sphinxcontrib-blockdiag
+    depends_patch-append \
+                    port:python${python.version}
 
     patchfiles-append \
-                    patch-docs-conf.py.diff \
-                    patch-pyobjc-core-setup.py.diff \
-                    patch-setup-no-werror.diff \
-                    patch-development-support-_install_tool.py-no-setup.diff
+                    patch-pybojc_setup.py.diff \
+                    patch-pyobjc-core_setup.py.diff \
+                    patch-skip-unsupported-frameworks.diff
+
+    # get rid of the "-fdisable-block-signature-string" flag
+    patchfiles-append \
+                    patch-pyobjc-core_Modules_objc_test_block2.m.diff
 
     # use system libffi on Catalina and Big Sur until upstream merges
     # and releases Apple's changes
     # https://trac.macports.org/ticket/62475
-    if {${os.major} < 19} {
+    if {${os.platform} eq "darwin" && ${os.major} < 19} {
         depends_lib-append \
                     port:libffi
     }
 
-    use_xcode                  yes
     compiler.blacklist-append  {clang < 900}
 
+    # Quartz module uses CGWindowListCreateImageFromArray which is no longer available on macOS 15
+    # See https://trac.macports.org/ticket/71103
+    if {${os.platform} eq "darwin" && [vercmp ${macosx_deployment_target} >= 15.0]} {
+        macosx_deployment_target 14.0
+    }
+
     post-patch {
-        reinplace \
-            "s/sphinx-build /sphinx-build-${python.branch} /g" \
-            ${worksrcpath}/docs/Makefile
+        # after patching pyobjc-core/Tools/pyobjc_setup.py run the script
+        # "development-support/update-shared-files"
+        system -W ${worksrcpath} "${python.bin} development-support/update-shared-files"
 
         # see comment above
-        if {${os.major} < 19} {
+        if {${os.platform} eq "darwin" && ${os.major} < 19} {
             # force using both our libffi _and_ its headers
             reinplace \
                 "s,/usr/include/ffi,${prefix}/include,g" \
@@ -94,23 +102,15 @@ if {${name} ne ${subport}} {
     build.env-append    SDKROOT=${sdkroot}
     destroot.env-append SDKROOT=${sdkroot}
 
-    python.pep517       yes
-
     build.cmd-prepend   ${python.bin} ${filespath}/multibuild.py ${build.jobs}
     destroot.cmd-prepend \
                         ${python.bin} ${filespath}/multiinstall.py ${workpath}
     destroot.target
 
-    # build the documentation
-    post-build {
-        system -W ${worksrcpath}/docs "make -j${build.jobs} html"
-    }
-
     post-destroot {
         xinstall -m 644 -W ${worksrcpath}/pyobjc-core HISTORIC.txt Install.txt \
             License.txt README.txt \
             ${destroot}${prefix}/share/doc/${subport}
-        copy ${worksrcpath}/docs/_build/html ${destroot}${prefix}/share/doc/${subport}/html
     }
 }
 

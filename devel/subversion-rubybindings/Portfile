@@ -3,11 +3,9 @@
 PortSystem          1.0
 
 name                subversion-rubybindings
-version             1.14.2
-revision            1
+version             1.15.0
 
 categories          devel ruby
-platforms           darwin
 license             Apache-2
 maintainers         nomaintainer
 
@@ -22,37 +20,35 @@ homepage            https://subversion.apache.org/
 master_sites        apache:subversion
 use_bzip2           yes
 
-checksums           rmd160  78532f052424f8698f505cbfa3467db53df9d965 \
-                    sha256  c9130e8d0b75728a66f0e7038fc77052e671830d785b5616aad53b4810d3cc28 \
-                    size    8606570
+checksums           rmd160  cca631935a9b743bfbdf09a07bed862bb9173d59 \
+                    sha256  dfb7b1e5270c7def971ccbd5938b0c03b1b5bd60b6674a2d8a74a9560839fb8c \
+                    size    8611559
 
 distname            subversion-${version}
 dist_subdir         subversion
 
 depends_build-append \
                     port:pkgconfig \
+                    port:gettext \
                     port:swig
 
 depends_lib-append  port:apr \
                     port:apr-util \
                     port:cyrus-sasl2 \
                     port:db48 \
-                    port:dbus \
                     port:expat \
-                    port:gettext \
-                    port:libcomerr \
-                    port:libiconv \
+                    port:gettext-runtime \
                     port:libmagic \
                     port:libutf8proc \
                     port:lz4 \
-                    port:ruby \
+                    port:ruby34 \
                     port:serf1 \
                     port:subversion \
                     port:sqlite3 \
                     port:zlib
 
-configure.env       RUBY=${prefix}/bin/ruby1.8
-configure.args      --with-berkeley-db=:${prefix}/include/db48:${prefix}/lib/db48:db-4.8 \
+configure.args      --with-swig-ruby=${prefix}/bin/ruby3.4 \
+                    --with-berkeley-db=:${prefix}/include/db48:${prefix}/lib/db48:db-4.8 \
                     --without-gnome-keyring \
                     --without-apxs \
                     --without-boost

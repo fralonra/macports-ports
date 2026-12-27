@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        beekeeper-studio beekeeper-studio 1.11.6 v
+github.setup        beekeeper-studio beekeeper-studio 6.3.5 v
 revision            0
 
 homepage            https://beekeeperstudio.io
@@ -23,35 +23,42 @@ long_description    Beekeeper Studio is a free and open source SQL editor and \
 
 categories          databases
 license             MIT
-platforms           darwin
-supported_archs     x86_64
+# Electron's headers need <source_location>, which the libc++ of Xcode 14
+# and earlier lacks; the buildbots for macOS 13 and earlier fail.
+platforms           {darwin >= 23}
+supported_archs     x86_64 arm64
 
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  f9306bdbc2b24c2afa4b09c6979c0b4c3555b952 \
-                    sha256  2ab76d361ee3b6db09e963bbe0c6e527905ab471ab8da00478bdc8421b261ac2 \
-                    size    42414835
+checksums           rmd160  3326a520cfaa4a139682905bfe799d7ca3dec26b \
+                    sha256  f5102cc334eb906958f2ace4b26583a583171d9718a1164fa56a9760eeb57569 \
+                    size    89690010
 
-depends_build       port:yarn
+# 6.3 moved from yarn to pnpm (package.json's packageManager is pnpm@12.18.0).
+depends_build       port:pnpm
 
+# Use MacPorts' pnpm rather than letting it download the exact version
+# packageManager names, and skip husky's Git hooks.
 build.env-append    CSC_IDENTITY_AUTO_DISCOVERY=false \
-                    CXX=${configure.cxx}
+                    CXX=${configure.cxx} \
+                    npm_config_manage_package_manager_versions=false \
+                    HUSKY=0
 
 use_configure       no
 use_xcode           yes
 
 build {
     # Set up all JS dependencies
-    system -W ${worksrcpath} "${build.env} yarn --frozen-lockfile"
+    system -W ${worksrcpath} "${build.env} pnpm install --frozen-lockfile"
 
     # Build electron app
     system -W ${worksrcpath} \
-        "${build.env} yarn run electron:build --mac dir --publish never"
+        "${build.env} pnpm -F beekeeper-studio electron:build --mac dir --publish never"
 }
 
 destroot {
-    copy ${worksrcpath}/dist_electron/mac/Beekeeper\ Studio.app \
+    copy {*}[glob "${worksrcpath}/apps/studio/dist_electron/mac*/Beekeeper Studio.app"] \
          ${destroot}${applications_dir}
 }
 

@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-biopython
-version             1.82
+version             1.88
 revision            0
 
 categories-append   science
@@ -12,20 +12,24 @@ license             BSD
 maintainers         {reneeotten @reneeotten} openmaintainer
 
 description         Python tools for computational molecular biology
-long_description    ${description}: parsers for various file formats, interfaces for \
+long_description    {*}${description}: parsers for various file formats, interfaces for \
                     programs, tools for performing common operations on sequences, etc.
 
 homepage            https://biopython.org/
 
-checksums           rmd160  1290676a7f2d2addd19d158b98a117724e93bb47 \
-                    sha256  a9b10d959ae88a9744a91c6ce3601f4c86e7ec41679bc93c29f679218f6167bb \
-                    size    19432124
+checksums           rmd160  baae1e0d9d54a03f440117f663fe82916e4fb911 \
+                    sha256  9aaa31c0bda4d059f7b2ee00bfdb5cbb73ade3057aa4b737a7cc0187091d071a \
+                    size    19858058
 
-python.versions     38 39 310 311 312
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_lib-append \
                     port:py${python.version}-numpy
+
+    # error: ‘for’ loop initial declaration used outside C99 mode
+    # error: redefinition of ‘i’
+    compiler.c_standard 2011
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}

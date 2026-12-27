@@ -4,37 +4,35 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-xhtml2pdf
-# Upgrading to 0.2.6 brings a lot of new dependencies that are not in
-# macports (py-arabic-reshaper, py-bidi, py-svglib,
-# py-pypdf3 (not released/workable))
-version             0.2.4
-revision            3
+version             0.2.29
+revision            0
 
 categories-append   textproc
-supported_archs     noarch
-platforms           {darwin any}
 license             Apache-2
 maintainers         nomaintainer
-
 description         HTML/CSS to PDF converter based on Python
 long_description    {*}${description}
-
 homepage            https://github.com/xhtml2pdf/xhtml2pdf
 
-checksums           rmd160  f5b997f31d8c7f1285cc4f5a0237e9a9564d0bf0 \
-                    sha256  6793fbbdcb6bb8a4a70132966d8d95e95ea3498cdf0e82252d2b8e9aae34fcb5 \
-                    size    98624
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     37 38 39 310
+checksums           rmd160  d63182bc4d8b1cd43755ae44bf5c7518584a0899 \
+                    sha256  f8e280eb74c6f1625e200623db126fcf5fb9c6a40027b4d05e38f73e5175c48d \
+                    size    541700
+
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_lib-append \
+                    port:py${python.version}-arabic-reshaper \
+                    port:py${python.version}-hanko \
+                    port:py${python.version}-hanko-certvalidator \
                     port:py${python.version}-html5lib \
                     port:py${python.version}-Pillow \
                     port:py${python.version}-pypdf \
                     port:py${python.version}-reportlab \
-                    port:py${python.version}-setuptools \
-                    port:py${python.version}-six
+                    port:py${python.version}-svglib
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
@@ -42,8 +40,4 @@ if {${name} ne ${subport}} {
         xinstall -m 0644 -W ${worksrcpath} README.rst LICENSE.txt \
             ${destroot}${docdir}
     }
-
-    # Missing py-cookbook
-    test.run        yes
-    python.test_framework   nose
 }

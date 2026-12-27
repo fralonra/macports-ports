@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Future-IO 0.15 ../../authors/id/P/PE/PEVANS
+perl5.setup         Future-IO 0.23 ../../authors/id/P/PE/PEVANS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
@@ -14,18 +14,19 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  4968c7b842a4ee8c4d3b2871f2f45a11dc10c8e2 \
-                    sha256  4a4e1c964ad1c3df60237687c5170a479bfef5b0307ae02c6391096fb469dfbf \
-                    size    24315
+checksums           rmd160  040319bde3861526ec7c8b61a027aba94070cc33 \
+                    sha256  3944ef77e31ddb6b953870c7f43376a4f612fd2a217df121a121823a2b1c63ce \
+                    size    35349
 
 if {${perl5.major} != ""} {
     depends_build-append \
                     port:p${perl5.major}-test-expectandcheck \
                     port:p${perl5.major}-test-future-io-impl \
-                    port:p${perl5.major}-test2-suite
+                    port:p${perl5.major}-test-simple
 
     depends_lib-append \
                     port:p${perl5.major}-future \
+                    port:p${perl5.major}-io \
                     port:p${perl5.major}-struct-dumb \
                     port:p${perl5.major}-time-hires
 

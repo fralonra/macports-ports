@@ -1,16 +1,17 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
-PortGroup               github 1.0
-PortGroup               cmake 1.1
+PortGroup               github  1.0
+PortGroup               cmake   1.1
 
-github.setup            DaveGamble cJSON 1.7.16 v
+github.setup            DaveGamble cJSON 1.7.19 v
+github.tarball_from     archive
 name                    libcjson
 revision                0
 
-checksums               rmd160  90ae37a5fa819c6f72980c6d9d92d79134b3e974 \
-                        sha256  9ef6b168806540485627c164d74d72821012448f6aa0c644eede7bf9eff05851 \
-                        size    353582
+checksums               rmd160  f97be9fc42f575089ee017fc7b11fa5840a5028d \
+                        sha256  7fa616e3046edfa7a28a32d5f9eacfd23f92900fe1f8ccd988c1662f30454562 \
+                        size    356247
 
 license                 MIT
 categories              devel
@@ -22,6 +23,8 @@ long_description        ${name} is an {*}${description}.
 
 patchfiles              AppleClang.patch \
                         disable-werror.diff
+
+configure.args-append   -DBUILD_SHARED_AND_STATIC_LIBS=ON
 
 variant tests description "Enable testing" {
     test.run            yes

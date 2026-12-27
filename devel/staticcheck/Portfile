@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/dominikh/go-tools 2023.1.6
+go.setup            github.com/dominikh/go-tools 2026.2.2
 go.package          honnef.co/go/tools
-github.tarball_from archive
+go.toolchain_min    1.26.0
 name                staticcheck
 revision            0
 
@@ -31,9 +31,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  9d97a2f93dfc3aa53d9b78fb904684ae59fb2e93 \
-                    sha256  c3a45209348ac0a6ea2018f4b25d483467ad5800ceff483834bce6345256fa62 \
-                    size    729279
+checksums           rmd160  3b1a387ccc8be050e7a91f629576a652fdcbcf57 \
+                    sha256  f957eca5ee25bba46711433bfc320e0e900304ebb89641264bde256031926139 \
+                    size    940582
 
 go.offline_build no
 build.env-append    CGO_ENABLED=0
@@ -50,3 +50,5 @@ pre-build {
 destroot {
     xinstall -m 0755 {*}[glob ${_build_path}/*] ${destroot}${prefix}/bin/
 }
+
+github.livecheck.regex {([0-9.]+)}

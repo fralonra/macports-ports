@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pytest-describe
-version             2.1.0
+version             3.2.0
 revision            0
 
 categories-append   devel
@@ -18,13 +18,18 @@ long_description    {*}${description}
 
 homepage            https://github.com/pytest-dev/pytest-describe
 
-checksums           rmd160  9a327921ccd962e55627c9f5a7b6b7858dec161f \
-                    sha256  0630c95ac4942ab8dcd8e766236f86436b4984896db0c059fc234fef66fe9732 \
-                    size    10272
+distname            pytest_describe-${version}
 
-python.versions     38 39 310 311 312
+checksums           rmd160  fc6b05e51a77738750341961ae8f2b60b4b5a7a3 \
+                    sha256  8697f9818c330c80312c28c731022618ac96d0dab3b5238116c4a7d0cd187d9f \
+                    size    15042
+
+python.versions     311 312 313 314 315
+python.pep517_backend uv
 
 if {${name} ne ${subport}} {
+    patchfiles      patch-uv-pyproject.toml.diff
+
     depends_lib-append \
                     port:py${python.version}-pytest
 }

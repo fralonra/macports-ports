@@ -4,25 +4,23 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pyvo
-version             1.5
+version             1.10.0
 revision            0
+
+license             BSD
+maintainers         {mps @Schamschula} openmaintainer
+description         Astropy affiliated package for accessing Virtual Observatory data and services
+long_description    {*}${description}
+homepage            https://github.com/astropy/pyvo
 
 supported_archs     noarch
 platforms           {darwin any}
-license             BSD
-maintainers         {mps @Schamschula} openmaintainer
 
-description         Astropy affiliated package for accessing Virtual Observatory data and services
-long_description    {*}${description}
+checksums           rmd160  f26861efd6ccc8555dba0cfddeba1f71841a28b7 \
+                    sha256  6b70048d114b8dc827588e571ba84bebb6e7eb6d5b9121a17cb307ad2fe9081e \
+                    size    2174996
 
-homepage            https://github.com/astropy/pyvo
-
-checksums           rmd160  d75dbb35ed147fe18b3d75582adc8ae3643612ce \
-                    sha256  85e4d65b2c6645a0e523d347cd969be4e2ce0486d575be39bfaed1ab9724cdcf \
-                    size    875395
-
-python.versions     38 39 310 311
-python.pep517       yes
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
@@ -30,5 +28,9 @@ if {${name} ne ${subport}} {
 
     depends_lib-append \
                     port:py${python.version}-astropy \
+                    port:py${python.version}-defusedxml \
+                    port:py${python.version}-pillow \
                     port:py${python.version}-requests
+
+    patchfiles      patch-pyproject.toml.diff
 }

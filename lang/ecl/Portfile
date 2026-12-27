@@ -2,14 +2,13 @@
 
 PortSystem          1.0
 PortGroup           legacysupport 1.1
-PortGroup           compiler_blacklist_versions 1.0
 
 name                ecl
-version             23.9.9
+version             26.3.27
 revision            0
 categories          lang
 license             GPL-2+
-maintainers         {easieste @easye} {@catap korins.ky:kirill} openmaintainer
+maintainers         {easieste @easye} openmaintainer
 description         Embeddable Common Lisp
 long_description    \
     ECL (Embeddable Common Lisp) is an interpreter of the     \
@@ -18,21 +17,17 @@ long_description    \
     System), conditions, loops, etc, plus a translator to     \
     C, which can produce standalone executables.
 
-platforms           darwin
 homepage            https://ecl.common-lisp.dev/
 
 if {${name} eq ${subport}} {
     master_sites    https://common-lisp.net/project/ecl/static/files/release/
 
     extract.suffix  .tgz
-
-    patchfiles      environ-legacy-darwin.patch \
-                    handle-fork.patch
 }
 
-checksums           rmd160  6ea701b142b78fc4c263e3aee7709f4254a8ccc9 \
-                    sha256  c51bdab4ca6c1173dd3fe9cfe9727bcefb97bb0a3d6434b627ca6bdaeb33f880 \
-                    size    8129105
+checksums           rmd160  c6db1aaf2744439e61174f0e61d60a570f642dbe \
+                    sha256  416d5707bf11d2b3d8d33d6791419a786e4cc59ac0cc3ec505ee59b51a9f5c9a \
+                    size    7488052
 
 conflicts           ecl-devel
 

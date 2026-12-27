@@ -4,29 +4,27 @@ PortSystem          1.0
 PortGroup           python 1.0
 PortGroup           github 1.0
 
-github.setup        macports upt-macports 0d49101a33dc8f3cc2c9dec46b0a9ba23adbc4b3
-version             0.1-20220509
+github.setup        macports upt-macports 3ab2c301130fd408d9951a9b74dced2b8dcbb291
+github.tarball_from archive
+version             0.1-20260924
 name                py-${github.project}
 revision            0
 
 supported_archs     noarch
 platforms           {darwin any}
 license             BSD
-maintainers         {@korusuke somaiya.edu:karan.sheth} openmaintainer
+maintainers         {@korusuke somaiya.edu:karan.sheth} {reneeotten @reneeotten} openmaintainer
 
 description         MacPorts backend for upt
 long_description    {*}${description}
 
-checksums           rmd160  5648908064278ca3e0fcbd5d1cd1eebc1ee3f976 \
-                    sha256  ea6aab0a21ce7d839b2ba0dcb83b755aefaa9293388ce6661f33a70d66dee5e4 \
-                    size    11865
+checksums           rmd160  296b4672a92f701b338507d356ca445c054a3703 \
+                    sha256  724381a7d937d90da5b66c37e19279ebd6e82ea9174941b44e8fb29d7b097716 \
+                    size    18264
 
-python.versions     310 311
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append \
                     port:py${python.version}-jinja2 \
                     port:py${python.version}-packaging \

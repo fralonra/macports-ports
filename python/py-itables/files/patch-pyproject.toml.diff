@@ -1,0 +1,48 @@
+--- pyproject.toml.orig	2026-11-29 16:56:26
++++ pyproject.toml	2026-11-30 06:22:27
+@@ -1,6 +1,6 @@
+ [build-system]
+ requires = [
+-    "hatchling<1.29",
++    "hatchling",
+     "hatch-jupyter-builder>=0.5.0",
+ ]
+ build-backend = "hatchling.build"
+@@ -46,7 +46,8 @@
+ dash = ["dash", "typing-extensions"]
+ streamlit = ["streamlit"]
+ marimo = ["marimo"]
+-other_dataframes = ["narwhals", "pyarrow", "modin[dask]"]
++# other_dataframes = ["narwhals", "pyarrow", "modin[dask]"]
++other_dataframes = ["narwhals", "pyarrow"]
+ 
+ config = ["tomli;python_version<\"3.11\"", "platformdirs"]
+ typing = ["typing_extensions;python_version<\"3.11\""]
+@@ -54,7 +55,8 @@
+ 
+ samples = ["pytz", "world_bank_data"]
+ 
+-all = ["itables[config,pandas,polars,style,narwhals,other_dataframes,samples,notebook,widget,dash,shiny,streamlit,marimo,typing,check_type]"]
++# all = ["itables[config,pandas,polars,style,narwhals,other_dataframes,samples,notebook,widget,dash,shiny,streamlit,marimo,typing,check_type]"]
++all = ["itables[config,pandas,style,narwhals,other_dataframes,notebook,widget,marimo,typing,check_type]"]
+ test-base = [
+   "itables",
+   # Pytest
+@@ -100,7 +102,7 @@
+ 
+ [tool.hatch.build.hooks.jupyter-builder]
+ enable-by-default = true
+-dependencies = ["dash==4.4.0", "pyyaml"]
++dependencies = ["dash>=4.4.0", "pyyaml"]
+ build-function = "hatch_jupyter_builder.npm_builder"
+ ensured-targets = [
+     "src/itables/html/dt_bundle.js",
+@@ -199,7 +201,7 @@
+ 
+ 
+ [tool.pixi.feature.build.pypi-dependencies]
+-dash = "==4.4.0"
++dash = ">=4.4.0"
+ hatch = "<1.16"
+ virtualenv = "<21"
+ 

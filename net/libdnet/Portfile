@@ -3,8 +3,10 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        ofalk libdnet 1.17.0 libdnet-
-revision            0
+# py-libdnet should be updated at the same time as libdnet.
+github.setup        ofalk libdnet 1.18.2 libdnet-
+github.tarball_from archive
+
 categories          net
 license             BSD
 maintainers         nomaintainer
@@ -18,9 +20,9 @@ long_description    libdnet provides a simplified, portable interface to \
                     network interface lookup and manipulation, raw IP packet \
                     and Ethernet frame transmission.
 
-github.tarball_from archive
-checksums           rmd160 e7d900061c1279f2b35de2e35565a27af272a7c4 \
-                    sha256 6be1ed0763151ede4c9665a403f1c9d974b2ffab2eacdb26b22078e461aae1dc \
-                    size   684645
+checksums           rmd160 43d27783b6fd57405d7ff747acf465142b78ebf9 \
+                    sha256 95611c6d2703f1772fc01ce74acf4ebcc4bcd4315cede35b343bb90dc43bfd8f
+
+depends_build       path:bin/pkg-config:pkgconfig
 
 configure.args      --with-check=no

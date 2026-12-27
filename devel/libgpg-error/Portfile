@@ -15,34 +15,37 @@ if {${os.platform} eq "darwin" && ${os.major} < 18} {
 }
 
 name            libgpg-error
-version         1.47
-revision        1
+version         1.62
+revision        0
+
 categories      devel
 license         LGPL-2.1+
 maintainers     {mps @Schamschula} openmaintainer
-homepage        https://www.gnupg.org/
 description     Common error values for all GnuPG components
-
 long_description \
     libgpg-error is a library that defines common error values for all GnuPG components. \
     Among these are GPG, GPGSM, GPGME, GPG-Agent, libgcrypt, pinentry, SmartCard Daemon \
     and possibly more in the future.
 
+homepage        https://www.gnupg.org
 master_sites    gnupg
 
 use_bzip2       yes
 
-checksums       rmd160  e7e81719f4ab5d2c66f6837ab0688a64315b0959 \
-                sha256  9e3c670966b96ecc746c28c2c419541e3bcb787d1a73930f5e5f5e1bcbbb9bdb \
-                size    1020862
+checksums       rmd160  b92cab4adf339b1fa6475a4c8c41e40655b76987 \
+                sha256  d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7 \
+                size    1144881
 
-depends_build   port:gettext
+depends_build   port:gettext \
+                port:pkgconfig
 
 depends_lib     port:gettext-runtime \
                 port:libiconv
 
-# build with gawk 5.0.0 is broken see https://trac.macports.org/ticket/58356
-configure.awk   /usr/bin/awk
+patchfiles      patch-src-spawn-posix.c.diff
+
+use_autoreconf  yes
+autoreconf.args --install --verbose --force
 
 # enable install of deprecated gpg-error-config
 # currently required to configure libgcrypt

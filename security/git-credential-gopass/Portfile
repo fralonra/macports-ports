@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/gopasspw/git-credential-gopass 1.15.11 v
+go.setup            github.com/gopasspw/git-credential-gopass 1.18.0 v
+go.toolchain_min    1.27.0
 go.offline_build    no
-github.tarball_from archive
 revision            0
 
 categories          security
@@ -19,10 +19,11 @@ description         Gopass git-credentials helper
 long_description    {*}${description}
 homepage            https://www.gopass.pw
 
-checksums           rmd160  f31aac63ba161b3a39b030933a8dbbc6043ed7d3 \
-                    sha256  b757672d283ee67371022ad68a0060eb798f5f89a1285bba6f4532ad71c8bda0 \
-                    size    24602
+checksums           rmd160  6d88655c827bac7784e977c7aaf83640d20e009c \
+                    sha256  38baee3265bda2eb8416d663419fcf770942b11a2a8f3a518e46dd718c289910 \
+                    size    30283
 
+build.cmd           ${go.bin} mod tidy \&\& ${go.bin} build
 build.args          -ldflags '-X main.version=${version}'
 
 destroot {

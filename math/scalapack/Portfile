@@ -2,17 +2,17 @@
 
 PortSystem          1.0
 PortGroup           cmake 1.1
-PortGroup           mpi 1.0
 PortGroup           linear_algebra 1.0
+PortGroup           github 1.0
+PortGroup           mpi 1.0
 PortGroup           muniversal 1.0
-PortGroup           compiler_blacklist_versions 1.0
 
-name                scalapack
-version             2.2.0
-revision            2
+github.setup        Reference-ScaLAPACK scalapack 2.2.3 v
+github.tarball_from archive
+revision            0
+
 categories          math
-platforms           darwin
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 license             BSD
 description         A package for solving linear equations
 long_description    The ScaLAPACK (or Scalable LAPACK) library includes \
@@ -20,31 +20,24 @@ long_description    The ScaLAPACK (or Scalable LAPACK) library includes \
                     memory MIMD parallel computers. Since version 2.0.0, \
                     ScaLAPACK includes BLACS.
 
-homepage            http://www.netlib.org/scalapack/
-master_sites        ${homepage}
-extract.suffix      .tgz
+homepage            https://www.netlib.org/scalapack
 
-checksums           rmd160  542ed6e3cd838151dff09b2016eca8185a68782d \
-                    sha256  40b9406c20735a9a3009d863318cb8d3e496fb073d201c5463df810e01ab2a57 \
-                    size    4769286
+checksums           rmd160  ce637d21ede19c0e3038bb6b98f44b6871c93e18 \
+                    sha256  5d93701eca663925e98010dd8d0f45fd79b2191d74e5afa5711d587370a8b9dd \
+                    size    4805086
 
 mpi.setup           require require_fortran
 
-compiler.blacklist-append   {clang < 500}
+compiler.blacklist-append \
+                    {clang < 500}
 
 # remove when issue https://trac.macports.org/ticket/62567 is closed
-configure.cflags-append -Wno-implicit-function-declaration
+configure.cflags-append \
+                    -Wno-implicit-function-declaration
+
 configure.args      -DCMAKE_INSTALL_NAME_DIR=${prefix}/lib \
                     -DBUILD_SHARED_LIBS=ON \
                     -DBUILD_TESTING=ON
-# BUILD_TESTING only affects BLACS directory anyway
-
-test.run            yes
-
-pre-test {
-    # test infrastructure uses /bin/ps (I think for checking on job timeout), which is forbidden by sandboxing
-    append portsandbox_profile " (allow process-exec (literal \"/bin/ps\") (with no-profile))"
-}
 
 pre-configure {
     configure.args-append \
@@ -58,5 +51,15 @@ pre-configure {
 compilers.allow_arguments_mismatch \
                     yes
 
-livecheck.type      regex
-livecheck.regex     ${name}-(\[0-9.\]+)${extract.suffix}
+# remove duplicate rpath ${prefix}/lib/libgcc
+compilers.add_gcc_rpath_support \
+                    no
+
+test.run            yes
+
+pre-test {
+    # test infrastructure uses /bin/ps (I think for checking on job
+    # timeout), which is forbidden by sandboxing
+    append portsandbox_profile \
+        " (allow process-exec (literal \"/bin/ps\") (with no-profile))"
+}

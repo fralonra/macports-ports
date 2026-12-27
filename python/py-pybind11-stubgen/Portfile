@@ -5,7 +5,7 @@ PortGroup                   python    1.0
 
 name                        py-pybind11-stubgen
 # please do not update any further without testing against Netgen and NGSolve
-version                     0.12.0
+version                     3.0.0
 revision                    0
 categories-append           devel
 license                     BSD
@@ -16,16 +16,12 @@ long_description            pybind11-stubgen {*}${description}.
 
 homepage                    https://github.com/sizmailov/pybind11-stubgen
 
-checksums                   rmd160  24a9483ea080cd0b973755de718c8edb21b9794d \
-                            sha256  d9fa1b6f2f568677f6193254062924b62e59ec18fd63a1b47ee2d99a3acdbca7 \
-                            size    12887
+distname                    [string map {- _} ${python.rootname}]-${version}
 
-python.versions             37 38 39 310 311
+checksums                   rmd160  cbd72a635bff6adcb345416d38f7793801901029 \
+                            sha256  b0a908ae99204e201a5148c17dc3cb789021a339ab9dc1d0517a23a87490204c \
+                            size    33753
+
+python.versions             310 311 312 313 314 315
 
 supported_archs             noarch
-
-if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-
-    livecheck.type          none
-}

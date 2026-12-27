@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-pythonqwt
+version             0.17.1
+revision            0
+
+platforms           {darwin any}
+supported_archs     noarch
+license             Qwt MIT PyQwt
+maintainers         {reneeotten @reneeotten} openmaintainer
+
+description         Qt plotting widgets for Python
+long_description    {*}${description}
+
+homepage            https://github.com/PlotPyStack/PythonQwt
+
+checksums           rmd160  af81b0b77cd7e3701574808f3fbad52f142a97e1 \
+                    sha256  d2faf547cc5cbb9374d088b1d8c2b779aeb993bb0038e6f2bc74b8e0dabf50e1 \
+                    size    1267246
+
+python.versions     313 314 315
+
+if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-numpy \
+                    port:py${python.version}-qtpy
+}

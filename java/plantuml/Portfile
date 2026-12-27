@@ -4,7 +4,7 @@ PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               java 1.0
 
-github.setup            plantuml plantuml 1.2023.13 v
+github.setup            plantuml plantuml 1.2026.10 v
 github.tarball_from     releases
 revision                0
 
@@ -21,14 +21,13 @@ homepage                https://plantuml.com/
 distfiles               ${name}-${version}.jar
 
 checksums               ${name}-${version}.jar \
-                        rmd160  2be273b4e9cb1238bb23993c3fd9630500f68c2d \
-                        sha256  e68a770f8fd386ca6787589ffd70741303187ee214a075ee85a444fcd8a6da59 \
-                        size    11776336
-
+                        rmd160  32486cda8d42a7a1009543dd64a534c25c2f74cc \
+                        sha256  e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686 \
+                        size    28037129
 extract.only
 
 java.version            1.7+
-java.fallback           openjdk17
+java.fallback           openjdk23
 
 use_configure           no
 build {}
@@ -41,19 +40,6 @@ destroot {
     reinplace "s|@@PREFIX@@|${prefix}|g" ${destroot}${prefix}/bin/${name}
     xinstall -m 0644 ${distpath}/${name}-${version}.jar \
         ${javadir}/${name}/${name}.jar
-}
-
-variant pdf description {Include PDF Support} {
-    distfiles-append        ${name}-pdf-${version}.jar
-    checksums-append        ${name}-pdf-${version}.jar \
-                            rmd160  beca5f6a47829a387207cff73fbe380e1ca4b1a0 \
-                            sha256  fe8323aded1f17057e0d8cac836d33d8f8495c01ffaa300e165da1819c811ae6 \
-                            size    23656591
-
-    post-destroot {
-        xinstall -m 0644 ${distpath}/${name}-pdf-${version}.jar \
-            ${javadir}/${name}/${name}-pdf.jar
-    }
 }
 
 variant jlatexmath description {Plantuml language extension to allow use AsciiMath or JLaTeXMath notation} {

@@ -4,8 +4,10 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-asdf-astropy
-version             0.5.0
+python.rootname     asdf_astropy
+version             0.12.0
 revision            0
+
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
 description         This package includes plugins that provide ASDF serialization \
@@ -14,20 +16,25 @@ long_description    {*}${description} The plugins are automatically enabled when
                     package is installed.
 homepage            https://github.com/astropy/asdf-astropy
 
-checksums           rmd160  8294407c1a587b97cc75ef53b319596e4eb02146 \
-                    sha256  fbbc88672f6584b3d8ef1b422569f5a0963f14764ef96714ca143bd1423e3e18 \
-                    size    71842
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     39 310 311
+checksums           rmd160  c261e64c7e70f71e5be08daea1e739a37838ca06 \
+                    sha256  76a3be9ecb17edfad6f34a56d4893c68839b51eef1c7da0372e31db17972c5f6 \
+                    size    85497
+
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools
+                    port:py${python.version}-setuptools_scm
 
     depends_lib-append  \
                     port:py${python.version}-asdf \
                     port:py${python.version}-asdf-coordinates-schemas \
+                    port:py${python.version}-asdf-standard \
                     port:py${python.version}-asdf-transform-schemas \
+                    port:py${python.version}-astropy \
                     port:py${python.version}-numpy \
                     port:py${python.version}-packaging
 }

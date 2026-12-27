@@ -4,15 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         CPAN-Meta-YAML 0.018 ../by-authors/id/D/DA/DAGOLDEN/
+perl5.setup         CPAN-Meta-YAML 0.022 ../../authors/id/E/ET/ETHER
+revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Read and write a subset of YAML for CPAN Meta files
-long_description    ${description}
+description         CPAN::Meta::YAML - Read and write a subset of YAML for CPAN Meta files
+long_description    {*}${description}
 
 platforms           {darwin any}
-
-checksums           rmd160  fbdcf581162d1bb1a919d5ada5270cf915cf2699 \
-                    sha256  33caf7c94cde58abdbd370a5ae7149635d4085c643d4838aa0ada97568821294
-
 supported_archs     noarch
+
+checksums           rmd160  066dc6bea9a142039a9286708e98089e5d4ed88a \
+                    sha256  cac9135ad9b99d1ab2fc1fa850e6bb226346352c2540c4be7bc0a50f96204218 \
+                    size    50907

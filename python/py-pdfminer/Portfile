@@ -4,10 +4,10 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pdfminer
-version             20221105
+version             20260107
 revision            0
 
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 platforms           {darwin any}
 supported_archs     noarch
@@ -30,20 +30,16 @@ long_description    \
                     rendering device to use the power of pdfminer.six for \
                     other purposes that text analysis.
 
-python.rootname     pdfminer.six
-checksums \
-    md5 1798136315c72a914c0731df4b2f4323 \
-    rmd160 49c158ad834f4bc267263324493c6c91c37e0018 \
-    sha256 8448ab7b939d18b64820478ecac5394f482d7a79f5f7eaa7703c6c959c175e1d \
-    size   7361391
+python.rootname     pdfminer_six
+checksums           rmd160  38bd761f2d8b9714c54967627deebf43eccca686 \
+                    sha256  96bfd431e3577a55a0efd25676968ca4ce8fd5b53f14565f85716ff363889602 \
+                    size    8512094
 
 if {${name} ne ${subport}} {
+    depends_build   port:py${python.version}-setuptools_scm \
+                port:py${python.version}-setuptools-git-versioning
     depends_lib port:py${python.version}-charset-normalizer \
                 port:py${python.version}-cryptography
-    if {${python.version} < 38} {
-        depends_lib-append  port:py${python.version}-typing_extensions
-    }
-    livecheck.type          none
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}

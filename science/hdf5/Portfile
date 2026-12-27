@@ -1,21 +1,20 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           muniversal 1.0
 PortGroup           mpi 1.0
 PortGroup           legacysupport 1.1
-PortGroup           compiler_blacklist_versions 1.0
+PortGroup           github 1.0
+PortGroup           cmake 1.1
 
-name                hdf5
-version             1.14.3
-set mainversion     [lrange [split ${version} -] 0 0]
-revision            2
-set shortversion    [join [lrange [split ${mainversion} .] 0 1] .]
+github.setup        HDFGroup hdf5 2.2.0
+revision            0
+
 categories          science
 maintainers         {eborisch @eborisch} openmaintainer
 
 description         HDF5 general purpose library and file format for storing\
                     scientific data
+
 long_description    HDF5 is a data model, library, and file format for storing\
                     and managing data. It supports an unlimited variety of\
                     datatypes, and is designed for flexible and efficient I/O\
@@ -24,23 +23,22 @@ long_description    HDF5 is a data model, library, and file format for storing\
                     of HDF5. The HDF5 Technology suite includes tools and\
                     applications for managing, manipulating, viewing, and\
                     analyzing data in the HDF5 format.
-homepage            https://www.hdfgroup.org/solutions/hdf5/
-platforms           darwin
 
-distfiles           ${name}-${version}.tar.bz2
-master_sites \
-    https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${shortversion}/hdf5-${mainversion}/src
+homepage            https://www.hdfgroup.org/solutions/hdf5/
+github.tarball_from releases
+
 checksums \
-    rmd160  4038e67868ffa4d5bde3ed02a5cd03f24056b072 \
-    sha256  9425f224ed75d1280bb46d6f26923dd938f9040e7eaebf57e66ec7357c08f917 \
-    size    16320137
+    rmd160  eda00bf5bdf8ebe55b4016ddb1c729c132e81554 \
+    sha256  1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16 \
+    size    42131403
+
+patchfiles          libaec-cmake-hint.patch
+
+compiler.cxx_standard       2011
+
 mpi.setup           -gcc44 -gcc45
 
-use_bzip2           yes
 depends_lib         port:zlib port:libaec
-use_parallel_build  yes
-
-patchfiles          patch-tools-src-misc-h5cc.in.diff
 
 # llvm-gcc-4.2 produced code fails type conversion tests
 # Upstream suggestion is use -O0. Clang-produced code passes all tests.
@@ -62,93 +60,83 @@ compilers.add_gcc_rpath_support no
 
 # Use lib/hdf5 rather than hdf5/lib plugin directory
 configure.args \
-                    --disable-cxx \
-                    --disable-fortran \
-                    --disable-hl \
-                    --disable-parallel \
-                    --disable-silent-rules \
-                    --disable-threadsafe \
-                    --enable-build-mode=production \
-                    --enable-shared \
-                    --enable-static \
-                    --with-default-plugindir=${prefix}/lib/hdf5 \
-                    --with-szlib=${prefix}/lib/libaec \
-                    --with-zlib=yes
+                    -DCMAKE_BUILD_TYPE:STRING=Release \
+                    -DCMAKE_FIND_DEBUG_MODE:BOOL=OFF \
+                    -DH5_DEFAULT_PLUGINDIR:STRING=${prefix}/lib/hdf5 \
+                    -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+                    -DHDF5_BUILD_FORTRAN:BOOL=OFF \
+                    -DHDF5_ENABLE_OPTIMIZATION:BOOL=ON \
+                    -DHDF5_ENABLE_SZIP_SUPPORT:BOOL=ON \
+                    -DHDF5_ENABLE_ZLIB_SUPPORT:BOOL=ON \
+                    -DHDF5_INSTALL_CMAKE_DIR:STRING=lib/cmake/hdf5 \
+                    -DCMAKE_PREFIX_PATH:PATH=${prefix}/lib/libaec
+
+configure.env-append ZLIB_ROOT=${prefix}/lib
+configure.cflags-append -fno-common
 
 # Actively checks how to get clang to warn on implicit functions with this.
 configure.checks.implicit_function_declaration.whitelist-append strchr
 
-# http://mail.hdfgroup.org/pipermail/hdf-forum_hdfgroup.org/2010-March/002682.html
-license             NCSA
+# https://github.com/HDFGroup/hdf5/pull/5638
+license             BSD
 
-default_variants    +cxx +hl +fortran
+default_variants +fortran
 
-post-configure {
-    if {[variant_exists universal] && [variant_isset universal]} {
-        set dirs {}
-        foreach arch ${universal_archs_to_use} {
-            lappend dirs ${worksrcpath}-${arch}
-        }
-    } else {
-        set dirs ${worksrcpath}
-    }
-    foreach dir ${dirs} {
-        reinplace -E {s|-arch [a-z0-9_]+||g} \
-            ${dir}/bin/h5cc \
-            ${dir}/c++/src/h5c++ \
-            ${dir}/src/libhdf5.settings \
-            ${dir}/fortran/src/h5fc
-        if {${configure.ccache}} {
-            reinplace -W ${dir} {s|ccache ||} bin/h5cc c++/src/h5c++
-        }
-    }
+variant fortran description {Build fortran libs} {
+    configure.args-replace  -DHDF5_BUILD_FORTRAN:BOOL=OFF -DHDF5_BUILD_FORTRAN:BOOL=ON
+    configure.args-append   -DHDF5_INSTALL_MOD_FORTRAN:STRING=SHARED \
+                            -DHDF5_INSTALL_MODULE_DIR:STRING=include/mod
 }
 
 post-destroot {
+    # Move LICENSE, etc.
     xinstall -d ${destroot}${prefix}/share/hdf5/
-    xinstall -m 444 ${worksrcpath}/COPYING\
-      ${destroot}${prefix}/share/hdf5/
-
-    # remove paths to libraries used to build HDF5 when packaging HDF5
-    system -W ${destroot}${prefix}/bin "${worksrcpath}/bin/pkgscrpts/h5rmflags -prefix=${prefix}"
-
-    # ensure libraries are found and that they are from MacPorts
-    # see https://trac.macports.org/ticket/67507
-    if {[ mpi_variant_isset ]} {
-        # see https://github.com/macports/macports-ports/commit/1e09f24922857968ec9e4429085a4d06b636baf2#commitcomment-115333262
-        set bins    {h5c++ h5pcc}
-    } else {
-        set bins    {h5c++ h5cc}
+    foreach f [ glob -type f ${destroot}${prefix}/share/* ] {
+        move $f ${destroot}${prefix}/share/hdf5/
     }
-    reinplace   -W ${destroot}${prefix}/bin "s|-lsz|${prefix}/lib/libaec/lib/libsz.dylib|g" {*}${bins}
-    reinplace   -W ${destroot}${prefix}/bin "s|-lz|${prefix}/lib/libz.dylib|g"              {*}${bins}
 }
 
 test.run            yes
-test.target         check
+test.env-append     DYLD_FALLBACK_LIBRARY_PATH=${workpath}/build/bin
 
-variant hl description {
-    Enable High Level interface.
-  +hl is EXPERIMENTAL with +threadsafe
+variant threadsafe description {
+    Enable threadsafety.
+  +threadsafe is EXPERIMENTAL
 } {
-    configure.args-delete       --disable-hl
-    configure.args-append       --enable-hl
+    # Tell hdf5 to configure in this experimental configuration
+    configure.args-append       -DHDF5_ALLOW_UNSUPPORTED=ON \
+                                -DHDF5_ENABLE_THREADSAFE=ON
+
+    pre-configure {
+        ui_warn {
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+hdf5 has been configured in an unsupported "Experimental" mode due to\
++threadsafe.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    }
+    }
+
+
+    notes-append {
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+hdf5 has been installed in an unsupported "Experimental" mode due to\
++threadsafe.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    }
+
 }
 
-variant cxx description {
-    Enable c++ interface.
-  +cxx is EXPERIMENTAL with +threadsafe or any mpi variant
-} {
-    configure.args-delete       --disable-cxx
-    configure.args-append       --enable-cxx
-}
-
-variant fortran description {
-    Enable Fortran bindings.
-  +fortran is EXPERIMENTAL with +threadsafe
-} {
-    configure.args-delete       --disable-fortran
-    configure.args-append       --enable-fortran
+if {[ mpi_variant_isset ]} {
+    # -DMPIEXEC_MAX_NUMPROCS=6 sets number of jobs used in 'make check'
+    configure.args-append       -DHDF5_ENABLE_PARALLEL=ON \
+                                -DHDF5_ALLOW_UNSUPPORTED=ON \
+                                -DMPIEXEC_MAX_NUMPROCS=6
+    notes-append {
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+hdf5 has been installed in an unsupported "Experimental" mode due to\
+selecing an MPI variant. Mixing MPI and C++ HDF5 calls is experimental.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    }
 }
 
 if {[variant_isset fortran] && ![fortran_variant_isset]} {
@@ -158,52 +146,6 @@ if {[variant_isset fortran] && ![fortran_variant_isset]} {
     }
 }
 
-if {([ variant_isset gfortran ] || [ variant_isset g95 ]) && ![ variant_isset fortran ]} {
-    default_variants +fortran
-}
-
-variant threadsafe description {
-    Enable threadsafety.
-  +threadsafe is EXPERIMENTAL with +cxx, +fortran, or any mpi variant
-} {
-    configure.args-delete       --disable-threadsafe
-    configure.args-append       --enable-threadsafe --with-pthread
-}
-
-if {[ variant_isset threadsafe ] && ([ variant_isset cxx ] ||
-                                     [ variant_isset hl ] ||
-                                     [ variant_isset fortran ]) ||
-    ([ mpi_variant_isset ])  &&
-    ([ variant_isset cxx ]   || [ variant_isset threadsafe ])  } {
-
-    # Tell hdf5 to configure in this experimental configuration
-    configure.args-append       --enable-unsupported
-
-    notes-append {
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-hdf5 has been installed in an unsupported "Experimental" mode due to\
-selected variants. See "port variants hdf5 | grep EXPERIMENTAL" for more\
-information.
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    }
-
-    pre-configure {
-        ui_warn {
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-hdf5 will been configured in an unsupported "Experimental" mode due to\
-selected variants. See "port variants hdf5 | grep EXPERIMENTAL" for more\
-information.
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    }
-    }
-}
-
-if {[ mpi_variant_isset ]} {
-    configure.args-delete       --disable-parallel
-    configure.args-append       --enable-parallel
-}
-
-
 notes-append {
 Mac users may need to set the environment variable "HDF5_USE_FILE_LOCKING"\
 to the five-character string "FALSE" when accessing network mounted files.\
@@ -212,6 +154,6 @@ Otherwise errors such as "unable to open file" or "HDF5 error" may be\
 encountered.
 }
 
-livecheck.type      regex
-livecheck.url       https://www.hdfgroup.org/downloads/hdf5
-livecheck.regex     hdf5-(\[0-9.-\]+)-Std
+# Livecheck on GitHub release tags only.  Exclude non-release tags.
+# Accept matches both with and without "hdf5_" or "hdf5-" prefix.
+livecheck.regex     {releases/tag/[hdf5_-]*([0-9.]+)"}

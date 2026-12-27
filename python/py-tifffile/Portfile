@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tifffile
-version             2023.12.9
+version             2026.12.12
 revision            0
+
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
 
@@ -13,40 +14,41 @@ categories-append   science
 description         Store numpy data arrays in TIFF files.
 long_description    {*}${description} Read image and metadata from TIFF-like files used in \
                     bioimaging.
+homepage            https://github.com/cgohlke/tifffile/
+
 supported_archs     noarch
 platforms           {darwin any}
-homepage            https://www.lfd.uci.edu/~gohlke/
 
-checksums           rmd160  6fc79c3a31ab898fb167db2c35f899362e775fc6 \
-                    sha256  9dd1da91180a6453018a241ff219e1905f169384355cd89c9ef4034c1b46cdb8 \
-                    size    353467
+checksums           rmd160  453ac8bf08d3eb0f8fdf4aa51e0028f17beeb5a0 \
+                    sha256  6a1aa48dafab2a1308d81a7ae87b4a8ba5a72fea38aa49dfdc7c92a3a6e7c85d \
+                    size    465087
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
+    if {${python.version} <= 311} {
+        version     2026.3.3
+        revision    0
+
+        checksums   rmd160  1023c6142ff25b4977068d60e6505be11a65653e \
+                    sha256  d9a1266bed6f2ee1dd0abde2018a38b4f8b2935cb843df381d70ac4eac5458b7 \
+                    size    388745
+    }
 
     depends_lib     path:bin/cython-${python.branch}:py${python.version}-cython \
                     port:py${python.version}-numpy
-}
 
-variant imagecodecs description {Use imagecodecs for encoding or decoding LZW, JPEG, etc.} {
-    if {$subport ne $name} {
+    variant imagecodecs description {Use imagecodecs for encoding or decoding LZW, JPEG, etc.} {
         depends_lib-append \
                     port:py${python.version}-imagecodecs
     }
-}
 
-variant lxml description {Use lxml for validating and printing XML} {
-    if {$subport ne $name} {
+    variant lxml description {Use lxml for validating and printing XML} {
         depends_lib-append \
                     port:py${python.version}-lxml
     }
-}
 
-variant matplotlib description {Use matplotlib for plotting} {
-    if {$subport ne $name} {
+    variant matplotlib description {Use matplotlib for plotting} {
         depends_lib-append \
                     port:py${python.version}-matplotlib
     }

@@ -3,8 +3,9 @@
 PortSystem          1.0
 
 name                libpcap
-version             1.10.4
+version             1.11.1
 revision            0
+
 categories          net
 maintainers         {mps @Schamschula} openmaintainer
 license             BSD
@@ -14,12 +15,11 @@ long_description    The Packet Capture library provides a high level \
                     on the network, even those destined for other hosts, \
                     are accessible through this mechanism.
 homepage            http://www.tcpdump.org/
-platforms           darwin
 master_sites        ${homepage}release/
 
-checksums           rmd160  012fe831fa1f01025eca10cde70997780d3454e4 \
-                    sha256  ed19a0383fad72e3ad435fd239d7cd80d64916b87269550159d20e47160ebe5f \
-                    size    952153
+checksums           rmd160  7067164e732a1a911e478e7091f8cf083ece5b24 \
+                    sha256  7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed \
+                    size    1074483
 
 configure.args      --disable-bluetooth \
                     --disable-universal \
@@ -28,6 +28,9 @@ configure.args      --disable-bluetooth \
 
 depends_build       port:bison \
                     port:flex
+
+# /pcap.c:3416: error: thread-local storage not supported for this target
+compiler.thread_local_storage yes
 
 variant remote description {Enable remote packet capture} {
     configure.args-append   --enable-remote
@@ -41,7 +44,6 @@ post-destroot {
         CREDITS \
         LICENSE \
         README.md \
-        TODO \
         ${docdir}
 }
 

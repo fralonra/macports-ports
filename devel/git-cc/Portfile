@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/skalt/git-cc 0.0.17 v
-github.tarball_from archive
+go.setup            github.com/skalt/git-cc 0.2.6 v
+go.toolchain_min    1.23
 revision            0
 
 description         A git extension to help write conventional commits
@@ -25,20 +25,15 @@ destroot {
 }
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  61b3aa164a8832cd3da5b280ba2b2d4d6790ad85 \
-                        sha256  6bc41b4b908ddf7df4d4fa28864bd3b7518f5ad26e41d140e9cb0ec9080d9e7f \
-                        size    1275495
+                        rmd160  7571434dfaa583d9db3a2ba2bac9ca4f0b856da2 \
+                        sha256  91888a0adb2bc6c4e26b3a95fff239732bec109d8dbe5a04cad81716eb63f15b \
+                        size    1382472
 
 go.vendors          gopkg.in/yaml.v3 \
                         lock    v3.0.1 \
                         rmd160  e85ac1368fb7f9ef945b7fd7bd608a1f0d261c12 \
                         sha256  f3ea6be3f405ec25f8799773355aba54f8831d11f5315a01155bdc69b92eca7b \
                         size    91208 \
-                    gopkg.in/yaml.v2 \
-                        lock    v2.4.0 \
-                        rmd160  66e9feb7944b3804efa63155ed9b618717b8955c \
-                        sha256  72812077e7f20278003de6ab0d85053d89131d64c443f39115a022114fd032b6 \
-                        size    73231 \
                     gopkg.in/check.v1 \
                         lock    8fa46927fb4f \
                         rmd160  c84f37dc900224c5e9e6e16ed5acc0d625583bc1 \
@@ -70,15 +65,15 @@ go.vendors          gopkg.in/yaml.v3 \
                         sha256  9848272e238f98fc0555b514c4522e70c4df25331b4ee3f9cb9244a04935934e \
                         size    97722 \
                     github.com/spf13/pflag \
-                        lock    v1.0.5 \
-                        rmd160  2ce81608a38c6f383a35bccd24d64361df5828c9 \
-                        sha256  7f41acdcba65b1fab5b9b633947a139f9915b60f94bdab486cdbe9d90c54f61e \
-                        size    50815 \
+                        lock    v1.0.6 \
+                        rmd160  71c96f5c72e1ec15157e4dd6438e69f717bd7b99 \
+                        sha256  296b98eebe4fd4b6435afbb05a93ffd4e4cb20a54ab128f633b21cfac9f136e1 \
+                        size    52859 \
                     github.com/spf13/cobra \
-                        lock    v1.5.0 \
-                        rmd160  18a2771699cf666feee7566f27bf7122143209fd \
-                        sha256  64c60a9946f3daf9d26ed266ec31b81afa07357058b602b463fef82155430dad \
-                        size    104886 \
+                        lock    v1.9.1 \
+                        rmd160  95925251f62ff042108f882129779eae809a9a8c \
+                        sha256  33dec62c9ce9622184102f590c5c97e4b6aaa6341510b3defc21c1266b31f057 \
+                        size    197845 \
                     github.com/russross/blackfriday \
                         lock    v2.1.0 \
                         rmd160  c42a9332a2c2f3074c6f7e8d37a58d6148d2af08 \
@@ -150,20 +145,20 @@ go.vendors          gopkg.in/yaml.v3 \
                         sha256  2f2e21ac8a9d523e88cbba4039441defc4a66bfaa78811c900a88fcf28729c4c \
                         size    8702 \
                     github.com/inconshreveable/mousetrap \
-                        lock    v1.0.0 \
-                        rmd160  5c617a09f1432fc543672a0e0c1e13d3752030c2 \
-                        sha256  0e6bae2849f13d12fe361ecac087728e4e97f3482f4cec44f6e7a2c53bb9cd0c \
-                        size    2291 \
+                        lock    v1.1.0 \
+                        rmd160  88f9577df93ac0f8801d8960adc7f28e38867f3e \
+                        sha256  f69af10ff08c0e87f92dac3ee5172d8ed02463725b74edfc8943ef018a1a632d \
+                        size    5343 \
                     github.com/davecgh/go-spew \
                         lock    v1.1.1 \
                         rmd160  7c02883aa81f81aca14e13a27fdca9e7fbc136f7 \
                         sha256  e85d6afa83e64962e0d63dd4812971eccf2b9b5445eda93f46a4406f0c177d5f \
                         size    42171 \
                     github.com/cpuguy83/go-md2man \
-                        lock    v2.0.2 \
-                        rmd160  23c11486c5bc6f87cb13d2cb2aa7c2c68fd28f96 \
-                        sha256  c0fe49af2717cef631621cbbf010c7ee69b7e5c8afcde33779e07ecece9c00cc \
-                        size    64382 \
+                        lock    v2.0.6 \
+                        rmd160  f1a0f3ea4b3327a78aa1e69feb4fe31360b05ae8 \
+                        sha256  e13c0173838f14f1105d738546ec16269aea36953411d4ff2c53e3b644e58f29 \
+                        size    11075 \
                     github.com/containerd/console \
                         lock    v1.0.3 \
                         rmd160  0ddcc08a0582fd25a653a0a6a599c0f9eed7538e \

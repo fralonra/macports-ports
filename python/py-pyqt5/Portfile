@@ -5,23 +5,23 @@ PortGroup           python 1.0
 
 name                py-pyqt5
 python.rootname     PyQt5
-version             5.15.10
-revision            0
+version             5.15.11
+revision            1
 
 categories-append   devel
 license             {GPL-3 OpenSSLException}
 maintainers         {reneeotten @reneeotten} openmaintainer
 
 description         PyQt5 is a set of Python bindings for the Qt5 toolkit
-long_description    ${description}. The bindings are implemented as a set of Python modules and contain over 620 classes.
+long_description    {*}${description}. The bindings are implemented as a set of Python modules and contain over 620 classes.
 
 homepage            https://www.riverbankcomputing.com/software/pyqt/intro
 
-checksums           rmd160  1e6f42643739e99bc47c4431aa045634e358f2b1 \
-                    sha256  d46b7804b1b10a4ff91753f8113e5b5580d2b4462f3226288e2d84497334898a \
-                    size    3242654
+checksums           rmd160  a1e985ed3c2ecb7dc919ce326c80669bbe6633ab \
+                    sha256  fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52 \
+                    size    3216775
 
-python.versions     35 36 37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 supported_archs     arm64 x86_64
 
@@ -36,6 +36,10 @@ if {${name} ne ${subport}} {
     }
 
     patchfiles      patch-project.py.diff
+
+    if {${python.version} == 315} {
+        patchfiles-append   patch-support-for-Python-v3.15.diff
+    }
 
     post-patch {
         reinplace "s|@PYVER@|${python.version}|g" ${worksrcpath}/project.py
@@ -54,7 +58,8 @@ if {${name} ne ${subport}} {
                     path:${python.prefix}/bin/sip-build:py${python.version}-sip
 
     depends_lib-append \
-                    port:dbus-python${python.version}
+                    port:dbus-python${python.version} \
+                    port:dbus
 
     depends_run-append \
                     port:py${python.version}-pyqt5-sip

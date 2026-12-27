@@ -3,40 +3,29 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        osxfuse osxfuse 4.5.0 macfuse-
+github.setup        macfuse macfuse 5.5.0 macfuse-
 revision            0
-name                macfuse
-conflicts           osxfuse
+conflicts           macfuse4 osxfuse
 categories          fuse
-platforms           darwin
+platforms           {darwin >= 21}
 supported_archs     arm64 x86_64
 license             Restrictive
-maintainers         {outlook.com:mohd.akram @mohd-akram} {ra1nb0w @ra1nb0w} openmaintainer
+maintainers         {makr @mohd-akram} {ra1nb0w @ra1nb0w} openmaintainer
 
 description         FUSE for macOS
 
 long_description    FUSE extends macOS by adding support for user space file \
                     systems.
 
-homepage            https://osxfuse.github.io/
+homepage            https://macfuse.github.io/
 
-github.tarball_from releases
-distname            ${name}-${version}
 use_dmg             yes
 
-checksums           rmd160  ff3fbf4c08e6cbadfc25304e481daa0c90d62ebb \
-                    sha256  9df7257315a9b9a97a9ba3a76011cabed7bc3784515b69fa098f8d81efec726d \
-                    size    5974209
+checksums           rmd160  b4b90ad0fe86a223813557fd95742ed206622df0 \
+                    sha256  92c21ef2db4199bcf5bddc8e6efb57b23ecb9715f74ab38cba2c77ab226d3830 \
+                    size    22946514
 
-if {${os.platform} eq "darwin" && ${os.major} < 16} {
-    known_fail yes
-    pre-fetch {
-        ui_error "${name} is only supported on macOS 10.12 or later."
-        return -code error "unsupported platform version"
-    }
-}
-
-set pkg ${workpath}/pkg/Core.pkg
+set pkg             ${workpath}/pkg/Core.pkg
 
 post-extract {
     system -W ${worksrcpath} \
@@ -46,37 +35,81 @@ post-extract {
 
 use_configure       no
 
-build {
-    system -W ${pkg} "install_name_tool -id ${prefix}/lib/libfuse.2.dylib \
-        usr/local/lib/libfuse.2.dylib"
+set fs_dir          /Library/Filesystems
+set dir             ${fs_dir}/macfuse.fs
+set mfmount         ${dir}/Contents/Frameworks/MFMount.framework/Versions/A/MFMount
 
+build {
+    system -W ${pkg} "install_name_tool -id ${prefix}${mfmount} \
+        Library/Filesystems/macfuse.fs/Contents/Frameworks/MFMount.framework/Versions/A/MFMount"
+    system -W ${pkg} "install_name_tool -id ${prefix}/lib/libfuse.2.dylib \
+        -change ${mfmount} ${prefix}${mfmount} \
+        usr/local/lib/libfuse.2.dylib"
+    system -W ${pkg} "install_name_tool -id ${prefix}/lib/libfuse3.4.dylib \
+        -change ${mfmount} ${prefix}${mfmount} \
+        usr/local/lib/libfuse3.4.dylib"
     system -W ${pkg} "install_name_tool \
         -id ${prefix}/Library/Frameworks/macFUSE.framework/Versions/A/macFUSE \
         -change /usr/local/lib/libfuse.2.dylib ${prefix}/lib/libfuse.2.dylib \
         Library/Frameworks/macFUSE.framework/Versions/A/macFUSE"
+    # Rewrite macFUSE 5.3's DYLIB_USE_DELAYED_INIT commands into the legacy
+    # LC_LOAD_DYLIB form understood by MacPorts' libmachista to avoid rev-upgrade errors
+    foreach lib {usr/local/lib/libfuse.2.dylib usr/local/lib/libfuse3.4.dylib} {
+        foreach framework {CoreFoundation DiskArbitration} {
+            set system_framework \
+                /System/Library/Frameworks/${framework}.framework/Versions/A/${framework}
+            set temporary @rpath/macports-${framework}
 
+            system -W ${pkg} "install_name_tool \
+                -change ${system_framework} ${temporary} \
+                ${lib}"
+            system -W ${pkg} "install_name_tool \
+                -change ${temporary} ${system_framework} \
+                ${lib}"
+        }
+    }
     system -W ${pkg} "codesign -fs - \
         usr/local/lib/libfuse.2.dylib \
-        Library/Frameworks/macFUSE.framework/Versions/A/macFUSE"
+        usr/local/lib/libfuse3.4.dylib \
+        Library/Frameworks/macFUSE.framework/Versions/A/macFUSE \
+        Library/Filesystems/macfuse.fs/Contents/Frameworks/MFMount.framework/Versions/A/MFMount"
+    reinplace "s|/usr/local|${prefix}|g" {*}[glob ${pkg}/usr/local/lib/pkgconfig/*]
+    # remove FSKit extension on versions earlier than Tahoe
+    if {${os.major} < 25} {
+        delete ${pkg}${dir}/Contents/Resources/macfuse.app
+        delete ${pkg}${dir}/Contents/_CodeSignature
+    }
 }
-
-set dir /Library/Filesystems/macfuse.fs
 
 destroot {
-    copy ${pkg}/Library/Filesystems ${destroot}${prefix}/Library
-    xinstall -W ${pkg}${dir}/Contents/Resources -m 4755 load_macfuse mount_macfuse \
+    copy ${pkg}${fs_dir} ${destroot}${prefix}/Library
+    xinstall -W ${pkg}${dir}/Contents/Resources -m 4755 \
+        load_macfuse mount_macfuse \
         ${destroot}${prefix}${dir}/Contents/Resources
-    copy {*}[glob ${pkg}/Library/Frameworks/*] ${destroot}${prefix}/Library/Frameworks
+
+    copy {*}[glob ${pkg}/Library/Frameworks/*] \
+        ${destroot}${prefix}/Library/Frameworks
+
     copy {*}[glob ${pkg}/usr/local/include/*] ${destroot}${prefix}/include
-    copy {*}[glob ${pkg}/usr/local/lib/pkgconfig/*] ${destroot}${prefix}/lib/pkgconfig
-    reinplace "s|/usr/local|${prefix}|g" [glob ${destroot}${prefix}/lib/pkgconfig/*]
-    copy {*}[glob -type f ${pkg}/usr/local/lib/*] ${destroot}${prefix}/lib
-    # remove unwanted files like ._uninstall_macfuse.app
-    system "find  ${destroot}${prefix} -type f -iname '._*' -delete"
+    delete ${destroot}${prefix}/lib/pkgconfig
+    copy {*}[glob ${pkg}/usr/local/lib/*] ${destroot}${prefix}/lib
 }
 
-notes  "
+variant fs_link description "Add link in /Library/Filesystems" {
+    post-destroot {
+        xinstall -d ${destroot}${fs_dir}
+        ln -sf ${prefix}${dir} ${destroot}${dir}
+    }
+
+    destroot.violate_mtree  yes
+}
+
+if {![variant_isset fs_link]} {
+    notes "
     Run the following before using macFUSE:
 
         sudo ln -fsn ${prefix}${dir} ${dir}
-"
+
+    Alternatively, use the +fs_link variant to automatically create this symlink.
+    "
+}

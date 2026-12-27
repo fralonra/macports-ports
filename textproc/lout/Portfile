@@ -1,8 +1,9 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
 PortSystem          1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           github 1.0
 
-github.setup        william8000 lout 3.42.2
+github.setup        william8000 lout 3.43.5
 github.tarball_from archive
 revision            0
 license             GPL-3+
@@ -17,9 +18,9 @@ long_description \
 
 homepage            https://savannah.nongnu.org/projects/lout/
 
-checksums           rmd160  56449ba1abab8a7ae06c0257179e28a5cc44d4ea \
-                    sha256  521fcbf9368b248015eac4a836067a68d604949fd29c8ee269159f18d44f8d98 \
-                    size    1675388
+checksums           rmd160  8c798ec5bb70b1ebbeb979502cab643948287aee \
+                    sha256  4fad5c0a23d42e05e127fa236b1bd60693829d61d98dcf2bec5d80b1a212bdaf \
+                    size    1679118
 
 depends_build       port:zlib
 

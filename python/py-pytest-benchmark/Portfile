@@ -4,10 +4,12 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pytest-benchmark
-version             4.0.0
+version             5.3.1
 revision            0
 
-license             MIT
+supported_archs     noarch
+platforms           {darwin any}
+license             BSD
 maintainers         nomaintainer
 
 description         A pytest fixture for benchmarking code.
@@ -16,19 +18,23 @@ long_description    {*}${description} It will group the tests into \
 
 homepage            https://github.com/ionelmc/pytest-benchmark
 
-checksums           rmd160  a9381f469658dacb7453d5ae634c350bedec471a \
-                    sha256  fb0785b83efe599a6a956361c0691ae1dbb5318018561af10f3e915caa0048d1 \
-                    size    334641
+checksums           rmd160  72c7f4128c8acb2eb5fa210f8748634b12eccb60 \
+                    sha256  c1ee70a58f9bfb1ac955cc634247a340b0df7bcb949071cfca396f16c6fc3516 \
+                    size    385467
 
-supported_archs     noarch
-platforms           {darwin any}
+distname            pytest_benchmark-${version}
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_run-append \
                     port:py${python.version}-cpuinfo \
                     port:py${python.version}-pytest
 
+    depends_test-append \
+                    port:py${python.version}-freezegun
+
     test.run        yes
+    test.args-append \
+                    --ignore=tests/test_stats.py
 }

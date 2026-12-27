@@ -3,12 +3,12 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        pciutils pciids 94487d523be7bc7574b6c11d89cb52b9300270de
-version             2023.06.19
+github.setup        pciutils pciids 297388e1f7455b2be5cc07dc6939f8a332c93a06
+version             2026.10.15
 revision            0
-checksums           rmd160  b28db3704eeb91baf055845ae6e3904d6c42e072 \
-                    sha256  5c06339283b2716336982c4ab39f251c5ca32f69b4440adfd93a308e682c3fbb \
-                    size    319097
+checksums           rmd160  1ddc0cb7f2fd424e9f6e76fd87bf4755d1152dbb \
+                    sha256  a6b6899f5a5a0510d50f6a4805b7f9c35866703fbf4c3c856ec2fd2c0d5a0147 \
+                    size    379971
 
 categories          sysutils
 license             {GPL-2+ BSD}

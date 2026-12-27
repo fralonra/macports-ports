@@ -5,12 +5,10 @@ PortGroup           conflicts_build 1.0
 PortGroup           boost 1.0
 
 name                mapnik
-version             3.1.0
-revision            8
+version             4.1.3
+revision            2
 categories          gis devel
-platforms           darwin
 license             LGPL-2.1
-supported_archs     i386 x86_64
 
 maintainers         panulla.com:macports {stromnov @stromnov} openmaintainer
 
@@ -26,28 +24,27 @@ long_description    Mapnik is a Free Toolkit for developing mapping \
                     graphics library, which offers world-class anti-aliasing \
                     rendering with subpixel accuracy for geographic data.
 
-homepage            http://mapnik.org
+homepage            https://mapnik.org
 master_sites        https://github.com/mapnik/mapnik/releases/download/v${version}/
 
 distname            mapnik-v${version}
 
 use_bzip2           yes
 
-checksums           rmd160  ddd58a419aa6f7cf537e40ae10d369be423f18b2 \
-                    sha256  43d76182d2a975212b4ad11524c74e577576c11039fdab5286b828397d8e6261 \
-                    size    10110740
+checksums           rmd160  8885aecb5a869d8ce20adf911b20e0f653ab1512 \
+                    sha256  0947eee14a530377988e75c84bbb9428ffef05c3294614a10267cc3ab5848a33 \
+                    size    16580595
 
 # When changing `boost.version`, please update the `mod_tile` port
 # correspondingly with the same version of Boost.  Also increase the
 # `mod_tile` `revision` attribute.
-boost.version       1.76
+boost.version       1.87
 
-set python_branch       3.11
+set python_branch       3.12
 set python_version      [string map {. {}} ${python_branch}]
 
-patchfiles          patch-scons-action.py.diff \
-                    patch-scons-tool-javac.py.diff \
-                    patch-scons-util.py.diff
+patchfiles          patch-plugins-input-ogr-ogr-datasource-cpp.diff \
+                    patch-sconstruct.diff
 
 depends_build-append \
                     port:pkgconfig \
@@ -61,7 +58,7 @@ depends_lib-append  path:lib/pkgconfig/harfbuzz.pc:harfbuzz \
                     port:webp \
                     port:zlib \
                     port:freetype \
-                    port:proj4
+                    port:proj
 
 conflicts_build     antigraingeometry
 
@@ -80,9 +77,9 @@ variant gdal description {Build GDAL/OGR plugin} {
 }
 
 variant postgis description {Build PostGIS plugin} {
-    depends_lib-append      path:lib/libpq.dylib:postgresql10
+    depends_lib-append      path:lib/libpq.dylib:postgresql17
     if {![file exists ${prefix}/lib/libpq.dylib]} {
-        configure.args-append   PG_CONFIG=${prefix}/lib/postgresql10/bin/pg_config
+        configure.args-append   PG_CONFIG=${prefix}/lib/postgresql17/bin/pg_config
     }
     lappend input_plugins postgis
 }
@@ -100,7 +97,7 @@ variant libxml2 description {Enable libxml2 support for includes and entities} {
 
 default_variants +postgis
 
-compiler.cxx_standard  2014
+compiler.cxx_standard  2020
 
 universal_variant   no
 
@@ -123,11 +120,12 @@ configure.args      CXX="\$CXX" \
                     DESTDIR=${destroot} \
                     CAIRO=False \
                     CPP_TESTS=False \
-                    FREETYPE_CONFIG=${prefix}/bin/freetype-config \
-                    PROJ_INCLUDES=${prefix}/lib/proj49/include \
-                    PROJ_LIBS=${prefix}/lib/proj49/lib \
+                    PROJ_INCLUDES=${prefix}/lib/proj9/include \
+                    PROJ_LIBS=${prefix}/lib/proj9/lib \
                     BOOST_INCLUDES=[boost::include_dir] \
                     BOOST_LIBS=[boost::lib_dir]
+
+configure.pkg_config_path   ${prefix}/lib/proj9/lib/pkgconfig
 
 foreach lib {ICU PNG JPEG TIFF CAIRO SQLITE HB WEBP} {
     configure.args-append   ${lib}_INCLUDES=${prefix}/include \
@@ -155,5 +153,5 @@ post-destroot {
 }
 
 livecheck.type      regex
-livecheck.url       http://mapnik.org/pages/downloads.html
+livecheck.url       https://mapnik.org/pages/downloads.html
 livecheck.regex     {mapnik-v(\d+(?:\.\d+)*)[.tz]}

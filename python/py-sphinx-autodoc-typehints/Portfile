@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-sphinx-autodoc-typehints
-version             1.25.2
+version             3.17.10
 revision            0
 
 categories-append   textproc devel
@@ -22,11 +22,11 @@ homepage            https://github.com/tox-dev/sphinx-autodoc-typehints
 
 distname            sphinx_autodoc_typehints-${version}
 
-checksums           rmd160  20e2ca9d5c6f0a8ea85dc038085ac8723cb7911a \
-                    sha256  3cabc2537e17989b2f92e64a399425c4c8bf561ed73f087bc7414a5003616a50 \
-                    size    37173
+checksums           rmd160  3fb02cea8d23a173a84f240eb340574249cd8972 \
+                    sha256  5d90182f232559e55da51375056360f6348de3c24f1c5df87737cbe9eaa8a443 \
+                    size    531693
 
-python.versions     38 39 310 311 312
+python.versions     311 312 313 314
 python.pep517_backend hatch
 
 if {${name} ne ${subport}} {

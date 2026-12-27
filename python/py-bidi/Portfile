@@ -4,28 +4,21 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-bidi
-python.rootname     python-bidi
-version             0.4.2
+python.rootname     python_bidi
+version             0.6.12
+revision            0
+
 license             GPL-3
 maintainers         nomaintainer
-supported_archs     noarch
-platforms           {darwin any}
-
 description         Pure python implementation of the BiDi layout algorithm
 long_description    {*}${description}
-
 homepage            https://github.com/MeirKriheli/python-bidi
 
-checksums           rmd160  e5d154ec19b81a687d1eed0ea00fb5ec23fef68d \
-                    sha256  5347f71e82b3e9976dc657f09ded2bfe39ba8d6777ca81a5b2c56c30121c496e \
-                    size    40373
+checksums           rmd160  75cdb660017e574e3112de7e4c08ec58f995f68e \
+                    sha256  bef41af9bfd16fc6cfc31d8b72a87023b52b5ebd468d9ff2f331a6843b2dad82 \
+                    size    57214
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
-if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
-    depends_lib-append \
-                    port:py${python.version}-six
-}
+python.pep517_backend \
+                    maturin

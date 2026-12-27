@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pbr
-version             6.0.0
+version             7.1.3
 revision            0
 
 categories-append   devel
@@ -25,11 +25,11 @@ long_description    A library for managing setuptools packaging needs \
 
 homepage            https://docs.openstack.org/pbr/latest/
 
-checksums           rmd160  381e1f331a7f10ddb08eeaf9e3e5d1f924aa2604 \
-                    sha256  d1377122a5a00e2f940ee482999518efe16d745d423a670c27773dfbc3c9a7d9 \
-                    size    123150
+checksums           rmd160  a85f8e977079f4abe4bdce5d3b99839d4d2e4607 \
+                    sha256  9a4a85b84e906337708009af0b5f5cdabeeb72d4dc213c9e97974da54fd9acc5 \
+                    size    140100
 
-python.versions     27 35 36 37 38 39 310 311 312
+python.versions     27 310 311 312 313 314 315
 
 if {${subport} ne ${name}} {
     depends_lib-append \

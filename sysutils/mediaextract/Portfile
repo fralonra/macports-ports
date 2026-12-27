@@ -5,7 +5,7 @@ PortGroup           github          1.0
 PortGroup           legacysupport   1.1
 PortGroup           makefile        1.0
 
-github.setup        panzi mediaextract 1.1.1 v
+github.setup        panzi mediaextract 1.2.2 v
 github.tarball_from archive
 revision            0
 
@@ -21,23 +21,24 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  1e413cf1e7a7ea10cac58d3390e55374a5e5e824 \
-                    sha256  847432d447ef7eff76d3bf5c763bdddfb9912c58f3a4cc0591a23528fafbe501 \
-                    size    39264
+checksums           rmd160  f6358bbaf20d077190f833a9ec8029ef94cd1b5e \
+                    sha256  8906001546f6e67f3e941adf887e89e91b331c1fdfbf0e39aa7a17cacf47610a \
+                    size    40269
 
-if {${build_arch} eq "arm64" || \
-    ${build_arch} eq "x86_64" ||
-    ${build_arch} eq "ppc64"} {
-    set target "build-${os.platform}64"
-} else {
-    set target "build-${os.platform}32"
-}
+depends_build-append \
+                    port:help2man
 
-build.target        builddir ${target}/${name}
+# The Makefile installs into $(PREFIX) directly and never consults DESTDIR, so
+# the prefix has to carry the staging directory itself. Telling the portgroup
+# there is no DESTDIR support makes it pass PREFIX=$(DESTDIR)${prefix} for the
+# destroot phase, which composes with the DESTDIR it already sets.
+makefile.has_destdir no
+
+build.pre_args      builddir all
+build.post_args-append \
+                    BUILD_TYPE=release
 
 use_parallel_build  no
 
-destroot {
-    xinstall -m 0755 \
-        ${worksrcpath}/${target}/${name} ${destroot}${prefix}/bin/
-}
+destroot.post_args-append \
+                    BUILD_TYPE=release

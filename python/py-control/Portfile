@@ -4,8 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-control
-version             0.9.4
-revision            0
+version             0.10.2
 
 categories-append   science
 license             BSD
@@ -21,11 +20,11 @@ long_description    \
 
 homepage            https://python-control.readthedocs.io
 
-checksums           rmd160  d37c8e33f5e0490d94a010c8c13c5b21f4b94939 \
-                    sha256  0fa57d2216b7ac4e9339c09eab6827660318a641779335864feee940bd19c9ce \
-                    size    5972686
+checksums           rmd160  6cf20adf2afbccda62ebe662ece3300ebc2897a7 \
+                    sha256  d0cf63f6cfb68a4c8e827c26c3744d129e9777fedc9a5d86ca4740548f23a98b \
+                    size    12407506
 
-python.versions     38 39 310 311
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
@@ -36,11 +35,15 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-numpy \
                     port:py${python.version}-scipy
 
+    depends_test-append \
+                    port:py${python.version}-numpydoc \
+                    port:py${python.version}-pytest-timeout
+
     test.run        yes
 
     post-destroot {
-        xinstall -d ${destroot}${prefix}/share/doc/${subport}
-        xinstall -m 0644 -W ${worksrcpath} ChangeLog LICENSE Pending \
+        xinstall -d ${destroot}${prefix}/share/doc/${subport}/examples
+        xinstall -m 0644 -W ${worksrcpath} ChangeLog LICENSE \
             README.rst ${destroot}${prefix}/share/doc/${subport}
         xinstall -m 0644 {*}[glob ${worksrcpath}/examples/*] \
             ${destroot}${prefix}/share/doc/${subport}/examples

@@ -5,8 +5,9 @@ PortGroup           makefile 1.0
 
 name                ts
 conflicts           moreutils
-version             1.0.2
+version             1.0.4
 revision            0
+
 categories          sysutils
 maintainers         {mps @Schamschula} openmaintainer
 platforms           darwin
@@ -29,9 +30,9 @@ long_description    task spooler is a Unix batch system where the tasks spooled 
 homepage            http://vicerveza.homeunix.net/~viric/soft/ts/
 master_sites        ${homepage}
 
-checksums           rmd160  8ca536f7eefd3b5e78958c4172c3ce957f786e34 \
-                    sha256  f73452aed80e2f9a7764883e9353aa7f40e65d3c199ad1f3be60fd58b58eafec \
-                    size    67010
+checksums           rmd160  04259fed9e34d0ea569f4dc93ff255d9d9eb2803 \
+                    sha256  b1ab3db52dca36af3699178b8d0e936a30107f8d5c86a974163c580823b01790 \
+                    size    69645
 
 patchfiles          patch-Makefile.diff 
 

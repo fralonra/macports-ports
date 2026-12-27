@@ -9,17 +9,20 @@ PortGroup           legacysupport 1.1
 # getline, strndup, strnlen
 legacysupport.newest_darwin_requires_legacy 10
 
-github.setup        mpimd-csc flexiblas 3.3.1 v
-revision            2
+github.setup        mpimd-csc flexiblas 3.5.0 v
+github.tarball_from archive
+revision            0
+
 categories          math science
 license             GPL-3+
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         A BLAS and LAPACK wrapper library with runtime exchangeable backends
 long_description    {*}${description}
 homepage            https://www.mpi-magdeburg.mpg.de/projects/flexiblas
-checksums           rmd160  51aeccf62fad5167c6d81a268cb22699a7730baf \
-                    sha256  d21cd0b05748546193cfc8d129a6507ff0f1facb0b53f002f733534f8e43278b \
-                    size    63683945
+
+checksums           rmd160  232334c2bcbb1088f949ce69d42a8e492aa3edef \
+                    sha256  175bd4ad7b44348c5dc0531c7a0169ad451cbc9a3d018dd17f01d4a0d0244680 \
+                    size    137464036
 
 # https://github.com/mpimd-csc/flexiblas/issues/40
 depends_lib-append  port:blis \
@@ -28,17 +31,13 @@ depends_lib-append  port:blis \
 # https://github.com/mpimd-csc/flexiblas/issues/37
 patchfiles-append   patch-remove-faulty-flags.diff
 
-set py_ver          3.11
+set py_ver          3.14
 set py_ver_nodot    [string map {. {}} ${py_ver}]
 configure.python    ${prefix}/bin/python${py_ver}
 
 post-patch {
     reinplace "s,/usr/bin/env python,${configure.python}," \
                     ${worksrcpath}/test/usage/python-numpy-scipy/numpy-scipy-benchmark.py
-    reinplace "s,/usr/bin/env python3,${configure.python}," \
-                    ${worksrcpath}/tools/code_generators/generate_hook_profile_lapack.py \
-                    ${worksrcpath}/tools/code_generators/generate_lapack.py \
-                    ${worksrcpath}/tools/code_generators/generate_lapack_dummy.py
 }
 
 compilers.setup     require_fortran
@@ -48,6 +47,7 @@ compiler.c_standard 1999
 
 configure.args-append \
                     -DABI=GNU \
+                    -DAGGREGATE_FILES=ON \
                     -DBLAS_AUTO_DETECT=ON \
                     -DBUILD_SHARED_LIBS=ON \
                     -DDEV=OFF \
@@ -55,7 +55,7 @@ configure.args-append \
                     -DLAPACK=ON \
                     -DLINK_OPENMP=ON \
                     -DMKL_BUILDER=OFF \
-                    -DPythonInterp=${prefix}/bin/python${py_ver} \
+                    -DPython_EXECUTABLE=${prefix}/bin/python${py_ver} \
                     -DTESTS=ON
 
 if {[string match *clang* ${configure.compiler}]} {

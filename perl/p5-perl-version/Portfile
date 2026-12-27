@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Perl-Version 1.016
+perl5.setup         Perl-Version 1.019 ../../authors/id/B/BR/BRIANDFOY
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
 description         Perl::Version - Parse and manipulate Perl version strings
@@ -13,14 +13,11 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  7115eb771cafcec1a0cd90a6d5a39873b33f7e5a \
-                    sha256  d23f4cb8fbb8d8c4c682c3bfac1a02b841e2a9cac71c0e84a6e32a0113365ad3 \
-                    size    30370
+checksums           rmd160  cb748b1a3a8b7d14dd5bc276c2d31dc91139486d \
+                    sha256  a45a6e3f0d92fcb33214248a52d443e2b8ffd5fffdaf09b54cb7cb9dff588004 \
+                    size    31494
 
 if {${perl5.major} != ""} {
-    depends_build-append \
-                    port:p${perl5.major}-test-simple
-
     depends_lib-append \
                     port:p${perl5.major}-data-dumper \
                     port:p${perl5.major}-getopt-long \

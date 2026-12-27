@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        create-dmg create-dmg 1.2.1 v
+github.setup        create-dmg create-dmg 1.3.0 v
 github.tarball_from archive
 revision            0
 
@@ -16,9 +16,9 @@ maintainers         {judaew @judaew} openmaintainer
 description         A shell script to build fancy DMGs
 long_description    {*}${description}
 
-checksums           rmd160  5b9d03d7e02ac264a92616bb79a57bf5ed39eecf \
-                    sha256  434746a84ed7e4a04b1d1977503e2a23ff79dac480cb86b24aae7b112e3b7524 \
-                    size    46681
+checksums           rmd160  b145c8fe640a3991d2a60e06db636e299f7b4e4f \
+                    sha256  c50d2bc97c3d6292642bac55f530d247eaf4bf65ee605f26b4caf339383e381c \
+                    size    48324
 
 use_configure       no
 build {}

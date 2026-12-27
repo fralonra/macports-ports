@@ -1,0 +1,23 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        nemtrif utfcpp 5.0.0 v
+github.tarball_from archive
+revision            0
+categories          textproc
+installs_libs       no
+license             Boost-1
+platforms           any
+supported_archs     noarch
+maintainers         nomaintainer
+
+description         UTF-8 with C++ in a Portable Way
+
+long_description    {*}${description}
+
+checksums           rmd160  de8c1f1d7b3986ad8ed3fa6e6aaa2d8668b12275 \
+                    sha256  42c36e1ef1307b1186996e4644f9999970e26325670b99019f3408bf0d3c952a \
+                    size    43991

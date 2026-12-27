@@ -1,0 +1,21 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           go_toolchain 1.0
+
+go_toolchain.setup  1.27.5
+revision            0
+
+checksums           \
+                    go1.27.5.src.tar.gz \
+                    rmd160  08203cd5d5b7350939edcd46c08ba332d2067640 \
+                    sha256  72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779 \
+                    size    35216288 \
+                    go1.27.5.darwin-arm64.tar.gz \
+                    rmd160  0058f0bf94d4f49984296f352c7b2fea17013929 \
+                    sha256  fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0 \
+                    size    68324942 \
+                    go1.27.5.darwin-amd64.tar.gz \
+                    rmd160  addbe19247ed2f6989fc77cf2a6715e4a5b412e6 \
+                    sha256  830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597 \
+                    size    71849432

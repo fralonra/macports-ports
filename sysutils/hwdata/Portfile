@@ -1,0 +1,27 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        vcrhonek hwdata 0.414 v
+github.tarball_from archive
+revision            0
+categories          sysutils
+platforms           {darwin any}
+supported_archs     noarch
+license             {GPL-2+ BSD}
+maintainers         {makr @mohd-akram} openmaintainer
+
+description         hardware identification and configuration data
+
+long_description    hwdata contains various hardware identification and \
+                    configuration data, such as the pci.ids and usb.ids \
+                    databases.
+
+checksums           rmd160  3d7473a17cc908a1578f3721f5ab890b39632347 \
+                    sha256  553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159 \
+                    size    2678023
+
+platform darwin {
+    configure.args-append   --disable-blacklist
+}

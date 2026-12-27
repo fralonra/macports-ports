@@ -3,7 +3,7 @@
 PortSystem              1.0
 PortGroup               github 1.0
 
-github.setup            rrthomas pdfjam 3.10 v
+github.setup            rrthomas pdfjam 4.3.1 v
 categories              textproc pdf
 maintainers             {gmail.com:jjstickel @jjstickel} openmaintainer
 license                 GPL-2
@@ -22,9 +22,9 @@ long_description \
 
 github.tarball_from     releases
 
-checksums               rmd160  07464b84e6d2af74f0136f301b3de302ce0ca66c \
-                        sha256  a1a2e422949ece10190034283ac5267d1ec160369cbc56b4a524dfdf1adf2310 \
-                        size    121928
+checksums               rmd160  218bfd3455ff368adfad4de5a3ae1fa08d1ca81f \
+                        sha256  4423745a9708335afdbc68fb27b9eec3d177ccbb755fb74e37ecc0c77e88fd09 \
+                        size    256312
 
 depends_run \
     bin:pdflatex:texlive-latex \
@@ -33,18 +33,31 @@ depends_run \
 post-patch {
     reinplace "s|/usr/local|${prefix}|g" \
         ${worksrcpath}/bin/pdfjam \
-        ${worksrcpath}/man1/pdfjam.1 \
-        ${worksrcpath}/README.md
+        ${worksrcpath}/man/pdfjam.1
 }
 
 build {}
 
+test.run    yes
+test.cmd    bin/pdfjam
+test.target
+test.args   --version
+
 destroot {
     xinstall -m 755 ${worksrcpath}/bin/pdfjam ${destroot}${prefix}/bin/pdfjam
-    xinstall -m 644 ${worksrcpath}/man1/pdfjam.1 ${destroot}${prefix}/share/man/man1/pdfjam.1
+    xinstall -m 644 ${worksrcpath}/man/pdfjam.1 ${destroot}${prefix}/share/man/man1/pdfjam.1
     xinstall -m 644 ${worksrcpath}/pdfjam.conf ${destroot}${prefix}/etc/pdfjam.conf.sample
 
+    xinstall -m 755 -d ${destroot}${prefix}/share/zsh/site-functions
+    xinstall -m 644 ${worksrcpath}/shell-completion/zsh/_pdfjam ${destroot}${prefix}/share/zsh/site-functions/_pdfjam
+
     xinstall -m 755 -d ${destroot}${prefix}/share/doc/${name}
-    xinstall -m 644 -W ${worksrcpath} COPYING README.md VERSION \
+    xinstall -m 644 -W ${worksrcpath} pdfjam.pdf COPYING README.md VERSION-${version} \
        ${destroot}${prefix}/share/doc/${name}
 }
+
+notes "
+If you use the zsh shell, you can add shell completion for ${name} by adding this line to ~/.zshrc:
+
+    source ${prefix}/share/zsh/site-functions/_pdfjam
+"

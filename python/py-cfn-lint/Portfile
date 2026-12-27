@@ -5,7 +5,8 @@ PortGroup           python 1.0
 PortGroup           github 1.0
 
 name                py-cfn-lint
-github.setup        aws-cloudformation cfn-python-lint 0.83.7 v
+github.setup        aws-cloudformation cfn-python-lint 1.63.0 v
+github.tarball_from archive
 revision            0
 
 platforms           {darwin any}
@@ -17,18 +18,13 @@ description         Checks cloudformation for practices and behaviour that \
                     could potentially be improved
 long_description    {*}${description}
 
-checksums           sha256  842da1841487cf928dad20bcd6f0e0252e646a8487b7df2445d4af0713be48b5 \
-                    rmd160  2717cded75bb0082591294d76f63e87613081519 \
-                    size    4337433
+checksums           sha256  2194e527e17a57e6d1374160e0c28bf7e4e3db4540dd19ab55b5b6c0ce3a8cba \
+                    rmd160  68f35600755b8df64f3657873408d44de43ffc77 \
+                    size    2176267
 
-python.versions     39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    post-patch {
-        reinplace "s|\'cfn-lint\'|\'cfn-lint-${python.branch}\'|g" \
-            ${worksrcpath}/test/integration/__init__.py
-    }
-
     depends_run-append \
                     port:py${python.version}-yaml \
                     port:py${python.version}-aws-sam-translator \

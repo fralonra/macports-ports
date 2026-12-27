@@ -440,7 +440,7 @@ platform macosx {
 
 
 # Trace writes to app.icon and add or remove makeicns dependency as necessary.
-trace variable app.icon w app._icon_trace
+trace add variable app.icon write app._icon_trace
 
 proc app._icon_trace {optionName unusedIndex unusedOperation} {
     global depends_build
@@ -452,8 +452,8 @@ proc app._icon_trace {optionName unusedIndex unusedOperation} {
     }
     set needs_dep [expr {[file extension [join ${option}]] eq ".svg"}]
     if {${needs_dep}} {
-        depends_build-delete port:librsvg
-        depends_build-append port:librsvg
+        depends_build-delete path:lib/pkgconfig/librsvg-2.0.pc:librsvg
+        depends_build-append path:lib/pkgconfig/librsvg-2.0.pc:librsvg
     }
 }
 

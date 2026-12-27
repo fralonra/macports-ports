@@ -1,9 +1,16 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem      1.0
+PortGroup       deprecated 1.0
 PortGroup       github 1.0
 
+# Deprecated in favour of pam-u2f
+# Port should eventually be obsoleted
+deprecated.upstream_support no
+
 github.setup    Yubico yubico-pam 2.27
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 checksums       rmd160  535104ee7a68d048de604a9ba3d89a92c661eb72 \
                 sha256  77700a2e5619aeeda5a30019c37acfa146f2716a9d346495d59d8bcb9feb8379 \
                 size    81401
@@ -23,7 +30,6 @@ long_description \
                 for offline authentication with newer YubiKeys supporting a \
                 challenge-response protocol.
 
-platforms       darwin
 license         BSD
 
 depends_build   port:pkgconfig \

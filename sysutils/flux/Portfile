@@ -3,15 +3,15 @@
 PortSystem              1.0
 PortGroup               golang 1.0
 
-go.setup                github.com/fluxcd/flux2 2.1.1 v
+go.setup                github.com/fluxcd/flux2 2.9.3 v
 go.offline_build        no
-github.tarball_from     archive
+go.toolchain_min        1.26.0
 revision                0
 name                    flux
 
-checksums               rmd160  5f33289544f30e3e53ad98fbff26133ee0bac8ad \
-                        sha256  c42a9016d53e961a85c253fb167cd6e412c5d3beb69d1a07217d6f9af7acb852 \
-                        size    328391
+checksums               rmd160  64f60b66051885183c8453c0a216b8d004281a4d \
+                        sha256  14f8aa691d99b8a238194fc248657096644d35dee76d89fe1737411c5258497b \
+                        size    1432856
 
 homepage                https://fluxcd.io/
 description             Flux CLI

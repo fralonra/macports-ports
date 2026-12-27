@@ -1,0 +1,50 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        github copilot-cli 1.0.129 v
+
+categories          llm
+license             Restrictive/Distributable
+maintainers         {dports @drkp} openmaintainer
+description         GitHub Copilot CLI -- AI-powered coding assistant in the terminal
+long_description    GitHub Copilot CLI brings AI-powered coding assistance \
+                    directly to your command line, enabling you to build, \
+                    debug, and understand code through natural language \
+                    conversations. Powered by the same agentic harness as \
+                    GitHub's Copilot coding agent.
+
+homepage            https://docs.github.com/copilot/concepts/agents/about-copilot-cli
+
+supported_archs     arm64 x86_64
+platforms           {darwin any >= 20}
+installs_libs       no
+
+use_configure       no
+build               {}
+
+# Pre-built binary -- architecture-specific distfiles
+if {${configure.build_arch} eq "arm64"} {
+    set arch_string     darwin-arm64
+    checksums           rmd160  6c029d8539b3daa795fc6c71bb2fc310fcefd6b7 \
+                        sha256  27bfe735803d9b3aabfe1d56a56467e25b651314219c57f7c4657742d6cf1397 \
+                        size    172653518
+} else {
+    set arch_string     darwin-x64
+    checksums           rmd160  f1d4e9c329c505907feaf5cbe818fdcf12f56e7e \
+                        sha256  43244295147a8cd36826374d5869d2b81bbf54feab27632fc54ac0dc0c6dc4db \
+                        size    181439134
+}
+
+dist_subdir         ${name}/${version}
+github.tarball_from releases
+distname            copilot-${arch_string}
+
+extract.mkdir       yes
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/copilot ${destroot}${prefix}/bin/copilot
+}
+
+github.livecheck.regex {([0-9.]+)}

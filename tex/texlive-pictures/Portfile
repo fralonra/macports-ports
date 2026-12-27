@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-pictures
-version             66549
-revision            0
+version             78219
+revision            2
 
 categories          tex
 maintainers         {dports @drkp}
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Graphics, pictures, diagrams
 long_description    Including TikZ, pict, etc., but MetaPost and PStricks are separate.
 
-checksums           texlive-pictures-66549-run.tar.xz \
-                    rmd160  b068d3a0782f6a4d1818946dd8a46cffa2cd83bf \
-                    sha256  6a9f0738398400d86e9655aadbc097685658fb28b890183a6ff08f7d85fcfc1a \
-                    size    232466064 \
-                    texlive-pictures-66549-doc.tar.xz \
-                    rmd160  b2d2777aa2df30ed1883743e86f1a27799e93d4e \
-                    sha256  589d73fad052e40abd3c767b7aab06f38ffd59e4fac2869624297b53cd3931d2 \
-                    size    213883000 \
-                    texlive-pictures-66549-src.tar.xz \
-                    rmd160  49ba7ca59ffbf66436e9c0138d178b4c70a5d952 \
-                    sha256  8455909796a1337270b116282c30ab037c2e1b220d54e0361f3a02a07522a496 \
-                    size    2786160
+checksums           texlive-pictures-78219-run.tar.xz \
+                    rmd160  68121e66ca1a011364d2ce525cdaec4de9d6bf79 \
+                    sha256  419cc4eb4b12145cb051622ef46c02720997d27cd62b991c2ff5ac37cb144dc5 \
+                    size    23189232 \
+                    texlive-pictures-78219-doc.tar.xz \
+                    rmd160  021b13eb5775c6199d5ab3e41754945b9708b688 \
+                    sha256  c1b4671f03b03f36b8e4932b61ce7edb528c98ddc66bbc2d93c7fc3201248ca4 \
+                    size    265998368 \
+                    texlive-pictures-78219-src.tar.xz \
+                    rmd160  8c8d2f008386c4ec25cabfbf3a8cb5b5196cbf4b \
+                    sha256  b5b5165b6ef1f78f0d63bf0cc297222fa6d061d7084a895496074adc0271148f \
+                    size    1627876
 
 depends_lib         port:texlive-basic
 
@@ -32,7 +32,25 @@ texlive.maps      \
     {Map knitfont.map} \
     {MixedMap xypic.map}
 
-texlive.binaries    cachepic epspdf epspdftk fig4latex getmapdl mathspic mkpic pn2pdf tikztosvg
+texlive.binaries    cachepic epspdf epspdftk fig4latex getmapdl mathspic memoize-clean.pl memoize-clean.py memoize-extract.pl memoize-extract.py mkpic pn2pdf tikztosvg
 
+# Pin Python scripts to correct interpreter.
+# memoize-extract uses pdfrw module.
+set python_branch   3.14
+set python_ver      [string map {. {}} ${python_branch}]
+depends_run-append  port:python${python_ver} \
+                    port:py${python_ver}-pdfrw
+
+post-patch {
+    # Pin Python scripts to correct interpreter
+    reinplace -E "1 s,^#! ?(/usr/bin/env python3?|/usr/bin/python)( -O)?\$,#!${prefix}/bin/python${python_branch}," \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/latex-make/figdepth.py \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/latex-make/gensubfig.py \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/latex-make/latexfilter.py \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/latex-make/svg2dev.py \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/latex-make/svgdepth.py \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/memoize/memoize-clean.py \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/memoize/memoize-extract.py
+}
 
 texlive.texmfport

@@ -4,7 +4,8 @@ PortSystem                  1.0
 PortGroup                   github 1.0
 PortGroup                   cmake 1.1
 
-github.setup                kokkos kokkos 3.7.01
+github.setup                kokkos kokkos 4.7.01
+github.tarball_from         archive
 conflicts                   kokkos-devel
 revision                    0
 categories                  devel
@@ -13,31 +14,30 @@ maintainers                 {mcalhoun @MarcusCalhoun-Lopez} openmaintainer
 description                 implements a programming model in C++ for writing performance portable applications targeting all major HPC platforms
 long_description            Kokkos Core {*}${description}.
 
-checksums                   rmd160  b73fbb7e3cc532545100412415bcb602414f7656 \
-                            sha256  b9888a524345dd3ad6c6bb04b2e3e7f854a5caf61c3b09b628f2b1526ec45105 \
-                            size    2305267
+checksums                   rmd160  f06c419cc860398638613c0ebad46f82038da29b \
+                            sha256  cebf6daeb99c95e3d4116ea0d97c94b6a521c0cff1f5e613f127f6beea960ac7 \
+                            size    2521574
 
 subport kokkos-devel {
-    github.setup            kokkos kokkos 843fca336a8bc056b6650310f6c5152f06e3b7e7
-    version                 2023.12.08
+    github.setup            kokkos kokkos 7c08b2e91865d579efe3fb0a881a1912fc248d8f
+    version                 2025.10.19
     conflicts               kokkos
-    maintainers-append      {@barracuda156 gmail.com:vital.had}
-    checksums               rmd160  8c592d45beb5899bc034f7b23569332881c30c30 \
-                            sha256  8c125e7a8232685e670de5287c07b82c7fb50919bdd0238cea97528aae829204 \
-                            size    2413022
+    checksums               rmd160  cd01859b4fb01cde492c57393174fbd27736695a \
+                            sha256  1535e8ac0248b435071b1d2ba61a8086c522434e59c2ac2d828953bbdb7e15c2 \
+                            size    1782131
     github.tarball_from     archive
-    # 32-bit support added in: https://github.com/kokkos/kokkos/pull/5916
-
-    compiler.cxx_standard   2017
+    github.livecheck.branch develop
+    # Kokkos_HostSpace.cpp:79:11: error: aligned allocation function
+    # of type 'void *(std::size_t, std::align_val_t, const std::nothrow_t &)
+    # noexcept' is only available on macOS 10.13 or newer
+    if {${os.platform} eq "darwin" && ${os.major} < 17} {
+        if {${configure.cxx_stdlib} eq "libc++"} {
+            configure.cxxflags-append -fno-aligned-allocation
+        }
+    }
 }
 
-if {${subport} ne "kokkos-devel"} {
-    # Keep this until support for 32-bit platforms is merged into master.
-    # https://github.com/kokkos/kokkos/blob/5ad609661e570ba6aa7716a26a91cb67d559f8a2/CMakeLists.txt#L126
-    supported_archs         arm64 x86_64 ppc64
-}
-
-compiler.cxx_standard       2014
+compiler.cxx_standard       2017
 compiler.openmp_version     4.0
 
 depends_lib-append          port:hwloc
@@ -47,14 +47,9 @@ configure.args-append       -DBUILD_SHARED_LIBS=ON \
                             -DKokkos_ENABLE_SERIAL=ON \
                             -DKokkos_ENABLE_HWLOC=ON
 
-if {${subport} eq "kokkos-devel"} {
-    if {[string match *clang* ${configure.compiler}]} {
-        # https://github.com/macports/macports-ports/pull/17877#discussion_r1183486766
-        configure.ldflags-append \
-                            -L${prefix}/lib/libomp \
-                            -lomp
-    }
-}
+# see https://github.com/macports/macports-base/commit/7c91604891fa0d071b8d598490c4dc2edb8e0031
+# see https://github.com/macports/macports-ports/pull/17877#discussion_r1183486766
+compiler.log_verbose_output no
 
 variant tests description {Enable tests} {
     configure.args-append   -DKokkos_ENABLE_TESTS=ON

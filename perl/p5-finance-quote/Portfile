@@ -4,39 +4,35 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Finance-Quote 1.59 ../../authors/id/B/BP/BPSCHUCK
+perl5.setup         Finance-Quote 1.72 ../../authors/id/B/BP/BPSCHUCK
 revision            0
 license             GPL-2+
 maintainers         nomaintainer
-description         Perl module that allows for grabbing stock quotes.
-long_description    Finance::Quote is a perl module which can be used to \
-                    obtain information from a variety of sources, including markets in \
-                    Australia, USA, Canada, Europe, and a number of managed funds.
+description         Finance::Quote - Get stock and mutual fund quotes from various exchanges
+long_description    {*}${description}
                 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  ad236d3d588be406d0f5aa9d7f689771ca00b540 \
-                    sha256  9ae92879acc682ff4016e1eca9249c8e4a38cb7f301e72a2a36d5f2157f12928 \
-                    size    264661
+checksums           rmd160  d02c26b7347d15210f368f49e88daaae0d1ddd97 \
+                    sha256  dc23ac333ac5e7747562978757de448b8555c5415c765c2b1c1c937cc32a6884 \
+                    size    283380
 
 if {${perl5.major} != ""} {
     depends_build-append  \
                     port:p${perl5.major}-date-manip \
-                    port:p${perl5.major}-date-range \
-                    port:p${perl5.major}-datetime-format-iso8601 \
-                    port:p${perl5.major}-test-perl-critic \
-                    port:p${perl5.major}-test-pod \
-                    port:p${perl5.major}-test-pod-coverage \
-                    port:p${perl5.major}-test-simple
+                    port:p${perl5.major}-test-perl-critic
 
     depends_lib-append  \
+                    port:p${perl5.major}-date-range \
+                    port:p${perl5.major}-date-simple \
                     port:p${perl5.major}-datetime \
+                    port:p${perl5.major}-datetime-format-iso8601 \
                     port:p${perl5.major}-datetime-format-strptime \
+                    port:p${perl5.major}-devel-trace \
                     port:p${perl5.major}-encode \
                     port:p${perl5.major}-html-parser \
                     port:p${perl5.major}-html-tableextract \
-                    port:p${perl5.major}-html-tokeparser-simple \
                     port:p${perl5.major}-html-tree \
                     port:p${perl5.major}-http-cookiejar \
                     port:p${perl5.major}-http-cookies \
@@ -46,14 +42,18 @@ if {${perl5.major} != ""} {
                     port:p${perl5.major}-libwww-perl \
                     port:p${perl5.major}-lwp-protocol-https \
                     port:p${perl5.major}-mozilla-ca \
+                    port:p${perl5.major}-net-ssleay \
                     port:p${perl5.major}-readonly \
-                    port:p${perl5.major}-spreadsheet-xlsx \
+                    port:p${perl5.major}-smart-comments \
                     port:p${perl5.major}-string-util \
+                    port:p${perl5.major}-test-simple \
                     port:p${perl5.major}-text-template \
+                    port:p${perl5.major}-timedate \
                     port:p${perl5.major}-time-piece \
                     port:p${perl5.major}-try-tiny \
                     port:p${perl5.major}-web-scraper \
-                    port:p${perl5.major}-xml-libxml
+                    port:p${perl5.major}-xml-libxml \
+                    port:p${perl5.major}-yaml-pp
 
     test.env-append ONLINE_TEST=1
 }

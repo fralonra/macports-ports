@@ -4,13 +4,13 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           perl5 1.0
 
-github.setup        oetiker rrdtool-1.x 1.8.0 v
+github.setup        oetiker rrdtool-1.x 1.11.0 v
 name                rrdtool
-revision            3
+revision            0
 
-checksums           rmd160  b2db238049ea8c04d87c8af9e741aec874676478 \
-                    sha256  bd37614137d7a8dc523359648eb2a81631a34fd91a82ed5581916a52c08433f4 \
-                    size    2955398
+checksums           rmd160  4f36daeb8a163c5213febb2214c55c4ddb6b8dd5 \
+                    sha256  24c345b5c077c1b2b2fcbc1a364f1da051650fb6743ad5213096adc04c862ed4 \
+                    size    2994499
 
 categories          net
 license             GPL-2+

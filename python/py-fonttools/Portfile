@@ -5,7 +5,7 @@ PortGroup           python 1.0
 PortGroup           select 1.0
 
 name                py-fonttools
-version             4.47.2
+version             4.69.1
 revision            0
 
 description         XML<->TrueType/OpenType Converter
@@ -20,26 +20,29 @@ categories-append   print
 license             MIT
 maintainers         {amake @amake} openmaintainer
 
-checksums           rmd160  c9dd32dd04ea7bdaaa74e4d40b24674f9b4de99e \
-                    sha256  7df26dd3650e98ca45f1e29883c96a0b9f5bb6af8d632a6a108bc744fa0bd9b3 \
-                    size    3410067
+checksums           rmd160  da7c7fcee8211637997f06522252e536c25ded5f \
+                    sha256  d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe \
+                    size    3958958
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    if {${python.version} == 37} {
-        version     4.38.0
+    if {${python.version} == 310} {
+        # Note: Upstream's last release officially supporting 3.10 is 4.60.2.
+        # However, our port had been updated beyond that, all the way to 4.65.0.
+        # Since 3.10 support was restored after being mistakenly deleted, we
+        # must bump the epoch. Thankfully we only have to use it for this subport
+        # though, and it will disappear when 3.10 support is eventually deleted.
+        version     4.60.2
         revision    0
-        use_zip     yes
-        checksums   rmd160  d980b05830a6cf0810505c99a8eb7d22b1bb8821 \
-                    sha256  2bb244009f9bf3fa100fc3ead6aeb99febe5985fa20afbfbaa2f8946c2fbdaf1 \
-                    size    5071980
-        livecheck.type  none
+        epoch       1
+        checksums   rmd160  041a70eee94280303acc7b374c99a47f408e7dfd \
+                    sha256  d29552e6b155ebfc685b0aecf8d429cb76c14ab734c22ef5d3dea6fdf800c92c \
+                    size    3562254
     }
 
     depends_build-append \
-                    port:py${python.version}-cython \
-                    port:py${python.version}-setuptools
+                    port:py${python.version}-cython
 
     depends_run-append \
                     port:${python.rootname}_select
@@ -112,4 +115,6 @@ when you execute the commands without a version suffix, e.g. 'fonttools', run:
 
     sudo port select --set ${select.group} [file tail ${select.file}]
 "
+
+    livecheck.type  none
 }

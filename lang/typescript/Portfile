@@ -3,11 +3,11 @@
 PortSystem          1.0
 
 name                typescript
-version             4.6.2
+version             6.0.2
 revision            0
-checksums           rmd160  d26bc3d25644998ea8a45f013bfcef2c5353fa65 \
-                    sha256  30afe4c71ff164ba41560e0770e0f8c48f9c03959cbcdcc7c410ab052bf2f6d6 \
-                    size    11410610
+checksums           rmd160  48e83e49f46c1bef448c1148813836ff2495917f \
+                    sha256  0ae5c188a2f5db22df72fe5e74dcbc122afb52031a86dbac33e78a86db39c65e \
+                    size    4515770
 
 categories          lang
 maintainers         @goranmoomin openmaintainer
@@ -25,9 +25,9 @@ distfiles          ${distname}.tgz
 platforms           any
 supported_archs     noarch
 
-depends_lib-append  path:bin/node:nodejs16
+depends_lib-append  path:bin/node:nodejs24
 depends_build-append \
-                    path:bin/npm:npm8
+                    path:bin/npm:npm11
 
 use_configure       no
 
@@ -39,7 +39,8 @@ extract {
 build {}
 
 destroot {
-    system -W ${worksrcpath} "npm install --global --prefix [shellescape ${destroot}${prefix}] ${distname}.tgz"
+    system -W ${worksrcpath} "npm install --global --prefix \
+        [shellescape ${destroot}${prefix}] ${distname}.tgz"
 }
 
 livecheck.type      regex

@@ -1,33 +1,37 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           github 1.0
 
-name                openjdk11
-# See https://github.com/openjdk/jdk11u/tags for the version and build number that matches the latest tag that ends with '-ga'
-version             11.0.21
-set build 9
-revision            0
+set feature 11
+name                openjdk${feature}
+
+# See https://github.com/openjdk/jdk11u/tags for the build number that matches the '-ga' tag for the version (same commit)
+set build 1
+github.setup        openjdk jdk${feature}u ${feature}.0.33.1 jdk- +${build}
+revision            1
+github.tarball_from archive
+
 categories          java devel
 supported_archs     x86_64 arm64
 license             GPL-2+
-maintainers         {outlook.com:usersword123 @usersxx} openmaintainer
-description         OpenJDK 11
-long_description    JDK 11 builds of OpenJDK, the Open-Source implementation \
-                    of the Java Platform, Standard Edition, and related projects.
-homepage            https://openjdk.java.net/
-master_sites        https://git.openjdk.java.net/jdk11u/archive/refs/tags
-distname            jdk-${version}-ga
-worksrcdir          jdk11u-${distname}
+maintainers         {breun @breun} openmaintainer
+description         OpenJDK ${feature} (Long Term Support)
+long_description    {*}${description} \
+    \n\nJDK ${feature} builds of OpenJDK, the Open-Source implementation \
+    of the Java Platform, Standard Edition, and related projects.
+homepage            https://openjdk.org/projects/jdk/${feature}/
 
-checksums           rmd160  e7dfdc7ff99070622fe746304623c503bf4a2292 \
-                    sha256  b89e87c38640c586857ae6108b3f9c3211337e4cd5d8913c8d56d66bdccab014 \
-                    size    116292058
+checksums           rmd160  bd7e67333cbdb2ac89643fee7c08026d191c74ba \
+                    sha256  4ab6acb8375f4b63cf3a50ed34c14af771002deb3371faa7742d15520ebe449f \
+                    size    116818602
 
-depends_lib         port:freetype
+depends_lib         port:freetype \
+                    port:libiconv
 depends_build       port:autoconf \
                     port:gmake \
                     port:bash \
-                    port:openjdk11-bootstrap
+                    port:openjdk${feature}-bootstrap
 
 pre-patch {
     reinplace "s|libffi.so.?|libffi.?.dylib|g" ${worksrcpath}/make/autoconf/lib-ffi.m4
@@ -35,21 +39,27 @@ pre-patch {
     reinplace "s|assert|vmassert|g" ${worksrcpath}/src/hotspot/share/jfr/periodic/jfrNetworkUtilization.cpp
 }
 
+# Workaround for clang 16.0-16.1: https://trac.macports.org/ticket/70819
+patchfiles          JDK-8340341-clang-16-workaround.patch
+
 set tpath ${prefix}/Library/Java
 use_configure    yes
 configure.cmd       ${prefix}/bin/bash configure
 configure.pre_args  --prefix=${tpath}
 set bug_url "https://trac.macports.org/newticket?port=${name}"
-# default configure args
+set conf_name ${name}
+
+# For `--with-extra-ldflags` the JDK's own directory is prepended to avoid `-lnet` from attempting (and failing) to link
+# against the libnet port's ${prefix}/lib/libnet.dylib (when present) rather than the JDK's own libnet.dylib.
 configure.args      --with-debug-level=release \
                     --with-native-debug-symbols=none \
                     --with-version-string=${version}+${build} \
                     --with-target-bits=64 \
-                    --with-sysroot=`xcrun --sdk macosx --show-sdk-path` \
+                    --with-sysroot=`xcrun --show-sdk-path` \
                     --with-extra-cflags="${configure.cflags}" \
                     --with-extra-cxxflags="${configure.cxxflags}" \
-                    --with-extra-ldflags="${configure.ldflags}" \
-                    --with-boot-jdk=/Library/Java/JavaVirtualMachines/openjdk11-bootstrap/Contents/Home \
+                    --with-extra-ldflags="-L${worksrcpath}/build/${conf_name}/support/modules_libs/java.base ${configure.ldflags}" \
+                    --with-boot-jdk=/Library/Java/JavaVirtualMachines/openjdk${feature}-bootstrap/Contents/Home \
                     --with-freetype=system \
                     --with-freetype-include=${prefix}/include/freetype2 \
                     --with-freetype-lib=${prefix}/lib \
@@ -59,7 +69,7 @@ configure.args      --with-debug-level=release \
                     --with-vendor-url="https://www.macports.org" \
                     --with-vendor-bug-url="${bug_url}" \
                     --with-vendor-vm-bug-url="${bug_url}" \
-                    --with-conf-name=openjdk11
+                    --with-conf-name=${conf_name}
 
 if {[option configure.ccache]} {
     # replace MacPorts ccache integration into JDK
@@ -143,7 +153,7 @@ build.type          gnu
 build.target        images
 use_parallel_build  no
 set jdkn jdk-${version}.jdk
-set bundle_dir build/openjdk11/images/jdk-bundle/${jdkn}/Contents
+set bundle_dir build/openjdk${feature}/images/jdk-bundle/${jdkn}/Contents
 
 test.run            yes
 test.cmd            ${bundle_dir}/Home/bin/java
@@ -163,16 +173,12 @@ destroot {
 # macOS Java tools expect to find Java virtual machines under /Library/Java/JavaVirtualMachines, which is not under ${prefix}.
 destroot.violate_mtree      yes
 
-post-destroot {
-    delete ${worksrcpath}
-}
-
 notes "
-If you want to make ${name} the default JDK, add this to shell profile:
+If you want to make ${name} the default JDK, add this to your shell profile:
 export JAVA_HOME=${jdk}/Contents/Home
 "
 
 livecheck.type      regex
-livecheck.url       https://github.com/openjdk/jdk11u/tags
+livecheck.url       https://github.com/openjdk/jdk${feature}u/tags
 livecheck.regex     jdk-(\[0-9.\]+)-ga
-
+livecheck.version   ${version}

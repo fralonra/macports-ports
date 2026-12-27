@@ -1,0 +1,25 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           cmake 1.1
+PortGroup           github 1.0
+
+github.setup        pboettch json-schema-validator 2.4.1
+github.tarball_from archive
+revision            0
+name                nlohmann-json-schema-validator
+categories          devel
+license             MIT
+maintainers         {@sikmir disroot.org:sikmir} openmaintainer
+description         JSON schema validator for JSON for Modern C++
+long_description    {*}${description}
+
+checksums           rmd160  5a058cbd8a586e9ed6bb060af2f2aeb641d5fc97 \
+                    sha256  0c8bf7ba59bd50e312d82da4bab1d49cf3e2211cfbd659472f9c90505d2a4e4c \
+                    size    90120
+
+depends_lib-append  port:nlohmann-json
+
+compiler.cxx_standard   2011
+
+configure.args-append   -DBUILD_SHARED_LIBS=YES

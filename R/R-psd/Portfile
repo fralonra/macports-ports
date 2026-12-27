@@ -5,9 +5,9 @@ PortGroup           R 1.0
 
 # GitHub version lags behind.
 R.setup             cran abarbour psd 2.1.1
-revision            1
+revision            2
 categories-append   math
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 license             {GPL-2 GPL-3}
 description         Adaptive sine-multitaper power spectral density and cross-spectrum estimation
 long_description    {*}${description}

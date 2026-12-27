@@ -3,21 +3,17 @@
 PortSystem              1.0
 PortGroup               github 1.0
 
-github.setup            gitkraken gk-cli 1.1.4 v
+github.setup            gitkraken gk-cli 3.1.77 v
 name                    gk
 github.tarball_from     releases
 
 categories              devel
 license                 CCBY-3
 installs_libs           no
-maintainers             {@sergiolms} \
-                        {@alejandroSuch} \
-                        {@JBUinfo} \
+maintainers             {@sergiolms}\
                         openmaintainer
 
-
 supported_archs         x86_64 arm64
-
 
 description             Official CLI for GitKraken
 long_description        ${name} is GitKraken on the command line. It makes working across multiple \
@@ -26,29 +22,39 @@ long_description        ${name} is GitKraken on the command line. It makes worki
                         and seamlessly connects with GitKraken Client and GitLens in VS Code \
                         to visualize git information when you need it.
 
-checksums               ${name}_${version}_macOS_arm64.zip \
-                            sha256  225173e85dac0113cec42f613e8f7f13e39d99068d4bcc116fb31ee28233857d \
-                            rmd160  d3fa29869345e5ece6e207cd2dcc7e190d9f8e7c \
-                            size    11444246 \
-                        ${name}_${version}_macOS_x86_64.zip \
-                            sha256  c937ac62bf66bd9f19946dcd356f5b22638766d285699fa57364374b798ffce4 \
-                            rmd160  6c7b023c5aad57b2c7a733ca10e7330e033fe94f \
-                            size    12110975
-
-extract.mkdir           yes
-
-build                   {}
-use_configure           no
-use_zip                 yes
-
-if { ${build_arch} eq "arm64" } {
-    distfiles           ${name}_${version}_macOS_arm64.zip
+# To bump this port, run
+# sudo port bump gk build_arch=x86_64 && sudo port bump gk build_arch=arm64
+if {${build_arch} eq "x86_64"} {
+    # file name is "amd64" for x86_64
+    set arch_filename   amd64
+    checksums           rmd160  d6d60d9f69bf041816289d46796ed355405f47a4 \
+                        sha256  11601fb4a1ef76b253afb7b28df5dcd3d8e2674ae37042dbdf42517265fc1866 \
+                        size    10067523
 } else {
-    distfiles           ${name}_${version}_macOS_x86_64.zip
+    # arm64
+    set arch_filename   ${build_arch}
+    checksums           rmd160  06151f8a5cb5236b31239faa4a35b0e75345fb88 \
+                        sha256  20aed4aeb58efec0f7b81208194289e822246c1ea3cadcde8053d18753932210 \
+                        size    9315250
 }
 
+distfiles               ${name}_${version}_darwin_${arch_filename}.zip
+extract.mkdir           yes
+use_zip                 yes
+
+use_configure           no
+build                   {}
+
 destroot {
-   xinstall -m 0755 -W ${worksrcpath} gk ${destroot}${prefix}/bin
+    xinstall -m 0755 ${worksrcpath}/gk ${destroot}${prefix}/bin
+    # All supported shells: bash, fish, powershell, zsh
+    set comp_path(bash) ${destroot}${prefix}/share/bash-completion/completions/${name}
+    set comp_path(fish) ${destroot}${prefix}/share/fish/completions/${name}.fish
+    set comp_path(zsh)  ${destroot}${prefix}/share/zsh/site-functions/_${name}
+    foreach shell {bash fish zsh} {
+        xinstall -d [file dirname $comp_path(${shell})]
+        system -W ${worksrcpath} "./${name} completion ${shell} > $comp_path(${shell})"
+    }
 }
 
 github.livecheck.regex  {([0-9.]+)}

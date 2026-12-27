@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tinycss2
-version             1.2.1
+version             1.5.1
 revision            0
 
 categories-append   graphics
@@ -19,16 +19,19 @@ long_description    {*}${description}: it can parse strings, return objects repr
 
 homepage            https://www.courtbouillon.org/tinycss2
 
-checksums           rmd160  a3cda6fba79bc344e327d3e2f7ee40e4e333ca39 \
-                    sha256  8cff3a8f066c2ec677c06dbc7b45619804a6938478d9d73c284b29d14ecb0627 \
-                    size    65957
+checksums           rmd160  ef3051c8abf02c446df29ecc314576c210edf629 \
+                    sha256  d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957 \
+                    size    88195
 
-python.versions     37 38 39 310 311 312
-
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 python.pep517_backend   flit
 
 if {${name} ne ${subport}} {
+    patchfiles      patch-flit-pyproject.toml.diff
+
     depends_lib-append \
                     port:py${python.version}-webencodings
+
+    test.run        yes
+    test.env-append PYTHONPATH=${destroot}${python.pkgd}
 }

@@ -4,14 +4,13 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Devel-Size 0.83
+perl5.setup         Devel-Size 0.87 ../../authors/id/N/NW/NWCLARK
+revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Perl extension for finding the memory usage of Perl variables
-long_description    ${description}
+description         Devel::Size - Perl extension for finding the memory usage of Perl variables
+long_description    {*}${description}
 
-platforms           darwin
-
-checksums           rmd160  364fd8832d141f005645975f9032ea0bff500e43 \
-                    sha256  757a67e0aa59ae103ea5ca092cbecc025644ebdc326731688ffab6f8823ef4b3 \
-                    size    75372
+checksums           rmd160  147749d94230a0e7a1875916f2623bd243abdab0 \
+                    sha256  c89fe04c9d0e5ced6c1d334311d576de609f3c8a41220919d4551e9eb0191f47 \
+                    size    75675

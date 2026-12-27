@@ -1,15 +1,18 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           cmake 1.1
-PortGroup           github 1.0
+PortGroup           active_variants 1.1
 PortGroup           boost 1.0
+PortGroup           cmake 1.1
+PortGroup           conflicts_build 1.0
+PortGroup           github 1.0
+PortGroup           legacysupport 1.1
 
-github.setup        kpeeters cadabra2 2.4.4.1
+github.setup        kpeeters cadabra2 2.6.1
+github.tarball_from archive
 revision            0
 
 categories          math
-platforms           darwin
 license             GPL-3+
 maintainers         nomaintainer
 
@@ -25,46 +28,68 @@ long_description    Cadabra is a computer algebra system for the \
 
 homepage            https://cadabra.science/index.html
 
-checksums           rmd160  db2d6599f89671a6238d61a929978f139d1d61f3 \
-                    sha256  7bb8fdca3f8160fce021d3b68a5b82524570ae2d7735ea8f141b249b3a395fbf \
-                    size    25175211
+checksums           rmd160  e802f3d1862fdbe89f189ba125913b108f7532b7 \
+                    sha256  595c118319f41af038c67b2c6e0a4ab0c383c14e12db23a4bd6dd0dbd40b1b7d \
+                    size    33605612
+
+# cadabra2-gtk(12276) malloc: *** error for object 0x365c034: Non-aligned pointer being freed
+# legacysupport is only used for wrappers with libstdc++ builds.
+legacysupport.newest_darwin_requires_legacy 0
+legacysupport.redirect_bins cadabra-server cadabra2-cli cadabra2-gtk \
+                    cadabra2cadabra cadabra2html cadabra2ipynb \
+                    cadabra2latex cadabra2python cdb-nbtool
 
 compiler.cxx_standard 2017
 
-patchfiles          patch-frontend-gtkmm-CMakeLists.txt.diff
+set python.version  314
 
-set python.version  311
 set python.branch   [string index ${python.version} 0].[string range ${python.version} 1 end]
+set python.prefix   ${frameworks_dir}/Python.framework/Versions/${python.branch}
 
 depends_build-append \
-                    port:pkgconfig \
+                    port:py${python.version}-pybind11 \
+                    path:bin/pkg-config:pkgconfig \
                     port:pcrexx
 
 depends_lib-append  port:adwaita-icon-theme \
                     port:dvipng \
                     port:gmp \
-                    port:gtkmm3 \
+                    port:gtkmm4 \
                     port:hicolor-icon-theme \
                     port:pcre \
                     port:py${python.version}-sympy \
-                    port:sqlite3 \
-                    port:texlive-basic \
-                    port:texlive-latex \
-                    port:texlive-latex-recommended
+                    port:sqlite3
+
+platform darwin {
+    # memory_resource is still under experimental and incomplete
+    if {${os.major} < 23} {
+        compiler.blacklist  clang
+    }
+}
+
+# X11 render issue. See https://github.com/XQuartz/XQuartz/issues/31
+require_active_variants     gtk4    quartz
+
+# cadabra2 uses its own bundled version of nlohmann/json.hpp
+conflicts_build     nlohmann-json
 
 configure.args      -DENABLE_MATHEMATICA=OFF \
+                    -DPython_EXECUTABLE=${prefix}/bin/python${python.branch} \
+                    -Dpybind11_DIR=${python.prefix}/lib/python${python.branch}/site-packages/pybind11/share/cmake/pybind11 \
                     -DSQLITE3_INCLUDE_DIR=${prefix}/include
 
 post-destroot {
-    ln ${destroot}${frameworks_dir}/Python.framework/Versions/${python.branch}/lib/python${python.branch}/site-packages/cadabra2.cpython-${python.version}-darwin.so \
+    ln ${destroot}${python.prefix}/lib/python${python.branch}/site-packages/cadabra2.cpython-${python.version}-darwin.so \
             ${destroot}${prefix}/lib/cadabra2.cpython-${python.version}-darwin.so
 }
 
 post-activate {
     system "${prefix}/bin/texhash"
-    system "gtk-update-icon-cache-3.0 ${prefix}/share/icons/hicolor"
+    system "gtk-update-icon-cache ${prefix}/share/icons/hicolor"
 }
 
 variant texmacs description {install TeXmacs front end} {
     depends_run-append      port:TeXmacs
 }
+
+github.livecheck.regex  {(\d\.\d+(\.\d+))}

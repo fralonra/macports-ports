@@ -3,14 +3,13 @@
 PortSystem          1.0
 
 name                vile
-version             9.8y
+version             9.8zb
 revision            0
-checksums           rmd160  0a278c188d356c208afbe8e0dded769a8c1ad7e4 \
-                    sha256  1b67f1ef34f5f2075722ab46184bb149735e8538fa912fc07c985c92f78fe381 \
-                    size    2477410
+checksums           rmd160  24b4fbfcd86f9aaf16472283ad0494e5317d7d8e \
+                    sha256  d6239e6b728fa9d0b49f526d8f0998d2db4b7a7dfc317273dbff7aea2a09ea31 \
+                    size    2498640
 
 categories          editors
-platforms           darwin
 maintainers         nomaintainer
 license             GPL-2
 

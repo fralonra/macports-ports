@@ -7,9 +7,10 @@ if { ${os.platform} eq "darwin" && ${os.major} >= 20 && ${build_arch} eq "x86_64
     universal_variant no
 } else {
     PortGroup       muniversal 1.0
+
 }
 
-PortGroup           gitlab 1.0
+PortGroup           github 1.0
 PortGroup           legacysupport 1.1
 
 # CMake is a dependency of clang
@@ -18,33 +19,33 @@ PortGroup           clang_dependency 1.0
 name                cmake-devel
 conflicts           cmake
 set my_name         cmake
+version             4.5.2
+revision            0
+epoch               2
+
+# Fetch from Github. Avoid Anubis block on Gitlab primary repo.
+github.setup        Kitware CMake ${version} v
+github.tarball_from releases
 
 categories          devel
 license             BSD
-installs_libs       no
-maintainers         {michaelld @michaelld} {mascguy @mascguy}
-
+maintainers         {mascguy @mascguy} openmaintainer
 description         Cross-platform make
 set base_long_description \
     "An extensible, open-source system that manages the build\
     process in an operating system and compiler independent manner.\
     Unlike many cross-platform systems, CMake is designed to be\
     used in conjunction with the native build environment."
-
 homepage            https://cmake.org
+
 platforms           darwin freebsd
-gitlab.instance     https://gitlab.kitware.com
-
-gitlab.setup        cmake   cmake 0b6c6bb1ea67e2f84b6dc06cdad93350b312a0a6
-version             20231015-3.28.0-rc5-[string range ${gitlab.version} 0 7]
-checksums           rmd160  37f9d2767a8766bd4358826701ea74ecf5b60778 \
-                    sha256  e4f0c9f288333936658037c0024a7ae891f2d3ad12b805935ed0603e891914a5 \
-                    size    8461764
-revision            0
-
-epoch               1
-
+installs_libs       no
+distname            ${my_name}-${version}
 dist_subdir         ${my_name}
+
+checksums           rmd160  5c0c17ac88ccb4a42fc56c127a275c9a3b7e4b54 \
+                    sha256  643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7 \
+                    size    13901766
 
 compiler.cxx_standard \
                     2014
@@ -66,27 +67,26 @@ legacysupport.redirect_bins cmake ccmake cpack ctest
 long_description ${base_long_description} \
     The ${subport} release port is updated roughly every few months.
 
-patchfiles-append \
-    patch-CMakeFindFrameworks.cmake.diff \
-    patch-Source_Modules_FindLibUV.cmake.diff \
-    patch-fix_cxx14_17_checks.diff \
-    patch-fix-system-prefix-path.diff \
-    patch-cmake-leopard-tiger.diff \
-    patch-fix-clock_gettime-test.diff \
-    patch-qt5gui.diff \
-    patch-cmake-cmInstallRuntime-initializer-fix.diff \
-    patch-uv_spawn.diff \
-    patch-cmakeroot-with-app.diff \
-    patch-remove-homebrew-references.diff
+patchfiles-append patch-CMakeFindFrameworks.cmake.diff
+patchfiles-append patch-Source_Modules_FindLibUV.cmake.diff
+patchfiles-append patch-fix_cxx14_17_checks.diff
+patchfiles-append patch-fix-clock_gettime-test.diff
+patchfiles-append patch-qt5gui.diff
+patchfiles-append patch-cmake-cmInstallRuntime-initializer-fix.diff
+patchfiles-append patch-remove-homebrew-references.diff
+
+platform darwin 8 {
+    # Tiger doesn't have _DARWIN_C_SOURCE macro so have to disable _POSIX_C_SOURCE instead
+    patchfiles-append patch-cmake-3290-posixcsource.diff
+}
 
 depends_lib-append \
+    port:bzip2 \
     port:curl \
     port:expat \
-    port:zlib \
-    port:bzip2 \
     port:libarchive \
     port:ncurses \
-    port:libuv
+    port:zlib
 
 # configure is just a shell script that passes directly to bootstrap
 configure.cmd ./bootstrap
@@ -134,10 +134,21 @@ platform darwin {
         configure.cxxflags-append \
             -D_DARWIN_C_SOURCE
     }
+
+    if { ${os.major} == 8 } {
+        # prevent conflicting opentransport header from being pulled in
+        configure.cxxflags-append -D__OPENTRANSPORTPROVIDERS__
+    }
+
 }
 
-# https://trac.macports.org/ticket/67943
 if {[string match *gcc* ${configure.compiler}]} {
+    # Utilities/cmlibuv/src/unix/fs.c:562:57: error: passing argument 4 of 'scandir'
+    # from incompatible pointer type [-Wincompatible-pointer-types]
+    configure.cflags-append \
+        -Wno-error=incompatible-pointer-types
+
+    # https://trac.macports.org/ticket/67943
     configure.ldflags-append \
         -latomic
 }
@@ -151,13 +162,14 @@ if {[string match *gcc* ${configure.compiler}]} {
 
 configure.args-append \
     --docdir=share/doc/cmake \
-    --parallel=${build.jobs} \
     --init=${worksrcpath}/macports.cmake \
+    --parallel=${build.jobs} \
     --system-libs \
     --no-qt-gui \
+    --no-system-cppdap \
     --no-system-jsoncpp \
     --no-system-librhash \
-    --no-system-cppdap
+    --no-system-libuv
 
 configure.universal_args
 
@@ -222,9 +234,38 @@ proc remove_parent_contents {p_subport p_parent} {
 }
 
 set subport_gui \
-    ${name}-gui
+    ${my_name}-gui-devel
 set subport_docs \
+    ${my_name}-docs-devel
+
+# This block handles obsolete subport names which were renamed.
+# Remove block after 2027 Feb 1.
+# https://trac.macports.org/ticket/69702
+
+set old_subport_gui \
+    ${name}-gui
+set old_subport_docs \
     ${name}-docs
+
+subport ${old_subport_gui} {
+    PortGroup       obsolete 1.0
+
+    replaced_by     ${subport_gui}
+    version         20250827-4.1.1-ba8c4a15
+    revision        1
+    epoch           1
+}
+
+subport ${old_subport_docs} {
+    PortGroup       obsolete 1.0
+
+    replaced_by     ${subport_docs}
+    version         20250827-4.1.1-ba8c4a15
+    revision        1
+    epoch           1
+}
+
+# End of obsolete subport names block.  Current subports begin here.
 
 subport ${subport_gui} {
     PortGroup qt5 1.0
@@ -249,12 +290,6 @@ subport ${subport_gui} {
         remove_parent_contents \
             ${subport} \
             ${name}
-
-        # FIXME: Remove help files; disable generation instead?
-        foreach d [glob ${destroot}${prefix}/share/cmake*] {
-            ui_info "${subport}: deleting dir: ${d}"
-            delete ${d}
-        }
     }
 }
 
@@ -268,11 +303,12 @@ subport ${subport_docs} {
     supported_archs noarch
 
     post-patch {
-        reinplace "s|__PYTHON_VERSION_WITH_DOT__|${PYTHON_VERSION_WITH_DOT}|g" ${worksrcpath}/macports.cmake
+        reinplace "s|__PYTHON_VERSION_WITH_DOT__|${PYTHON_VERSION_WITH_DOT}|g" \
+          ${worksrcpath}/macports.cmake
     }
 
     # Supported pythons
-    set python_versions {38 39 310 311}
+    set python_versions {311 312 313 314}
 
     # declare all +python* variants, with conflicts
     foreach pyver ${python_versions} {
@@ -288,7 +324,8 @@ subport ${subport_docs} {
 
         set python_branch "[string index ${pyver} 0].[string range ${pyver} 1 end]"
 
-        variant python${pyver} conflicts {*}${other_python_versions} description "Build documentation using ${python_branch} sphinx" {}
+        variant python${pyver} conflicts {*}${other_python_versions}\
+          description "Build documentation using ${python_branch} sphinx" {}
     }
 
     # Docs requires one +python* variant
@@ -298,7 +335,9 @@ subport ${subport_docs} {
             set python_isset [variant_isset python${pyver}]
             set python_isset_ver_no_dot ${pyver}
         } elseif {[variant_isset python${pyver}]} {
-            ui_error "\n\nDetected multiple +python* variants: +python${python_isset_ver_no_dot} and +python${pyver}.\nCannot have multiple +python* variants set.\n"
+            ui_error "Detected multiple +python* variants:\
+              +python${python_isset_ver_no_dot} and +python${pyver}.\
+              Cannot have multiple +python* variants set."
             return -code error "Invalid variant selection"
         }
     }
@@ -306,7 +345,7 @@ subport ${subport_docs} {
     # set default +python* variant if none were already selected
     if {!${python_isset}} {
         set python_isset true
-        default_variants +python311
+        default_variants +python314
     }
 
     # make sure one of the +python* variants is set
@@ -319,7 +358,7 @@ subport ${subport_docs} {
     }
 
     if {!${python_isset}} {
-        ui_error "\n\nYou must select one of the python variants when building ${subport}\n"
+        ui_error "You must select one of the python variants when building ${subport}"
         return -code error "Invalid variant selection"
     }
 
@@ -358,19 +397,24 @@ subport ${subport_docs} {
             ui_info "${subport}: deleting dir: ${d}"
             delete ${d}
         }
+
+        # installed by the cmake-gui port
+        delete ${destroot}${prefix}/share/doc/cmake
+
     }
 }
 
 if {${subport} eq ${name}} {
     notes "\
-        The CMake GUI and Docs are now provided as subports '${subport_gui}' and '${subport_docs}', respectively.
+        The CMake GUI and Docs are now provided as subports\
+        '${subport_gui}' and '${subport_docs}', respectively.
     "
 
     test.run                yes
     test.target             test
 
     # Ignore RC versions
-    gitlab.livecheck.regex  {([0-9.]+)}
+    github.livecheck.regex  {([0-9.]+)}
 } else {
     livecheck.type          none
 }

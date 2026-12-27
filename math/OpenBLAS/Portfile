@@ -10,7 +10,7 @@ PortGroup           xcode_workaround 1.0
 name                OpenBLAS
 categories          math science
 license             BSD
-maintainers         {nicos @NicosPavlov} {michaelld @michaelld} {@catap korins.ky:kirill} openmaintainer
+maintainers         {nicos @NicosPavlov} {michaelld @michaelld} openmaintainer
 description         OpenBLAS is an optimized BLAS library based on GotoBLAS2
 long_description    {*}${description}
 
@@ -19,27 +19,21 @@ compiler.cxx_standard 2011
 compiler.c_standard   2011
 compiler.thread_local_storage yes
 
-if {${os.major} < 9} {
-    # For older versions, we force native variant as there is no PPCG3 target in OpenBLAS
-    default_variants-append +native
-}
-
 subport OpenBLAS-devel {}
+
 if {[string first "-devel" $subport] > 0} {
 
-    github.setup    OpenMathLib OpenBLAS 563daadc9277a9ddb84d2c5b52df759485c8a727
+    github.setup    OpenMathLib OpenBLAS d9f362aae842bfc4949ea2c786341e0332822239
     github.tarball_from archive
-    version         20231215-[string range ${github.version} 0 7]
-    checksums       rmd160  311158261a064e456474d2444dbbf178431fe121 \
-                    sha256  b2896c3c11f44f46a68c3f75cd1299185886de69ce90a43b123e9c01080c0256 \
-                    size    24383307
+    version         20260816-[string range ${github.version} 0 7]
+    checksums       rmd160  5028afdd2edf5b3ce2e005ada1c78d7a9217a839 \
+                    sha256  6f189c7c7cccd768194b9dd251ee7239123217ae44fcff31170f432494b7eb85 \
+                    size    25567148
     revision        0
 
-    conflicts       OpenBLAS
+    patchfiles
 
-    patchfiles      patch-openblas.pc-fixed-version-and-url.diff \
-                    patch-ar-options-old-macos.diff \
-                    patch-OpenBLAS-i386-Apple.diff
+    conflicts       OpenBLAS
 
     github.livecheck.branch develop
 
@@ -48,28 +42,19 @@ if {[string first "-devel" $subport] > 0} {
 
 } else {
 
-    github.setup    OpenMathLib OpenBLAS 0.3.25 v
+    github.setup    OpenMathLib OpenBLAS 0.3.34 v
     github.tarball_from releases
-    checksums       rmd160  eea6fe2c33762df4c47c7241808dabbdb085eed3 \
-                    sha256  4c25cb30c4bb23eddca05d7d0a85997b8db6144f5464ba7f8c09ce91e2f35543 \
-                    size    24073168
-    revision        6
+    checksums       rmd160  42cb58f64d65a2ba1a55a94d0585bc17f01d588c \
+                    sha256  cd7e129868320cc2d033afa920e31202dfe0b8066a5b66661900ccc0f197dfed \
+                    size    25326686
+    revision        0
 
     conflicts       OpenBLAS-devel
 
-    patchfiles      patch-libnoarch.release.diff \
-                    patch-xcode15-fix.diff \
-                    patch-openblas.pc-fixed-version-and-url.diff \
-                    patch-enable-overstep-of-too-long-args-without-DYNAMIC_ARCH.diff \
-                    patch-ar-options-old-macos.diff \
-                    patch-OpenBLAS-old-macos.diff \
-                    patch-OpenBLAS-i386-Apple.diff \
-                    patch-system_check.cmake-fix-arch-detection-for-Darwin-Pow.diff \
-                    patch-cpuid_power.c-add-CPU_SUBTYPE_POWERPC_7400-case.diff \
-                    patch-KERNEL.PPC970-KERNEL.PPCG4-unbreak-CMake-parsing.diff \
-                    patch-cc.cmake-add-optflags-for-G5-and-G4-kernels.diff \
-                    patch-cc.cmake-use-force_cpusubtype_ALL-for-Darwin-PPC.diff \
-                    patch-PPC970-drop-mcpu-970-which-seems-to-produce-faulty-c.diff
+    # Upstream patch for failure: collect2: fatal error: posix_spawnp: argument list too long
+    # Issue: https://github.com/OpenMathLib/OpenBLAS/issues/5943
+    # Patch: https://github.com/OpenMathLib/OpenBLAS/pull/5994
+    patchfiles-append openblas-patch-5994.diff
 
     if {![variant_isset native]} {
         notes "
@@ -202,7 +187,6 @@ configure.pre_args-delete   -DCMAKE_INSTALL_RPATH=${prefix}/lib
 configure.pre_args-replace  -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=ON \
                             -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=OFF
 
-cmake.install_rpath
 compilers.add_gcc_rpath_support no
 
 post-destroot {

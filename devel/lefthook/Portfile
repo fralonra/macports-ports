@@ -1,0 +1,37 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/evilmartians/lefthook 2.3.3 v
+go.offline_build    no
+go.toolchain_min    1.27.0
+revision            0
+
+homepage            https://lefthook.dev/
+
+description         Fast and powerful Git hooks manager for any type of \
+                    projects.
+
+long_description    A Git hooks manager for Node.js, Ruby, Python and many \
+                    other types of projects. It is written in Go, can run \
+                    commands in parallel, and allows to control execution and \
+                    files you pass to your commands. It is also a single \
+                    dependency-free binary which can work in any environment.
+
+categories          devel
+installs_libs       no
+license             MIT
+maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    openmaintainer
+
+checksums           rmd160  f7c2cf8901dbb066e5a11ca5eb5f996d684077e0 \
+                    sha256  e5dfe418bcacd852bdeb2f2b77a550650043c18f20232d4d192e3c7c3d982173 \
+                    size    268842
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+
+    xinstall -d ${destroot}${prefix}/share/${name}
+    copy ${worksrcpath}/docs ${destroot}${prefix}/share/${name}/
+}

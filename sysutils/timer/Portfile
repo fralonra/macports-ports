@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/caarlos0/timer 1.4.1 v
+go.setup            github.com/caarlos0/timer 1.4.6 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.21
 revision            0
 
 description         A \`sleep\` with progress
@@ -17,9 +17,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  cf27e7f3db9adffc5f2afa8d2c85907e1c8566d0 \
-                    sha256  270b63396e054673b959d5b719180343cdc4857f4410cbc01b04ddb625dbea39 \
-                    size    8317
+checksums           rmd160  dfd36a3b572ee9c1bcf1e34b359a9890206d04b0 \
+                    sha256  b8286a449fb2fcaa685f2c4bd0300494414ce168e0123ba33ef6e15de9bb3a3a \
+                    size    8672
 
 build.cmd           \
     "go build && ./scripts/completions.sh && ./scripts/manpages.sh"

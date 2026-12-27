@@ -2,8 +2,10 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
+PortGroup           legacysupport 1.1
+PortGroup           makefile 1.0
 
-github.setup        pacparser pacparser 1.4.2 v
+github.setup        manugarg pacparser 1.5.4 v
 github.tarball_from archive
 revision            0
 
@@ -15,10 +17,23 @@ description         A library to parse proxy auto-config (PAC) files
 long_description    {*}${description}
 homepage            https://pacparser.manugarg.com
 
-checksums           rmd160  cc4e4b2ab953a0f78766fcd790928b28a5b2a084 \
-                    sha256  99ddfdea3473fceef42a31dde59116ad79d04b2f1cd18d76556bbd50e2e80bbc \
-                    size    903425
+checksums           rmd160  922c88f0ac71ae44ad7ca7d6e3bc2f9d0de0775f \
+                    sha256  15cf308ddab9e9c19c59db355189dbfa008eac636ac651b0f9ff673b2edcadc5 \
+                    size    642164
 
-use_configure       no
-worksrcdir          ${worksrcpath}/src
-destroot.args       PREFIX=${destroot}${prefix}
+patchfiles          portable-mktemp.diff
+
+build.args-append   VERSION=v${version}
+build.args-append   -C ${worksrcpath}/src
+
+# clock_gettime
+legacysupport.newest_darwin_requires_legacy 15
+
+# Pre-700 system Clang lacks <stdatomic.h>
+# quickjs.c:71269: error: ‘__ATOMIC_SEQ_CST’ undeclared
+compiler.blacklist-append \
+                    *gcc-4.0 *gcc-4.2 {clang < 700}
+
+destroot.args       {*}${build.args}
+makefile.has_destdir \
+                    no

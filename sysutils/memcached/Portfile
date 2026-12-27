@@ -1,17 +1,21 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
+PortGroup               legacysupport 1.1
 PortGroup               muniversal 1.0
+
+# _getline
+legacysupport.newest_darwin_requires_legacy 10
 
 name                    memcached
 conflicts               memcached-devel
 set my_name             memcached
 
-version                 1.5.22
+version                 1.6.47
 revision                0
-checksums               rmd160  f20cae2f82863ebbc83031d3bf5d00e8e1b361c1 \
-                        sha256  c2b47e9d20575a2367087c229636ffc3fb699a6c3a7f3a22f44402f25f5f1f93 \
-                        size    532713
+checksums               rmd160  3407a8705e137f7fb7f5d7b818339e485872d9c6 \
+                        sha256  1a8ecf423b528147f8fb7a1ef36228e09e705ca58f8f8aa2efc09e7d43b5b13e \
+                        size    1279337
 
 categories              sysutils
 license                 BSD
@@ -29,27 +33,55 @@ dist_subdir             ${my_name}
 
 installs_libs           no
 
+compiler.c_standard     2011
+
+universal_variant       no
+
 configure.args          --with-libevent=${prefix} \
-                        ac_cv_search_umem_cache_create=no \
-                        ac_cv_header_umem_h=no
+                        --disable-extstore
+
+# macOS 27 SDK removed the kSBXProfile* constants from sandbox.h
+# https://github.com/memcached/memcached/issues/1313
+if {${os.platform} eq "darwin" && ${os.major} >= 27} {
+    configure.env-append    ac_cv_func_sandbox_init=no
+}
 
 depends_lib             port:libevent
 
-patchfiles-append       patch-configure.diff
-patchfiles-append       patch-util.h.diff
+depends_build           path:bin/pkg-config:pkgconfig
 
 startupitem.create      yes
 startupitem.executable  ${prefix}/bin/memcached -u nobody -m 64 -c 10240 -p 11211
+
+variant bit64 description {enable 64bit} {
+    configure.args-append   --enable-64bit
+}
 
 variant sasl description {enable SASL authentication} {
     depends_lib-append      port:cyrus-sasl2
     configure.args-append   --enable-sasl
 }
 
-variant umem description {enable libumem support} {
-    depends_lib-append      port:umem
-    configure.args-delete   ac_cv_search_umem_cache_create=no
-    configure.args-delete   ac_cv_header_umem_h=no
+variant pwdb requires sasl description {Enable plaintext password database} {
+    configure.args-append   --enable-sasl-pwdb
+}
+
+variant extstore description {enable external flash storage} {
+    configure.args-delete   --disable-extstore
+}
+
+variant tls description {Enable Transport Layer Security} {
+    configure.args-append   --enable-tls \
+                            --with-libssl=${prefix}
+}
+
+variant proxy requires tls description {Enable proxy code} {
+    configure.args-append   --enable-proxy \
+                            --enable-proxy-tls
+}
+
+if {${configure.build_arch} ni [list i386 ppc]} {
+    default_variants +bit64
 }
 
 livecheck.type  regex

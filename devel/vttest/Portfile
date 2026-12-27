@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                vttest
-version             20230924
+version             20251205
 revision            0
 
 categories          devel
@@ -23,9 +23,9 @@ master_sites        https://invisible-island.net/archives/${name}/ \
 
 extract.suffix      .tgz
 
-checksums           rmd160  105e353f4a716c3d96bbe787217ef4c954a8ea50 \
-                    sha256  be8b07cb590976d1f42af8597ddadac808d08b0a268bb6304a887dab3f13a228 \
-                    size    225869
+checksums           rmd160  7b830c9e63808b77bc164ce35bd0f8880d332706 \
+                    sha256  cd6886f9aefe6a3f6c566fa61271a55710901a71849c630bf5376aa984bf77cc \
+                    size    243249
 
 livecheck.url       https://invisible-island.net/vttest/CHANGES
 livecheck.regex     ^(20\\d\\d\\d\\d\\d\\d)

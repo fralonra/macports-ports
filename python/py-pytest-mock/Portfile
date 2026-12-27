@@ -4,17 +4,17 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pytest-mock
-version             3.12.0
+version             3.16.0
 revision            0
 
 categories-append   devel
 license             MIT
 maintainers         nomaintainer
 platforms           {darwin any}
+supported_archs     noarch
 
 description         Thin-wrapper around the mock package for easier use with \
                     py.test
-
 long_description    {*}${description}. This plugin installs a mocker \
                     fixture which is a thin-wrapper around the \
                     patching API provided by the mock package, but \
@@ -23,13 +23,13 @@ long_description    {*}${description}. This plugin installs a mocker \
 
 homepage            https://github.com/pytest-dev/pytest-mock/
 
-checksums           rmd160  7782622c654c51fc4004eddb47cbf76a4467f114 \
-                    sha256  31a40f038c22cad32287bb43932054451ff5583ff094bca6f675df2f8bc1a6e9 \
-                    size    32139
+distname            pytest_mock-${version}
 
-supported_archs     noarch
+checksums           rmd160  a353889a9981254652094f700084a8bb2e477670 \
+                    sha256  5a8395528b8f498205f3718f575228d0edaed7425fff638f87d1a6c3e0383636 \
+                    size    35362
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
@@ -50,4 +50,5 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-pytest-asyncio
 
     test.run        yes
+    test.env-append PYTHONPATH=${destroot}${python.pkgd}
 }

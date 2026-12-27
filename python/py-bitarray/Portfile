@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-bitarray
-version             2.9.0
+version             3.12.1
 revision            0
 
 categories-append   math
@@ -22,13 +22,11 @@ long_description    \
 
 homepage            https://github.com/ilanschnell/bitarray
 
-checksums           rmd160  3eb4be3e28b561e676c417ae1c634649e2bdce91 \
-                    sha256  41f6b46f01bc59abfc38653d203565113b6e7dd04d0ec688774ed28e6d9755db \
-                    size    132895
+checksums           rmd160  328f74fa427cd321f2e6eae1b49b1f8c935a7af3 \
+                    sha256  b712ea178c26c00b60b14bfd17fd0bab6138a05b515884b0ce418c0f6fecd2f3 \
+                    size    187103
 
-python.versions     37 38 39 310 311 312
-
-python.test_framework
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     post-destroot {

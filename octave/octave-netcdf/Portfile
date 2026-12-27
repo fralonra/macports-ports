@@ -3,16 +3,20 @@
 PortSystem          1.0
 PortGroup           octave 1.0
 
-octave.setup        netcdf 1.0.17
+octave.setup        github gnu-octave octave-netcdf 1.0.21 v
+github.tarball_from releases
+octave.module       netcdf
 revision            0
-platforms           darwin
-license             GPL-2+
+
+license             GPL-3+
 maintainers         {mps @Schamschula} openmaintainer
 description         A MATLAB compatible NetCDF interface for Octave.
 long_description    {*}${description}
 
-checksums           rmd160  bc1da6728bb75e06e02c0c92a91cf2a58e6508e6 \
-                    sha256  bae143f1535e59bc8717258c0cccd60ddda7f9d1bd10599cfc99d9536b71f949 \
-                    size    505005
+distfiles           ${octave.module}-${version}${extract.suffix}
+
+checksums           rmd160  9602c0e206151793db054c8fdba326092fc8dd60 \
+                    sha256  a66f55d8479c1ce86ad47ba5c9494e04543b273332be12f12fbcf642c8b33900 \
+                    size    459077
 
 depends_lib-append  port:netcdf

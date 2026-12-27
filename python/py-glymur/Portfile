@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-glymur
+version             0.15.0.post2
+revision            0
+
+license             MIT
+maintainers         {mps @Schamschula} openmaintainer
+description         glymur contains a Python interface to the OpenJPEG library which \
+                    allows one to read and write JPEG 2000 files.
+long_description    {*}${description}
+homepage            https://github.com/quintusdias/glymur
+
+checksums           rmd160  1ce4979001bad05d05010a006e795effe31fed70 \
+                    sha256  7233e080346372a54b3f22ed293c34c67ea0562819effa4d84c1bfd1a51edbfa \
+                    size    4582919
+
+python.versions     311 312 313 314 315
+
+if {${name} ne ${subport}} {
+    depends_build-append \
+                    port:py${python.version}-setuptools_scm
+
+    depends_lib-append  \
+                    port:py${python.version}-lxml \
+                    port:py${python.version}-numpy \
+                    port:py${python.version}-Pillow
+}

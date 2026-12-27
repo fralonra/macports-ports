@@ -2,34 +2,31 @@
 
 PortSystem          1.0
 PortGroup           python 1.0
-PortGroup           deprecated 1.0
 
 name                py-pytest-subtests
-version             0.4.0
+version             0.15.0
 revision            0
+
 categories-append   devel
 platforms           {darwin any}
 supported_archs     noarch
 license             MIT
-
-python.versions     37 38 39 310 311
-
 maintainers         nomaintainer
 
-description         unittest subTest() support and subtests fixture.
+python.versions     311 312 313 314 315
 
+description         unittest subTest() support and subtests fixture.
 long_description    {*}${description}
 
 homepage            https://github.com/pytest-dev/pytest-subtests
 
-checksums           rmd160  f372969f3e9c4e759419236ea854785f26a11d30 \
-                    sha256  8d9e2c1d1dce11f7b7d2c9d09202ebfc7757b7ff0cac9b72ad328edfe7ee037b \
-                    size    10751
+distname            pytest_subtests-${version}
+
+checksums           rmd160  183adf8fb6e9551d43914c6c6ffb220dc318a04a \
+                    sha256  cb495bde05551b784b8f0b8adfaa27edb4131469a27c339b80fd8d6ba33f887c \
+                    size    18525
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools_scm_git_archive
-
-    depends_lib-append \
-                    port:py${python.version}-setuptools
+                    port:py${python.version}-setuptools_scm
 }

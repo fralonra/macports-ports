@@ -9,10 +9,15 @@ cmake.out_of_source yes
 PortGroup muniversal 1.0
 
 PortGroup           github 1.0
-github.setup        liballeg allegro5 5.2.7.0
-revision            1
 
-maintainers         nomaintainer
+github.setup        liballeg allegro5 5.2.11.3
+github.tarball_from releases
+use_7z              yes
+distname            allegro-${github.version}
+worksrcdir          allegro
+revision            0
+
+maintainers         {gmail.com:awkravchuk @lockie} openmaintainer
 categories          devel games
 license             Permissive
 homepage            https://liballeg.org/
@@ -23,20 +28,23 @@ long_description \
                     C/C++ developers distributed freely, supporting \
                     many platforms.
 
-checksums           rmd160  b43768ab070c4e369e805b2cdaf376f15ee03989 \
-                    sha256  3be4ffaaabb7a0d27d0cc109704c374a089686f2297be84774282d00a0b84da2 \
-                    size    7102101
+checksums           rmd160  8b2bd0ab8ef38bd90ecb92351625c63a6577c489 \
+                    sha256  db6ca8ec19b02a89c7de51e6861ef601d22a77c89e8cd71df7e871db60ee9c87 \
+                    size    8795930
 
 depends_build-append \
                     port:libxslt \
-                    port:pkgconfig \
+                    path:bin/pkg-config:pkgconfig \
                     path:lib/libxar.dylib:xar
 depends_lib-append \
                     port:flac      \
                     port:freetype  \
+                    path:include/turbojpeg.h:libjpeg-turbo \
                     port:libdumb   \
                     port:libogg    \
+                    port:libopus   \
                     port:libpcap   \
+                    port:libpng    \
                     port:libtheora \
                     port:libvorbis \
                     port:opusfile  \

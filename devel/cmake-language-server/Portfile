@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                cmake-language-server
-version             0.1.9
+version             0.1.11
 revision            0
 
 categories          devel python
@@ -19,14 +19,12 @@ homepage            https://github.com/regen100/cmake-language-server
 
 distname            cmake_language_server-${version}
 
-checksums           rmd160  507ad111a96320899b1ea720207098a2794d9aec \
-                    sha256  6b4768d89788c582b61d4503f6a3b0e594318af9d67be6d5453cded6dec0d7a8 \
-                    size    11477
+checksums           rmd160  9300b43c8baa310c53d9969003fb87e7dc571b25 \
+                    sha256  005f48367ec569457a7229a58f6762044fddacac647858b39d725ae2b3cd695b \
+                    size    11849
 
-python.pep517          yes
-python.default_version 312
-
-depends_build       port:py${python.version}-pdm-backend
+python.default_version 313
+python.pep517_backend pdm
 
 depends_run         path:bin/cmake:cmake \
                     port:py${python.version}-pygls \

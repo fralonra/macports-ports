@@ -2,10 +2,16 @@
 
 PortSystem       1.0
 
-name             openjdk17-temurin
+set feature 17
+name             openjdk${feature}-temurin
 categories       java devel
-maintainers      {breun.nl:nils @breun} openmaintainer
-platforms        {darwin any}
+maintainers      {breun @breun} openmaintainer
+
+# JVMMinimumSystemVersion in Contents/Info.plist is set to macOS 11 for x86_64:
+# /usr/libexec/PlistBuddy -c "Print :JavaVM:JVMMinimumSystemVersion" Contents/Info.plist
+# Mapping to Darwin version: https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
+platforms        {darwin any >= 20 }
+
 # This port uses prebuilt binaries; 'NoMirror' makes sure MacPorts doesn't mirror/distribute these third-party binaries
 license          GPL-2 NoMirror
 # This port uses prebuilt binaries for a particular architecture; they are not universal binaries
@@ -14,34 +20,38 @@ universal_variant no
 # https://adoptium.net/temurin/releases/
 supported_archs  x86_64 arm64
 
-version      17.0.9
-set build    9
+version      ${feature}.0.21.1
+set build    2
 revision     0
 
-description  Eclipse Temurin, based on OpenJDK 17
+description  Eclipse Temurin, based on OpenJDK ${feature} (Long Term Support until at least October 2027)
 long_description Eclipse Temurin provides secure, TCK-tested and compliant, production-ready Java runtimes.
 
-master_sites https://github.com/adoptium/temurin17-binaries/releases/download/jdk-${version}%2B${build}/
+master_sites https://github.com/adoptium/temurin${feature}-binaries/releases/download/jdk-${version}%2B${build}/
 
 if {${configure.build_arch} eq "x86_64"} {
-    distname     OpenJDK17U-jdk_x64_mac_hotspot_${version}_${build}
-    checksums    rmd160  b14a19d55b727969e69cea17170626de54fb3c6f \
-                 sha256  c69b37ea72136df49ce54972408803584b49b2c91b0fbc876d7125e963c7db37 \
-                 size    180411874
+    set arch_classifier x64
+    checksums    rmd160  cd759fb38d72b77f2248984c4752022b133fbe6a \
+                 sha256  63a1469b52a8063a9f70e539f815093f3a33ef71e6f901b5f43545dbe4e72858 \
+                 size    180911434
 } elseif {${configure.build_arch} eq "arm64"} {
-    distname     OpenJDK17U-jdk_aarch64_mac_hotspot_${version}_${build}
-    checksums    rmd160  eaa606a250ad3ee825b9f21ed73802c4d2ce9d57 \
-                 sha256  823777266415347983bbd87ccd8136537242ff27e62f307b7e8521494c665f0d \
-                 size    177999702
+    set arch_classifier aarch64
+    checksums    rmd160  a9e9976f3d79db3df855cf0b7231574f8676e474 \
+                 sha256  2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109 \
+                 size    186220273
+} else {
+    set arch_classifier unsupported_arch
 }
+
+distname     OpenJDK${feature}U-jdk_${arch_classifier}_mac_hotspot_${version}_${build}
 
 worksrcdir   jdk-${version}+${build}
 
 homepage     https://adoptium.net
 
 livecheck.type      regex
-livecheck.url       https://github.com/adoptium/temurin17-binaries/releases
-livecheck.regex     OpenJDK17U-jdk_.*_mac_hotspot_(\[0-9\.\]+)_\[0-9\]+.tar.gz
+livecheck.url       https://github.com/adoptium/temurin${feature}-binaries
+livecheck.regex     jdk-(${feature}\[\.0-9\]+)\+
 
 use_configure    no
 build {}

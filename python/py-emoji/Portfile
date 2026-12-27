@@ -4,7 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-emoji
-version             2.7.0
+version             2.16.0
+revision            0
+
 categories-append   textproc
 license             BSD
 maintainers         nomaintainer
@@ -21,15 +23,8 @@ long_description    {*}${description} The entire set of Emoji codes as \
 
 homepage            https://github.com/carpedm20/emoji/
 
-checksums           rmd160  371064f50e014e6ccc73bb1d233ecc62a2927a12 \
-                    sha256  375cc08589704266099846c553b6572ec5be591374b4d2cd1623b8343d5c9abb \
-                    size    361797
+checksums           rmd160  9efb424393fb447a1cc38e6989fe53bcc25bf379 \
+                    sha256  ff9e9b1c48389ef78ed1787e7693c555e84e6bb9bac16be1fd65e1616dbf80c8 \
+                    size    617905
 
-python.versions     38 39 310 311
-
-if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
-    livecheck.type  none
-}
+python.versions     311 312 313 314

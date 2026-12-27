@@ -7,7 +7,8 @@ PortGroup               github 1.0
 PortGroup               legacysupport 1.0
 legacysupport.newest_darwin_requires_legacy 10
 
-github.setup            VirusTotal yara 4.4.0 v
+github.setup            VirusTotal yara 4.6.0 v
+github.tarball_from     archive
 revision                0
 
 categories              security
@@ -18,16 +19,16 @@ description             Malware identification and classification tool
 long_description        YARA is a tool aimed at helping malware researchers to identify \
                         and classify malware samples.
 
-checksums               rmd160  15a2368e44eaf2161d478242829301c49f8bea84 \
-                        sha256  39b57e936d789b583389046caffff0bc409caea4b4c27c02ff897c5a68aa0599 \
-                        size    2219137
+checksums               rmd160  de3485aa8b6b5a07f6111b60646ff43d24269e9f \
+                        sha256  61ab80084e3f83e1b73a95057058e2ae1db5f87f291e32654e191d410297f0e5 \
+                        size    2231419
 
 if {${subport} eq ${name}} {
     depends_build-append \
                         port:autoconf \
                         port:automake \
                         port:libtool \
-                        port:pkgconfig
+                        path:bin/pkg-config:pkgconfig
 
     depends_lib-append  port:libmagic \
                         port:jansson \
@@ -37,6 +38,10 @@ if {${subport} eq ${name}} {
 
     patchfiles          patch-configure.ac.diff \
                         patch-Makefile.am.diff
+
+    post-patch {
+        reinplace "s|%PREFIX%|${prefix}|g" ${worksrcpath}/configure.ac
+    }
 
     pre-configure {
         system -W ${worksrcpath} "./bootstrap.sh"
@@ -57,7 +62,7 @@ if {${subport} eq ${name}} {
     github.livecheck.regex (\[0-9a-z.\]+)
 }
 
-set python.branches [list 3.7 3.8 3.9 3.10 3.11]
+set python.branches [list 3.11 3.12 3.13 3.14]
 
 foreach b ${python.branches} {
     set python.branch          ${b}
@@ -66,16 +71,18 @@ foreach b ${python.branches} {
     set python.prefix          ${frameworks_dir}/Python.framework/Versions/${python.branch}
 
     subport py${python.version}-${name} {
-        github.setup            VirusTotal yara-python 4.4.0 v
+        github.setup            VirusTotal yara-python 4.5.8 v
+        github.tarball_from     archive
         revision                0
+
         categories              security python
         description             ${name} bindings for python ${python.branch}
         long_description        Malware identification and classification tool. \
                                 This subport provides bindings for python ${python.branch}
 
-        checksums       rmd160  8bb8b7b5f171b579fa19384bc653a48ec7bb6900 \
-                        sha256  88f77db09e2b30025469c0e2d90685775fb155af4599ac825ec09459eb74f115 \
-                        size    38085
+        checksums       rmd160  9be827bf715c9af82fb70d65ce08b67325fa7e74 \
+                        sha256  cdd9bbaa81f3995815a692dbc9c12d01495bf19dc69463b9848312623ca4d87e \
+                        size    39578
 
         depends_build-append    port:py${python.version}-setuptools
         depends_lib-append      port:${name} \

@@ -1,0 +1,11 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -78,7 +78,7 @@ endif()
+ include_directories(${WANGLE_INCLUDE_DIR})
+ 
+ if (NOT DEFINED fbthrift_SOURCE_DIR)
+-  find_package(FBThrift CONFIG REQUIRED COMPONENTS cpp2 py)
++  find_package(FBThrift CONFIG REQUIRED COMPONENTS cpp2)
+ endif()
+ include_directories(${FBTHRIFT_INCLUDE_DIR})
+ 

@@ -3,8 +3,12 @@
 PortSystem          1.0
 
 name                libidn
-version             1.41
-revision            0
+version             1.44
+
+checksums           rmd160  2ed73d429e043284dfcf4bf655bebc63d37fc820 \
+                    sha256  499608bab3a65650a0ea52888c13a8deebe3f71408e319acd9ec52e02eb13959 \
+                    size    2600944
+
 categories          mail
 license             {LGPL-2.1+ GPL-3+}
 description         GNU International Domain Name Library (legacy version 1).
@@ -15,10 +19,6 @@ long_description    {*}${description} \
 homepage            https://www.gnu.org/software/libidn/
 maintainers         nomaintainer
 master_sites        gnu
-
-checksums           rmd160  0517762c55b39b03a1c71eda30e3e15fb9c7ec2a \
-                    sha256  884d706364b81abdd17bee9686d8ff2ae7431c5a14651047c68adf8b31fd8945 \
-                    size    2664011
 
 depends_build       port:gettext
 depends_lib         port:libiconv port:gettext-runtime

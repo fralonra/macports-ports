@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           R 1.0
 
 R.setup             cran giguerch CUFF 1.9
-revision            1
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+revision            2
+maintainers         nomaintainer
 license             {GPL-2 GPL-3}
 description         Charles’s Utility Function using Formula
 long_description    {*}${description}
@@ -13,6 +13,7 @@ checksums           rmd160  2802285188125bee21873fdbdf9c9dfa59bc2e6b \
                     sha256  48aaf819dc8021025756d5de4aa954a96664a8229753896021a82a56bdc51dba \
                     size    22245
 supported_archs     noarch
+platforms           {darwin any}
 
 depends_lib-append  port:R-clipr \
                     port:R-dplyr \

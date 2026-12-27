@@ -1,42 +1,53 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           github 1.0
 PortGroup           perl5 1.0
 
 # Keep relevant lines in sync between ImageMagick and p5-perlmagick.
 
 epoch               1
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         PerlMagick 6.9.11-60
+perl5.setup         PerlMagick 6.9.13-63
+github.setup        ImageMagick ImageMagick6 6.9.13-63
 revision            0
-checksums           rmd160  1c293ba06fd43833be35efb4476e559bf137ccef \
-                    sha256  ba0fa683b0721d1f22b0ccb364e4092e9a7a34ffd3bd6348c82b50fd93b1d7ba \
-                    size    9167220
 
 set my_name         ImageMagick
-maintainers         {ryandesign @ryandesign}
-description         Perl extension for calling ImageMagick's libMagick methods
-long_description    ${description}
-license             Apache-2
-platforms           darwin
+github.tarball_from releases
+distname            ${my_name}-${version}
 use_xz              yes
+
+checksums           rmd160  eead91dbaa440534e7785959b8efd581ce8422ff \
+                    sha256  c2decfd5a246c43b74a43adbc52f01109101455bbec9004858f61d015b52d100 \
+                    size    8701272
+
+maintainers         nomaintainer
+description         Perl extension for calling ImageMagick's libMagick methods
+long_description    {*}${description}
+license             Apache-2
 
 # We use the ImageMagick distribution version of PerlMagick to
 # ensure it will always match the ImageMagick version.
 
 homepage            https://legacy.imagemagick.org/script/perl-magick.php
-master_sites        https://imagemagick.org/download/releases/ \
+master_sites        https://imagemagick.org/archive/ \
+                    https://imagemagick.org/archive/releases/ \
+                    https://mirror.aarnet.edu.au/pub/imagemagick/ \
+                    https://ftp.icm.edu.pl/pub/unix/graphics/ImageMagick/ \
+                    https://mirror.accum.se/mirror/imagemagick.org/ftp/ \
+                    https://mirror.metanet.ch/imagemagick/ \
                     http://mirror.checkdomain.de/imagemagick/releases/ \
-                    ftp://ftp.u-aizu.ac.jp/pub/graphics/image/ImageMagick/imagemagick.org/releases/ \
                     ftp://sunsite.icm.edu.pl/packages/ImageMagick/releases/
 
 dist_subdir         ImageMagick
-distname            ${my_name}-${version}
 
 if {${perl5.major} != ""} {
 depends_lib-append  port:ImageMagick
 
 patchfiles          no-usr-include-ImageMagick.patch
+
+# https://trac.macports.org/wiki/WimplicitFunctionDeclaration#strchr
+configure.checks.implicit_function_declaration.whitelist-append strchr
 
 configure.dir       ${worksrcpath}/PerlMagick
 build.dir           ${configure.dir}
@@ -50,7 +61,6 @@ use_parallel_build  no
 
 livecheck.type      none
 } else {
-livecheck.type      regex
-livecheck.url       [lindex ${master_sites} 0]
-livecheck.regex     ${my_name}-(6(?:\\.\\d+)+(?:-\\d+)?)\.tar
+livecheck.url       https://github.com/ImageMagick/ImageMagick6/tags
+livecheck.regex     archive/refs/tags/(\[^"\]+)\.tar\.gz
 }

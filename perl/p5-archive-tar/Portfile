@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Archive-Tar 3.02 ../../authors/id/B/BI/BINGOS
+perl5.setup         Archive-Tar 3.14 ../../authors/id/B/BI/BINGOS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
@@ -14,9 +14,9 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  b1481ee42cc7e325e05b75e7d9be457b80586438 \
-                    sha256  81633c87f737846183d35c0f4c9d402da947a846b4881b30cce6d9ebe3c89d19 \
-                    size    66232
+checksums           rmd160  d7b06f0cd6c45ab5b2ac6cdbfa5360ce1b91b281 \
+                    sha256  177ce0506124afbe3ef95836761fb0799c941b87b79bac489bddc6cda860d904 \
+                    size    68347
 
 if {${perl5.major} != ""} {
     depends_lib-append \

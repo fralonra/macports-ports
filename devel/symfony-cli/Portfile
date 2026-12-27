@@ -2,7 +2,7 @@
 
 PortSystem          1.0
 
-version             5.8.1
+version             5.23.0
 revision            0
 
 if {${os.major} >= 17} {
@@ -38,25 +38,23 @@ maintainers         {@antalaron antalaron.hu:antalaron} \
 
 if ${source_build} {
     # Allow Go to fetch dependencies at build time
-    go.offline_build no
+    go.offline_build    no
     build.env           CGO_ENABLED=0
     build.args          -o ${workpath}/symfony -trimpath -ldflags="-s -w -X 'main.version=${version}' -X 'main.channel=stable'"
 
     use_parallel_build  no
 
-    checksums           rmd160  98d6b1a6e940f157eed1c4531412726eeb123dee \
-                        sha256  c19477856c4cf78e25984f9d0c76bc77d74a4c0b7e92e6f3d4e9dfe00d4e76bd \
-                        size    262165
-
-    github.tarball_from archive
+    checksums           rmd160  85c105a5894daccbc4365346d020cb5c5c56df3d \
+                        sha256  649e6a9583c5c6456eada1ca8102e9cbe00a6b8d66ff5bfe5e5c89fd370172a5 \
+                        size    336243
 } else {
     build {}
 
     distname            symfony-cli_darwin_all
 
-    checksums           rmd160  c4aea7d7351cc033aacd419e94e8837296e87102 \
-                        sha256  75c3df5aa16e568913a3a2c5eb2962ead04a6903109aba928091e19956812d56 \
-                        size    11147959
+    checksums           rmd160  0e73f64dfe77107163d57966da737e5b7836a786 \
+                        sha256  5915095d52519fdb3caf77b48ccb0a766eff296e37d0340f650ae7b08fb0a669 \
+                        size    13754816
 
     github.tarball_from releases
 

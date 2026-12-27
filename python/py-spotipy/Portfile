@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-spotipy
-version             2.23.0
+version             2.26.0
 revision            0
 
 supported_archs     noarch
@@ -16,21 +16,16 @@ description         A light weight Python library for the Spotify Web API
 long_description    {*}${description}
 homepage            https://spotipy.readthedocs.io/
 
-checksums           rmd160  bc7dabf17eb4053e916f726ce8022bedfa531043 \
-                    sha256  0dfafe08239daae6c16faa68f60b5775d40c4110725e1a7c545ad4c7fb66d4e8 \
-                    size    38541
+checksums           rmd160  1d77702463ea6de0dafaca104f2be0bad3654bca \
+                    sha256  df6a25d8209072efa8cea165608ee644884e3804f8762b6d8e06ca1a5c7f8a63 \
+                    size    45292
 
-python.versions     39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools \
-
     depends_run-append \
                     port:py${python.version}-redis \
                     port:py${python.version}-requests \
                     port:py${python.version}-six \
                     port:py${python.version}-urllib3
-
-    livecheck.type  none
 }

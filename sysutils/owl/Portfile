@@ -1,0 +1,66 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+# Original upstream is stale for years: https://github.com/owl-compositor/owl
+github.setup        barracuda156 owl 07bfc918e3c88529b70c3d7d1638fb40bc2ae4d1
+version             2026.12.13
+revision            0
+categories          sysutils wayland
+platforms           {darwin > 8}
+license             GPL-3
+maintainers         {@barracuda156 macos-powerpc.org:barracuda} openmaintainer
+description         Portable Wayland compositor in Objective-C
+long_description    {*}${description}
+
+checksums           rmd160  4bf096e2554de60362cc3428f9fcef34ac2362a7 \
+                    sha256  af85005521d9f1bc6ee28d0aceb6b824a499281a97ade9d8cee17903cc9c308d \
+                    size    330798
+github.tarball_from archive
+
+depends_lib-append  port:wayland
+depends_run-append  port:libxkbcommon
+
+patch.pre_args-replace  -p0 -p1
+
+platform darwin 9 {
+    patchfiles-append   patch-10.5.diff
+
+    post-patch {
+        reinplace "s|-weak_framework IOSurface||" ${worksrcpath}/configure
+    }
+}
+
+configure.cmd       ${worksrcpath}/configure
+
+# Should not use CommandLineTools:
+use_xcode           yes
+
+# OwlKnownClientsManager.m: error: ‘for’ loop initial declaration used outside C99 mode
+# OwlKnownClientsManager.m: error: 'for' loop initial declarations are only allowed in C99 or C11
+# Keep general (non-powerpc, 10.7+) case above for simplicity.
+if {${os.major} >= 11} {
+    compiler.c_standard 2011
+    configure.cmd-prepend \
+                    CFLAGS=-std=c11
+} else {
+    compiler.c_standard 1999
+    # Rosetta needs explicit archflags.
+    configure.cmd-prepend \
+                    CFLAGS='-std=c99 [get_canonical_archflags cc]' \
+                    LDFLAGS=' [get_canonical_archflags ld]'
+}
+
+destroot {
+    move ${worksrcpath}/Owl.app ${destroot}${applications_dir}
+}
+
+notes "
+Example how to run owl compositor:
+
+mkdir -p -m 700 /tmp/owl-runtime
+export XDG_RUNTIME_DIR=/tmp/owl-runtime && open ${applications_dir}/Owl.app
+
+A wayland app then should use the same XDG_RUNTIME_DIR.
+"

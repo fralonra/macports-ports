@@ -4,24 +4,23 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-unicodedata2
-version             15.1.0
+version             18.0.0
 revision            0
 license             Apache-2
 maintainers         {amake @amake} openmaintainer
 
 description         Unicodedata backport for Python 2/3 updated to the latest Unicode \
                     version.
-long_description    ${description}
+long_description    {*}${description}
 
-checksums           rmd160  95403fd8edde714ff40273983e72dc43b32d2a73 \
-                    sha256  cb30f189ad66482f8529a45da71b2a8841e9bd2bb376cc2933003a4a55a07648 \
-                    size    592892
+homepage            https://github.com/fonttools/unicodedata2
 
-python.versions     37 38 39 310 311 312
+checksums           rmd160  23613987c4ed65595bf925746f855b5706c7eacd \
+                    sha256  a9536291a5204caf6423ca7c56131d44f2aafc2fada35ff3a5eac82f7f8c62a7 \
+                    size    700214
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                        port:py${python.version}-setuptools
-
     test.run            yes
 }

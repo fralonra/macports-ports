@@ -4,14 +4,13 @@ PortSystem          1.0
 PortGroup           github  1.0
 PortGroup           python  1.0
 
-github.setup        ymattw ydiff 1.2
+github.setup        ymattw ydiff 1.5
 github.tarball_from archive
 revision            1
 
 description         \
     View colored, incremental diff in workspace or from stdin with side by \
     side and auto pager support
-
 long_description    {*}${description}
 
 categories          textproc python
@@ -21,8 +20,18 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
 supported_archs     noarch
 platforms           {darwin any}
 
-checksums           rmd160  bc818cfa4fc7e3f1e927103cbbfb540dc33817ed \
-                    sha256  0a0acf326b1471b257f51d63136f3534a41c0f9a405a1bbbd410457cebfdd6a1 \
-                    size    39600
+checksums           rmd160  add613d780af621aece40a811b342c0b29e77fe8 \
+                    sha256  c519c0aa03d2418ac089aa8db066cd1fcbf9f6d3bc2e99724a9bb0eb668e35dc \
+                    size    2967573
 
-python.default_version      310
+python.default_version 314
+
+patch {
+    foreach _pyfile [glob ${worksrcpath}/*.py] {
+        reinplace -E "s|^#!/usr/bin/env python3|#!${python.bin}|" ${_pyfile}
+    }
+}
+
+test.run            yes
+python.test_framework
+test.cmd            ${python.bin} tests/test_ydiff.py

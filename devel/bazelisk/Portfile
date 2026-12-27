@@ -3,13 +3,12 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/bazelbuild/bazelisk 1.19.0 v
-github.tarball_from archive
+go.setup            github.com/bazelbuild/bazelisk 1.31.0 v
+go.toolchain_min    1.27.3
 revision            0
 
 categories          devel
-maintainers         {@0xIDANT danieltrautmann.com:me} \
-                    {gmail.com:herby.gillot @herbygillot} \
+maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 license             Apache-2
 
@@ -22,22 +21,21 @@ long_description    Bazelisk is a wrapper for Bazel written in Go. \
                     all command-line arguments to the real Bazel binary. You \
                     can call it just like you would call Bazel.
 
-checksums           rmd160  5dc725922d3e7b2bc1e936a92bd162674394ae9c \
-                    sha256  4c291875707cdd98da87ad34e287c06384436f60cb76e2ac03c32d51f48c96ce \
-                    size    166002
+checksums           rmd160  8e385ec70a552bfdd920d76fa5c5b4c1eadcdb07 \
+                    sha256  7aff92f74b73f1560bd1425ca853e6b5f78babef11f4ab10582165fa82a63ad4 \
+                    size    169942
 
 conflicts           bazel
 
-build.cmd           ./build.sh
-build.env-append    BAZELISK_VERSION=v${version}
 go.offline_build no
 
-patchfiles          patch-bazelisk-version.diff \
-                    patch-build.sh.diff
+build.pre_args-append \
+                    -ldflags \"-X ${go.package}/core.BazeliskVersion=v${version}\" \
+                    -trimpath
 
 destroot {
     xinstall -m 0755 \
-        ${worksrcpath}/bin/${name}-${goos}-${goarch} \
+        ${worksrcpath}/${name} \
         ${destroot}${prefix}/bin/${name}
 
     ln -s ${prefix}/bin/${name} ${destroot}${prefix}/bin/bazel

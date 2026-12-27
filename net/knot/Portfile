@@ -7,11 +7,12 @@ PortGroup           legacysupport 1.1
 legacysupport.newest_darwin_requires_legacy 15
 
 name                knot
-version             3.3.3
+version             3.6.3
 revision            0
+
 categories          net
 license             GPL-3+
-maintainers         {mps @Schamschula} {@catap korins.ky:kirill} openmaintainer
+maintainers         {mps @Schamschula} openmaintainer
 description         Knot DNS is a high-performance authoritative-only DNS server which \
                     supports all key features of the modern domain name system.
 long_description    {*}${description}
@@ -21,9 +22,9 @@ master_sites        https://secure.nic.cz/files/knot-dns/ \
 
 use_xz              yes
 
-checksums           rmd160  efd163e3e029d1fd8363be342bc3e51a8e1df2e0 \
-                    sha256  aab40aab2acd735c500f296bacaa5c84ff0488221a4068ce9946e973beacc5ae \
-                    size    1586348
+checksums           rmd160  86b1836744e131ab1bbb8593137c4069971e23ca \
+                    sha256  f757bdb6fe77c9818c503b7bdd6f7e11618cd26b4bcc00dbadb314b3b5fbfcdd \
+                    size    1914628
 
 depends_build       port:pkgconfig
 
@@ -33,13 +34,28 @@ depends_lib         port:fstrm \
                     port:lmdb \
                     port:nghttp2 \
                     port:ngtcp2 \
+                    port:ngtcp2-gnutls \
                     port:protobuf-c \
                     port:userspace-rcu
 
 # Should match knot-resolver port
-platforms {darwin >= 15}
+platforms {darwin >= 11}
 
-patchfiles          patch-src-knot-server-quic-handler.c.diff
+# error: address argument to atomic operation must be a
+# pointer to non-const _Atomic type on macOS <10.14
+# Uses C17 atomics.
+compiler.c_standard 2017
+
+patchfiles-append   patch-src-knot-server-quic-handler.c.diff
+
+# https://github.com/CZ-NIC/knot/pull/35
+# TCP Fast Open API support was implemented in macOS 10.11.
+# Despite the correctness of the compatibility patch, it
+# wasn't be added to upstream.
+if {${os.platform} eq "darwin" && ${os.major} < 16} {
+    patchfiles-append \
+                    patch-for-macos-10.11-and-older.diff
+}
 
 post-patch {
     reinplace "s|task_t|k_task_t|g" \
@@ -54,11 +70,23 @@ post-patch {
 
 configure.args      --disable-silent-rules
 
-startupitem.create      yes
-startupitem.netchange   yes
-startupitem.executable  ${prefix}/sbin/knotd -c ${prefix}/etc/knot/knot.conf
+subport libknot {
+    conflicts       ${name}
 
-notes "
+    configure.args-append \
+                    --disable-daemon \
+                    --disable-modules \
+                    --disable-utilities 
+} 
+
+if {${name} eq ${subport}} {
+    conflicts       libknot
+
+    startupitem.create      yes
+    startupitem.netchange   yes
+    startupitem.executable  ${prefix}/sbin/knotd -c ${prefix}/etc/knot/knot.conf
+
+    notes "
 To complete the installation, run:
 
 sudo cp ${prefix}/etc/knot/knot.sample.conf ${prefix}/etc/knot/knot.conf
@@ -67,17 +95,4 @@ Edit as necessary. (See the knot.conf manpage for additional information.)
 
 You will also need to created *.zone files. See ${prefix}/etc/knot/example.com.zone.
 "
-
-subport libknot {
-    # cleanup note and startupitem
-    notes
-    startupitem.create  no
-
-    # remove not relevant files
-    post-destroot {
-        file delete -force -- ${destroot}${prefix}/bin
-        file delete -force -- ${destroot}${prefix}/etc
-        file delete -force -- ${destroot}${prefix}/sbin
-        file delete -force -- ${destroot}${prefix}/share
-    }
 }

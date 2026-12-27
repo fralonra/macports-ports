@@ -4,11 +4,12 @@ PortSystem          1.0
 PortGroup           apache2 1.0
 
 name                apache2
-version             2.4.58
+version             2.4.72
 revision            0
-checksums           rmd160  0d12a1750b92fbae503f19e6644b3edf0f6a29ec \
-                    sha256  fa16d72a078210a54c47dd5bef2f8b9b8a01d94909a51453956b3ec6442ea4c5 \
-                    size    7485817
+
+checksums           rmd160  68b82ba9e1cd3b106475b971a46c90a990940ed9 \
+                    sha256  da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051 \
+                    size    8756815
 
 categories          www
 maintainers         {ryandesign @ryandesign} {mps @Schamschula} openmaintainer
@@ -35,7 +36,7 @@ depends_lib         port:apr \
                     port:perl5 \
                     port:zlib
 
-patch.pre_args      -p1
+patch.pre_args-replace  -p0 -p1
 patchfiles          patch-build-rules.mk.in.diff \
                     patch-config.layout.diff \
                     patch-support-apxs.in.diff \
@@ -96,7 +97,7 @@ configure.args     --enable-authn-alias=shared \
                    --with-apr-util=${prefix}/bin/apu-1-config \
                    --with-expat=${prefix} \
                    --with-libxml2=${prefix} \
-                   --with-pcre=${prefix} \
+                   --with-pcre=${prefix}/bin/pcre-config \
                    --with-ssl=${prefix} \
                    --with-z=${prefix} \
                    ac_cv_path_RSYNC=/usr/bin/rsync
@@ -207,8 +208,7 @@ variant http2 description {Enable HTTP/2 support} {
 }
 
 variant xml2enc description {Enable i18n support for markup filters} {
-    configure.args-append   --enable-xml2enc --with-libxml2=${prefix}
-    depends_lib-append      port:libxml2
+    configure.args-append   --enable-xml2enc
 }
 
 variant mpms_shared_all description {Build all MPM's as DSO for dynamic loading} {
@@ -247,3 +247,4 @@ https://trac.macports.org/wiki/howto/Apache2
 livecheck.type  regex
 livecheck.url   ${homepage}download.cgi
 livecheck.regex httpd-(\[0-9.\]+)${extract.suffix}
+

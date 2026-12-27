@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               golang 1.0
+
+go.setup                github.com/mostlygeek/llama-swap 285 v
+go.offline_build        no
+go.toolchain_min        1.27.3
+revision                0
+
+checksums               ${distname}${extract.suffix} \
+                        rmd160  9d88924850d930e196b1cd8281b458379843d294 \
+                        sha256  773a4a061560d974e1391e6e1317a11e9eb6acd17a76bb3dd3ae7d59c7025937 \
+                        size    8988630
+
+categories              llm
+license                 MIT
+maintainers             @oytech openmaintainer
+
+description             Reliable model swapping for any local OpenAI/Anthropic compatible server - llama.cpp, vllm etc
+long_description        Run multiple generative AI models on your machine and hot-swap between them on demand. \
+                        llama-swap works with any OpenAI and Anthropic API compatible server and is used \
+                        by thousands of people to power their local AI workflows.
+
+depends_build-append    \
+                        bin:npm:npm10
+
+build.args              GIT_VERSION=v${version}
+build.cmd               make
+build.target            mac
+supported_archs         arm64
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/build/${name}-darwin-${build_arch} ${destroot}${prefix}/bin/${name}
+}
+
+notes {
+    Optionally install mactop to see full GPU performance data in web ui.
+}

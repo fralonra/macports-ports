@@ -2,28 +2,27 @@
 
 PortSystem          1.0
 PortGroup           python 1.0
-PortGroup           github 1.0
 
-github.setup        LudovicRousseau pyscard 2.0.7
 name                py-pyscard
+version             2.3.2
 license             GPL
 maintainers         {amake @amake} openmaintainer
 
 description         Smartcard module for Python.
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://pyscard.sourceforge.io/
 
-checksums           rmd160  611442ec4e1eb9efddba4843b572c0b21164c101 \
-                    sha256  5e6c08208ec17646ce99037a8e2ba528e06502417064e5f684585a2465fe43d4 \
-                    size    177649
+checksums           rmd160  f5e569f7135f370102c211e2bbda277227f1b0bc \
+                    sha256  5f5435e32aede88e6668fe1348d85fb7bea3d319e798ceb8c1eb0100cab53fb4 \
+                    size    162771
 
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-        port:py${python.version}-setuptools
-
     depends_lib-append \
         port:swig-python
+
+    patchfiles-append  0001-Remove-requirement-provided-by-MacPorts.patch
+    patch.pre_args-replace  -p0 -p1
 }

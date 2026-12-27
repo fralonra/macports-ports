@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-polish
-version             66576
+version             78101
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Polish
 long_description    Support for Polish.
 
-checksums           texlive-lang-polish-66576-run.tar.xz \
-                    rmd160  17ad171521aa934089926b063dd1ebe33a7a7b2b \
-                    sha256  c3543af094d289473f076186419199882217e2e05be7331a1fea682cd4d51f06 \
-                    size    8706940 \
-                    texlive-lang-polish-66576-doc.tar.xz \
-                    rmd160  6be41bdcb95c7f41c68851a1c66c6732f1bdfeb6 \
-                    sha256  aac701f6b876ccffc67d96f025109ac877d8e5ca3450a80352a71812ce0adf8d \
-                    size    6108976 \
-                    texlive-lang-polish-66576-src.tar.xz \
-                    rmd160  1c81412b9be50bb08f7cedb549f98f60ee629543 \
-                    sha256  dbf90c9318270c2f8afb35a96da107aaffc5aad9190f4e951603c47c9d1cfe42 \
-                    size    110156
+checksums           texlive-lang-polish-78101-run.tar.xz \
+                    rmd160  c542417e458641a70830867c153c02efbaad5826 \
+                    sha256  ef0e2100f17b8ab415b34a29c42af4855443e2502e094a97d4f2e54618633110 \
+                    size    2516680 \
+                    texlive-lang-polish-78101-doc.tar.xz \
+                    rmd160  15fd4028aa07a03eb035a6e292efabd662bedc67 \
+                    sha256  5215a6cee3b6c31fab6b2120fdd2f1e564cccda5f78a425aed2236d096133e7c \
+                    size    5901132 \
+                    texlive-lang-polish-78101-src.tar.xz \
+                    rmd160  c652f2c028dcb6d035f3a90163a65ec2d2ff2397 \
+                    sha256  bb34b9b699ee7ee36f5007f71c1f2bf06cd2494ac406d6effc0b7909d52054b4 \
+                    size    110636
 
 depends_lib         port:texlive-basic port:texlive-latex
 

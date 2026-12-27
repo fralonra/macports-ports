@@ -4,17 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         HTML-Parser 3.81
+perl5.setup         HTML-Parser 3.87 ../../authors/id/O/OA/OALDERS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         HTML parsing and extraction modules
-long_description    This is a collection of modules that parse and \
-                    extract information from HTML documents.
+description         HTML::Parser - HTML parsing and extraction modules
+long_description    {*}${description}
 
-checksums           rmd160  8437769bbe92261edcc3d432258fef297b325de7 \
-                    sha256  c0910a5c8f92f8817edd06ccfd224ba1c2ebe8c10f551f032587a1fc83d62ff2 \
-                    size    148351
+checksums           rmd160  ee18e45649c610164440a34d563ccf5cb222e61f \
+                    sha256  04342b30b3b1675041b28cfecb693a3d3a0c051587cc40b746a7f9a72a7e3b8a \
+                    size    153602
 
 if {${perl5.major} != ""} {
     depends_lib-append \

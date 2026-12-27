@@ -2,10 +2,16 @@
 
 PortSystem       1.0
 
-name             openjdk17-zulu
+set feature 17
+name             openjdk${feature}-zulu
 categories       java devel
-maintainers      {breun.nl:nils @breun} openmaintainer
-platforms        {darwin any}
+maintainers      {breun @breun} openmaintainer
+
+# JVMMinimumSystemVersion in Contents/Info.plist is set to macOS 11.00.00 for x86_64:
+# /usr/libexec/PlistBuddy -c "Print :JavaVM:JVMMinimumSystemVersion" Contents/Info.plist
+# Mapping to Darwin version: https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
+platforms        { darwin any >= 20 }
+
 # This port uses prebuilt binaries; 'NoMirror' makes sure MacPorts doesn't mirror/distribute these third-party binaries
 license          GPL-2 NoMirror
 # This port uses prebuilt binaries for a particular architecture; they are not universal binaries
@@ -14,38 +20,39 @@ universal_variant no
 # https://www.azul.com/downloads/?version=java-17-lts&os=macos&package=jdk
 supported_archs  x86_64 arm64
 
-version      17.46.19
+version      ${feature}.70.201
 revision     0
 
-set openjdk_version 17.0.9
+set openjdk_version ${feature}.0.21.1
 
-description  Azul Zulu Community OpenJDK 17 (Long Term Support)
-long_description Azul® Zulu® is a Java Development Kit (JDK), and a compliant implementation of the Java Standard Edition (SE)\
-                 specification that contains all the Java components needed to build and run Java SE applications. Zulu has been\
-                 verified by passing all tests of the OpenJDK Community Technology Compatibility Kit (TCK) as available for each\
-                 respective Java SE version.
+# Support roadmap: https://www.azul.com/products/azul-support-roadmap/
+description Azul Zulu Community OpenJDK ${feature} (Long Term Support until September 2029)
+long_description {*}${description} \
+\n\nOpenJDK ${feature} (Java Development Kit) distribution from Azul.
 
 master_sites https://cdn.azul.com/zulu/bin/
 
 if {${configure.build_arch} eq "x86_64"} {
-    distname     zulu${version}-ca-jdk${openjdk_version}-macosx_x64
-    checksums    rmd160  fd8f5f3c2ada6d311e7703ae466f8b4921363ad3 \
-                 sha256  19271b74c3f3b21f4978eda8f09908c063c456cea57265d71475ceefef5aa0ac \
-                 size    194260499
+    set arch_classifier x64
+    checksums    rmd160  cfffea3c72731b09431693f51b6d0d4db684e447 \
+                 sha256  7390536cc1fc2105d26885e0a8f272ebe8e7f975f68dace4c6d0924895cff3ec \
+                 size    194227676
 } elseif {${configure.build_arch} eq "arm64"} {
-    distname     zulu${version}-ca-jdk${openjdk_version}-macosx_aarch64
-    checksums    rmd160  b707761c64657cde18ad62b54894e5704300d200 \
-                 sha256  d6837676e55b97772b6512e253fdaf8ab282bb216c0f8366b6c5905cd02b5056 \
-                 size    192126889
+    set arch_classifier aarch64
+    checksums    rmd160  1b3345b118cd219dfda5a559bfcf12ff1df84b47 \
+                 sha256  098dbf65069d8e0886aaa7f1fd90adc8d8e41e4b80a1bca8d88e308f3c91f97c \
+                 size    192192541
+} else {
+    set arch_classifier unsupported_arch
 }
 
-worksrcdir   ${distname}/zulu-17.jdk
+distname     zulu${version}-ca-jdk${openjdk_version}-macosx_${arch_classifier}
 
 homepage     https://www.azul.com/downloads/
 
 livecheck.type      regex
 livecheck.url       https://cdn.azul.com/zulu/bin/
-livecheck.regex     zulu(17\.\[0-9\.\]+)-ca-jdk\[0-9\.\]+-macosx_.*\.tar\.gz
+livecheck.regex     zulu(${feature}\.\[0-9\.\]+)-ca-jdk\[0-9\.\]+-macosx_.*\.tar\.gz
 
 use_configure    no
 build {}

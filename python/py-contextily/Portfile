@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-contextily
-version             1.5.0
+version             1.7.1
 revision            0
 
 categories-append   gis
@@ -22,14 +22,15 @@ long_description \
 supported_archs     noarch
 platforms           {darwin any}
 
-checksums           rmd160  63c7324d6bca62c2248335c74d2453d5805ec31f \
-                    sha256  295b2d8097f8f6e80e1cb5e6e77538d1cdf729f827ec54eedc57f613c0a3ce0e \
-                    size    22461860
+checksums           rmd160  0870d5f1ee047367beb98c5b2dd2f12a49290e94 \
+                    sha256  e00372357a93a9028f75ea7343d867893bd8d4b89833de17b18438725929c885 \
+                    size    22463466
 
-python.versions     38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append    port:py${python.version}-setuptools_scm
+
     depends_lib-append      port:py${python.version}-geopy \
                             port:py${python.version}-joblib \
                             port:py${python.version}-matplotlib \

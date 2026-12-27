@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Test-Simple 1.302198 ../../authors/id/E/EX/EXODIST
+perl5.setup         Test-Simple 1.302226 ../../authors/id/E/EX/EXODIST
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
@@ -14,6 +14,24 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  2baa1e41fc3f96ca689eb3b4fc8beac2ecca3530 \
-                    sha256  1dc07bcffd23e49983433c948de3e3f377e6e849ad7fe3432c717fa782024faa \
-                    size    335178
+checksums           rmd160  2bfaf374b6c22b896c7ce29ea1269fe9db1b6db6 \
+                    sha256  caddb962eeb0fb3ee474e2b25beed30254638d74407106bbc12bf25e3118ec80 \
+                    size    592543
+
+if {${perl5.major} != ""} {
+    depends_build-append \
+                    port:p${perl5.major}-json-maybexs
+
+    depends_lib-append \
+                    port:p${perl5.major}-data-dumper \
+                    port:p${perl5.major}-term-table \
+                    port:p${perl5.major}-time-hires
+
+    # https://trac.macports.org/ticket/70547
+    # depends_lib-append \
+    #               port:p${perl5.major}-module-pluggable
+
+    notes-append    "$subport can optionally use\
+                    p${perl5.major}-module-pluggable,\
+                    but does not depend on it to avoid a dependency cycle."
+}

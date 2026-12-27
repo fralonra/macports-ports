@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github  1.0
 
-github.setup        nvie git-toolbelt 1.9.0 v
+github.setup        nvie git-toolbelt 1.12.0 v
 github.tarball_from archive
 revision            0
 
@@ -12,7 +12,7 @@ description         \
 
 long_description    \
     {*}${description}. A suite of useful Git commands that aid with scripting \
-    or every day command line usage
+    or everyday command line usage
     
 categories          devel
 installs_libs       no
@@ -23,9 +23,9 @@ supported_archs     noarch
 platforms           any
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  15053c18ff714241e754dde2003afed035d52476 \
-                    sha256  50f743ddefbc8d015880d6476e00f7fc319a909ff4beb69dd8d777fc8277e085 \
-                    size    140437
+                    rmd160  da1b0c32753a32bc3fb43ea9253fd46925c9365d \
+                    sha256  233348cdd57827ffb7f072464962b472be861950dbae259fb72bb293d8ebbbb7 \
+                    size    145330
 
 depends_run-append  path:bin/git:git \
                     port:fzf \

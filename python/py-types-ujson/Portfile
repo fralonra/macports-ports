@@ -4,15 +4,13 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-types-ujson
-version             5.9.0.0
+version             5.10.0.20250822
 revision            0
+
 categories-append   devel
 license             Apache-2
 supported_archs     noarch
 platforms           {darwin any}
-
-python.versions     37 38 39 310 311 312
-
 maintainers         nomaintainer
 
 description         Typing stubs for ujson
@@ -23,12 +21,12 @@ long_description    {*}${description}. Typeshed contains external type \
                     This data can e.g. be used for static analysis, type \
                     checking or type inference.
 
+distname            types_ujson-${version}
+
 homepage            https://github.com/python/typeshed
 
-checksums           rmd160  5078c43fc69211d0ec953392da4579620277a41b \
-                    sha256  7e7042454dc7cd7f31b09c420d7caf36b93d30bdf4b8db93791bd0561713d017 \
-                    size    3472
+checksums           rmd160  a2d3a7456037aa657bbf01ef915c082a93a22420 \
+                    sha256  0a795558e1f78532373cf3f03f35b1f08bc60d52d924187b97995ee3597ba006 \
+                    size    8437
 
-if {${name} ne ${subport}} {
-    python.pep517   yes
-}
+python.versions     311 312 313 314

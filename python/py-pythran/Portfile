@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pythran
-version             0.15.0
+version             0.19.0
 revision            0
 
 categories-append   devel
@@ -18,23 +18,20 @@ long_description    {*}${description}
 
 homepage            https://github.com/serge-sans-paille/pythran
 
-checksums           rmd160  b5f502db95ff2c4e78414ae0eb4a89b90ba8e6d4 \
-                    sha256  f9bc61bcb96df2cd4b578abc5a62dfb3fbb0b0ef02c264513dfb615c5f87871c \
-                    size    2365746
+checksums           rmd160  4ea1bbe9435db6ee1dff70e2c8027afe7ffadd78 \
+                    sha256  18a096daa8b4bbe3ace06ce5d7325be5ff57aec4cf67b91834cf1b757b3e5392 \
+                    size    2465050
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
+    patchfiles      patch-setuptools-version.diff
+
     depends_lib-append \
                     port:py${python.version}-beniget \
                     port:py${python.version}-gast \
                     port:py${python.version}-numpy \
                     port:py${python.version}-ply
-
-    if {${python.version} < 38} {
-        depends_lib-append \
-                    port:py${python.version}-importlib-metadata
-    }
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}

@@ -3,10 +3,12 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/schollz/croc 9.6.6 v
-go.package          github.com/schollz/croc/v9
-github.tarball_from archive
+go.setup            github.com/schollz/croc 11.7.4 v
+go.package          github.com/schollz/croc/v11
+go.offline_build    no
+go.toolchain_min    1.27.4
 revision            0
+epoch               1
 
 homepage            https://schollz.com/blog/croc6
 
@@ -29,16 +31,12 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b129edc6e13c8ec0c8bfabe7c0f31dbec24e9c86 \
-                    sha256  9dd954e0068df2be416c71161665bfc283f150d30ba0bf96cee723701e93616f \
-                    size    511129
-
-go.offline_build no
+checksums           rmd160  d580cfdda5c3f606cd72fb9f7cf5d83682b3e90d \
+                    sha256  e27a943811ced886d652a52682f41816cc02d13a2b6c9fe7eb94fdb2f9f1e440 \
+                    size    4519762
 
 build.pre_args-append \
-    -ldflags \" -s -w  \
-        -X ${go.package}/src/cli.Version=${github.tag_prefix}${version} \
-    \" -o ${name}
+    -ldflags \" -s -w \" -o ${name}
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/

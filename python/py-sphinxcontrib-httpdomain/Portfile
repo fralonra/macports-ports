@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-sphinxcontrib-httpdomain
-version             1.8.1
+version             2.2.1
 revision            0
 
 categories-append   textproc devel www
@@ -14,21 +14,20 @@ license             BSD
 maintainers         {reneeotten @reneeotten} openmaintainer
 
 description         Sphinx domain for documenting HTTP APIs
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://github.com/sphinx-contrib/httpdomain
 
-checksums           rmd160  3293cda9351acf22631bf01a7d12bf82d7ae828c \
-                    sha256  6c2dfe6ca282d75f66df333869bb0ce7331c01b475db6809ff9d107b7cdfe04b \
-                    size    19266
+distname            sphinxcontrib_httpdomain-${version}
 
-python.versions     39 310 311 312
+checksums           rmd160  4cc9283b18bc261e25f9d0ded8731d02fc577458 \
+                    sha256  a2710c982476974288cb41044acf26334468aa85e73015e87a1294c62d93f114 \
+                    size    21783
+
+python.versions     311 312 313 314 315
+python.pep517_backend uv
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append \
-                    port:py${python.version}-six \
                     port:py${python.version}-sphinx
 }

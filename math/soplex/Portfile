@@ -3,27 +3,32 @@
 PortSystem          1.0
 PortGroup           boost 1.0
 PortGroup           cmake 1.1
-PortGroup           compiler_blacklist_versions 1.0
+PortGroup           compilers 1.0
+PortGroup           github 1.0
 
-name                soplex
-version             6.0.4
+# Match papilo and scip
+boost.version       1.88
+
+github.setup        scipopt soplex 8.0.2 v
 revision            0
 categories          math
-license             ZIB Academic Licence
+license             Apache-2
 
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 
 description         Sequential object-oriented simPlex
 long_description    SoPlex is an optimization package for solving linear programming problems (LPs) \
                     based on an advanced implementation of the primal and dual revised simplex algorithm.
 
-homepage            https://soplex.zib.de/
-master_sites        https://soplex.zib.de/download/release/
-extract.suffix      .tgz
+homepage            https://soplex.zib.de
 
-checksums           rmd160  1204a14f2f4138a3d7944a8f52ddb849878a8464 \
-                    sha256  ecc0654bc4ef660006a3a59d9ca99e80bce5b2bd2d72dea6ae183abb81e1fb95 \
-                    size    993511
+checksums           rmd160  cf248267a7f3a7e44b40292ad7e6c846e106e3ea \
+                    sha256  9304fd377e506b380c6b234f6aec221bfc8754541e9ad5f5584f5fbb786a8392 \
+                    size    1229848
+
+github.tarball_from archive
+
+compilers.setup     require_fortran
 
 compiler.thread_local_storage yes
 
@@ -33,12 +38,18 @@ compiler.cxx_standard 2014
 compiler.blacklist-append {clang < 800}
 
 depends_lib-append  port:gmp \
+                    port:mpfr \
+                    port:onetbb \
+                    path:lib/libopenblas.dylib:OpenBLAS \
                     port:zlib
 
 configure.args      -DGMP=ON \
                     -DQUADMATH=OFF
 
-test.run            yes
+if {[string match *gcc* ${configure.compiler}]} {
+    # ___atomic_fetch_add_8
+    configure.ldflags-append \
+                    -latomic
+}
 
-livecheck.type      regex
-livecheck.regex     Version (\[0-9.\]+) released
+test.run            yes

@@ -5,7 +5,7 @@ PortSystem 1.0
 name                python311
 
 # Remember to keep py311-tkinter and py311-gdbm's versions sync'd with this
-version             3.11.7
+version             3.11.18
 
 set branch          [join [lrange [split ${version} .] 0 1] .]
 categories          lang
@@ -21,9 +21,8 @@ master_sites        ${homepage}ftp/python/${version}/
 
 distname            Python-${version}
 use_xz              yes
-checksums           md5 d96c7e134c35a8c46236f8a0e566b69c \
-                    rmd160 c14fc2641f085ac98b26502bbdcdc3e7131fb979 \
-                    sha256 18e1aa7e66ff3a58423d59ed22815a6954e53342122c45df20c96877c062b9b7
+checksums           rmd160 c831f5551dd17427815e72be27096583ad35c672 \
+                    sha256 9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290
 
 patchfiles          patch-setup.py.diff \
                     patch-Lib-cgi.py.diff \
@@ -31,13 +30,11 @@ patchfiles          patch-setup.py.diff \
                     patch-Lib-ctypes-macholib-dyld.py.diff \
                     sysconfig.py.patch \
                     configure-disable-libb2.patch \
-                    configure-disable-libuuid.patch \
-                    dangling-symlinks.patch
+                    configure-disable-libuuid.patch
 
 if {${os.platform} eq "darwin" && ${os.major} <= 10} {
-    # work around no copyfile and/or pthread_threadid_np on older systems
-    patchfiles-append  patch-no-copyfile-on-Tiger.diff \
-                       patch-threadid-older-systems.diff
+    # work around no pthread_threadid_np on older systems
+    patchfiles-append  patch-threadid-older-systems.diff
 }
 
 if {${configure.build_arch} in "ppc ppc64"} {
@@ -48,7 +45,7 @@ if {${configure.build_arch} in "ppc ppc64"} {
     configure.ldflags-append -Wl,-force_cpusubtype_ALL
 }
 
-depends_build       port:pkgconfig
+depends_build       path:bin/pkg-config:pkgconfig
 depends_lib         port:bzip2 \
                     port:expat \
                     port:gettext-runtime \
@@ -106,9 +103,7 @@ test.target         test
 destroot.target     frameworkinstall maninstall
 
 platform darwin {
-    set framewpath  ${frameworks_dir}/Python.framework
-    set framewdir   ${framewpath}/Versions/${branch}
-    set confdir     config-${branch}-darwin
+    set abiflags    {}
 
     post-configure {
         # poll() misbehaves on 10.8 and older
@@ -119,6 +114,10 @@ platform darwin {
     }
 
     post-destroot {
+        set framewpath  ${frameworks_dir}/Python.framework
+        set framewdir   ${framewpath}/Versions/${branch}
+        set confdir     config-${branch}${abiflags}-darwin
+
         foreach dir { Headers Resources Python Versions/Current } {
             file delete ${destroot}${framewpath}/${dir}
         }
@@ -137,15 +136,15 @@ platform darwin {
         set lfs_pattern {^([[:space:]]*'LINKFORSHARED':).*}
         set lfs_replacement "\\1 '-L${framewdir}/lib/python${branch}/${confdir} -lpython${branch} -ldl -framework CoreFoundation',"
         reinplace -E s|${lfs_pattern}|${lfs_replacement}| \
-            ${libdir}/_sysconfigdata__darwin_darwin.py
+            ${libdir}/_sysconfigdata_${abiflags}_darwin_darwin.py
 
         # remove -arch flags from the config
         reinplace -E {s|-arch [a-z0-9_]+||g} \
-            ${libdir}/_sysconfigdata__darwin_darwin.py
+            ${libdir}/_sysconfigdata_${abiflags}_darwin_darwin.py
 
         # also remove gettext overlinking
         reinplace "s|-lintl||" \
-            ${libdir}/_sysconfigdata__darwin_darwin.py
+            ${libdir}/_sysconfigdata_${abiflags}_darwin_darwin.py
 
         # recompile the modified file
         set python_for_build python.exe
@@ -153,7 +152,7 @@ platform darwin {
         if {![file exists ${worksrcpath}/${python_for_build}]} {
             set python_for_build python
         }
-        system -W ${worksrcpath} "env DYLD_FRAMEWORK_PATH=. ./${python_for_build} -E -m compileall -d [shellescape ${framewdir}/lib/python${branch}] -o 0 -o 1 -o 2 [shellescape ${libdir}/_sysconfigdata__darwin_darwin.py]"
+        system -W ${worksrcpath} "env DYLD_FRAMEWORK_PATH=. ./${python_for_build} -E -m compileall -d [shellescape ${framewdir}/lib/python${branch}] -o 0 -o 1 -o 2 [shellescape ${libdir}/_sysconfigdata_${abiflags}_darwin_darwin.py]"
 
         # Also make the sysconfig changes in the Makefile
         reinplace {s|^\(LINKFORSHARED=\).*$|\1 -L$(LIBPL) -lpython$(VERSION)$(ABIFLAGS) $(LIBS) $(SYSLIBS)|} \

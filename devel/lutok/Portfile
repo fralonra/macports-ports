@@ -2,8 +2,9 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
+PortGroup           lua 1.0
 
-github.setup        jmmv lutok 0.4 lutok-
+github.setup        freebsd lutok 0.6.3 lutok-
 categories          devel
 license             BSD
 maintainers         nomaintainer
@@ -18,11 +19,12 @@ long_description    Lutok provides thin C++ wrappers around the Lua C \
                     untouched in the face of errors.
 
 github.tarball_from releases
-checksums           md5     5da43895d9209f8c19d79433dd046b3f \
-                    sha1    f13ea7cd8344e43c71c41f87c9fdbc2b9047a504 \
-                    rmd160  4eb9e52dda238ac6051c7d73fc481955b39e9079
+checksums           rmd160  d944fa4c445981011827892d8faa712f768c524f \
+                    sha256  5f33fdf8be36c2d95b866947ff49aa4a90ffd6f10a6172d9ed9243f6a6b42f18 \
+                    size    627534
 
-platforms           darwin
+depends_build-append path:bin/pkg-config:pkgconfig
 
-depends_build       port:pkgconfig
-depends_lib         port:lua
+lua.version         5.4
+
+compiler.cxx_standard   2020

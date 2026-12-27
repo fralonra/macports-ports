@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 PortGroup           github 1.0
 
-github.setup        pythongssapi requests-gssapi 1.2.3 v
-github.tarball_from releases
+github.setup        pythongssapi requests-gssapi 1.4.0 v
+github.tarball_from archive
 
 name                py-requests-gssapi
 platforms           {darwin any}
@@ -18,11 +18,11 @@ long_description    Requests is an HTTP library, written in Python, for human be
                     This library adds optional GSSAPI authentication support and \
                     supports mutual authentication.
 
-checksums           rmd160  1976698494e7991f98aaead1e265d212c6f01378 \
-                    sha256  20784508981401f7153c933eed095338933a40818da65a259dbf2d80dccb150e \
-                    size    19007
+checksums           rmd160  8836451a195ac37ac93dd029fbf0a8d44ef95084 \
+                    sha256  e4d3f5ad36d309239e2e7659e55f208981b97ee6da2433f69749fd71bcb16a16 \
+                    size    17507
 
-python.versions     38 39
+python.versions     313 314
 
 if {${name} ne ${subport}} {
     depends_build-append    port:py${python.version}-setuptools

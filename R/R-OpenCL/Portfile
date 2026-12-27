@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           R 1.0
 
 R.setup             r-forge rforge OpenCL 0.2-10
-revision            0
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+revision            1
+maintainers         nomaintainer
 license             BSD
 platforms           {darwin > 9}
 supported_archs     arm64 x86_64

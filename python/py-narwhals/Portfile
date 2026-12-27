@@ -1,0 +1,47 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-narwhals
+version             2.31.0
+revision            0
+
+license             MIT
+maintainers         {mps @Schamschula} openmaintainer
+description         Extremely lightweight and extensible compatibility layer between \
+                    dataframe libraries.
+long_description    {*}${description}
+homepage            https://github.com/narwhals-dev/narwhals
+
+supported_archs     noarch
+platforms           {darwin any}
+
+checksums           rmd160  9703eafd0d711eabdd6170c934e943fd975dab25 \
+                    sha256  f41ade477d3e252841b2dc89b6085933f598560859fc32413f8b0dab636a8aec \
+                    size    798666
+
+python.versions     310 311 312 313 314 315
+
+python.pep517_backend \
+                    uv
+
+if {${name} ne ${subport}} {
+    patchfiles      patch-pyproject.toml.diff
+
+    variant dask description {build with dask support} {
+        depends_lib-append  \
+                    port:py${python.version}-dask
+    }
+
+    variant pandas description {build with pandas support} {
+        depends_lib-append  \
+                    port:py${python.version}-pandas
+    }
+
+    variant pyarrow description {build with pyarrow support} {
+        depends_lib-append  \
+                    port:py${python.version}-pyarrow
+    }
+
+}

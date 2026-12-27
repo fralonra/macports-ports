@@ -4,33 +4,34 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-google-api-core
-version             2.7.1
+python.rootname     google_api_core
+version             2.46.2
 revision            0
 
 categories-append   www devel
-supported_archs     noarch
-platforms           {darwin any}
 license             Apache-2
-maintainers         nomaintainer
-
+maintainers         {mps @Schamschula} openmaintainer
 description         Google API client core library
 long_description    {*}${description}
+homepage            https://github.com/googleapis/google-cloud-python/tree/main/packages/google-api-core
 
-homepage            https://github.com/googleapis/python-api-core
+supported_archs     noarch
+platforms           {darwin any}
 
-checksums           rmd160  ab449c2446ea350362fdb4d56bb8e50c3b62f4f6 \
-                    sha256  b0fa577e512f0c8e063386b974718b8614586a798c5894ed34bedf256d9dae24 \
-                    size    122056
+distname            google_api_core-${version}
 
-python.versions     37 38 39 310 311
+checksums           rmd160  6bb3bf4b4b466f944cd7a8f68fbbcdc19dcaa478 \
+                    sha256  5904871e1779d85dbf44768ec8f3927c736816bc4a18ad824e2aa18e9e91623f \
+                    size    319589
+
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append \
                     port:py${python.version}-google-auth \
                     port:py${python.version}-googleapis-common-protos \
+                    port:py${python.version}-opentelemetry-api \
                     port:py${python.version}-protobuf3 \
+                    port:py${python.version}-proto-plus \
                     port:py${python.version}-requests
 }

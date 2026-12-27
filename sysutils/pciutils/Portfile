@@ -4,7 +4,7 @@ PortSystem                  1.0
 PortGroup                   makefile 1.0
 
 name                        pciutils
-version                     3.10.0
+version                     3.14.0
 revision                    0
 categories                  sysutils
 license                     GPL-2+
@@ -17,9 +17,9 @@ long_description            The PCI Utilities are {*}${description}, \
 homepage                    https://mj.ucw.cz/sw/pciutils
 master_sites                https://mj.ucw.cz/download/linux/pci/
 
-checksums                   rmd160  60f163c428c483b93199b76ba5e99cf9153ce1b3 \
-                            sha256  7deabe38ae5fa88a96a8c4947975cf31c591506db546e9665a10dddbf350ead0 \
-                            size    931711
+checksums                   rmd160  b01acf30061b0d06549b8603aba5ca558c704212 \
+                            sha256  e31c79722dbbe9d2906b92996ce295268e54d4342fefe3ff476caa613e51be2a \
+                            size    722554
 
 patchfiles-append           patch-shared_library.diff
 
@@ -31,5 +31,8 @@ makefile.override-append    PREFIX \
 build.args-append           ZLIB=yes \
                             DNS=yes \
                             SHARED=yes
+
+# ls-ecaps.c: error: ‘for’ loop initial declaration used outside C99 mode
+configure.cflags-append     -std=c99
 
 destroot.target-append      install-lib

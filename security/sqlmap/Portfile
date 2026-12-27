@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                sqlmap
-version             1.8
-revision            1
+version             1.10.12
+revision            0
 
 categories          security databases python
 maintainers         {judaew @judaew} openmaintainer
@@ -24,9 +24,9 @@ long_description    \
     the operating system via out-of-band connections.
 homepage            https://sqlmap.org/
 
-checksums           rmd160  ff99cc6e1f5637c4f971a3c7ca57c895247b81b6 \
-                    sha256  8dbb204ee36e57c123ff50f042345174dfd262f3ed0a044ed8d7251379472ba1 \
-                    size    7208171
+checksums           rmd160  0213554021f585d4105441d04f4d20e665682c2c \
+                    sha256  e5acfbea29f6c35f4c2b520bfca5b6599bb0783ca5375ada40daa0713efb119f \
+                    size    8426578
 
 patchfiles          patch-cmd-usage-string.diff
 
@@ -40,44 +40,44 @@ post-patch {
     }
 }
 
-variant python27 conflicts python38 python39 python310 python311 python312 \
+variant python27 conflicts python310 python311 python312 python313 python314 \
     description {Build for Python 2.7} {
     python.default_version 27
 }
 
-variant python38 conflicts python27 python39 python310 python311 python312 \
-    description {Build for Python 3.8} {
-    python.default_version 38
-}
-
-variant python39 conflicts python27 python38 python310 python311 python312 \
-    description {Build for Python 3.9} {
-    python.default_version 39
-}
-
-variant python310 conflicts python27 python38 python39 python311 python312 \
+variant python310 conflicts python27 python311 python312 python313 python314 \
     description {Build for Python 3.10} {
     python.default_version 310
 }
 
-variant python311 conflicts python27 python38 python39 python310 python312 \
+variant python311 conflicts python27 python310 python312 python313 python314 \
     description {Build for Python 3.11} {
     python.default_version 311
 }
 
-variant python312 conflicts python27 python38 python39 python310 python311 \
+variant python312 conflicts python27 python310 python311 python313 python314 \
     description {Build for Python 3.12} {
     python.default_version 312
+}
+
+variant python313 conflicts python27 python310 python311 python312 python314 \
+    description {Build for Python 3.13} {
+    python.default_version 313
+}
+
+variant python314 conflicts python27 python310 python311 python312 python313 \
+    description {Build for Python 3.14} {
+    python.default_version 314
 }
 
 depends_build-append \
                     port:py${python.version}-setuptools
 
 if {![variant_isset python27] && \
-    ![variant_isset python38] && ![variant_isset python39] && \
     ![variant_isset python310] && ![variant_isset python311] && \
-    ![variant_isset python312]} {
-    default_variants +python312
+    ![variant_isset python312] && ![variant_isset python313] && \
+    ![variant_isset python314]} {
+    default_variants +python314
 }
 
 post-destroot {

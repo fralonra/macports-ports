@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/prometheus/alertmanager 0.26.0 v
-github.tarball_from archive
+go.setup            github.com/prometheus/alertmanager 0.35.1 v
+go.offline_build    no
+go.toolchain_min    1.26.0
 revision            0
 
 homepage            https://prometheus.io/docs/alerting/alertmanager
@@ -23,18 +24,28 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  e33671f5c70e0b7235a618e3c88374f28ae95741 \
-                    sha256  85928466ac657ad377d34cc2b99968970e498c844547a4b7bc1a5ef373f59edb \
-                    size    2176877
+# As of 0.34.0 the built web UI is no longer part of the source tarball, so
+# fetch upstream's prebuilt assets as a separate distfile.
+set webui_distfile  ${name}-web-ui-${version}${extract.suffix}
+
+distfiles-append    ${webui_distfile}:webui
+master_sites-append ${github.homepage}/releases/download/${git.branch}/:webui
+
+checksums           ${distname}${extract.suffix} \
+                    rmd160  7213d75dde33668f593ee6edf7a9e3c6e28c07a2 \
+                    sha256  6522f9e6966114e8018ac0c2f2f7d9ccdfc955ed1d263af9e38016409419309e \
+                    size    916162 \
+                    ${webui_distfile} \
+                    rmd160  ae8ab8de79dbfd3a5c7351929ed2dcea35d58274 \
+                    sha256  c1d5fc13bcfe8acac52993ce77378f60507c04a933182feb99524f948d6b1dd4 \
+                    size    1387652
 
 depends_build-append \
                     port:promu
 
-# Allow Go to fetch dependencies at build time
-go.offline_build no
-
 build.cmd           make
-build.target        build
+# Skips the ui-elm target, which would rebuild the front end.
+build.target        common-build
 
 use_parallel_build  no
 
@@ -66,6 +77,9 @@ pre-build {
 }
 
 post-extract {
+    # The web UI tarball unpacks as dist/; ui/web.go embeds ui/app/dist.
+    move ${workpath}/dist ${worksrcpath}/ui/app/dist
+
     copy  ${filespath}/org.macports.${name}.plist \
           ${workpath}/org.macports.${name}.plist
 }
@@ -149,4 +163,3 @@ Configuration for AlertManager can be found at:
   ${am_config_file}
 
 "
-

@@ -3,11 +3,10 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        maxmind libmaxminddb 1.8.0
-revision            0
-checksums           rmd160  8bad406fa68bc55f43f3ffc21e8597f726cce967 \
-                    sha256  1107799f77be6aa3b9796ad0eed8ffcc334bf45f8bd18e6a984d8adf3e719c6d \
-                    size    612176
+github.setup        maxmind libmaxminddb 1.14.1
+checksums           rmd160  ecd7c3876210056b0eaf49cfa07002aa6a3b21e5 \
+                    sha256  ca5c87d41339f8bc4daabb53e8a9356b3c995f2d2419b85d7bff823b2ecc252d \
+                    size    846612
 
 categories          devel net
 license             Apache-2
@@ -31,15 +30,13 @@ github.tarball_from releases
 depends_build-append \
                     port:autoconf \
                     port:automake \
-                    port:libtool
+                    port:libtool \
+                    path:bin/pkg-config:pkgconfig
 
 # For the t/libtap subdirectory.
 build.env-append    CC=${configure.cc} \
                     "CFLAGS=${configure.cflags} [get_canonical_archflags cc]" \
                     "LDFLAGS=${configure.ldflags} [get_canonical_archflags ld]"
-
-depends_test-append \
-                    port:p5-ipc-run3
 
 test.run            yes
 test.target         check

@@ -5,30 +5,30 @@ PortGroup           meson 1.0
 PortGroup           muniversal 1.1
 
 name                orc
-version             0.4.34
-revision            0
+version             0.4.44
+
+checksums           rmd160  8b95715e7fbb11a28d7bad39abf73e3bf2a49a57 \
+                    sha256  4aeb97aea2b58224029dc2b23d7d064cfa990cb4fb8c4da440bcbe9c95bc5d2d \
+                    size    317600
+
 description         Orc - The Oil Runtime Compiler
 long_description    Orc is a library and set of tools for compiling \
                     and executing very simple programs that operate on arrays of data.
 
 maintainers         nomaintainer
 categories          devel
-platforms           darwin
 license             BSD
 homepage            https://gstreamer.freedesktop.org/modules/orc.html
 master_sites        https://gstreamer.freedesktop.org/src/orc/
 
-checksums           rmd160  c80c68303cedcdff1a902bf1ebe7c30c717ee9d5 \
-                    sha256  8f47abb3f097171e44eb807adcdabd860fba2effd37d8d3c4fbd5f341cadd41f \
-                    size    202628
-
 use_xz              yes
 
-test.run            yes
+# https://trac.macports.org/ticket/70658
+compiler.c_standard 2011
 
-platform darwin 8 {
-    # meson on Tiger cannot use rpaths, so we workaround with this to find dylib
-    build.env-append       "DYLD_LIBRARY_PATH=${build_dir}/${name}"
-    test.env-append        "DYLD_LIBRARY_PATH=${build_dir}/${name}:${build_dir}/${name}-test"
-    destroot.env-append    "DYLD_LIBRARY_PATH=${build_dir}/${name}"
-}
+# Undefined symbols for architecture x86_64: "__xgetbv"
+# uses newer assembly features on Intel
+compiler.blacklist-append \
+                    {clang < 1100}
+
+test.run            yes

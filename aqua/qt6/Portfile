@@ -2,28 +2,30 @@
 
 PortSystem                  1.0
 PortGroup                   active_variants 1.1
+PortGroup                   conflicts_build 1.0
 PortGroup                   qt6_info 1.0
-PortGroup                   compiler_blacklist_versions 1.0
 
 name                        qt6
 
 categories                  aqua
-platforms                   {macosx >= 18} ; # upon change, please update qt6 PG
-maintainers                 {mcalhoun @MarcusCalhoun-Lopez} openmaintainer
+platforms                   {macosx >= 23} ; # upon change, please update qt6 PG
+maintainers                 {mcalhoun @MarcusCalhoun-Lopez} \
+                            {reneeotten @reneeotten} openmaintainer
 
 # for OpenSSLException, see source and header files in src/network/ssl of qtbase
-# see also https://doc.qt.io/qt-6.4/qtnetwork-index.html#licenses-and-attributions
+# see also https://doc.qt.io/qt-6/qtnetwork-index.html#licenses-and-attributions
 license                     {LGPL-3 GPL-3 OpenSSLException}
 
 homepage                    https://www.qt.io
 
-version                     6.4.3
+version                     6.12.1
 
 # get Qt's version numbers
 set branch                  [join [lrange [split ${version} .] 0 1] .]
 set qt_major                [lindex [split ${version} .] 0]
 
-# see https://www.qt.io/blog/qt-6.0-released
+# see https://www.qt.io/blog/qt-6.12-released
+compiler.c_standard         2011
 compiler.cxx_standard       2017
 
 # qcompilerdetection.h emits:
@@ -43,16 +45,27 @@ supported_archs             arm64 x86_64
 # conflict with all other versions of qt6
 foreach {qt_base qt_info} ${qt6::available_versions} {
     if { ${qt_base} ne ${name} } {
-        conflicts-append    port:${qt_base}-qtbase
+        conflicts-append    ${qt_base}-qtbase
     }
 }
 
+if {${os.platform} eq "darwin" && [vercmp ${macosx_deployment_target} >= 15.0]} {
+    macosx_deployment_target 14.0
+}
+
+# cannot get qt6-qtbase to configure without setting this
+use_xcode                   yes
+
 # MacPorts LLVM/Clang version to use when required
-set llvm_version            16
+set llvm_version            20
 
 # MacPorts Python branch & version to use when required
-set python_branch           3.11
+set python_branch           3.14
 set python_version          [join [split ${python_branch} .] ""]
+
+# build of certain Qt6 components fail when zstdConfig.cmake is installed
+# see: https://trac.macports.org/ticket/72923
+conflicts_build zstdConfig.cmake
 
 ############################################################################### Modules Not Considered
 #
@@ -63,7 +76,7 @@ set python_version          [join [split ${python_branch} .] ""]
 
 ############################################################################### Qt Dependencies
 #
-# https://code.qt.io/cgit/qt/qt5.git/tree/.gitmodules?h=6.4.3
+# https://code.qt.io/cgit/qt/qt5.git/tree/.gitmodules?h=6.12.0
 #
 ###############################################################################
 
@@ -85,18 +98,18 @@ set python_version          [join [split ${python_branch} .] ""]
 #     license replacement
 # }
 #
-# module info found at https://doc.qt.io/qt-6.4/qtmodules.html
+# module info found at https://doc.qt.io/qt-6/qtmodules.html
 #
 ###############################################################################
 array set modules {
     qtbase {
         {
-            3cadb6bd4cefcb2db1f47e780520d3f3d863fa1d
-            5087c9e5b0165e7bc3c1a4ab176b35d0cd8f52636aea903fa377bdba00891a60
-            48078536
+            ed62bfe612cd1747608ce5f6bd59011d2262d9d7 \
+            cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53 \
+            51507200
         }
         ""
-        "port:brotli path:bin/dbus-daemon:dbus port:double-conversion port:freetype
+        "port:brotli port:dbus port:double-conversion port:freetype
             path:lib/pkgconfig/glib-2.0.pc:glib2 path:lib/pkgconfig/harfbuzz.pc:harfbuzz
             path:lib/pkgconfig/icu-uc.pc:icu path:include/turbojpeg.h:libjpeg-turbo port:libb2
             port:libpng port:md4c path:lib/pkgconfig/libpcre2-posix.pc:pcre2
@@ -106,14 +119,14 @@ array set modules {
          "Qt OpenGL" "Qt Platform Headers" "Qt Print Support" "Qt XML"}
         ""
         "variant overrides: "
-        "revision 5"
+        "revision 0"
         "License: "
     }
     qtsvg {
         {
-            2a021623559aca5a8d23298544b3d32fd8597e42
-            88315f886cf81898705e487cedba6e6160724359d23c518c92c333c098879a4a
-            1726464
+            4607eeb2ef80f8cab160c05e19719c7dd530d934 \
+            6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1 \
+            2342960
         }
         ""
         "port:zlib"
@@ -121,14 +134,14 @@ array set modules {
         {"Qt SVG"}
         ""
         "variant overrides: "
-        "revision 1"
+        "revision 0"
         "License: "
     }
     qtdeclarative {
         {
-            91fafeb58501d02b49a9d97ff39759cb82ccaad9
-            67ded1b3b988135e3600916b34bb156fe3986c88420c6f87a6d0fd53521ba795
-            30556972
+            d80c44e9ce0dee600c5458f5dd100af17a1e8787 \
+            91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc \
+            39178196
         }
         ""
         ""
@@ -141,12 +154,12 @@ array set modules {
     }
     qtmultimedia {
         {
-            c085075a84da5e9d9fa8b613dcdc318138ef10da
-            a4a72469e12da1e59ee032ab2e6677d620a5663c354d0ba88906d2bec1567d00
-            5941312
+            bee6965df445982183aff07b52e8070c45cd5614 \
+            5a125bc2bede8c6512296e0f3204a9922741fd144fcae7d4a66b3c007bb125e3 \
+            10652900
         }
         ""
-        "path:lib/libavcodec.dylib:ffmpeg port:pulseaudio"
+        "port:ffmpeg8 port:pulseaudio"
         "qtbase qtshadertools qtdeclarative qtquick3d"
         {"Qt Multimedia"}
         ""
@@ -156,12 +169,12 @@ array set modules {
     }
     qttools {
         {
-            047a22392a4f500c6bf70c50432e16543e7505f0
-            867df829cd5cd3ae8efe62e825503123542764b13c96953511e567df70c5a091
-            8738280
+            4ee37c5eec09820b237c196f48132457cdde9ba0 \
+            0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640 \
+            10937792
         }
         ""
-        "port:clang-${llvm_version}"
+        "port:clang-${llvm_version} path:lib/pkgconfig/libzstd.pc:zstd"
         "qtbase qtdeclarative"
         {"Qt Designer" "Qt Help" "Qt UI Tools"}
         ""
@@ -171,24 +184,24 @@ array set modules {
     }
     qttranslations {
         {
-            47f6a8448cc96dc28119aa2748ac42130a12c2c8
-            79e56b7800d49649a8a8010818538c367a829e0b7a09d5f60bd3aecf5abe972c
-            1466828
+            14c34ee08468d354a98e6869259f8ffe29f54565 \
+            5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a \
+            1770004
         }
-        "port:qt6-qttools"
         ""
         ""
+        "qttools"
         {"translation files"}
         ""
         "variant overrides: ~examples ~tests ~debug noarch ~docs"
-        "revision 1"
+        "revision 0"
         "License: "
     }
     qtdoc {
         {
-            b39c76dbcb6159b392ad9348146d39befda2da59
-            73eac34dd629f629ca8cf5827c165b476e834731bb8262c937bc57eef4128183
-            8633284
+            ed1977db5d9b9ac8d03f81f74cc9724461eb8980 \
+            9124627080c696f7c481a9841c8c628fcb3d9f574d6ac44b283fc3d49224626c \
+            50678564
         }
         ""
         ""
@@ -199,14 +212,29 @@ array set modules {
         "revision 0"
         "License: "
     }
-    qtpositioning {
+    qtlocation {
         {
-            11046a934c31c916822b01d60b4e5975153ffcdd
-            b218b1e1d37c12e2935ae90600d8b42ef68f90617fe8677ec89f0b0f05bcd70c
-            1494352
+            1f4f3f315b85074a7da479b187cde98bbaf59c50 \
+            2bf9c9f48550412b2d4d18f3fa7bacd9af9a236a88a1376dc5741be2f6f9eb7b \
+            3172896
         }
         ""
-        "port:gconf"
+        ""
+        "qtbase qtpositioning qtdeclarative"
+        {"Qt Location"}
+        "status = preview"
+        "variant overrides: "
+        "revision 0"
+        "License: "
+    }
+    qtpositioning {
+        {
+            f83524c43996bc8d13e5a2236ab03aeedc790c75 \
+            8d8a27660c52c45ad71ab552968c1b073912cd09a4eb864ef67b7d6133e74fef \
+            662572
+        }
+        ""
+        "port:gconf port:gettext-runtime path:lib/pkgconfig/glib-2.0.pc:glib2"
         "qtbase qtdeclarative qtserialport"
         {"Qt Positioning"}
         ""
@@ -216,9 +244,9 @@ array set modules {
     }
     qtsensors {
         {
-            15373f978e5dd1f3b2b09e53646ae8a734b26fcb
-            5f3964fa2889456736a0bdf07221105fd67853539496e2d3ba2f380a47babc48
-            2106700
+            3e12ca24b3477e6426de76ee78ce4e4992eb40db \
+            68965b9ad073c4f535cb6028858f0217cca320a7fca087005d85d7750caaf7fb \
+            1491800
         }
         ""
         ""
@@ -231,9 +259,9 @@ array set modules {
     }
     qtconnectivity {
         {
-            df9e16e8b99e00f7261587a3acf582d65f8f1bc9
-            f98c2014cc4ab7ed69e762ecddd2433b95468942bb1612f648a7e9c94ba44c9d
-            1108992
+            4abaffe553cddfa88bee8278021b29b76b3aaf8b \
+            e0319d2f365bc128b45b051ac9de54240279d26188256bb9b1e89d3a99f3be62 \
+            1088388
         }
         ""
         ""
@@ -246,27 +274,28 @@ array set modules {
     }
     qt3d {
         {
-            819f7dd13b6e6d8ceb0ae96399d36aa43a970698
-            a88225f997253d1605afced4eaac5c2c4b368fd90cd5e076a90bd7d1b2ae3d71
-            104002896
+            7fbb26dc2bd128c75c53b1f3a4d4af37a0fc80f2 \
+            e5f062d3c9ca492e1e2e172f7bf0e35be529805b1294d0b734d77222daad4849 \
+            141900788
         }
         ""
-        "port:assimp"
+        "port:assimp port:zlib port:minizip port:pugixml"
         "qtbase qtdeclarative qtshadertools"
         {"Qt 3D"}
-        ""
+        "status = deprecated"
         "variant overrides: "
         "revision 0"
         "License: "
     }
     qtimageformats {
         {
-            a95630b7d6b920d22a3726b8607690359a724e83
-            0aff58062e74b84617c5da8325d8cdad5368d8f4d2a11ceafcd58329fe99b798
-            1962440
+            a2ee3295238e19e5b92b8729b7b268c83bdfccfc \
+            20a40732228cf0734c5b2335d4a816c1cab97dcdcc6d13073c0b1065e1c6c608 \
+            1847108
         }
         ""
-        "path:lib/pkgconfig/jasper.pc:jasper port:libmng port:tiff port:webp"
+        "path:lib/pkgconfig/jasper.pc:jasper port:libmng port:tiff port:webp
+            path:include/turbojpeg.h:libjpeg-turbo"
         "qtbase"
         {"Qt Image Formats"}
         ""
@@ -276,9 +305,9 @@ array set modules {
     }
     qtserialbus {
         {
-            0f962f4b8152df25f8d66eb24b4c41c7bb7f8c10
-            b6446a7516d1f04e561c00f9c50ce4d39dad72150f067722ba759f00b4b34366
-            381036
+            42876191487357affe26ac571ea91fcb617324d2 \
+            a8932fe92971e6db8d4694067b485d59f507554f56468d4e000ba285b4b0d010 \
+            538692
         }
         ""
         ""
@@ -291,9 +320,9 @@ array set modules {
     }
     qtserialport {
         {
-            9dcb75b488458cc4a07999ce5768839e00018300
-            5f97ad9067efa39a8a2a39fbbc1e03d2191f305733d9c2f3060f8017ecfc95de
-            319400
+            ece0a03508e549ab45b035086208d92261f06fae \
+            ee05511d4993438b6b2babd8df8f8fae8c5e7aab563090dd81f1f0be9bbb3374 \
+            265500
         }
         ""
         ""
@@ -306,9 +335,9 @@ array set modules {
     }
     qtwebsockets {
         {
-            7ac6871f10d33b08abd745d5c0cebaac45a745bd
-            de27357eb55c5e83ae560371d7f76b36b5b2ba85caf8965c527f1d5d4b8d458f
-            267624
+            9c533ce73d41accc482b6bf2b51bb860ae878c07 \
+            a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e \
+            458532
         }
         ""
         ""
@@ -321,9 +350,9 @@ array set modules {
     }
     qtwebchannel {
         {
-            5cc690a6fa4e1449b2e496a868522a922023bb5f
-            e955044587f0e74a64c88bbbe4d6be9fd869ac89d66a96cce4752756bcbef3a8
-            213316
+            6fc464fce5376c21d53774bda0eca71debc826b3 \
+            1bbaf9a23f807f3d1dd749b85bd9c145e8ee9ca9361e00b2321897904209d09e \
+            197356
         }
         ""
         ""
@@ -336,28 +365,24 @@ array set modules {
     }
     qtwebengine {
         {
-            80e059ab1380234fa324888d9b1c3c4009c908c8
-            55f85af736a1dc79a41b8d95014ba27d8fce0be44293a69e64fece7fa12b2925
-            440562844
+            b97be4ae90caa819bac40d7155c1b746f13ab1aa \
+            82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3 \
+            582133608
         }
-        "path:bin/node:nodejs20 port:python${python_version} port:py${python_version}-html5lib"
-        "port:re2 path:lib/pkgconfig/icu-uc.pc:icu port:webp \
-            port:libopus path:lib/libavcodec.dylib:ffmpeg path:lib/pkgconfig/vpx.pc:libvpx \
-            port:snappy path:lib/pkgconfig/glib-2.0.pc:glib2 port:zlib port:minizip port:libevent \
-            port:libxml2 port:libxslt port:lcms2 port:libpng path:include/turbojpeg.h:libjpeg-turbo \
-            path:lib/pkgconfig/harfbuzz.pc:harfbuzz port:freetype port:pciutils port:pulseaudio"
+        "path:bin/node:nodejs22 port:python${python_version} port:py${python_version}-html5lib port:py${python_version}-ply"
+        "port:libpng port:zlib"
         "qtdeclarative qtwebchannel qttools qtpositioning"
         {"Qt WebEngine Qt" "Qt PDF"}
         ""
         "variant overrides: "
-        "revision 5"
+        "revision 0"
         "License: "
     }
     qtwebview {
         {
-            7d53b1a1189db57431daf83e21d6a33eca0945f7
-            51951770495e142d8952827b4e1d28565d2cb00fce652dae6eddd9425cf3e843
-            139820
+            dec02764deef693303121482c156a51e3f214dbe \
+            4b42a261247b0c6188216d026754c2c779f622a1e5cca5b863339e36c1332798 \
+            127304
         }
         ""
         ""
@@ -370,9 +395,9 @@ array set modules {
     }
     qtcharts {
         {
-            991ea524f2d8b66ce5bee6570cb186c573d963a7
-            4a61e4f5ffb55df69fc58f88255aabca44fb51935b180c03ab81e098d437c346
-            4386856
+            ba6e35365bb2ba7895e2283d05d22759a02e0476 \
+            ba7ef1ec8fcd1b70d0a0d39d31924009b146ebc38db92b657a39387e33c2cd07 \
+            4653112
         }
         ""
         ""
@@ -385,24 +410,24 @@ array set modules {
     }
     qtdatavis3d {
         {
-            2f8650abed7a1c7bd984275856c5fd6ea85b137a
-            c978ac5db663560b8071ddf62e7d7e82e0c01d109d9292171f5589ce5e787995
-            5216376
+            3df1bb03ded381faf4f25de66895d7aecc0d68c7 \
+            dddb1c9a752c18ef4d23937076c0322e89bfedd8a9b6c90081c0b9fb5d58fba9 \
+            3939936
         }
         ""
         ""
         "qtbase qtdeclarative qtmultimedia"
         {"Qt Data Visualization"}
-        "GPLv3 license only"
+        "status = deprecated; GPLv3 license only"
         "variant overrides: "
         "revision 0"
         "License: {GPL-3 OpenSSLException}"
     }
     qtvirtualkeyboard {
         {
-            53c7929d232eeee86ba89d28381e80401c2022b1
-            3f4685226f5b00e65c8b304a47dd96c7d9b843649fba6e75421d055825de0ee5
-            3723096
+            56a4b8a92ac5453d9094795af0cce8adffbd9b9f \
+            cafb30cf36bc67c486911da05f04ddc8f2e2965540999078aeff7ed809d1803c \
+            3285184
         }
         ""
         "port:hunspell"
@@ -415,9 +440,9 @@ array set modules {
     }
     qtscxml {
         {
-            25d44a78d1eb9e3efa4492823d3c126e85b51c1f
-            fe722c016d434c02e713e3c7d5d4a845998efe69d8b645923e83f1f4f7b72f3a
-            1783744
+            568b0982211d370816475d496354b77a218bcc6d \
+            d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5 \
+            551664
         }
         ""
         ""
@@ -430,9 +455,9 @@ array set modules {
     }
     qtspeech {
         {
-            365368ee5fe0e50a8fe374d39a8a6323dbfbb995
-            79e0d0195e0a061d384a46eef96ca604e3814043d1a9903f63b3cfc985254ae2
-            219444
+            e9adbb2f2552feb839d2924d921ef57ef91692ee \
+            9df7bab664597abf09d5f3a012a487545125e2a2f8b585681ccfd184d9eacdbd \
+            255724
         }
         ""
         "port:flite"
@@ -445,9 +470,9 @@ array set modules {
     }
     qtnetworkauth {
         {
-            88985827d6cab812578506e59cb085717f80d79a
-            4d115ba572f4b8c8fbb64f4c26a40723556d252bd337a643f2266f19c7716ae5
-            145000
+            5f6532bbdbcefc3b4329195b5ecda4964699a092 \
+            796fce05afe25a7100e74192567f90ac08f677a02abedbfd436b52efdaed7487 \
+            436644
         }
         ""
         ""
@@ -460,9 +485,9 @@ array set modules {
     }
     qtremoteobjects {
         {
-            abb63a30db6d355274412817c565305d852ff567
-            9c9447df79cba249191d8628b6a6910658a7882d14114977f5d69c69440c186a
-            366136
+            a290a60af73c32c09d8045440ae2947de465252f \
+            be13ec1de1b9362a1112913871f390abb0bc85a61ff239eea3929264ace10ad8 \
+            537820
         }
         ""
         ""
@@ -475,9 +500,9 @@ array set modules {
     }
     qtlottie {
         {
-            b2a3b0a303a549388c838720fb93bc4c356ece4f
-            ff6c52e04566ecadee351eb3b803237bf07d417e4bb27d2122a5879618f1693d
-            91844
+            72ac648161f4c785d6f13bc1a7ae5726bf369f7e \
+            90e63b85d853be7a46c05cd46bef6ed21e452aa0de77f509fe372cb165a16d34 \
+            832240
         }
         ""
         ""
@@ -490,9 +515,9 @@ array set modules {
     }
     qtquicktimeline {
         {
-            387c316629a5c555f1e3719959a70619d6f8e5c6
-            3808c447c3a3af98c797f12f38d3c371c628c35d34123ce7a7e1f580e55e3da5
-            113348
+            1abab7578491fbe3e828230c1759227ac9fe476a \
+            2dea872fa020f7f0b12a340127c88108cff00439e54f6bfe61853507e8f01617 \
+            97500
         }
         ""
         ""
@@ -505,9 +530,9 @@ array set modules {
     }
     qtquick3d {
         {
-            17030605c5065bd1a481f8495f11f50599a47cb4
-            78a38d565d449b939ffd1b30cacd5ba3e1b97c7a8c0a02fefc810ed5d4dc8050
-            44048520
+            af5ea0ff5e305c6cdb0159803547c535daf19948 \
+            32ba7a637f05ae2e198b215a814a3945b6b9ddd3b5fafff2406436994ccc0843 \
+            70679156
         }
         ""
         "port:assimp"
@@ -520,9 +545,9 @@ array set modules {
     }
     qtshadertools {
         {
-            488113b3273e2ec486abba0a5495a5916ff80575
-            c648b74ce3e769a20bd62792a589c540bceacfedf2f38fc7273d2c39782768f8
-            1001780
+            fb23682d27223689ab3c0c63f766925b1ca2a0cc \
+            f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877 \
+            1244764
         }
         ""
         ""
@@ -535,9 +560,9 @@ array set modules {
     }
     qt5compat {
         {
-            53ae2a93d8568314c696776311650901e563b3c6
-            d4b249abb823d575eee9045c24d924ba8d1276e6be7735b287689991d998aa7a
-            14638428
+            48937acdbd15530a5ac4c1b82ec2768a1e626b14 \
+            32f47f68de1299d48faf02858be66fd708ee1273b1579e4fad474e7e728318b5 \
+            14639700
         }
         ""
         "path:lib/pkgconfig/icu-uc.pc:icu port:libiconv"
@@ -545,50 +570,125 @@ array set modules {
         {"Qt 5 Core Compatibility APIs"}
         "status = deprecated"
         "variant overrides: "
-        "revision 2"
+        "revision 0"
         "License: "
     }
     qtlanguageserver {
         {
-            f03552565c952d8c97fc77760966e4b9d6059ef7
-            0e881006442e19c7c4a6d229c342cc685142568e2b41f843e73cddf4c3d37975
-            153856
+            cf9a968c81711d4e2f80419b8ea7b02f49c86586 \
+            4e9315a05fb9ef7c8e33d1077b11ea40a364947a8a77768bb4dab58a189ea7e7 \
+            135596
         }
         ""
         ""
         "qtbase"
         {"Qt Language Server"}
         "status = preview"
-        "variant overrides: "
+        "variant overrides: ~docs"
         "revision 0"
         "License: "
     }
     qthttpserver {
         {
-            1fbd0194e5be04caa30d2c04cec81e719eda0c58
-            c37adcadc779b972ceecd739717c4cc3b90487c3387c61eaf2aa94daaf30c179
-            121772
+            7e8df0752ed852424e1b3c7ee11000972035f196 \
+            eb2004bc8a9703f19530bc2f95e1b5ab7bbdd719ece8b8b028a7f304d623c02b \
+            190796
         }
         ""
         ""
         "qtbase"
         {"Qt HTTP Server"}
-        "status = preview; GPLv3 license only"
+        "GPLv3 license only"
         "variant overrides: "
         "revision 0"
         "License: {GPL-3 OpenSSLException}"
     }
     qtquick3dphysics {
         {
-            312ff38521a1ce290aaa0c1f9bc44799ea2ecd4e
-            ab86e8a3c44c31082022259375e7984f9955f81e9de2c846cef563c7562ddb15
-            2965840
+            2211a547ba98f5e183261b4080ceed00443725f1 \
+            4aefd34b370eac6cd122124bf2e90cd0a9fe8b329bf7c14e2c8ea013bbd3548e \
+            4717428
         }
         ""
         ""
         "qtbase qtdeclarative qtquick3d qtshadertools"
         {"Qt Quick 3D Physics"}
-        "status = preview; GPLv3 license only"
+        "GPLv3 license only"
+        "variant overrides: "
+        "revision 0"
+        "License: {GPL-3 OpenSSLException}"
+    }
+    qtgrpc {
+        {
+            c3cccda9ebc9ecf979e258e058becbb3c4d5a6f9 \
+            b68068b0b60924dde6199950ff0f813feb93f7df62a1f2c854e63dbb6b509f67 \
+            778972
+        }
+        ""
+        "port:abseil port:protobuf3-cpp"
+        "qtbase qtdeclarative"
+        {"Qt GRPC"}
+        "GPLv3 license only"
+        "variant overrides: "
+        "revision 0"
+        "License: {GPL-3 OpenSSLException}"
+    }
+    qtquickeffectmaker {
+        {
+            54a07e6059ce5082836f94911e0b01c61a562d3d \
+            9dad8295b7bdd1bdb02a2d25f6c9dafb2d4bcdfcbf4de78fc0879f09f1933cb1 \
+            4343520
+        }
+        ""
+        ""
+        "qtbase qtdeclarative qtquick3d qtshadertools"
+        {"Qt Quick Effects"}
+        ""
+        "variant overrides: "
+        "revision 0"
+        ""
+    }
+    qtgraphs {
+        {
+            ca65ec4fd69117f6691cf318d4ec3858b5108548 \
+            41bf52c13ab64e69037604187ba8d20463b9d1db292d8e2ad89e1be04a14298d \
+            9323540
+        }
+        ""
+        ""
+        "qtbase qtdeclarative qtquick3d"
+        {"Qt Graphs"}
+        ""
+        "variant overrides: "
+        "revision 0"
+        "License: {GPL-3 OpenSSLException}"
+    }
+    qttasktree {
+        {
+            fdbf7ddc623eda12f372d41426418647668e320a \
+            444dd860f83da3fadc69fd7d552307ee86f906ada46838c5b7538069784e7eef \
+            259856
+        }
+        ""
+        ""
+        "qtbase"
+        {"Qt TaskTree"}
+        "status = preview"
+        "variant overrides: "
+        "revision 0"
+        "License: {GPL-3 OpenSSLException}"
+    }
+    qtcanvaspainter {
+        {
+            1157ea74841b2b535905574a5f6ccdfb4f56ddc9 \
+            61689df289faeef4a832f4ed6ee8b2e408f0a577101e61070daa42c54c22ce3d \
+            1142792
+        }
+        ""
+        ""
+        "qtbase qtdeclarative qtshadertools"
+        {"Qt Canvas Painter"}
+        "status = preview"
         "variant overrides: "
         "revision 0"
         "License: {GPL-3 OpenSSLException}"
@@ -635,6 +735,30 @@ array set sql_plugins {
         "revision 0"
         {sql-psql}
         {
+            postgresql18 {
+                "port:postgresql18"
+                {
+                    -DPostgreSQL_INCLUDE_DIR=${prefix}/include/postgresql18
+                    -DPostgreSQL_TYPE_INCLUDE_DIR=${prefix}/include/postgresql18
+                    -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql18
+                }
+            }
+            postgresql17 {
+                "port:postgresql17"
+                {
+                    -DPostgreSQL_INCLUDE_DIR=${prefix}/include/postgresql17
+                    -DPostgreSQL_TYPE_INCLUDE_DIR=${prefix}/include/postgresql17
+                    -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql17
+                }
+            }
+            postgresql16 {
+                "port:postgresql16"
+                {
+                    -DPostgreSQL_INCLUDE_DIR=${prefix}/include/postgresql16
+                    -DPostgreSQL_TYPE_INCLUDE_DIR=${prefix}/include/postgresql16
+                    -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql16
+                }
+            }
             postgresql15 {
                 "port:postgresql15"
                 {
@@ -651,30 +775,6 @@ array set sql_plugins {
                     -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql14
                 }
             }
-            postgresql13 {
-                "port:postgresql13"
-                {
-                    -DPostgreSQL_INCLUDE_DIR=${prefix}/include/postgresql13
-                    -DPostgreSQL_TYPE_INCLUDE_DIR=${prefix}/include/postgresql13
-                    -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql13
-                }
-            }
-            postgresql12 {
-                "port:postgresql12"
-                {
-                    -DPostgreSQL_INCLUDE_DIR=${prefix}/include/postgresql12
-                    -DPostgreSQL_TYPE_INCLUDE_DIR=${prefix}/include/postgresql12
-                    -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql12
-                }
-            }
-            postgresql11 {
-                "port:postgresql11"
-                {
-                    -DPostgreSQL_INCLUDE_DIR=${prefix}/include/postgresql11
-                    -DPostgreSQL_TYPE_INCLUDE_DIR=${prefix}/include/postgresql11
-                    -DCMAKE_LIBRARY_PATH=${prefix}/lib/postgresql11
-                }
-            }
         }
     }
     mysql {
@@ -682,39 +782,32 @@ array set sql_plugins {
         "revision 0"
         {sql-mysql}
         {
+            mariadb12_3 {
+                "port:mariadb-12.3"
+                {
+                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-12.3/mysql
+                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-12.3/mysql/libmariadb.dylib
+                }
+            }
+            mariadb11_8 {
+                "port:mariadb-11.8"
+                {
+                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-11.8/mysql
+                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-11.8/mysql/libmariadb.dylib
+                }
+            }
+            mariadb11_4 {
+                "port:mariadb-11.4"
+                {
+                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-11.4/mysql
+                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-11.4/mysql/libmariadb.dylib
+                }
+            }
             mariadb10_11 {
                 "port:mariadb-10.11"
                 {
                     -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-10.11/mysql
                     -DMySQL_LIBRARY=${prefix}/lib/mariadb-10.11/mysql/libmariadb.dylib
-                }
-            }
-            mariadb10_10 {
-                "port:mariadb-10.10"
-                {
-                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-10.10/mysql
-                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-10.10/mysql/libmariadb.dylib
-                }
-            }
-            mariadb10_9 {
-                "port:mariadb-10.9"
-                {
-                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-10.9/mysql
-                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-10.9/mysql/libmariadb.dylib
-                }
-            }
-            mariadb10_8 {
-                "port:mariadb-10.8"
-                {
-                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-10.8/mysql
-                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-10.8/mysql/libmariadb.dylib
-                }
-            }
-            mariadb10_9 {
-                "port:mariadb-10.7"
-                {
-                    -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-10.7/mysql
-                    -DMySQL_LIBRARY=${prefix}/lib/mariadb-10.7/mysql/libmariadb.dylib
                 }
             }
             mariadb10_6 {
@@ -732,7 +825,7 @@ array set sql_plugins {
                 }
             }
             mariadb10_4 {
-                "port:mariadb-10.6"
+                "port:mariadb-10.4"
                 {
                     -DMySQL_INCLUDE_DIR=${prefix}/include/mariadb-10.4/mysql
                     -DMySQL_LIBRARY=${prefix}/lib/mariadb-10.4/mysql/libmariadb.dylib
@@ -745,19 +838,13 @@ array set sql_plugins {
                     -DMySQL_LIBRARY=${prefix}/lib/mysql8/mysql/libmysqlclient.dylib
                 }
             }
-            mysql81 {
-                "port:mysql81"
-                {
-                    -DMySQL_INCLUDE_DIR=${prefix}/include/mysql81/mysql
-                    -DMySQL_LIBRARY=${prefix}/lib/mysql81/mysql/libmysqlclient.dylib
-                }
-            }
         }
     }
 }
 
 foreach {module module_info} [array get modules] {
     subport ${name}-${module} {
+
         distname                            ${module}-everywhere-src-${version}
 
         revision                            [regexp -inline {[0-9]+} [lindex ${module_info} 7]]
@@ -833,6 +920,18 @@ foreach {module module_info} [array get modules] {
     if { [lsearch -exact [lindex ${module_info} 6] "~docs"] != -1 } { continue }
 
     subport ${name}-${module}-docs {
+
+        # minimum supported versions have changed over time and new qtXY ports were added
+        # this attempts to provide a clean "upgrade" path for user who had  "qt6-XY" (sub)ports installed
+        # on a system that is no longer supported
+        if {${os.platform} eq "darwin" && ${os.major} < 23 && ${os.major} >= 21} {
+            PortGroup               obsolete 1.0
+            replaced_by             qt67-${module}-docs
+        } elseif {${os.platform} eq "darwin" && ${os.major} < 21 && ${os.major} >= 18} {
+            PortGroup               obsolete 1.0
+            replaced_by             qt64-${module}-docs
+        }
+
         distname                            ${module}-everywhere-src-${version}
 
         revision                            [regexp -inline {[0-9]+} [lindex ${module_info} 7]]
@@ -886,6 +985,18 @@ foreach {driver driver_info} [array get sql_plugins] {
     set sql_variants                        [lindex ${driver_info} 3]
 
     subport ${name}-${driver}-plugin {
+
+        # minimum supported versions have changed over time and new qtXY ports were added
+        # this attempts to provide a clean "upgrade" path for user who had  "qt6-XY" (sub)ports installed
+        # on a system that is no longer supported
+        if {${os.platform} eq "darwin" && ${os.major} < 23 && ${os.major} >= 21} {
+            PortGroup               obsolete 1.0
+            replaced_by             qt67-${driver}-plugin
+        } elseif {${os.platform} eq "darwin" && ${os.major} < 21 && ${os.major} >= 18} {
+            PortGroup               obsolete 1.0
+            replaced_by             qt64-${driver}-plugin
+        }
+
         distname                            qtbase-everywhere-src-${version}
 
         revision                            ${revision_string}
@@ -944,16 +1055,19 @@ foreach {driver driver_info} [array get sql_plugins] {
                 configure.post_args-append  {*}[subst [lindex ${variant_info} 1]]
             }
         }
+
+        post-destroot {
+            if {[file exists ${qt6.dir}/sbom/qsqlitedriverplugins-${version}.spdx]} {
+                file delete ${destroot}${qt6.dir}/sbom/qsqlitedriverplugins-${version}.spdx
+            }
+        }
+    notes "${destroot}${qt6.dir}/sbom/qsqlitedriverplugins-${version}.spdx"
     }
 }
 
 ###############################################################################
 # Special Cases
 ###############################################################################
-subport ${name}-qtdeclarative {
-    patchfiles-append               patch-qtdeclarative-xcode11.3.diff
-}
-
 subport ${name}-qttools {
     configure.env-append            LLVM_INSTALL_DIR=${prefix}/libexec/llvm-${llvm_version}
 
@@ -968,95 +1082,80 @@ subport ${name}-qttools {
 }
 
 if { ${subport} in [list "${name}-qtwebengine" "${name}-qtwebengine-docs"] } {
-    configure.env-append            PYTHON3_PATH=${prefix}/Library/Frameworks/Python.framework/Versions/${python_branch}/bin
+    PortGroup                       metal 1.0
+
+    # the qt6-qtwebengine release is decoupled from the general Qt6 release schedule
+    version                         6.140.0
+    distname                        qtwebengine-everywhere-src-${version}
+    master_sites                    https://download.qt.io/official_releases/qtwebengine/6.140/${version}/src/
+
+    compiler.cxx_standard           2020
+    compiler.blacklist-append       {clang < 1700}
+
+    configure.env-append            PYTHON3_PATH=${frameworks_dir}/Python.framework/Versions/${python_branch}/bin
+
     # in ${worksrcpath}, `${qt6.dir}/bin/qt-configure-module . -help` and `${qt6.dir}/bin/qt-configure-module . -list-features`
     # it is not clear why, but icu and ffmpeg support must be added manually
     # native-spellchecker support is off by default
     # support for proprietary codecs could by added via `-webengine-proprietary-codecs`
-    configure.args-append           -webengine-icu \
-                                    -webengine-ffmpeg \
-                                    -webengine-native-spellchecker
+    configure.args-append           -webengine-native-spellchecker
+
+    # attempt to limit the resources for building QtWebEngine
+    # see: https://trac.macports.org/ticket/73057
+    build.mem_per_job               2048
+    build.env-append                NINJAJOBS=${build.jobs} \
+                                    NINJAFLAGS=-j${build.jobs}
 
     # avoid
     #     xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer
     #     directory '/Library/Developer/CommandLineTools' is a command line tools
     #     instance
     use_xcode                       yes
+
+    # Fix build with Xcode 26, metal and metallib have moved
+    # see: https://trac.macports.org/ticket/73037
+    patchfiles-append               patch-qtwebengine-metal-toolchain.diff
 }
 
 subport ${name}-qtwebengine {
     # manually install icudtl.dat
     post-destroot {
-        xinstall -m 644 ${worksrcpath}/src/3rdparty/chromium/third_party/icu/common/icudtl.dat \
-                        ${destroot}${qt6.dir}/lib/QtWebEngineCore.framework/Resources/
+        xinstall -m 0644 ${worksrcpath}/src/3rdparty/chromium/third_party/icu/common/icudtl.dat \
+                         ${destroot}${qt6.dir}/lib/QtWebEngineCore.framework/Resources/
     }
 }
 
 subport ${name}-qtmultimedia {
-    patchfiles-append               patch-qtmultimedia-macos_10.14_sdk.diff
-
     # GStreamer will be found if gstreamer1 and gstreamer1-gst-plugins-base are installed
     # however, an error will ensue since the GStreamer support requires "Linux DMA buffer support"
     # see
     #     https://code.qt.io/cgit/qt/qtmultimedia.git/tree/src/plugins/multimedia/gstreamer/CMakeLists.txt
     #     https://code.qt.io/cgit/qt/qtmultimedia.git/tree/src/multimedia/configure.cmake
+    set ffmpeg_ver                  8
     configure.args-append           -no-gstreamer
-
-    # std::unary_function removed in Xcode clang 15
-    patchfiles-append patch-qtmultimedia_no_std_unary_function.diff
+    configure.post_args-append      -DFFMPEG_DIR=${prefix}/libexec/ffmpeg${ffmpeg_ver}
+    configure.cflags-prepend        -I${prefix}/libexec/ffmpeg${ffmpeg_ver}/include
+    configure.ldflags-prepend       -L${prefix}/libexec/ffmpeg${ffmpeg_ver}/lib
 }
 
 subport ${name}-qt5compat {
     patchfiles-append               patch-qt5compat-find_libs.diff
 }
 
-subport ${name}-qtsvg {
-    patchfiles-append               CVE-2023-32573-qtsvg.diff
-}
-
 subport ${name}-qtspeech {
-    patchfiles-append               patch-qtspeech-macos_10.14_sdk.diff
-
     # ALSA is Linux only (https://www.alsa-project.org/wiki/Main_Page)
     # Speech Dispatcher *might* be made to work on macOS (https://freebsoft.org/speechd)
-    configure.args-append           -no-flite-alsa \
+    configure.args-append           -no-flite \
                                     -no-speechd
 }
 
-subport ${name}-qtpositioning {
-    patchfiles-append               patch-qtpositioning-macos_10.14_sdk.diff
-}
-
 if { ${subport} eq "${name}-qtbase" || ${subport} eq "${name}-qtbase-docs" } {
-    # allow building with macOS 10.14 SDK
-    # see https://trac.macports.org/ticket/64345
-    patchfiles-append               patch-qtbase-macos_10.14_sdk.diff
-
-    # error: no matching function for call to '_mm256_maskz_cvtps_ph'
-    # note: candidate function not viable: requires 2 arguments, but 3 were provided
-    # see https://trac.macports.org/ticket/67802
-    patchfiles-append               patch-qtbase-intel_intrinsics.diff
-
-    # see https://trac.macports.org/ticket/68204
-    patchfiles-append               qtbase-qmake-xcode-15.patch
-
-    # see https://trac.macports.org/ticket/67980
-    patchfiles-append               patch-qtbase-memory_resource.diff
-
-    # Fixes deploying application libraries with .so extension.
-    # glib gio modules, this also applies to gstreamer since macports
-    # currently uses an older version of gstreamer which uses .so
-    # extensions for plugins.
-    # see https://codereview.qt-project.org/c/qt/qtbase/+/507393
-    patchfiles-append               patch-qtbase-macdeployqt.diff
 
     configure.pre_args-replace      --prefix=${prefix} \
                                     "-prefix ${qt6.dir}"
 
     # configure options:
-    configure.args-append           -opensource \
-                                    -confirm-license \
-                                    -shared \
+    configure.args-append           -shared \
                                     -accessibility
 
     # SQL Options
@@ -1067,8 +1166,7 @@ if { ${subport} eq "${name}-qtbase" || ${subport} eq "${name}-qtbase-docs" } {
     # use -Oz instead of -O2
     configure.args-append           -optimize-size
 
-    configure.args-append           -no-testcocoon \
-                                    -pkg-config
+    configure.args-append           -pkg-config
 
     # Third Party Libraries:
     configure.args-append           -system-zlib \
@@ -1080,14 +1178,14 @@ if { ${subport} eq "${name}-qtbase" || ${subport} eq "${name}-qtbase-docs" } {
                                     -system-freetype \
                                     -system-harfbuzz \
                                     -system-pcre \
+                                    -system-doubleconversion \
                                     -no-openssl \
                                     -no-libproxy \
                                     -glib \
                                     -no-gtk
 
     # additional options:
-    configure.args-append           {-make tools} \
-                                    {-nomake examples} \
+    configure.args-append           {-nomake examples} \
                                     {-nomake tests} \
                                     -gui \
                                     -widgets \
@@ -1129,6 +1227,8 @@ if { ${subport} eq "${name}-qtbase" || ${subport} eq "${name}-qtbase-docs" } {
 subport ${name}-qtbase {
     # this subport uses configure script
     PortGroup                       openssl 1.0
+
+    conflicts_build                 wayland
 
     build.cmd                       ninja
     build.post_args-append          -v
@@ -1181,7 +1281,7 @@ subport ${name}-qtbase {
         reinplace                   "s|${prefix}/bin/cmake|/Applications/CMake.app/Contents/bin/cmake|g" \
                                     ${destroot}${qt6.dir}/bin/qt-cmake
         reinplace                   "s|${prefix}/bin/cmake|/Applications/CMake.app/Contents/bin/cmake|g" \
-                                    ${destroot}${qt6.dir}/bin/qt-cmake-private
+                                    ${destroot}${qt6.dir}/bin/qt-cmake-create
 
         if { "${qt6.dir}" ne "${prefix}" } {
             # Add dummy cmake find modules that forward to the real ones
@@ -1337,6 +1437,17 @@ post-destroot {
         ln -s                       ${qt6.dir}/bin/${app} \
                                     ${destroot}${applications_dir}/Qt6
     }
+
+    # put configuration files in places they will be found automatically
+    set qt_libs_dir ${qt6.dir}/lib
+    if { ${qt_libs_dir} ne "${prefix}/lib" } {
+
+        # put link to pkgconfig files in place where pkgconfig will find it
+        xinstall -d -m 0755 ${destroot}${prefix}/lib/pkgconfig
+        foreach pcfile [glob -nocomplain -tails -directory ${destroot}${qt_libs_dir}/pkgconfig *.pc] {
+            ln -s ${qt_libs_dir}/pkgconfig/${pcfile} ${destroot}${prefix}/lib/pkgconfig
+        }
+    }
 }
 
 livecheck.type                      none
@@ -1385,5 +1496,5 @@ subport ${name} {
 
     livecheck.type                  regex
     livecheck.url                   https://download.qt.io/archive/qt/${branch}/
-    livecheck.regex                 (\\d+(\\.\\d+)+)
+    livecheck.regex                 (\\d+(\\.\\d+)\\.\\d+)
 }

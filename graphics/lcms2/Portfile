@@ -2,10 +2,10 @@
 
 PortSystem              1.0
 PortGroup               muniversal 1.0
+PortGroup               github 1.0
 
 name                    lcms2
-version                 2.15
-revision                0
+github.setup            mm2 Little-CMS 2.20 lcms
 worksrcdir              lcms2-${version}
 categories              graphics
 maintainers             nomaintainer
@@ -22,12 +22,14 @@ long_description        LCMS is the Little Color Management System, a portable \
 
 homepage                https://littlecms.com/
 
+distname                ${name}-${version}
+github.tarball_from     releases
 master_sites            sourceforge:project/lcms/lcms/${version}/ \
                         ${homepage}
 
-checksums               rmd160  959b34aaf22f323adc4bf30788d0823d79eb7cce \
-                        sha256  b20cbcbd0f503433be2a4e81462106fa61050a35074dc24a4e356792d971ab39 \
-                        size    7548405
+checksums           rmd160  fd3258886046890d33036c613145617e0b2503c4 \
+                    sha256  18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9 \
+                    size    5477898
 
 # Disable use of obsolete 'register' storage class; causes dependent build errors with newer compilers:
 # lcms2.h: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
@@ -46,6 +48,5 @@ if {[vercmp ${xcodeversion} 10.0] >= 0 && ${universal_possible} && [variant_isse
 test.run                yes
 test.target             check
 
-livecheck.type          regex
-livecheck.url           https://littlecms.com/tags/releases
-livecheck.regex         "Little CMS (\\d+(?:\\.\\d+)+)"
+# only allow numbers, to avoid pre-release versions
+github.livecheck.regex  {([0-9.]+)}

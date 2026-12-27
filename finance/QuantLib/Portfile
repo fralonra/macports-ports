@@ -2,16 +2,13 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           boost 1.0
 
-boost.version       1.78
-
-github.setup        lballabio QuantLib 1.30 QuantLib-v
-revision            1
-checksums           rmd160  b6df70f4b872b28d6d2d87826caa5c85b4b2843d \
-                    sha256  10159054b68cb9a39480d9000b87851f49e6f42474a4cb9367e934bece2363f3 \
-                    size    9365725
+github.setup        lballabio QuantLib 1.44 v
+revision            0
+checksums           rmd160  0f5f29e2f17af62c5b39310153a5db0b80a20267 \
+                    sha256  34d7787a367404447f84be6942b19fd091f1e8e45a380d3f153e6cd8c4bb8ad8 \
+                    size    9749102
 
 categories          finance
 maintainers         {ryandesign @ryandesign} openmaintainer
@@ -28,11 +25,11 @@ homepage            https://www.quantlib.org
 github.tarball_from releases
 
 compiler.cxx_standard \
-                    2011
+                    2017
 
-# https://github.com/lballabio/QuantLib/issues/1091
-# error: default initialization of an object of const type 'const ext::function<Real (Real)>' (aka 'const function<double (double)>') without a user-provided default constructor
-compiler.blacklist-append {clang < 900}
+boost.version       1.88
+boost.depends_type  build
 
-configure.args      --with-boost-include=[boost::include_dir] \
-                    --with-boost-lib=[boost::lib_dir]
+configure.args      --with-boost-include=[boost::include_dir]
+
+github.livecheck.regex {([0-9.]+)}

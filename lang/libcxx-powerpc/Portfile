@@ -25,7 +25,7 @@ version                     7.1.1
 revision                    1
 
 categories                  lang devel
-maintainers                 {@barracuda156 gmail.com:vital.had} {@catap korins.ky:kirill} openmaintainer
+maintainers                 nomaintainer
 license                     NCSA
 
 description                 libc++ is an implementation of the C++ standard library, targeting C++11
@@ -39,6 +39,9 @@ set upstream_ver            7.1.0
 homepage                    https://llvm.org
 master_sites                https://releases.llvm.org/${upstream_ver}
 
+if {[vercmp [macports_version] >= 2.12.99]} {
+    extract.add_deps    no
+}
 depends_extract             port:xz-bootstrap
 depends_skip_archcheck-append \
                             xz-bootstrap
@@ -87,7 +90,7 @@ post-extract {
     move ${workpath}/libcxxabi-${upstream_ver}.src ${llvmdir}/libcxxabi
 }
 
-patch.pre_args              -p1
+patch.pre_args-replace  -p0 -p1
 patch.dir                   ${llvmdir}
 # Patches from: https://github.com/iains/LLVM-7-branch
 # libcxxabi
@@ -141,7 +144,6 @@ cmake.generator             {Unix Makefiles}
 
 # As long as the port is explicitly for PowerPC and in single version, we can install into the prefix:
 cmake.install_prefix        ${prefix}/libexec/llvm-${version}
-cmake.install_rpath
 
 configure.pre_args-replace  {*}[cmake::system_prefix_path] \
                             -DCMAKE_SYSTEM_PREFIX_PATH="${cmake.install_prefix}\;/usr"

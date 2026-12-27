@@ -6,12 +6,13 @@ PortGroup           python 1.0
 
 epoch               1
 # Don't upgrade past py-spaCy's highest supported version.
-github.setup        explosion catalogue 2.0.7 v
+github.setup        explosion catalogue 2.0.10 v
+github.tarball_from archive
 revision            0
 
-checksums           rmd160  b358de804e66a737293065beb18bd04693fef2d9 \
-                    sha256  4d38d8cf2b8847330e4c3250bfcb13b3f9cfa6ba78f08fa48f3cbdce32fbac31 \
-                    size    16007
+checksums           rmd160  d58489f70dcb99f202cf60d6aef18f12d0141b20 \
+                    sha256  e1a6ba957daf33383d47d72a513af8c774b925e1f18b07355d92dae6fef4919a \
+                    size    16549
 
 name                py-${github.project}
 categories-append   devel
@@ -34,17 +35,9 @@ long_description    catalogue is a tiny, zero-dependencies library\
                     instead saved the function, you'd have to use\
                     Pickle for serialization, which has many drawbacks.
 
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
-    if {${python.version} < 38} {
-        depends_build-append \
-                    port:py${python.version}-importlib-metadata
-    }
-
     test.run        yes
 
     post-destroot {

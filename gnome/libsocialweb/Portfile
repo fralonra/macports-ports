@@ -5,14 +5,13 @@ PortGroup           gobject_introspection 1.0
 
 name                libsocialweb
 version             0.25.21
-revision            2
+revision            4
 license             LGPL-2.1
 set branch          [join [lrange [split ${version} .] 0 1] .]
 description         A personal social data server.
 long_description    ${description}
 maintainers         {devans @dbevans} openmaintainer
 categories          gnome devel
-platforms           darwin
 homepage            https://wiki.gnome.org/Librest
 master_sites        gnome:sources/${name}/${branch}/
 
@@ -26,16 +25,17 @@ depends_build       port:pkgconfig \
                     port:gtk-doc \
                     port:autoconf \
                     port:automake \
-                    port:libtool
+                    port:libtool \
+                    path:bin/vala:vala
 
 depends_lib         path:lib/pkgconfig/glib-2.0.pc:glib2 \
                     port:gconf \
                     port:dbus-glib \
+                    port:dbus \
                     port:json-glib \
-                    path:lib/pkgconfig/libsoup-2.4.pc:libsoup \
+                    port:libsoup-2.4 \
                     port:libgnome-keyring \
-                    port:rest \
-                    path:bin/vala:vala
+                    port:rest-0.7
 
 gobject_introspection yes
 

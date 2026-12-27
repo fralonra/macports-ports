@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-latex
-version             66204
+version             78101
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: LaTeX fundamental packages
 long_description    These packages are either mandated by the core LaTeX team, or very widely used and strongly recommended in practice.
 
-checksums           texlive-latex-66204-run.tar.xz \
-                    rmd160  5b6910ada55d020ad052f0175f05bde82f4b531f \
-                    sha256  f9905ebf199e4cd375fd8721a494bb2893128601bb1ed128f15f829d0dd1328f \
-                    size    89048760 \
-                    texlive-latex-66204-doc.tar.xz \
-                    rmd160  a66124232c7bcc0109756371f61702dc588e68e0 \
-                    sha256  b3d7a9add4a61e8f57241cc055d66d0e7516fab433db95c1e3c142a50cda169f \
-                    size    84415104 \
-                    texlive-latex-66204-src.tar.xz \
-                    rmd160  4caeb76b523a19924a7a6c16c3281f0a28e65cc6 \
-                    sha256  1113353b2183434592c5c1d1ade6fc2b9e0d48d55aad68de659889f95e58ce1a \
-                    size    3619080
+checksums           texlive-latex-78101-run.tar.xz \
+                    rmd160  9caff41a69c4d43b803a7baa224d36d02182338e \
+                    sha256  73e60cb66812c47bc7a61f50d2ae632c0a591f05274fad1f91e097cd7b1f8f38 \
+                    size    1280008 \
+                    texlive-latex-78101-doc.tar.xz \
+                    rmd160  51a45165d28e20f23cb07af6ff905284c1e85f44 \
+                    sha256  12175c290d12c3a609f67d21fa71547903b19e6ab100050d29ed7019c90adef5 \
+                    size    91351848 \
+                    texlive-latex-78101-src.tar.xz \
+                    rmd160  195ec7a0cbbe78ea94bbfd3fbe94e0cc9725d2fe \
+                    sha256  18cced5dc701c22e2dfd1cc1a1caf845f6a5dde2091183c370003ba00e232ff2 \
+                    size    4151268
 
 depends_lib         port:texlive-basic
 
@@ -43,5 +43,18 @@ texlive.maps      \
 
 texlive.binaries    dvilualatex latex lualatex mptopdf pdflatex
 
+pre-activate {
+    # Handle conflicts for TL2025 upgrade
+    if { ![catch {set vers [lindex [registry_active texlive-latex-recommended] 0]}]
+         && ([vercmp [lindex $vers 1] 74487] < 0) } {
+        registry_deactivate_composite texlive-latex-recommended "" [list ports_nodepcheck 1]
+    }
+
+    # Handle conflicts for TL2026 upgrade
+    if { ![catch {set vers [lindex [registry_active texlive-luatex] 0]}]
+         && ([vercmp [lindex $vers 1] 78219] < 0) } {
+        registry_deactivate_composite texlive-luatex "" [list ports_nodepcheck 1]
+    }
+}
 
 texlive.texmfport

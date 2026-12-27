@@ -1,0 +1,21 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-diskcache
+version             5.6.4
+revision            0
+
+license             Apache-3
+maintainers         {mps @Schamschula} openmaintainer
+description         DiskCache is an Apache2 licensed disk and file backed cache library, \
+                    written in pure-Python, and compatible with Django.
+long_description    {*}${description}
+homepage            https://grantjenks.com/docs/diskcache/
+
+checksums           rmd160  997ad82b39581ee6e8ec12d6aaa5e85ca9c37988 \
+                    sha256  2aef168044f9ca1323b7771423b60f63af912430795f82e868891bf4f2f0a21c \
+                    size    68052
+
+python.versions     311 312 313 314 315

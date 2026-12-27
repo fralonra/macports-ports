@@ -3,30 +3,27 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/golang/tools 0.17.0 v
-github.tarball_from archive
+go.setup            github.com/golang/tools 0.54.0 v
+go.offline_build    no
+go.toolchain_min    1.26.0
 epoch               7
 revision            0
 
 name                go-tools
 categories          devel
 license             BSD
-maintainers         {ciserlohn @ci42} {@enckse voidedtech.com:enckse} \
+maintainers         {ciserlohn @ci42} \
+                    {@enckse voidedtech.com:enckse} \
                     {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 description         Various packages and tools that support the Go programming language.
-long_description    ${description}
+long_description    {*}${description}
 
-checksums           rmd160  01ca90d0200d01d896996d4bd7f0ab860c261cb8 \
-                    sha256  cfa2b81b912142f1c923e3afb4c18618b3d28b0fa053abc3e67b75965c2e71c7 \
-                    size    3640573
+checksums           rmd160  726e6b154e45a9992d3b46b4fed406aecfe44d6a \
+                    sha256  80dc8338045e949a871411cd6a782a7c1aded8cd564ec8e3105df4bcb5f6c43a \
+                    size    8893529
 
-# FIXME: This port currently can't be built without allowing go mod to fetch
-# dependencies during the build phase. See
-# https://trac.macports.org/ticket/61192
-go.offline_build no
-
-build.args          -o bin/ ./cmd/... ./cmd/auth/...
+build.args-append   -o ./bin/ ./cmd/...
 
 destroot {
     set dp_bin ${destroot}${prefix}/bin

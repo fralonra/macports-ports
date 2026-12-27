@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/homeport/havener 2.0.8 v
-github.tarball_from archive
+go.setup            github.com/homeport/havener 2.2.7 v
+go.toolchain_min    1.24.0
 revision            0
 
 description         A swiss army knife for Kubernetes tasks
@@ -17,16 +17,16 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  4ce7708206c4b420091a19878d54383cda6c2fc8 \
-                    sha256  b959adee700fa42618bf49b578cd55b4471d54db351a12c513bf2ad2fa3368c4 \
-                    size    474936
-
-# Allow deps to be fetched at build time
-go.offline_build no
+checksums           rmd160  843fc584ede12e3d2849ad8bf172f04fb2d8f04a \
+                    sha256  f923cd42bb4ded5535aa089037bc285110b2bc335ae108553e50ac8bddeafff0 \
+                    size    10655668
 
 build.pre_args-append \
-    -ldflags \" -s -w  \
-    -X ${go.package}/internal/cmd.version=${github.tag_prefix}${version} \"
+    -ldflags \" \
+        -s -w  \
+        -X ${go.package}/internal/cmd.version=${github.tag_prefix}${version} \
+    \"
+
 build.args          ./cmd/${name}
 
 destroot {

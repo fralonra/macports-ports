@@ -1,6 +1,15 @@
---- ./build.sh	2023-05-29 17:29:20.000000000 -0400
-+++ ./build.sh	2023-05-29 17:34:27.000000000 -0400
-@@ -122,7 +122,19 @@
+--- ./build.sh.orig
++++ ./build.sh
+@@ -76,7 +76,7 @@
+ 	shift
+ done
+ 
+-configdir="${destdir}etc/maddy"
++configdir="${destdir}${prefix}/etc/maddy"
+ 
+ if [ "$version" = "" ]; then
+ 	version=unknown
+@@ -123,7 +123,19 @@
  			-o "${builddir}/maddy" ${GOFLAGS} ./cmd/maddy
  	else
  		echo "-- Building main server executable..." >&2
@@ -21,14 +30,3 @@
  	fi
  
  	build_man_pages
-@@ -140,8 +152,8 @@
- 	command install -m 0755 -d "${destdir}/${prefix}/bin/"
- 	command install -m 0755 "${builddir}/maddy" "${destdir}/${prefix}/bin/"
- 	command ln -s maddy "${destdir}/${prefix}/bin/maddyctl"
--	command install -m 0755 -d "${destdir}/etc/maddy/"
--	command install -m 0644 ./maddy.conf "${destdir}/etc/maddy/maddy.conf"
-+	command install -m 0755 -d "${destdir}/${prefix}/etc/maddy/"
-+	command install -m 0644 ./maddy.conf "${destdir}/${prefix}/etc/maddy/maddy.conf"
- 
- 	# Attempt to install systemd units only for Linux.
- 	# Check is done using GOOS instead of uname -s to account for possible

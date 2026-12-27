@@ -3,22 +3,22 @@
 PortSystem              1.0
 PortGroup               github 1.0
 
-github.setup            Normaliz Normaliz 3.10.0
+github.setup            Normaliz Normaliz 3.11.0 v
 github.tarball_from     releases
 name                    normaliz
-revision                0
+revision                1
 categories              math science
 license                 GPL-3
-maintainers             {@catap korins.ky:kirill} openmaintainer
+maintainers             nomaintainer
 description             a tool for computations in affine monoids, vector configurations, lattice polytopes, and rational cones.
 long_description        {*}${description}
 
 homepage                https://www.normaliz.uni-osnabrueck.de/
 distname                ${name}-${version}
 
-checksums               rmd160  336d80ea88f0ddd8fc77d31ab256d4086410c713 \
-                        sha256  6ae8b1e678ed25f055c83eecaba3c6a2536ab0e6746ef171974196763fc9fe86 \
-                        size    5177794
+checksums               rmd160  8b29da2c9aa61c85bbb66f6abbbbe0105be8b646 \
+                        sha256  14441981afce3546c1c0f12b490714da3564af7a60d12ac0a494f9d2382d1a01 \
+                        size    6978759
 
 use_autoreconf          yes
 autoreconf.args         -fvi

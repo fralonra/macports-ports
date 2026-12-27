@@ -4,13 +4,11 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-yarl
-version             1.9.4
-revision            1
+version             1.25.1
+revision            0
+
 categories-append   devel
 license             Apache-2
-
-python.versions     37 38 39 310 311 312
-
 maintainers         {ipglider.org:miguel @ipglider} openmaintainer
 
 description         Yet another URL library.
@@ -18,11 +16,16 @@ long_description    URL library with immutable URL objects.
 
 homepage            https://github.com/aio-libs/yarl
 
-checksums           rmd160  9578af38851567b0dbba15aee861fe09fec8f723 \
-                    sha256  566db86717cf8080b99b58b083b773a908ae40f06681e87e589a976faf8246bf \
-                    size    141869
+python.versions     310 311 312 313 314 315
+
+checksums           rmd160  0b94f5efb0e97bbb2cdc1509274fe34bc4ca5dbe \
+                    sha256  03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7 \
+                    size    246245
 
 if {${name} ne ${subport}} {
+    build.env-append \
+                    YARL_BUILD_INPLACE=1
+
     depends_build-append    port:py${python.version}-cython \
                             port:py${python.version}-expandvars
 
@@ -32,9 +35,12 @@ if {${name} ne ${subport}} {
     }
 
     depends_lib-append      port:py${python.version}-idna \
-                            port:py${python.version}-multidict
+                            port:py${python.version}-multidict \
+                            port:py${python.version}-propcache
 
-    if {${python.version} < 38} {
-        depends_lib-append  port:py${python.version}-typing_extensions
-    }
+    depends_test-append     port:py${python.version}-pydantic \
+                            port:py${python.version}-hypothesis
+
+    test.run        yes
+    test.env-append PYTHONPATH=${destroot}${python.pkgd}
 }

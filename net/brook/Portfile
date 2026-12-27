@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/txthinking/brook 20230606 v
+go.setup            github.com/txthinking/brook 20270101 v
 revision            0
 
 categories          net
@@ -17,9 +17,9 @@ long_description    \
 homepage            https://www.txthinking.com
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  78bf738208bde8911513c1ad407926a3954bb2c7 \
-                        sha256  b16b4097969496a5ecc74ba1b2dc0378f90badf0d16f5f83bf025854b7ac4b7d \
-                        size    397957
+                        rmd160  86df5f4e20919e75bacbc9e01a95b16c3d72636a \
+                        sha256  43d8e5476918daa2d35fc63e8b0c94c0c1df8577f1d09103a3ab0f6141f29c0f \
+                        size    970995
 
 build.args          ./cli/brook
 

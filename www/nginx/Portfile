@@ -3,8 +3,9 @@
 PortSystem          1.0
 
 name                nginx
-version             1.24.0
+version             1.30.9
 revision            0
+
 categories          www mail
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
@@ -17,30 +18,15 @@ long_description    Nginx ("engine x") is an HTTP and reverse proxy server, a ma
                     server, and a generic TCP/UDP proxy server.
 
 homepage            https://nginx.org/
-master_sites        https://nginx.org/download:nginx \
-                    https://github.com/vkholodkov/nginx-upload-module/archive/:upload_module \
-                    https://github.com/evanmiller/mod_zip/archive/:zip_module \
-                    https://people.freebsd.org/~osa/:redis_module \
-                    https://github.com/masterzen/nginx-upload-progress-module/archive/:uploadprogress_module \
-                    https://github.com/openresty/echo-nginx-module/archive/:echo_module \
-                    https://github.com/arut/nginx-dav-ext-module/archive/:davext_module \
-                    https://github.com/leev/ngx_http_geoip2_module/archive/:geoip2_module \
-                    https://codeload.github.com/arut/nginx-rtmp-module/tar.gz/:rtmp_module \
-                    https://github.com/slact/nchan/archive/:http_push_module \
-                    https://github.com/simpl/ngx_devel_kit/archive/:devel_kit_module \
-                    https://github.com/openresty/lua-nginx-module/archive/:lua_module \
-                    https://github.com/openresty/headers-more-nginx-module/archive/:h_more_module \
-                    https://github.com/TeslaGov/ngx-http-auth-jwt-module/archive/:jwt_module \
-                    https://github.com/aperezdc/ngx-fancyindex/archive/:fancyindex_module \
-                    https://github.com/kaltura/nginx-vod-module/archive/:vod_module
+master_sites        https://nginx.org/download:nginx
 
 distfiles           ${name}-${version}${extract.suffix}:nginx
 checksums           ${name}-${version}${extract.suffix} \
-                    rmd160  e3ca7270b5d3a27b3f83ff50cc858e9011bea3e1 \
-                    sha256  77a2541637b92a621e3ee76776c8b7b40cf6d707e69ba53a940283e30ff2f55d \
-                    size    1112471
+                    rmd160  85e8e88788ab77cd7924abedad796802b0eeb475 \
+                    sha256  ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039 \
+                    size    1335461
 
-depends_lib         port:pcre \
+depends_lib         port:pcre2 \
                     port:zlib
 
 patchfiles          patch-auto__install.diff \
@@ -79,10 +65,6 @@ configure.args-append \
                     --http-fastcgi-temp-path=${nginx_rundir}/fastcgi_temp \
                     --http-uwsgi-temp-path=${nginx_rundir}/uwsgi_temp \
                     --with-compat
-
-# pcre2 breaks the lua module (https://trac.macports.org/ticket/65150)
-configure.args-append \
-                    --without-pcre2
 
 # remove --disable-dependency-tracking
 configure.universal_args-delete   --disable-dependency-tracking
@@ -153,6 +135,7 @@ variant davext description {Add WebDAV (extended) support to server} {
     set davext_filename     nginx-dav-ext-module
     set davext_version      3.0.0
     set davext_distname     ${davext_filename}-${davext_version}
+    master_sites-append     https://github.com/arut/nginx-dav-ext-module/archive/:davext_module
     distfiles-append        v${davext_version}.tar.gz:davext_module
     checksums-append        v${davext_version}.tar.gz \
                             rmd160  8d099215bde79492565a39c3c8feb7695138138e \
@@ -172,13 +155,14 @@ variant degradation description {Allow to return 204 or 444 code for some locati
 
 variant echo description {Brings echo, sleep, time, exec and more shell-style goodies to Nginx config file} {
     set echo_filename       echo-nginx-module
-    set echo_version        0.63
+    set echo_version        0.66
     set echo_distname       ${echo_filename}-${echo_version}
+    master_sites-append     https://github.com/openresty/echo-nginx-module/archive/:echo_module
     distfiles-append        v${echo_version}.tar.gz:echo_module
     checksums-append        v${echo_version}.tar.gz \
-                            rmd160  b280638afa7b59cf9956962fa568c23125d1ae75 \
-                            sha256  8af374d29592ef95baee53c91959c7b04927f11304c318a94f0ee140760515a4 \
-                            size    53421
+                            rmd160  8443945720711c3bc82e7b705fffe5c961d8bbf7 \
+                            sha256  c5e528d6e931abae590d31c8ab146e24e97f9ad1a183cb9cb7596beb5af6ca94 \
+                            size    54781
 
     configure.args-append   --with-http_dav_module --add-module=${workpath}/${echo_distname}
 }
@@ -187,19 +171,11 @@ variant flv description {Add FLV (Flash Video) streaming support to server} {
     configure.args-append   --with-http_flv_module
 }
 
-variant geoip description {Enable Ngx http GeoIP module } {
-    # remove after 2022-12-28
-    pre-configure {
-        ui_error "The geoip module has been replaced by the geoip2 module, \
-            See: https://trac.macports.org/ticket/64305"
-            return -code error
-    }
-}
-
 variant geoip2 description {Enable Ngx http GeoIP2 module (https://github.com/leev/ngx_http_geoip2_module)} {
     set geoipext_filename   ngx_http_geoip2_module
     set geoipext_version    3.4
     set geoipext_distname   ${geoipext_filename}-${geoipext_version}
+    master_sites-append     https://github.com/leev/ngx_http_geoip2_module/archive/:geoip2_module
     distfiles-append        ${geoipext_version}.tar.gz:geoip2_module
     checksums-append        ${geoipext_version}.tar.gz \
                             rmd160  d6a4115102b8aa13205431d91fe46d60b0762dc8 \
@@ -294,6 +270,7 @@ variant upload description {Enable Valery Kholodkov's upload module (http://grid
     set upload_filename     nginx-upload-module
     set upload_version      2.3.0
     set upload_distname     ${upload_version}
+    master_sites-append     https://github.com/vkholodkov/nginx-upload-module/archive/:upload_module
     distfiles-append        ${upload_distname}.tar.gz:upload_module
     checksums-append        ${upload_distname}.tar.gz \
                             rmd160  5443cf56908be57a95647146926110cdcf0a0bde \
@@ -306,14 +283,14 @@ variant upload description {Enable Valery Kholodkov's upload module (http://grid
 }
 
 variant upload_progress description {Enable Brice Figureau's upload progress module (https://github.com/masterzen/nginx-upload-progress-module)} {
-    set uploadprg_filename  nginx_uploadprogress_module
-    set uploadprg_version   0.9.2
-    set uploadprg_distname  v${uploadprg_version}
+    set uploadprg_version   0.9.4
+    set uploadprg_distname  nginx_uploadprogress_module-${uploadprg_version}
+    master_sites-append     https://github.com/masterzen/nginx-upload-progress-module/archive/refs/tags/v${uploadprg_version}:uploadprogress_module
     distfiles-append        ${uploadprg_distname}.tar.gz:uploadprogress_module
     checksums-append        ${uploadprg_distname}.tar.gz \
-                            rmd160  eedb9d9acd6450df0f940902165dc5113ede0171 \
-                            sha256  b286689355442657650421d8e8398bd4abf9dbbaade65947bb0cb74a349cc497 \
-                            size    17268
+                            rmd160  50ae02c44bdea98596d3357747f4796aed2d813d \
+                            sha256  6793c006bf57b06155eb50f35356d30a357c4b1727435c3578f08a820a7d13f7 \
+                            size    17299
 
     configure.args-append   --add-module=${workpath}/nginx-upload-progress-module-${uploadprg_version}
 }
@@ -325,8 +302,8 @@ variant xslt description {Post-process pages with XSLT} {
 }
 
 variant zip description {Enable Ngx zip download module (https://github.com/evanmiller/mod_zip)} {
-
     set zip_version         1.3.0
+    master_sites-append     https://github.com/evanmiller/mod_zip/archive/:zip_module
     distfiles-append        ${zip_version}.tar.gz:zip_module
     checksums-append        ${zip_version}.tar.gz \
                             rmd160  d63baa2d56e957c895895e02ac399c67282a7acf \
@@ -334,19 +311,18 @@ variant zip description {Enable Ngx zip download module (https://github.com/evan
                             size    30266
 
     configure.args-append   --add-module=${workpath}/mod_zip-${zip_version}
-    patchfiles-append       patch-src-http-ngx_http_upstream.c.diff \
-                            patch-src-http-ngx_http_upstream.h.diff
 }
 
 variant redis description {Enable Ngx HTTP Redis module} {
     set redis_filename      ngx_http_redis
-    set redis_version       0.3.9
+    set redis_version       0.4.0.1
+    master_sites-append     https://github.com/openresty/ngx_http_redis/archive/:redis_module
     set redis_distname      ${redis_filename}-${redis_version}
-    distfiles-append        ${redis_distname}.tar.gz:redis_module
-    checksums-append        ${redis_distname}.tar.gz \
-                            rmd160  ecaa081631c67e8ab7ffe2f6abf49e78d8cddbda \
-                            sha256  21f87540f0a44b23ffa5df16fb3d788bc90803b255ef14f9c26e3847a6f26f46 \
-                            size    13051
+    distfiles-append        v${redis_version}.tar.gz:redis_module
+    checksums-append        v${redis_version}.tar.gz \
+                            rmd160  59afbcb93731b92f283105db3f9c1072aca479f5 \
+                            sha256  1b6ec8425cea18e4dd96dcb42b7b44296e5009635c7897a145ade5702b92a1f4 \
+                            size    13369
 
     configure.args-append   --add-module=${workpath}/${redis_distname}
 }
@@ -354,8 +330,10 @@ variant redis description {Enable Ngx HTTP Redis module} {
 variant rtmp description {Enable Ngx RTMP module (https://github.com/arut/nginx-rtmp-module)} {
     set rtmp_filename       nginx-rtmp-module
     set rtmp_version        1.2.2
+    master_sites-append     https://codeload.github.com/arut/nginx-rtmp-module/tar.gz/:rtmp_module
     set rtmp_distname       ${rtmp_filename}-${rtmp_version}
     distfiles-append        v${rtmp_version}:rtmp_module
+    extract.methods-append  v${rtmp_version} gzip
     checksums-append        v${rtmp_version} \
                             rmd160  a19f42e4f15214fd11ac8f334468dc400b86b5bd \
                             sha256  07f19b7bffec5e357bb8820c63e5281debd45f5a2e6d46b1636d9202c3e09d78 \
@@ -366,26 +344,28 @@ variant rtmp description {Enable Ngx RTMP module (https://github.com/arut/nginx-
 
 variant http_push description {Enable Ngx HTTP Push module (https://github.com/slact/nchan)} {
     set http_push_filename  nchan
-    set http_push_version   1.3.6
+    set http_push_version   1.3.9
+    master_sites-append     https://github.com/slact/nchan/archive/:http_push_module
     set http_push_distname  ${http_push_filename}-${http_push_version}
     distfiles-append        v${http_push_version}.tar.gz:http_push_module
     checksums-append        v${http_push_version}.tar.gz \
-                            rmd160  46499a30841730923fae1d03e31b9af397269172 \
-                            sha256  ba0b7cc6b710a20ce1ed2554caf56154035291aaf115e407d7a6bb699fde42df \
-                            size    761436
+                            rmd160  cc5534bf4720a31c1257bbd92e9f4d9abd42c658 \
+                            sha256  7a7a94c92584d10c795c5980e626f54e0259a96511e637eb1bf703a915129185 \
+                            size    666911
 
      configure.args-append   --add-module=${workpath}/${http_push_distname}
 }
 
 variant devel_kit description {Enable ngx_devel_kit module (https://github.com/simpl/ngx_devel_kit)} {
     set devel_kit_filename  ngx_devel_kit
-    set devel_kit_version   0.3.2
+    set devel_kit_version   0.3.4
+    master_sites-append     https://github.com/simpl/ngx_devel_kit/archive/:devel_kit_module
     set devel_kit_distname  ${devel_kit_filename}-${devel_kit_version}
     distfiles-append        v${devel_kit_version}.tar.gz:devel_kit_module
     checksums-append        v${devel_kit_version}.tar.gz \
-                            rmd160  bd3e1d164e521988e50f18d97b3d58c14e97e953 \
-                            sha256  aa961eafb8317e0eb8da37eb6e2c9ff42267edd18b56947384e719b85188f58b \
-                            size    66551
+                            rmd160  ac8524f30b6c5d9b17fb954331face80486c3ed5 \
+                            sha256  14a28063294f645d457b1eb10e3c23bbba44398f1c5f021421b58b6f8ab31662 \
+                            size    66474
 
     configure.args-append     --add-module=${workpath}/${devel_kit_distname}
 }
@@ -393,13 +373,14 @@ variant devel_kit description {Enable ngx_devel_kit module (https://github.com/s
 variant lua requires devel_kit description {Enable Lua module (https://github.com/openresty/lua-nginx-module)} {
     depends_lib-append      port:luajit-openresty
     set ngx_lua_filename    lua-nginx-module
-    set ngx_lua_version     0.10.24
+    set ngx_lua_version     0.10.31
+    master_sites-append     https://github.com/openresty/lua-nginx-module/archive/:lua_module
     set ngx_lua_distname    ${ngx_lua_filename}-${ngx_lua_version}
     distfiles-append        v${ngx_lua_version}.tar.gz:lua_module
     checksums-append        v${ngx_lua_version}.tar.gz \
-                            rmd160  261a3564a6ee96f6131b109c12ae552fde450738 \
-                            sha256  c5935ff25557031ab34d960d958a210613c9e6369b97db169b946717eca48fdf \
-                            size    724961
+                            rmd160  19a25ae4c220518b5c3e1a5c87f60a0db2d205f7 \
+                            sha256  123d8203e74bf66f71437c7b3fa070bf8d24e6d332981bc18dc2db43303cc741 \
+                            size    921425
 
     configure.cflags        -I${prefix}/include/luajit-2.1/ ${configure.cflags}
     configure.env           LUAJIT_INC=${prefix}/include/luajit-2.1/
@@ -421,13 +402,14 @@ variant lua requires devel_kit description {Enable Lua module (https://github.co
 
 variant headers_more description {Enable headers-more module (https://github.com/openresty/headers-more-nginx-module)} {
     set ngx_h_more_filename     headers-more-nginx-module
-    set ngx_h_more_version      0.34
+    set ngx_h_more_version      0.42
+    master_sites-append         https://github.com/openresty/headers-more-nginx-module/archive/:h_more_module
     set ngx_h_more_distname     ${ngx_h_more_filename}-${ngx_h_more_version}
     distfiles-append            v${ngx_h_more_version}.tar.gz:h_more_module
     checksums-append            v${ngx_h_more_version}.tar.gz \
-                                rmd160  d437b7f755b5584548a94354f9b82dcd84e906d6 \
-                                sha256  0c0d2ced2ce895b3f45eb2b230cd90508ab2a773299f153de14a43e44c1209b3 \
-                                size    28827
+                                rmd160  241df8abb386be13379e45a26fd0b2a9f5f473de \
+                                sha256  6f0e023e40149b19c8f9548a648ac53ac010e27829aee109abe88106609c041f \
+                                size    31371
 
     configure.args-append       --add-module=${workpath}/${ngx_h_more_distname}
 }
@@ -436,43 +418,47 @@ variant headers_more description {Enable headers-more module (https://github.com
 # variant jwt description {Add JWT (Javascript Web Token) support to server using TeslaGov's ngx-http-auth-jwt-module (https://github.com/TeslaGov/ngx-http-auth-jwt-module)} {
 #     set jwt_filename        ngx-http-auth-jwt-module
 #     set jwt_version         1.1.0
+#     master_sites-append     https://github.com/TeslaGov/ngx-http-auth-jwt-module/archive/:jwt_module
 #     set jwt_distname        ${jwt_filename}-${jwt_version}
 #     distfiles-append        ${jwt_version}.tar.gz:jwt_module
 #     checksums-append        ${jwt_version}.tar.gz \
 #                             rmd160  41a340016ae7c7df7a306ac296b2ec26abb4a7d6 \
 #                             sha256  effdcb27e492134e8e990d4e7edf26c72855ec5b7676ca997a69efcb589b35fe \
 #                             size    14736
-# 
+#
 #     configure.args-append   --add-dynamic-module=${workpath}/${jwt_distname}
 #     depends_lib-append      port:libjwt
 # }
 
 variant fancyindex description {Add fancy index support; file listings, like the built-in autoindex module does, but with a touch of style} {
     set fancyindex_filename        ngx-fancyindex
-    set fancyindex_version         0.5.2
+    set fancyindex_version         0.6.0
+    master_sites-append            https://github.com/aperezdc/ngx-fancyindex/archive/:fancyindex_module
     set fancyindex_distname        ${fancyindex_filename}-${fancyindex_version}
     distfiles-append        v${fancyindex_version}.tar.gz:fancyindex_module
     checksums-append        v${fancyindex_version}.tar.gz \
-                            rmd160  71a2e8ab3d07396a7f55b8134a30916d6e0f5ed3 \
-                            sha256  c3dd84d8ba0b8daeace3041ef5987e3fb96e9c7c17df30c9ffe2fe3aa2a0ca31 \
-                            size    29052
+                            rmd160  47474084bea3cf66afaa210195e099c21d1e2d2d \
+                            sha256  d212fdc1393261612126def3e091c376adeda5646130b4240093f47b550bc5ef \
+                            size    30980
 
     configure.args-append   --add-module=${workpath}/${fancyindex_distname}
 }
 
+# Upstream no longer exists
 variant vod description {Add MP4 repackeging for HLS, DASH, HDS, HSS using nginx-vod-module} {
     set vod_filename        nginx-vod-module
-    set vod_version         1.31
+    set vod_version         1.33
+    master_sites-append     https://github.com/kaltura/nginx-vod-module/archive/:vod_module
     set vod_distname        ${vod_filename}-${vod_version}
     distfiles-append        ${vod_version}.tar.gz:vod_module
     checksums-append        ${vod_version}.tar.gz \
-                            rmd160  c4613d66aa9dc73a255f5e920a0b7a1c86eb63fb \
-                            sha256  ace04201cf2d2b1a3e5e732a22b92225b8ce61a494df9cc7f79d97efface8952 \
-                            size    470904
+                            rmd160  47f03c50054d55ed81055415f11bc97c2aca5ecc \
+                            sha256  9c9600e5da4ee02ef6820d056da9eb5f3449f715468334ddab41727b76d478d8 \
+                            size    471858
 
     configure.args-append   --add-module=${workpath}/${vod_distname}
 }
 
 livecheck.type      regexm
-livecheck.url       ${homepage}
-livecheck.regex     {nginx-(\d+\.\d+\.\d+)</a>\s+stable}
+livecheck.url       ${homepage}/en/download.html
+livecheck.regex     {nginx-(1\.30\.\d+)}

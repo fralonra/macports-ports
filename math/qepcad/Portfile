@@ -2,15 +2,16 @@
 
 PortSystem          1.0
 PortGroup           cmake 1.1
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           github 1.0
 
 github.setup        PetterS qepcad d9b8661bc37bbb50a3ac4a90a3000e602fda8f15
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 version             2023.03.12
 revision            0
 categories          math
 license             Restrictive
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         Quantifier Elimination by Partial Cylindrical Algebraic Decomposition
 long_description    {*}${description}
 checksums           rmd160  29f12c1c86a0f09811f5d604c4222318b5369b23 \

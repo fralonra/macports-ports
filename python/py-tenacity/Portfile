@@ -1,11 +1,12 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           github 1.0
 PortGroup           python 1.0
 
 name                py-tenacity
-version             8.2.3
+version             9.2.1
+revision            1
+
 license             Apache-2
 platforms           {darwin any}
 supported_archs     noarch
@@ -16,15 +17,19 @@ long_description    {*}${description}
 
 homepage            https://github.com/jd/tenacity
 
-checksums           rmd160  9b08a641597c054b1c2a7e16c4376c7a72d373a4 \
-                    sha256  5398ef0d78e63f40007c1fb4c0bff96e1911394d2fa8d194f77619c05ff6cc8a \
-                    size    40651
+checksums           rmd160  e03f84990cb15470f53d96ff91daf5a24bf5d00b \
+                    sha256  a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839 \
+                    size    58261
 
-python.versions     37 38 39 310 311
+python.pep517_backend hatch
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                        port:py${python.version}-setuptools_scm
+                        port:py${python.version}-hatch-vcs
 
-    livecheck.type      none
+    test.run        yes
+
+    depends_test-append port:py${python.version}-tornado \
+                        port:py${python.version}-trio
 }

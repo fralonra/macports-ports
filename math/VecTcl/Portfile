@@ -5,11 +5,13 @@ PortGroup           github 1.0
 
 # Upstream added some fixes since the last release.
 github.setup        auriocus VecTcl 8cce67a4f4d54bcb67b601af6569d13407943d4d
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 version             0.3
 revision            0
 categories          math
 license             BSD
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         Numeric array and linear algebra extension for Tcl
 long_description    This package provides a numerical array extension for Tcl \
                     with support for vectors, matrices and higher-rank tensors \

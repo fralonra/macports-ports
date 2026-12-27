@@ -3,11 +3,13 @@
 PortSystem          1.0
 PortGroup           muniversal 1.0
 PortGroup           gobject_introspection 1.0
+PortGroup           ffmpeg 1.0
+PortGroup           limit_flags 1.0
 
 name                gegl-0.3
 set gname           gegl
 version             0.3.34
-revision            17
+revision            19
 set branch          [join [lrange [split ${version} .] 0 1] .]
 license             {GPL-3+ LGPL-3+}
 categories          graphics
@@ -30,6 +32,8 @@ checksums           rmd160  d9f4ffbb1be827a8dbd4fc10e828325b4b85e384 \
                     sha256  5ca2227655ebf1ab2e252cee3eede219c758336394288ef301b93264b9411304 \
                     size    6707964
 
+ffmpeg.version      4
+
 depends_build-append \
                     port:enscript \
                     port:gtk-doc \
@@ -37,14 +41,13 @@ depends_build-append \
                     port:w3m \
                     port:python27
 
-depends_lib-append  path:lib/pkgconfig/babl.pc:babl \
+depends_lib-append  path:lib/pkgconfig/babl-0.1.pc:babl \
                     path:lib/pkgconfig/gdk-pixbuf-2.0.pc:gdk-pixbuf2 \
                     path:lib/pkgconfig/gtk+-2.0.pc:gtk2 \
                     path:include/turbojpeg.h:libjpeg-turbo \
                     port:lua \
                     path:bin/dot:graphviz \
                     port:openexr2 \
-                    port:exiv2 \
                     port:gexiv2 \
                     port:jasper \
                     port:json-glib \
@@ -52,14 +55,12 @@ depends_lib-append  path:lib/pkgconfig/babl.pc:babl \
                     port:lensfun \
                     port:libraw \
                     path:lib/pkgconfig/librsvg-2.0.pc:librsvg \
-                    path:lib/libavcodec.dylib:ffmpeg \
                     port:libspiro \
                     path:bin/vala:vala \
                     port:webp
 
 patchfiles          patch-configure.ac.diff \
                     patch-gegl.pc.in.diff \
-                    patch-gegl-0.3-exiv2.diff \
                     patch-cxx11.diff
 
 # gegl patch for new libraw
@@ -75,7 +76,8 @@ patchfiles-append  disable-broken-ffsave.patch
 post-patch {
     # http://trac.macports.org/ticket/35148
     if {${os.major} < 10} {
-        reinplace "s|OpenGL/CGLDevice.h|OpenGL/CGLTypes.h|" ${worksrcpath}/gegl/opencl/cl_gl.h
+        reinplace {s|OpenGL/CGLDevice\.h|OpenGL/CGLTypes.h|} \
+                    ${worksrcpath}/gegl/opencl/cl_gl.h
     }
 }
 
@@ -93,8 +95,10 @@ autoreconf.args     -fvi
 
 configure.python    ${prefix}/bin/python2.7
 
+# exiv2 is only used by an uninstalled tool, exp_combine
 configure.args      --disable-docs \
                     --disable-silent-rules \
+                    --without-exiv2 \
                     --without-libv4l \
                     --without-mtg \
                     --without-sdl \

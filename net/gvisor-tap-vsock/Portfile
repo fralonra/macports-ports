@@ -3,13 +3,12 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/containers/gvisor-tap-vsock 0.7.1 v
-github.tarball_from archive
+go.setup            github.com/containers/gvisor-tap-vsock 0.9.1 v
 revision            0
 
 categories          net
 license             Apache-2
-maintainers         {judaew @judaew} {@catap korins.ky:kirill} openmaintainer
+maintainers         {judaew @judaew} openmaintainer
 
 description         A new network stack based on gVisor
 long_description    \
@@ -17,9 +16,9 @@ long_description    \
     the network stack of gVisor. Compared to libslirp, gvisor-tap-vsock \
     brings a configurable DNS server and dynamic port forwarding.
 
-checksums           rmd160  2ad36235d8bf62fed9d6e44ee8aecfd6c15a9506 \
-                    sha256  cbc97a44b6ca8f6c427ac58e193aa39c28674e4f1d2af09b5a9e35d1d3bb7fd3 \
-                    size    10311217
+checksums           rmd160  e1b06a8747232b1e6893f8a7ae4d9aaf62505a19 \
+                    sha256  ba0e775c4126c2a3bb00b1fd3c79eb85bb46ff11c2b39e5c6abafa08272bc6a7 \
+                    size    15253715
 
 # FIXME: This port currently can't be built without allowing go mod to fetch
 go.offline_build no

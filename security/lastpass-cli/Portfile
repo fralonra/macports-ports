@@ -4,25 +4,30 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        lastpass lastpass-cli 1.3.7 v
+github.setup        lastpass lastpass-cli 1.6.2 v
+github.tarball_from releases
 revision            0
 
 categories          security
-platforms           darwin
 maintainers         {en.sent.com:macports @Raimondi} oaf.dk:mni {khindenburg @kurthindenburg} openmaintainer
 license             GPL-2
 
 description         command line interface to LastPass.com
-long_description    ${description}
+long_description    {*}${description}
 
 depends_build-append    port:pkgconfig
 depends_lib-append  port:curl \
                     port:libxml2 \
                     path:lib/libssl.dylib:openssl
 
-checksums           rmd160  549ad4dbc504c37168aadf39a4e8a88a58bfa4da \
-                    sha256  17d26d41cd2939659c657e7001e8554e877f0ccb035cddfcc2beeff970f2fb4b \
-                    size    117449
+checksums           rmd160  ac3bd9dc57d9f68f57ca9d4a24f74d17e3dbd319 \
+                    sha256  b65b9c951a9a17b87b8ac0500808c716ef8e5fe6e70f1fd44f23b8385aa30984 \
+                    size    129635
+
+post-extract {
+    copy ${filespath}/version.h ${worksrcpath}/
+
+}
 
 if {${subport} eq ${name}} {
     default_variants    +pinentry
@@ -33,8 +38,9 @@ variant pinentry description {Use GnuPG's password entry software pinentry} {
 }
 
 subport ${name}-doc {
+    revision                0
     description             Documentation for command line interface to LastPass.com
-    long_description        ${description}
+    long_description        {*}${description}
 
     depends_build-append    port:asciidoc \
                             port:libxslt

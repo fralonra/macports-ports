@@ -2,7 +2,6 @@
 
 PortSystem              1.0
 PortGroup               cmake 1.1
-PortGroup               compiler_blacklist_versions 1.0
 PortGroup               github 1.0
 PortGroup               legacysupport 1.1
 
@@ -16,7 +15,7 @@ set libtapi_version     1300.6.5
 version                 ${libtapi_version}-20231128
 revision                0
 categories              devel
-maintainers             {@catap korins.ky:kirill} openmaintainer
+maintainers             nomaintainer
 
 license                 APSL-2
 description             ${name} adds ld64 linker support for text-based API libraries.

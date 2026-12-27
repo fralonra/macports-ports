@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         String-Util 1.34 ../../authors/id/B/BA/BAKERSCOT
+perl5.setup         String-Util 1.36 ../../authors/id/B/BA/BAKERSCOT
 revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
@@ -14,13 +14,6 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  51e8af5472d36b05bdcfb65acd45f77190f62980 \
-                    sha256  319ce8cd665341e56521fa155d962a19328e90d9f7036765925ccde26725c469 \
-                    size    22176
-
-if {${perl5.major} != ""} {
-    depends_build-append \
-                    port:p${perl5.major}-module-build-tiny
-
-    perl5.use_module_build
-}
+checksums           rmd160  81a4645c5c5d4ba417743671c244ad7a37e3e1af \
+                    sha256  517b1ab32566fd4d5e8be23d99339ce3bffee2912c5ff29f5dc95870ff4fcb0e \
+                    size    19204

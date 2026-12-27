@@ -3,11 +3,11 @@
 PortSystem              1.0
 
 name                    aspell
-version                 0.60.8
-revision                1
-checksums               rmd160  331a10149aa4efe9b6798137d6a56a0a44fcf570 \
-                        sha256  f9b77e515334a751b2e60daab5db23499e26c9209f5e7b7443b05235ad0226f2 \
-                        size    3486448
+version                 0.60.8.3
+revision                0
+checksums               rmd160  f65c592e545a4eb46e0063dc6521885c40f4beb1 \
+                        sha256  0534eae11132405120d11e46bf595bd5dd189bc124ba77a5dd6aae861b48a162 \
+                        size    3616417
 
 set branch              [join [lrange [split ${version} .] 0 1] .]
 categories              textproc
@@ -15,9 +15,7 @@ maintainers             openmaintainer {jochen @jokuha}
 conflicts               ispell
 description             Spell checker with better logic than ispell
 homepage                http://aspell.net/
-platforms               darwin
 license                 LGPL-2
-use_parallel_build      yes
 
 long_description        Aspell is a spell checker designed to eventually replace ispell. \
                         Aspell's main feature is that it  does a much better job of coming up with \
@@ -25,17 +23,17 @@ long_description        Aspell is a spell checker designed to eventually replace
 
 master_sites            gnu freebsd
 
-depends_lib             port:gettext port:texinfo port:ncurses
-# texinfo is also used in post-activate
+depends_build           port:gettext
 
-patch.pre_args          -p1
-patchfiles-append       CVE-2019-25051.patch
+depends_lib             port:gettext-runtime \
+                        port:ncurses \
+                        port:texinfo
 
 # Teach glibtool to pass -stdlib at link time.
 use_autoreconf          yes
 autoreconf.args         -fvi
 
-configure.args          --enable-dict-dir="${prefix}/share/aspell" \
+configure.args-append   --enable-dict-dir="${prefix}/share/aspell" \
                         --disable-nls \
                         --enable-compile-in-filters
 
@@ -53,8 +51,7 @@ post-activate {
 }
 
 variant nls {
-    configure.args-delete --disable-nls
-    configure.args-append --enable-nls
+    configure.args-replace --disable-nls --enable-nls
 }
 
 if {${os.platform} eq "darwin" && ${os.subplatform} eq "macosx"} {

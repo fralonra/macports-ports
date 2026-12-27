@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/infracost/infracost 0.10.31 v
-github.tarball_from archive
+go.setup            github.com/infracost/infracost 0.10.50 v
+go.offline_build    no
+go.toolchain_min    1.26.0
 revision            0
 
 homepage            https://www.infracost.io
@@ -22,12 +23,9 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  fde7d8c22ae11694e1e1e835cb043b27adef2180 \
-                    sha256  53905d6e63e05634ecc643f6166fd0ec977bcbb29409557dc290f5f7eb72c1f3 \
-                    size    1598624
-
-# Allow Go to fetch deps at build time
-go.offline_build no
+checksums           rmd160  36ece653fdc6fb6b9f592506052ae4be3987756a \
+                    sha256  7f165f7a3d1de79ef60ce809c11880426298f8aba6c80301f7f69aeb3c96e095 \
+                    size    5340870
 
 build.cmd           make
 build.pre_args      VERSION=v${version}

@@ -1,14 +1,14 @@
-# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:filetype=tcl:et:sw=4:ts=4:sts=4
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               meson 1.0
-PortGroup               compiler_blacklist_versions 1.0
 PortGroup               legacysupport 1.1
 PortGroup               active_variants 1.1
 
-# Please revbump mpv whenever ffmpeg{,-devel} is updated!
-github.setup            mpv-player mpv 0.37.0 v
+# Please revbump mpv whenever linked ffmpeg is updated! (See ffmpeg version below)
+github.setup            mpv-player mpv 0.42.0 v
+github.tarball_from     archive
 conflicts               mpv-legacy
 revision                2
 categories              multimedia
@@ -25,27 +25,34 @@ long_description        {*}${description} It plays most MPEG/VOB, AVI, Ogg/OGM, 
                         and even H.264 movies.
 homepage                https://www.mpv.io
 
-checksums               rmd160  9cd4ada6decf8ca7a82c3e462fbc8a7b6859406a \
-                        sha256  26c9007c655483438d83f17070190fc4b6bccb8ff5efc30fcedbb7d162681a7f \
-                        size    3384587
+checksums               rmd160  d4fa5d30815449d8977efb1326779d83619ac618 \
+                        sha256  bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd \
+                        size    7515468
 
 installs_libs           no
 
-depends_build-append    port:pkgconfig
-depends_lib             path:lib/libavcodec.dylib:ffmpeg \
+depends_build-append    path:bin/pkg-config:pkgconfig
+depends_lib             port:ffmpeg \
+                        port:curl \
                         path:bin/perl:perl5 \
                         port:libiconv \
                         port:zlib \
-                        port:libass \
+                        path:lib/pkgconfig/libass.pc:libass \
                         port:lcms2 \
-                        port:libplacebo
+                        port:libplacebo \
+                        port:libsixel
 
 universal_variant       no
 
-default_variants        +network +osd +opengl +bluray +dvd +audiocd +libarchive
+default_variants        +osd +opengl +bluray +dvd +audiocd +libarchive +libmpv
+if {![variant_isset network]} {
+    default_variants-append \
+                        +network_ytdlp
+}
 
 platform darwin {
-    default_variants-append +bundle +rubberband
+    default_variants-append \
+                        +bundle +rubberband
 }
 
 configure.args-append   --buildtype=release \
@@ -54,9 +61,11 @@ configure.args-append   --buildtype=release \
                         -Dcocoa=enabled \
                         -Dcplugins=enabled \
                         -Dzlib=enabled \
+                        -Dlibcurl=enabled \
+                        -Dshaderc=disabled \
+                        -Dsixel=enabled \
                         -Dswift-build=enabled \
                         -Dhtml-build=disabled \
-                        -Dvideotoolbox-gl=enabled \
                         -Dcuda-hwaccel=disabled \
                         -Dopensles=disabled \
                         -Degl-drm=disabled \
@@ -66,7 +75,6 @@ configure.args-append   --buildtype=release \
                         -Dios-gl=disabled \
                         -Ddirect3d=disabled \
                         -Dandroid-media-ndk=disabled \
-                        -Drpi=disabled \
                         -Ddvbin=disabled \
                         -Dlibmpv=false
 
@@ -74,13 +82,16 @@ configure.args-append   --buildtype=release \
 # dependencies, explicitly disable everything optional first.
 # This list should be expanded each time the port is updated
 # to a new version, disabling any newly added options.
-configure.args-append   -Dcaca=disabled \
+configure.args-append   -Damf=disabled \
+                        -Dcaca=disabled \
                         -Dcdda=disabled \
                         -Dpthread-debug=disabled \
+                        -Ddvda=disabled \
                         -Ddvdnav=disabled \
                         -Degl-x11=disabled \
                         -Dgl=disabled \
                         -Dgl-cocoa=disabled \
+                        -Dvideotoolbox-gl=disabled \
                         -Dvulkan=disabled \
                         -Dgl-x11=disabled \
                         -Djack=disabled \
@@ -93,6 +104,7 @@ configure.args-append   -Dcaca=disabled \
                         -Dpdf-build=disabled \
                         -Dpulse=disabled \
                         -Drubberband=disabled \
+                        -Dsubrandr=disabled \
                         -Duchardet=disabled \
                         -Dvapoursynth=disabled \
                         -Dx11=disabled \
@@ -104,7 +116,9 @@ configure.args-append   -Dcaca=disabled \
 # This will help the build system respect custom include
 # paths correctly (i.e., searching them before the MP include
 # directory.)
-configure.cppflags-replace  -I${prefix}/include -isystem${prefix}/include
+configure.cppflags-replace \
+                        -I${prefix}/include \
+                        -isystem${prefix}/include
 
 # Clear CPATH and LIBRARY_PATH because a ncurses include file
 # conflicts with the one in MacPorts. It doesn't matter much anyway
@@ -131,13 +145,13 @@ platform darwin {
 
                     You are strongly encouraged to copy this file to either
                     * ${prefix}/etc/${name}/${name}.conf (globally for all users of the system) or
-                    * ~/.config/${name}/config (only for your current user)
+                    * ~/.config/${name}/mpv.conf (only for your current user)
                     and adjust it to your needs.
 
                     If you previously had your configuration file in
-                    * ~/.${name}/config
+                    * ~/.${name}/config or ~/.config/${name}/config
                     please migrate it to
-                    * ~/.config/${name}/config
+                    * ~/.config/${name}/mpv.conf
                     which is the location preferred by upstream.
     }]
 
@@ -154,6 +168,22 @@ platform darwin {
     # Fix youtube-dl hook for streaming youtube videos
     patchfiles-append \
                     patch-youtubedl-edl-track-error.diff
+
+    # Fix macOS builds without Vulkan (https://github.com/mpv-player/mpv/issues/18357)
+    patchfiles-append \
+                    patch-macos-view-without-vulkan.diff
+
+    # revert swift compiler to `swift` for Xcode or CLT v14-
+    # See https://github.com/mpv-player/mpv/issues/15591
+    if {(${use_xcode} && [vercmp ${xcodeversion} 15] < 0) || [vercmp ${xcodecltversion} 15] < 0} {
+        patchfiles-append \
+                    patch-8d20b72653-revert.patch
+    }
+
+    if {${os.major} < 22} {
+        patchfiles-append \
+                    patch-swift-pre-5.4-and-pre-12-sdk.diff
+    }
 
     post-extract {
         xinstall -m 0644 -W "${filespath}" config-maintainer "${worksrcpath}/TOOLS/"
@@ -205,14 +235,14 @@ platform darwin {
 
 
 # Shameless copy from ipe-tools.
-set python.versions         {39 310 311 312}
-dict set python.legacy_versions 38 39
+set python.versions         {310 311 312 313 314}
+dict set python.legacy_versions 39 310
 # After Python 3.9 is released, and mpv can be built with it,
 # replace with the above lines with the following:
 #set python.versions         {27 39}
 #dict set python.legacy_versions 38 39
 
-set python.default_version  312
+set python.default_version  314
 set python.version          ""
 
 # Create python variants.
@@ -282,10 +312,9 @@ if {[string length ${python.version}] == 0} {
 }
 
 
-post-patch {
-    set python_ver_dot [string index ${python.version} 0].[string range ${python.version} 1 end]
-    reinplace "s|'rst2man.py'|'rst2man-${python_ver_dot}.py'|" ${worksrcpath}/meson.build
-}
+set python_ver_dot [string index ${python.version} 0].[string range ${python.version} 1 end]
+meson.native.binaries-append \
+                        rst2man=${prefix}/bin/rst2man-${python_ver_dot}
 
 post-destroot {
     # Since we don't have conffiles handling, install mpv.conf as mpv.conf.example
@@ -321,11 +350,11 @@ variant screenshot description {Enable optional screenshot support} {
                             -Djpeg=enabled
 }
 
-variant network conflicts ytdlp description {Enable networking support via youtube-dl (supports wide variety of pages)} {
+variant network conflicts network_ytdlp description {Enable networking support via youtube-dl (supports wide variety of pages)} {
     depends_run-append      port:youtube-dl
 }
 
-variant ytdlp conflicts network description {Enable networking support via yt-dlp instead of youtube-dl (supports wide variety of pages)} {
+variant network_ytdlp conflicts network description {Enable networking support via yt-dlp instead of youtube-dl (supports wide variety of pages)} {
     depends_run-append      port:yt-dlp
 }
 
@@ -336,7 +365,7 @@ variant bluray description {Enable Bluray and AACS/BD+ encryption support} {
     configure.args-replace -Dlibbluray=disabled \
                            -Dlibbluray=enabled
     notes-append {
-                    
+
                     To play Bluray discs with AACS encryption, decryption key database file "keydb.cfg" needs to be placed at:
                     * ~/Library/Preferences/aacs/ (on macOS, or)
                     * ~/.config/aacs/ (on other darwin).
@@ -344,9 +373,11 @@ variant bluray description {Enable Bluray and AACS/BD+ encryption support} {
     }
 }
 
-variant dvd description {Enable DVD and DeCSS support} {
+variant dvd description {Enable DVD-Video, DVD-Audio and DeCSS support} {
     depends_lib-append      port:libdvdread \
                             port:libdvdnav
+    configure.args-replace  -Ddvda=disabled \
+                            -Ddvda=enabled
     configure.args-replace  -Ddvdnav=disabled \
                             -Ddvdnav=enabled
 }
@@ -365,8 +396,8 @@ variant libarchive description {Enable transparent handling of Zip files and oth
 
 variant rubberband description {Enable support for the Rubber Band library, adding audio pitch and speed control} {
     depends_lib-append      port:rubberband
-    configure.args-replace  -Drubberband-disabled \
-                            -Drubberband-enabled
+    configure.args-replace  -Drubberband=disabled \
+                            -Drubberband=enabled
 }
 
 variant vapoursynth description {} {
@@ -412,6 +443,8 @@ variant opengl description {Enable OpenGL output support. Both the CoreVideo and
     platform darwin {
         configure.args-replace  -Dgl-cocoa=disabled \
                                 -Dgl-cocoa=enabled
+        configure.args-replace  -Dvideotoolbox-gl=disabled \
+                                -Dvideotoolbox-gl=enabled
     }
 
     configure.args-replace  -Dgl=disabled \
@@ -433,18 +466,12 @@ variant vulkan description {Enable Vulkan output support} {
     depends_build-append \
                         port:vulkan-headers
     depends_lib-append  port:vulkan-loader
+    depends_run-append  port:MoltenVK
     configure.args-replace \
                         -Dvulkan=disabled \
                         -Dvulkan=enabled
     require_active_variants libplacebo vulkan
-    
-    # The following are needed as no .pc files are available from Vulkan ports above
-    post-patch {
-        reinplace "s|'vulkan', version: '>= 1.1.70'|'vulkan'|" ${worksrcpath}/meson.build
-    }
-    post-build {
-        system -W ${build.dir} "/usr/bin/install_name_tool -change @rpath/libvulkan.1.dylib ${prefix}/lib/libvulkan.1.dylib mpv"
-    }
+    require_active_variants libplacebo glslang
 }
 
 variant caca description {Enable animated ASCII art video output} {
@@ -467,10 +494,7 @@ variant debug description {Compile with debugging symbols} {
 }
 
 variant printable_doc description {Generate printable documents (PDF help)} {
-    # py27-pdfrw and py27-Pillow are needed by rst2pdf.
-    depends_build-append    port:rst2pdf \
-                            port:py27-pdfrw \
-                            port:py27-Pillow
+    depends_build-append    port:rst2pdf
     configure.args-replace  -Dpdf-build=disabled \
                             -Dpdf-build=enabled
 }
@@ -494,7 +518,9 @@ variant libmpv description {Enable the libmpv library} {
 
 variant bundle description {Enable the optional macOS bundle of mpv} {
     post-build {
-        system -W "${worksrcpath}" "${prefix}/bin/python${python_branch} TOOLS/osxbundle.py -s ${build.dir}/mpv"
+        # Avoid Game Mode auto activation on macOS 14
+        system -W ${worksrcpath}/TOOLS/osxbundle/mpv.app/Contents/ "/usr/libexec/PlistBuddy -c \"Delete :LSApplicationCategoryType\" Info.plist"
+        system -W ${worksrcpath} "${prefix}/bin/python${python_branch} TOOLS/osxbundle.py -s ${build.dir}/mpv"
     }
 
     post-destroot {

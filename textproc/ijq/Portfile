@@ -3,7 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            git.sr.ht/~gpanders/ijq 0.4.1 v
+go.setup            codeberg.org/gpanders/ijq 1.4.2 v
+go.offline_build    no
+go.toolchain_min    1.26
 revision            0
 
 description         Interactive jq tool. Like jqplay for the commandline.
@@ -14,25 +16,25 @@ categories          textproc devel sysutils
 installs_libs       no
 license             GPL-3
 maintainers         {gmail.com:herby.gillot @herbygillot} \
-                    {@gpanders gpanders.com:greg} \
                     openmaintainer
+
+checksums           rmd160  4887c28ef6433557c1b6148145ec3a0712f77ee2 \
+                    sha256  1c19df50facbf5374fbd6fc04edb20437e2605c712b592a8fb5dfed033fead5c \
+                    size    3356627
 
 depends_build-append \
                     port:scdoc
 
-# Allow Go to fetch deps during built time
-go.offline_build no
-
-build.cmd           make
-build.target        all
-
 depends_run         port:jq
 
-checksums           rmd160  5169f5ce9931f99d84c604ce5d918b6820f231f1 \
-                    sha256  314d9a451666981aaab5e0a18c1ea98b1a3ca1afe275f0fcd87fb12f4c7b2b74 \
-                    size    24777
+build.args-append   -ldflags \"-s -w -X main.Version=${version}\" \
+                    -o ${name}
+
+post-build {
+    system -W ${worksrcpath} "scdoc < ${name}.1.scd > ${name}.1"
+}
 
 destroot {
-    system -W ${worksrcpath} \
-        "make DESTDIR=${destroot} prefix=${prefix} install"
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    xinstall -m 0644 ${worksrcpath}/${name}.1 ${destroot}${prefix}/share/man/man1/
 }

@@ -4,12 +4,13 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-statsmodels
-version             0.14.1
+version             0.15.0
 revision            0
 categories-append   science math
 license             BSD
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313 314 315
+python.pep517_backend meson
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -22,15 +23,19 @@ long_description    Statsmodels is  a  Python  package  that  provides \
 
 homepage            https://www.statsmodels.org/
 
-checksums           md5 4e0f1ecd898349d9f23ee496bb6ba7ba \
-                    rmd160 f117d4bb034d5078e401ebb8a1bed6b65956c53a \
-                    sha256 2260efdc1ef89f39c670a0bd8151b1d0843567781bcafec6cda0534eb47a94f6 \
-                    size   20309647
+checksums           rmd160  009f8436f95752a7889f13f68802ba4bc2a42dda \
+                    sha256  5d257fe58d0772bc46a557880ca78e2a8e07fec7bfd9d11074aef8e33e1aecbc \
+                    size    15736853
 
 if {${name} ne ${subport}} {
+    patchfiles-append   path-pyproject.toml.diff
+
     depends_build-append \
                         port:py${python.version}-setuptools_scm \
                         port:py${python.version}-cython
+
+    build.env-append    CYTHON=${prefix}/bin/cython-${python.branch}
+
     depends_lib-append  port:py${python.version}-numpy \
                         port:py${python.version}-scipy \
                         port:py${python.version}-pandas \

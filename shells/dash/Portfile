@@ -8,11 +8,8 @@ PortGroup           legacysupport 1.1
 legacysupport.newest_darwin_requires_legacy 10
 
 name                dash
-version             0.5.11.5
+version             0.5.13.4
 revision            0
-checksums           rmd160  33e27dfdab24434040f47c572e2db980deb5e116 \
-                    sha256  db778110891f7937985f29bf23410fe1c5d669502760f584e54e0e7b29e123bd \
-                    size    240681
 
 categories          shells
 license             GPL-2+
@@ -21,17 +18,16 @@ description         descendant of the NetBSD version of ash
 long_description    DASH is a direct descendant of the NetBSD version of ash \
                     (the Almquist SHell) and is POSIX compliant.
 
-homepage            http://gondor.apana.org.au/~herbert/dash/
-master_sites        ${homepage}files/
+homepage            http://gondor.apana.org.au/~herbert/dash
 
-patchfiles          0001-fix-dirent64-et-al-on-darwin.patch \
-                    stat64.patch
-
-# We are patching configure.ac.
-use_autoreconf      yes
 configure.checks.implicit_function_declaration.whitelist-append strchr
 
-configure.args      --disable-silent-rules
+master_sites        http://gondor.apana.org.au/~herbert/dash/files
 
-livecheck.url       [lindex ${master_sites} 0]
-livecheck.regex     ${name}-(\\d+(\\.\\d+)+)${extract.suffix}
+checksums           rmd160  1cddd478f4b3d2566087c11ee95b2a791ac369e7 \
+                    sha256  d10dfd41cda59165560db39ca915c2c4a7636fff04281d8d2df77ad92c753e2b \
+                    size    261171
+
+depends_lib         port:libedit
+
+configure.args      --with-libedit

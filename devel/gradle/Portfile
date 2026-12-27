@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           java 1.0
 
 name                gradle
-version             8.5
+version             9.9.4
 revision            0
 categories          devel java groovy
 license             Apache-2
@@ -20,21 +20,23 @@ long_description    Gradle is a build system which offers you ease, power and fr
 homepage            https://gradle.org/
 platforms           {darwin any}
 supported_archs     noarch
-distname            ${name}-${version}-bin
+default distname    {${name}-${version}-bin}
 master_sites        https://services.gradle.org/distributions
 
 # Update checksums for variant when updating these!
-checksums           rmd160  a95c3ced0db44e156a079fc5632737a1ef28cc0d \
-                    sha256  9d926787066a081739e8200858338b4a69e837c3a821a33aca9db09dd4a41026 \
-                    size    132519731
+checksums           rmd160  f78360cf4892f661d4f2d78f03bb7c7bc757f038 \
+                    sha256  b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b \
+                    size    135071037
 
-worksrcdir          ${name}-${version}
+default worksrcdir  {${name}-${version}}
 
 use_zip             yes
 use_configure       no
 
-java.version        1.8+
-java.fallback       openjdk8
+if {${subport} eq ${name}} {
+    java.version    17+
+    java.fallback   openjdk17
+}
 
 build {}
 
@@ -59,25 +61,51 @@ destroot {
     ln -s ${prefix}/share/java/${name}/bin/gradle ${destroot}${prefix}/bin
 }
 
-variant all description {Install supplemental documentation and source code} {
-    distname        ${name}-${version}-all
+if {${subport} eq ${name}} {
+    variant all description {Install supplemental documentation and source code} {
+        distname    ${name}-${version}-all
 
-    checksums       rmd160  63323aaaa94d8d75ddd83847d6badbec9c44ace6 \
-                    sha256  c16d517b50dd28b3f5838f0e844b7520b8f1eb610f2f29de7e4e04a1b7c9c79b \
-                    size    218636663
+        checksums   rmd160  b0f12ceb5136baff23dd81f93aa5ae54c34bb55c \
+                    sha256  69da9326e9172e435e986b750a438985ebd0b5ba2b908150f4e04b3be18f15d1 \
+                    size    240353367
 
-    post-destroot {
-        xinstall -m 0755 -d ${destroot}${prefix}/share/doc/${name}
-        copy ${worksrcpath}/src \
-            ${worksrcpath}/docs \
-            ${destroot}${prefix}/share/doc/${name}
+        post-destroot {
+            xinstall -m 0755 -d ${destroot}${prefix}/share/doc/${name}
+            copy ${worksrcpath}/src \
+                ${worksrcpath}/docs \
+                ${destroot}${prefix}/share/doc/${name}
+        }
     }
-}
-
-notes {
-  For Bash and Zsh completion support, install port 'gradle-completion'.
 }
 
 livecheck.type  regex
 livecheck.url   ${master_sites}
 livecheck.regex ${name}-(\\d+\\.\\d+(\\.\\d+)?)-all\\.zip
+
+subport ${name}8 {
+    version         8.14.5
+    revision        0
+
+    maintainers     nomaintainer
+    description-append\
+                    (version 8 for compatibility with older projects)
+
+    java.version    1.8-24
+    java.fallback   openjdk11
+
+    checksums       rmd160  979403ccd77871395444d68776162ce23868ad8a \
+                    sha256  6f74b601422d6d6fc4e1f9a1ab6522f642c2fdcbc15ae33ebd30ba3d7198e854 \
+                    size    138068841
+
+    post-destroot {
+        move ${destroot}${prefix}/share/java/${name} ${destroot}${prefix}/share/java/${subport}
+        delete ${destroot}${prefix}/bin/${name}
+        ln -s ${prefix}/share/java/${subport}/bin/gradle ${destroot}${prefix}/bin/${subport}
+    }
+
+    livecheck.regex ${name}-(8\\.\\d+(\\.\\d+)?)-all\\.zip
+}
+
+notes {
+  For Bash and Zsh completion support, install port 'gradle-completion'.
+}

@@ -4,17 +4,24 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Encode 3.20 ../../authors/id/D/DA/DANKOGAI
+perl5.setup         Encode 3.25 ../../authors/id/D/DA/DANKOGAI
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Character encoding module
-long_description    The "Encode" module provides the interfaces between \
-                    Perl's strings and the rest of the system. Perl strings \
-                    are sequences of characters.
+description         Encode - character encodings in Perl
+long_description    {*}${description}
 
-checksums           rmd160  4e9a29931388c33923de0fb60fcc04626b7149e3 \
-                    sha256  ced8fc06c54c05f227bfd9db38c1ed48a5a295db89f497d42b335afbf1f73517 \
-                    size    2086749
+checksums           rmd160  51d83759f901afb1057e4c8e60189cf9763f0c69 \
+                    sha256  28a83ef0e6a9740326e9a3e4cc523b1f1129d7692e580a2005a6117c646dfca7 \
+                    size    2064526
 
 perl5.link_binaries no
+
+if {${perl5.major} != ""} {
+    # unknown xattrs make older BSD tar fail
+    # https://trac.macports.org/ticket/74679
+    if {${os.platform} eq "darwin" && ${os.major} <= 18} {
+        depends_extract port:libarchive
+        extract.post_args | ${prefix}/bin/bsdtar -xf -
+    }
+}

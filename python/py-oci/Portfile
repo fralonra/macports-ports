@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-oci
-version             2.118.0
+version             2.189.0
 revision            0
 
 categories-append   net
@@ -19,21 +19,27 @@ long_description    {*}${description}
 
 homepage            https://docs.oracle.com/en-us/iaas/tools/python/latest/index.html
 
-checksums           rmd160  3a183748966cf35836b056b86a9e80e77f811334 \
-                    sha256  1004726c4dad6c02f967b7bc4e733ff552451a2914cb542c380756c7d46bb938 \
-                    size    12056438
+checksums           rmd160  58fe63324011b2470cfba0079699e0fcbed53392 \
+                    sha256  0df9efe9eb0f18e66f1fdf05b46e60c5a77ddfbd46f5b274ad95b2afce4dc687 \
+                    size    18560848
 
-python.versions     38 39
+python.versions     314
+
+patchfiles-append   patch-setuptools.patch
 
 if {${subport} ne ${name}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_run-append \
                     port:py${python.version}-tz \
                     port:py${python.version}-certifi \
+                    port:py${python.version}-configparser \
                     port:py${python.version}-openssl \
                     port:py${python.version}-dateutil \
                     port:py${python.version}-cryptography \
+                    port:py${python.version}-pkcs11 \
+                    port:py${python.version}-asn1crypto \
+                    port:py${python.version}-jwt \
+                    port:py${python.version}-crc32c \
+                    port:py${python.version}-aiohttp \
+                    port:py${python.version}-urllib3 \
                     port:py${python.version}-circuitbreaker
 }

@@ -8,8 +8,8 @@ PortGroup           R 1.0
 legacysupport.newest_darwin_requires_legacy 10
 
 R.setup             github tidyverse vroom 1.6.5 v
-revision            0
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+revision            1
+maintainers         nomaintainer
 license             MIT
 description         The fastest delimited reader for R
 long_description    {*}${description}

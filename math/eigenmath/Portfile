@@ -4,18 +4,18 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           makefile 1.0
 
-github.setup        georgeweigt eigenmath f202cf0c342e54e994c4d416daecc1b1dc8b9c98
-version             2023.08.03
+github.setup        georgeweigt eigenmath 350
 revision            0
+epoch               1
 categories          math
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 license             BSD
 description         Symbolic math app
 long_description    {*}${description}
-homepage            https://georgeweigt.github.io
-checksums           rmd160  52918140138c8b5fcaff4e6f39df48732ff01e89 \
-                    sha256  8f08922bb8e71b18d210bab226e230ed342f077e73a1f50cc64557d1d17e3f31 \
-                    size    834568
+checksums           rmd160  3450ac3664ecfa0b8968b6e0bb966213aabad335 \
+                    sha256  8092a385a8b4ad149910239c56db23f5fbc16da47291af006e0f230316d83c4e \
+                    size    1038045
+github.tarball_from archive
 
 patchfiles-append   patch-Makefile.diff
 

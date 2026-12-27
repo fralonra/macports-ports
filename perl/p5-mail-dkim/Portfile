@@ -4,26 +4,27 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Mail-DKIM 1.20230911 ../../authors/id/M/MB/MBRADSHAW
+perl5.setup         Mail-DKIM 1.20261116 ../../authors/id/M/MB/MBRADSHAW
 revision            0
 categories-append   mail
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Signs or verifies mail with DKIM, Domainkey signature
+description         Mail::DKIM - Signs/verifies Internet mail with DKIM/DomainKey signatures
 long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  28cefaa5c99664bebedc56253b53e8239c5f226f \
-                    sha256  91e7317282b724cfbd2c9b6e6630ef14328848b6fc5203efd70dec2fb87268ca \
-                    size    182962
+checksums           rmd160  b49c4be71b00eab4a684543ad62b39af70005acd \
+                    sha256  ee8f96c4c724e4c5a1bfe23bdba1d92b9737f7c8f2511d38e83639f505684bdd \
+                    size    207519
 
 if {${perl5.major} != ""} {
     depends_build-append \
                     port:p${perl5.major}-data-dumper \
                     port:p${perl5.major}-net-dns-resolver-mock \
                     port:p${perl5.major}-test-requiresinternet \
+                    port:p${perl5.major}-time-hires \
                     port:p${perl5.major}-yaml-libyaml
 
     depends_lib-append \

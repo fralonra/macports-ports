@@ -1,0 +1,70 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                unfurl
+python.rootname     dfir_unfurl
+version             20261124
+revision            0
+
+categories          www
+license             Apache-2
+maintainers         {mps @Schamschula} openmaintainer
+description         Extract and Visualize Data from URLs
+long_description    {*}${description} Unfurl takes a URL and expands ("unfurls") it \
+                    into a directed graph, extracting every bit of information from \
+                    the URL and exposing the obscured.
+homepage            https://github.com/obsidianforensics/unfurl
+
+supported_archs     noarch
+platforms           {darwin any}
+
+checksums           rmd160  814b62ce79647fd01da2d63a2f4f5ae30f1c6b86 \
+                    sha256  130b90103bbccaf5145e7655996f7ec96c05d49312faec5fbbc75876d4a9ff89 \
+                    size    5779623
+
+variant python311 conflicts python315 python312 python313 python314 description {Use Python 3.11} {}
+variant python312 conflicts python315 python311 python313 python314 description {Use Python 3.12} {}
+variant python313 conflicts python315 python311 python312 python314 description {Use Python 3.13} {}
+variant python314 conflicts python315 python311 python312 python313 description {Use Python 3.14} {}
+variant python315 conflicts python311 python312 python313 python314 description {Use Python 3.10} {}
+
+if {![variant_isset python311] && ![variant_isset python312] && \
+        ![variant_isset python313] && ![variant_isset python315]} {
+    default_variants +python314
+}
+
+foreach pv {315 314 313 312 311} {
+    if {[variant_isset python${pv}]} {
+        python.default_version ${pv}
+        break
+    }
+}
+
+depends_build       port:py${python.version}-setuptools_scm
+
+depends_lib-append  port:py${python.version}-aniso8601 \
+                    port:py${python.version}-bbpb \
+                    port:py${python.version}-beautifulsoup4 \
+                    port:py${python.version}-dnslib \
+                    port:py${python.version}-country \
+                    port:py${python.version}-flask \
+                    port:py${python.version}-flask-cors \
+                    port:py${python.version}-flask-restx \
+                    port:py${python.version}-netaddr \
+                    port:py${python.version}-networkx \
+                    port:py${python.version}-protobuf3 \
+                    port:py${python.version}-publicsuffix2 \
+                    port:py${python.version}-pymispwarninglists \
+                    port:py${python.version}-requests \
+                    port:py${python.version}-torf \
+                    port:py${python.version}-ulid
+
+variant ui description {Add ui support} {
+    depends_lib-append \
+                    port:py${python.version}-flask \
+                    port:py${python.version}-flask-restx \
+                    port:py${python.version}-flask-cors \
+                    port:py${python.version}-werkzeug
+}

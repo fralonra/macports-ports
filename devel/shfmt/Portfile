@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/mvdan/sh 3.7.0 v
+go.setup            github.com/mvdan/sh 3.15.0 v
 name                shfmt
 categories          devel
 maintainers         {amake @amake} openmaintainer
@@ -16,46 +16,46 @@ long_description    A shell script formatter supporting POSIX shell, Bash, and m
 go.package          mvdan.cc/sh
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  989d8bf0d5984cb446f41f07092b3222795a7a0d \
-                        sha256  fea10ecc53f94a366c30d6bd4e5d1b6b1fbd259586500772b84101d921215f86 \
-                        size    219452
+                        rmd160  53e8e8cfea4a3026d9f46c9b7561054064f1c236 \
+                        sha256  ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35 \
+                        size    440255
 
 go.vendors          mvdan.cc/editorconfig \
                         repo    github.com/mvdan/editorconfig \
-                        lock    v0.2.0 \
-                        rmd160  eeb4ad1e0690027cac47e6bcaa7567937e1177d4 \
-                        sha256  0f53c5da1bc4c459c91f8a4a64397ec0b0321a483a2a9e95f2ffc6607f35b54b \
-                        size    9402 \
+                        lock    v0.3.0 \
+                        rmd160  2dfecbb0d7f214f64774f5305c3a144a3f1ba4ed \
+                        sha256  d19f7976ee4952203276428711a59b00c9e712bf92eb4124701cba0f6c3d2c4f \
+                        size    10288 \
                     golang.org/x/tools \
-                        lock    v0.1.12 \
-                        rmd160  5a14c32086a82cb95f61b1daf53400c36b1c7b94 \
-                        sha256  a295973c94d599ef9d017715828fb29b0d4652a4f9a5b566bcee0830d499f964 \
-                        size    3139910 \
+                        lock    v0.53.0 \
+                        rmd160  31a0f2db868b13f068599b393d03e6d2424ae234 \
+                        sha256  b7e55b6e0724e69b04ed8b75c9be0bc23f5649789e5e0bbd837a94b6096540c3 \
+                        size    8820302 \
                     golang.org/x/term \
-                        lock    v0.8.0 \
-                        rmd160  4ad52ddb467af2722834a7c9330616d97dc9fdb3 \
-                        sha256  5dc93dd1d75d29a136b2c18dbacc8a244067f8a8d585c93ae28d5144efe12c45 \
-                        size    14800 \
+                        lock    v0.48.0 \
+                        rmd160  f259cc5f1d7ab7173a2db94bfcd7fc8457d17137 \
+                        sha256  05637b04c73adbda8dd5a160cd8d07757496e85396746812abee0df5b0d3bae5 \
+                        size    16846 \
                     golang.org/x/sys \
-                        lock    v0.8.0 \
-                        rmd160  e678fbf405f6f2de2dd29b0a8b71baec9f1f1321 \
-                        sha256  8c0922a390cb8c22c340d69aa24ecf3cd923b30ca28dc96965d32d4b3a4e917d \
-                        size    1436856 \
+                        lock    v0.50.0 \
+                        rmd160  f38345c9b21f668844a67b744684cc93797946ee \
+                        sha256  52402b0d9bcfd84a1f2843565865fdc16157e2aa4d1f9d6e0aae91829f3b136f \
+                        size    1578413 \
                     golang.org/x/sync \
-                        lock    v0.2.0 \
-                        rmd160  508731d0aa92ce76dca937db9a578c38531684b7 \
-                        sha256  bebaea505ba50ac96d4e09fce076163d8db168075700cc57ce8344227b907c84 \
-                        size    19504 \
+                        lock    v0.25.0 \
+                        rmd160  15da9dc9632e8870108f17d4aade98d004a95cc9 \
+                        sha256  b0bc7056d33250785e0de8ab6055ad0099ea97e074ebfcc669f3509411509561 \
+                        size    18309 \
+                    golang.org/x/mod \
+                        lock    v0.43.0 \
+                        rmd160  b717e901c0053e54a7f92205c577feb339727b16 \
+                        sha256  60c1c1ac3bef3503a4f71b803c47ef9b4327d6e7766b4e155969467c9fa3febf \
+                        size    134108 \
                     github.com/rogpeppe/go-internal \
-                        lock    ec119421bb97 \
-                        rmd160  51f73a8cf324f164b7280ed1ca76f8aeba0beb0c \
-                        sha256  1f116dda4c37180effb3a1fe46b6f5d04517e8ea21bd39649b6784eb033a67e0 \
-                        size    113163 \
-                    github.com/pkg/diff \
-                        lock    20ebb0f2a09e \
-                        rmd160  f8336f7442e9394b64a6aad23a6ae1d6a230dfc4 \
-                        sha256  086dfcc0449ef79f412e6308fd2ace2207a8a88cde2c86f13f77635673e08890 \
-                        size    200592 \
+                        lock    v1.16.0 \
+                        rmd160  1690653379051865df81608043ca3b1d3b702d40 \
+                        sha256  20b5d9cddf8c6f993614f5b7bcf9f3ebb315a67c765400f1467f215422034d85 \
+                        size    130678 \
                     github.com/kr/text \
                         lock    v0.2.0 \
                         rmd160  48558c7e8ff67d510f83c66883907e95f4783163 \
@@ -66,28 +66,28 @@ go.vendors          mvdan.cc/editorconfig \
                         rmd160  8c08579b4c56cdc958794e77afe3413e80aa67c3 \
                         sha256  7fcea475d6280976cf4a838e75d2b3a4105827316e588a80e49e8063d950c999 \
                         size    10232 \
-                    github.com/google/renameio \
-                        lock    v2.0.0 \
-                        rmd160  3e5bee752f1d83bcb6b2598ff5fdc2be13f69cfc \
-                        sha256  7aba06e13c302f23c133799fbc596417832109f674e35b686a9e19223968441c \
-                        size    14223 \
+                    github.com/google/renameio/v2 \
+                        lock    v2.0.2 \
+                        rmd160  f732f7df666d850c1bc535937f5d2c3d4800c1ca \
+                        sha256  cebcb82c906875134ef6abe563f7c6597c2f0a68aa08bdb345b6b5c343cc6fe6 \
+                        size    15386 \
                     github.com/google/go-cmp \
-                        lock    v0.5.9 \
-                        rmd160  9832ae80123461baed8aa20e830199c0e21e337b \
-                        sha256  3058d20d61f03aa05fca0fc07acb8c50850c68086998c542857aec7ad1529482 \
-                        size    104431 \
-                    github.com/frankban/quicktest \
-                        lock    v1.14.5 \
-                        rmd160  73234dfdd12c4be3b70c45e662fac5acf3388a24 \
-                        sha256  2413ed7e18c57534f163ebbfe383574e685eea6e91aa512e51516f724c9b1abd \
-                        size    39970 \
+                        lock    v0.7.0 \
+                        rmd160  3f04a79c291d786f9c69c2944bdd521402052a5c \
+                        sha256  b621b304b529134076c9ebe09343aea7add039cd98e68be7e5a616245b0c3d03 \
+                        size    105180 \
+                    github.com/go-quicktest/qt \
+                        lock    v1.102.0 \
+                        rmd160  da1164603b5ae5baa55560aeac1c44a510d35c7a \
+                        sha256  1d8a79b0181058b2cf5b1651498d0860d113d831034ee8d6fef4c312d65de0a5 \
+                        size    27656 \
                     github.com/creack/pty \
-                        lock    v1.1.18 \
-                        rmd160  7ba5c3871eab7e529a05dc65ddc2a68c9daa6017 \
-                        sha256  19cd1eaadd9f3218dc3e71483833a979c245090b5e64512a9d4cf4acf22f3112 \
-                        size    10671
+                        lock    v1.1.24 \
+                        rmd160  a17edbbfce8ff6ed14de8fa5cfe69a5e2dbebbf7 \
+                        sha256  e340bd4e994d47d175cd75ffb085d4cea969569399845d9ce86a685b823487b1 \
+                        size    21102
 
-build.pre_args      -ldflags '-X main.version=${version}'
+build.pre_args      -ldflags \"-w -s -extldflags '-static'\"
 build.post_args     ${go.package}/cmd/shfmt
 
 depends_build-append  port:scdoc

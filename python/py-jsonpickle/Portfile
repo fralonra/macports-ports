@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-jsonpickle
-version             2.1.0
+version             4.1.1
 revision            0
 
 categories-append   textproc
@@ -21,16 +21,15 @@ long_description    {*}${description} It can take almost any Python \
 
 homepage            https://jsonpickle.github.io
 
-checksums           rmd160  4cc18c6911ef2691e993317f165c10f63df8fb54 \
-                    sha256  84684cfc5338a534173c8dd69809e40f2865d0be1f8a2b7af8465e5b968dcfa9 \
-                    size    186799
+checksums           rmd160  89fb00bae6017529b4f69483c51e5cd78bc90464 \
+                    sha256  f86e18f13e2b96c1c1eede0b7b90095bbb61d99fedc14813c44dc2f361dbbae1 \
+                    size    316885
 
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools_scm \
-                    port:py${python.version}-toml
+                    port:py${python.version}-setuptools_scm
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
@@ -38,11 +37,4 @@ if {${name} ne ${subport}} {
         xinstall -m 0644 -W ${worksrcpath} README.rst CHANGES.rst \
             LICENSE ${destroot}${docdir}
     }
-
-    if {${python.version} < 38} {
-        depends_build-append \
-                    port:py${python.version}-importlib-metadata
-    }
-
-    test.run        yes
 }

@@ -4,16 +4,16 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 PortGroup           openssl 1.0
-PortGroup           compiler_blacklist_versions 1.0
 
 github.setup        avast retdec 5.0 v
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 revision            0
 conflicts           ${name}-devel
 
 categories          devel
 license             MIT
-platforms           darwin
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 
 description         RetDec is a retargetable machine-code decompiler based on LLVM
 long_description    {*}${description}. The decompiler is not limited to any particular \
@@ -99,6 +99,8 @@ subport retdec-devel {
     conflicts       $name
 
     github.setup    avast retdec ce18766a2a98d0d33e67e269c1eadb3d656981ff
+    # Change github.tarball_from to 'releases' or 'archive' next update
+    github.tarball_from tarball
     version         20230920
     revision        0
     epoch           1
@@ -151,7 +153,11 @@ post-extract {
     set deps_cmake ${worksrcpath}/cmake/deps.cmake
 
     foreach {type sum} [array get deps_cmake_checksums] {
-        set calculated_sum [portchecksum::calc_$type $deps_cmake]
+        if {$type eq "size"} {
+            set calculated_sum [file size $deps_cmake]
+        } else {
+            set calculated_sum [$type file $deps_cmake]
+        }
         ui_debug "[format [msgcat::mc "Calculated (%s) is %s"] $type $calculated_sum]"
 
         if {$sum eq $calculated_sum} {

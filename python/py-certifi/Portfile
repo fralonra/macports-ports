@@ -4,29 +4,29 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-certifi
-version             2023.11.17
+version             2026.10.19
 set distversion     [regsub -all {(\.)0} ${version} {\1}]
 revision            0
+
 categories-append   devel net
 license             {MPL-1.1 GPL-2+ LGPL-2.1+}
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     27 35 36 37 38 39 310 311 312
-python.pep517       yes
+python.versions     27 36 310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
 description         Python package for providing Mozilla's CA Bundle.
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://pypi.python.org/pypi/certifi
 
 distname            ${python.rootname}-${distversion}
 
-checksums           rmd160  cb5775b1e8a6aedf657687584884337679a9f42a \
-                    sha256  9b469f3a900bf28dc19b8cfbf8019bf47f7fdd1a65a1d4ffb98fc14166beb4d1 \
-                    size    163637
+checksums           rmd160  323e8816074dddf723a2bef7d043c25a7fb9a617 \
+                    sha256  035c1e85572b141bf1c3a3eff0e33a8eb74917522f2559075ff8d2fea780a1ae \
+                    size    137598
 
 if {${name} ne ${subport}} {
     if {${python.version} < 37} {
@@ -37,6 +37,8 @@ if {${name} ne ${subport}} {
                             sha256  78884e7c1d4b00ce3cea67b44566851c4343c120abd683433ce934a68ea58872 \
                             size    151214
         python.pep517       no
+    } else {
+        test.run        yes
     }
 
     livecheck.type      none

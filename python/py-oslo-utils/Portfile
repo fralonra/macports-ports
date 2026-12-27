@@ -5,7 +5,7 @@ PortGroup           python 1.0
 
 name                py-oslo-utils
 python.rootname     oslo.utils
-version             6.2.0
+version             10.2.0
 maintainers         nomaintainer
 license             Apache-2
 supported_archs     noarch
@@ -16,26 +16,24 @@ long_description    The oslo.utils library provides support for common \
                     utility type functions, such as encoding, exception \
                     handling, string manipulation, and time handling.
 homepage            https://docs.openstack.org/oslo.utils/latest/
+distname            oslo_utils-${version}
 
-checksums           rmd160  2a37c08aec67c9866f8b0bf9fed1d9681a7853a7 \
-                    sha256  fe1d166f4cb004fbd6b6bc9adfbc32aedeaf3eb54eeaf70d91a224a87543c6a5 \
-                    size    103944
+checksums           rmd160  8a4560b456161100b088bc59f2c4c8216541802f \
+                    sha256  ba839dea2c1eb415e3ee151c4cc688f52e283f59bc1f77cc86772190a8b34259 \
+                    size    159551
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314
 
 if {${subport} ne ${name}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
                     port:py${python.version}-pbr
 
     depends_run-append \
-                    port:py${python.version}-six \
                     port:py${python.version}-iso8601 \
-                    port:py${python.version}-oslo-i18n \
-                    port:py${python.version}-tz \
                     port:py${python.version}-netaddr \
-                    port:py${python.version}-netifaces \
-                    port:py${python.version}-debtcollector \
+                    port:py${python.version}-oslo-i18n \
                     port:py${python.version}-parsing \
-                    port:py${python.version}-packaging
+                    port:py${python.version}-packaging \
+                    port:py${python.version}-psutil \
+                    port:py${python.version}-yaml
 }

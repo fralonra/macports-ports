@@ -1,13 +1,14 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           legacysupport 1.1
+PortGroup           github 1.0
 
-name                openvpn2
-version             2.6.8
+github.setup        OpenVPN openvpn 2.7.10 v
+github.tarball_from releases
+name                ${github.project}2
 revision            0
-distname            openvpn-${version}
 categories          net security
-platforms           darwin
 maintainers         {i0ntempest @i0ntempest} openmaintainer
 license             {GPL-2 OpenSSLException}
 
@@ -18,19 +19,31 @@ long_description    \
     private networks using an encrypted tunnel over the internet.
 
 homepage            https://openvpn.net
-master_sites        https://swupdate.openvpn.net/community/releases/
 
-checksums           rmd160  7e4b8b0f6bf6c51fdaf3b05fad924aeb4537353e \
-                    sha256  5ede1565c8a6d880100f7f235317a7ee9eea83d5052db5547f13a9e76af7805d \
-                    size    1896563
+checksums           rmd160  51b4a5bd27f65a1dc29578b7aa2c3ca5e9330a03 \
+                    sha256  0584613ade97a5ab67bf3e7b99feaaf6a70d50f8a2600a66cc32ed2458d64d63 \
+                    size    2137076
 
-depends_build       port:pkgconfig
+depends_build       path:bin/pkg-config:pkgconfig
 depends_lib         port:lzo2 \
                     port:lz4 \
                     path:lib/libssl.dylib:openssl
 
+# Mac OS X 10.6 is the first to have native tun:
+# https://github.com/alexey-lysiuk/macos-sdk/blob/main/MacOSX10.6.sdk/usr/include/net/if_utun.h
+# However openvpn still uses tuntaposx there.
+if {${os.platform} eq "darwin" && ${os.major} < 11} {
+    depends_run     port:tuntaposx
+}
+
 configure.args      --program-suffix=2 \
                     --docdir=${prefix}/share/doc/${name}
+
+compiler.c_standard 2011
+
+# _strnlen, static_assert
+legacysupport.newest_darwin_requires_legacy \
+                    14
 
 post-destroot {
     set docdir ${destroot}${prefix}/share/doc/${name}
@@ -45,11 +58,6 @@ post-destroot {
     }
     file copy ${worksrcpath}/contrib ${docdir}/
     xinstall -m 644 -W ${worksrcpath} AUTHORS ${docdir}/
-    reinplace -E {s/^;[[:space:]]*((user|group) nobody)/\1/g} \
-        ${destroot}${prefix}/share/examples/${name}/sample-config-files/server.conf \
-        ${destroot}${prefix}/share/examples/${name}/sample-config-files/client.conf \
-        ${destroot}${prefix}/share/examples/${name}/sample-config-files/tls-home.conf \
-        ${destroot}${prefix}/share/examples/${name}/sample-config-files/tls-office.conf
 }
 
 post-activate {

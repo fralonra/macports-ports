@@ -4,7 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                oci-cli
-version             3.37.1
+python.rootname     oci_cli
+version             3.95.1
 revision            0
 
 categories          net
@@ -24,12 +25,14 @@ long_description    The OCI CLI is a small-footprint tool that \
 
 homepage            https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cliconcepts.htm
 
-checksums           rmd160  f6f8f5ef1c4f312518f1383807ffd60259b9a288 \
-                    sha256  8551488cd2d27c2d104ffecb633c8be644f492645f3ec8e5c69b3c8114fe1e47 \
-                    size    15490466
+checksums           rmd160  5be0f99a261d0b2eafbda32f9e88653d8ccee6a4 \
+                    sha256  d73767295d697ca72f24cc500aa966465e2b37ea8c58d67c151cd7fb1ada15be \
+                    size    8541850
 
 python.default_version \
-                    39
+                    314
+
+worksrcdir          ${name}-${version}
 
 depends_build-append \
                     port:py${python.version}-setuptools
@@ -41,6 +44,7 @@ depends_lib-append \
                     port:py${python.version}-yaml \
                     port:py${python.version}-arrow \
                     port:py${python.version}-click \
+                    port:py${python.version}-importlib-metadata \
                     port:py${python.version}-certifi \
                     port:py${python.version}-openssl \
                     port:py${python.version}-dateutil \

@@ -3,11 +3,11 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        GoogleContainerTools skaffold 2.9.0 v
+github.setup        GoogleContainerTools skaffold 2.26.0 v
 revision            0
 
 categories          devel
-maintainers         {breun.nl:nils @breun} openmaintainer
+maintainers         {breun @breun} openmaintainer
 platforms           darwin
 license             Apache-2
 
@@ -22,9 +22,9 @@ homepage            https://skaffold.dev
 
 github.tarball_from archive
 
-checksums           rmd160  531db148dcc47278cccbf4d76ca83c060f6caf4a \
-                    sha256  92a0e0181ecd3b73a2fd816048c817a19de096a4fb10c2adcb6f74c599f6d9b6 \
-                    size    60514939
+checksums           rmd160  11a75d14e525e66a3f2f5b34a8855a1e721edd93 \
+                    sha256  ddc4043e613e13cad04c891ff16d3db9cd33929e2e5c6595b9dec41440979910 \
+                    size    75734954
 
 depends_build       port:go
 
@@ -33,27 +33,31 @@ use_configure       no
 build.env-append    VERSION=${version} LOCAL=true
 build.target
 
+test.run    yes
+test.cmd    out/${name}
+test.target
+test.args   version
+
 destroot {
-    xinstall -m 0755 ${worksrcpath}/out/${name} ${destroot}${prefix}/bin/${name}
+    set binary_dir ${prefix}/share/${name}
+    set binary ${binary_dir}/skaffold
+
+    # Install binary
+    xinstall -d ${destroot}${binary_dir}
+    xinstall -m 0755 ${worksrcpath}/out/${name} ${destroot}${binary}
+
+    # Create launch script
+    # Disable update check: https://skaffold.dev/docs/references/privacy/#update-check
+    set launch_script [open ${destroot}${prefix}/bin/skaffold w 0755]
+    puts $launch_script "#!/bin/sh"
+    puts $launch_script "SKAFFOLD_UPDATE_CHECK=false ${binary} \"$@\""
+    close $launch_script
 
     # bash completion
     xinstall -d ${destroot}${prefix}/etc/bash_completion.d
-    system "${destroot}${prefix}/bin/${name} completion bash > ${destroot}${prefix}/etc/bash_completion.d/${name}"
+    system "${destroot}${binary} completion bash > ${destroot}${prefix}/etc/bash_completion.d/${name}"
 
     # zsh completion
     xinstall -d ${destroot}${prefix}/share/zsh/site-functions
-    system "${destroot}${prefix}/bin/${name} completion zsh > ${destroot}${prefix}/share/zsh/site-functions/_${name}"
+    system "${destroot}${binary} completion zsh > ${destroot}${prefix}/share/zsh/site-functions/_${name}"
 }
-
-# Disable update check: https://skaffold.dev/docs/references/privacy/#update-check
-notes "
-To disable automatic update checks, you have two options:
-
-  1. set the SKAFFOLD_UPDATE_CHECK environment variable to false, e.g. in your shell profile:
-
-     export SKAFFOLD_UPDATE_CHECK=false
-
-  2. turn it off in skaffold’s config (~/.skaffold/config) with:
-
-     skaffold config set -g update-check false
-"

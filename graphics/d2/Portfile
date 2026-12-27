@@ -3,11 +3,11 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/terrastruct/d2 0.6.0 v
-go.package          oss.terrastruct.com/d2
+go.setup            github.com/d2lang/d2 0.11.0 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.27.4
 revision            0
+homepage            https://d2lang.com/
 
 description         D2 is a modern diagram scripting language that turns text \
                     to diagrams.
@@ -18,25 +18,15 @@ categories          graphics
 installs_libs       no
 license             MPL-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    {fastmail.com:ivofrolov @ivofrolov} \
                     openmaintainer
 
-fetch.type          git
+checksums           rmd160  519ce6a820fd298638288cb00fb128f2a0716127 \
+                    sha256  493a8f18459c92897c23c814563e3228d327eb62b2b1f47b42064c26ef6fabf3 \
+                    size    26693899
 
-build.pre_args-append \
-                    -o ./bin
-
-build.args          ./...
-
-post-fetch {
-    system -W ${worksrcpath} "git submodule update --init --recursive"
-}
-
-pre-build {
-    file mkdir ${worksrcpath}/bin
-}
+build.args          -ldflags=-X=${go.package}/lib/version.Version=v${version} .
 
 destroot {
-    foreach d2bin {d2plugin-dagre d2} {
-        xinstall -m 0755 ${worksrcpath}/bin/${d2bin} ${destroot}${prefix}/bin/
-    }
+    xinstall -m 0755 ${worksrcpath}/d2 ${destroot}${prefix}/bin/
 }

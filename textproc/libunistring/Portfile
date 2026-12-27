@@ -2,15 +2,16 @@
 
 PortSystem          1.0
 PortGroup           clang_dependency 1.0
+PortGroup           gnulib 1.0
 PortGroup           muniversal 1.0
 
 name                libunistring
-version             1.1
+version             1.5
 revision            0
 
-checksums           rmd160  719afb48583b5e440604c918e7cdf5e122a90b66 \
-                    sha256  a2252beeec830ac444b9f68d6b38ad883db19919db35b52222cf827c385bdb6a \
-                    size    4272875
+checksums           rmd160  3fac2adc2d33964f0d1413922a4a4de1f87ab5f0 \
+                    sha256  5b0ecd46cbf225375f20ab4056197e66a7ac590e2684c069af407ae3383c9d81 \
+                    size    5144661
 
 categories          textproc
 license             {LGPL-3+ GPL-2+}
@@ -29,19 +30,17 @@ long_description    Text files are nowadays usually encoded in Unicode, and may 
 homepage            https://www.gnu.org/software/libunistring/
 master_sites        gnu
 
-# use gmake on 10.4, see:
-# https://trac.macports.org/ticket/63790
-platform darwin 8 {
-    depends_build-append \
-                    port:gmake
-    build.cmd       gmake
-}
+depends_lib-append  port:libiconv
 
-depends_lib         port:libiconv
+patchfiles          0700-multiarch-libc.patch
 
-patchfiles          0100-float-endian-detection.patch \
-                    0700-multiarch-libc.patch
-
+# We are patching configure.ac.
+# alignof is C23. Not necessary to build.
 use_autoreconf      yes
 autoreconf.args     -fvi
-configure.checks.implicit_function_declaration.whitelist-append strchr
+
+configure.checks.implicit_int   no
+configure.checks.implicit_function_declaration.whitelist-append strchr alignof
+
+test.run            yes
+test.target         check

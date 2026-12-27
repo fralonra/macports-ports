@@ -3,40 +3,47 @@
 PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cmake 1.1
+PortGroup           legacysupport 1.1
 
-github.setup        theori-io nrsc5 eb76474193f228fd8fa697fc267b123c6c845a22
+# _strnlen
+legacysupport.newest_darwin_requires_legacy 10
 
-revision            0
-version             1.0-20230418
+github.setup        theori-io nrsc5 3.3.1 v
+github.tarball_from archive
+
 categories          audio
-maintainers         {netjibbing.com:blake @trodemaster} \
-                    openmaintainer
+maintainers         {@trodemaster icloud.com:manuals-unread2u} openmaintainer
+
 license             GPL-3+
 
 description         This program receives NRSC-5 digital radio stations using an RTL-SDR dongle
-long_description    \
-This program receives NRSC-5 digital radio stations using an RTL-SDR dongle. It offers a command-line interface as well as an API upon which other applications can be built.
+long_description    {*}${description}. It offers a command-line interface \
+                    as well as an API upon which other applications can be built.
 
-checksums           rmd160  c0bade3db2333ebe2a8bc7a2ce27b88b1f229a59 \
-                    sha256  793a70b25c585babe5041267ab7bccf7d8f549bebe53d9228c4bf1e00c20ab41 \
-                    size    23168318
+checksums           rmd160  f855bf7dfc526780a768b5b7d09c29a4eb3ca6bb \
+                    sha256  aad5a9ddb2718e786e5bcf4d4ef1c06b15d827ee0a8d9fb3a716045b932db51a \
+                    size    23193479
 
-patchfiles         CMakeLists.txt.diff
+# nrsc5 -v: report the version, not "unknown"
+post-patch {
+    reinplace "s|(GIT_COMMIT_HASH \"unknown\")|(GIT_COMMIT_HASH \"${version}\")|" \
+        ${worksrcpath}/CMakeLists.txt
+}
 
-configure.args-append \
-    -DUSE_NEON=ON \
-    -DUSE_SSE=ON \
-    -DUSE_FAAD2=ON
+# cc1: error: unrecognized command line option "-std=gnu11"
+compiler.c_standard 2011
+
+if {${configure.build_arch} ni [list ppc ppc64]} {
+    configure.args-append \
+                    -DUSE_NEON=ON \
+                    -DUSE_SSE=ON
+}
 
 depends_build-append \
-                    path:bin/cmake:cmake \
                     port:libtool \
                     port:autoconf \
                     port:automake
 
-depends_run         port:fftw \
-                    port:faad2
-
 depends_lib-append  port:rtl-sdr \
-                    port:libao
-
+                    port:libao \
+                    port:fftw-3-single

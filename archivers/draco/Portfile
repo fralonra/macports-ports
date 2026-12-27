@@ -3,9 +3,10 @@
 PortSystem          1.0
 PortGroup           cmake   1.1
 PortGroup           github  1.0
+PortGroup           legacysupport 1.1
 
-github.setup        google draco 1.5.6
-revision            2
+github.setup        google draco 1.5.9
+revision            0
 github.tarball_from archive
 
 categories          archivers graphics gis
@@ -18,26 +19,30 @@ long_description    Draco is an open-source library for compressing and        \
                     of 3D graphics.
 homepage            https://google.github.io/draco/
 
-checksums           rmd160  e9a4e14b01727fa07221be051145d566d3da9406 \
-                    sha256  0280888e5b8e4c4fb93bf40e65e4e8a1ba316a0456f308164fb5c2b2b0c282d6 \
-                    size    60386658
+checksums           rmd160  a78f3bdacc83dba17cefb06f52d708fc40be2f07 \
+                    sha256  5b84e0e212ccc7b03ace681760a65a66fe2481a5f54df65154cfc8f0cbb87148 \
+                    size    65925116
 
-patchfiles          patch-gltf-decoder-cc.diff
+patchfiles-append  patch-test-linking.diff
 
-compiler.cxx_standard   2014
+compiler.cxx_standard   2017
 cmake.set_cxx_standard  yes
 
 depends_build-append \
+                    port:ghc-filesystem \
                     port:gtest
 
-depends_lib-append  port:eigen3 \
-                    port:ghc-filesystem \
+depends_lib-append  path:share/pkgconfig/eigen3.pc:eigen3 \
                     port:nlohmann-json \
                     port:stb \
                     port:tinygltf
 
+# ghc-filesystem uses utimensat in its headers
+legacysupport.newest_darwin_requires_legacy 16
+
 configure.args-append \
                     -DBUILD_SHARED_LIBS=ON \
+                    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
                     -DDRACO_EIGEN_PATH=${prefix}/include/eigen3 \
                     -DDRACO_FILESYSTEM_PATH=${prefix}/include/ghc \
                     -DDRACO_GOOGLETEST_PATH=${prefix}/src \
@@ -45,6 +50,15 @@ configure.args-append \
                     -DDRACO_TINYGLTF_PATH=${prefix}/include \
                     -DDRACO_TRANSCODER_SUPPORTED=ON \
                     -DDRACO_VERBOSE=3 \
+
+configure.cppflags-append \
+                    -I${prefix}/include/nlohmann
+
+# https://trac.macports.org/ticket/71430
+if {[string match *gcc* ${configure.compiler}]} {
+    configure.cxxflags-append \
+                    -fpermissive
+}
 
 test.run            yes
 test.cmd            "./draco_tests"

@@ -5,24 +5,24 @@ PortSystem      1.0
 PortGroup       github 1.0
 PortGroup       cmake 1.1
 PortGroup       legacysupport 1.1
-PortGroup       compiler_blacklist_versions 1.0
 
-github.setup    ihhub fheroes2 1.0.11
+github.setup    ihhub fheroes2 1.1.18
+github.tarball_from \
+                archive
 
 categories      games
-platforms       darwin
 maintainers     {@oleg-derevenetz gmail.com:oleg.derevenetz} openmaintainer
 license         GPL-2
 
 description     Free implementation of Heroes of Might and Magic II game engine
 long_description \
-                ${description}
+                {*}${description}
 
 homepage        https://ihhub.github.io/fheroes2/
 
-checksums       rmd160  0c8f4b037e7e0b414477121cbb7014a166aa2841 \
-                sha256  3f8c6c020e5cb76e50a47da9e6b1e1bd5f0776788ad20c08f215c50165b71d84 \
-                size    11882617
+checksums       rmd160  1a2b663e2b39047ddc7f4769857aa61af8ba265a \
+                sha256  5ea493f0120962d52ea042ba2f0593417a9643d16102445c2eb6ffc4ada0b4a5 \
+                size    13503662
 
 depends_build-append \
                 port:gettext
@@ -30,6 +30,8 @@ depends_build-append \
 depends_lib     port:libsdl2 \
                 port:libsdl2_mixer \
                 port:zlib
+
+depends_run     port:innoextract
 
 patchfiles      patch-readme-txt.diff
 

@@ -4,13 +4,14 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-license-expression
-version             30.2.0
+version             30.4.4
 revision            0
 
-checksums           rmd160  4aaa2a513a69d5fa7bd024a0f599396e0eb025a0 \
-                    sha256  599928edd995c43fc335e0af342076144dc71cb858afa1ed9c1c30c4e81794f5 \
-                    size    174721
+checksums           rmd160  565f0123d5e0639d269e1ac16c53e5aff68df8a9 \
+                    sha256  73448f0aacd8d0808895bdc4b2c8e01a8d67646e4188f887375398c761f340fd \
+                    size    186402
 
+python.rootname     license_expression
 supported_archs     noarch
 platforms           {darwin any}
 maintainers         nomaintainer
@@ -21,9 +22,9 @@ description         license-expression is a comprehensive utility library to \
                     (such as SPDX license expressions) using boolean logic.
 long_description    {*}${description}
 
-homepage            https://github.com/nexB/license-expression
+homepage            https://github.com/aboutcode-org/license-expression
 
-python.versions     310 311 312
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \

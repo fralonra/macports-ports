@@ -4,7 +4,8 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           perl5 1.0
 
-github.setup        darold pgbadger 12.2 v
+github.setup        darold pgbadger 13.3 v
+github.tarball_from archive
 revision            0
 categories          databases
 maintainers         nomaintainer
@@ -19,9 +20,9 @@ platforms           {darwin any}
 
 homepage            https://pgbadger.darold.net/
 
-checksums           rmd160  76fddc2ec27880673454d1ee0bc233d8333f6b13 \
-                    sha256  589b252cfbe6f9f9cb6f9618acd67e25c93601357a616f1fec867299b9dd83b5 \
-                    size    3045144
+checksums           rmd160  4eba9209ddfa2f73c59fc728db06dc32553e6aa3 \
+                    sha256  a75368365056b129a7a74291a2af57f88a5fd423961cbb304790a09e8007dcef \
+                    size    4446805
 
 perl5.require_variant   yes
 perl5.conflict_variants yes

@@ -7,14 +7,13 @@ PortGroup           perl5 1.0
 PortGroup           yelp 1.0
 
 name                gnumeric
-version             1.12.55
+version             1.12.57
 revision            0
 set branch          [join [lrange [split ${version} .] 0 1] .]
 
 license             GPL-2+
 maintainers         {devans @dbevans} openmaintainer
 categories          gnome math science
-platforms           darwin
 
 description         A powerful Gtk3 based spreadsheet with Excel, ODF, R and Python support.
 long_description    A powerful Gtk3 based spreadsheet that features full Excel function \
@@ -28,9 +27,9 @@ homepage            http://www.gnumeric.org/
 master_sites        gnome:sources/${name}/${branch}/
 use_xz              yes
 
-checksums           rmd160  e5511f4536440724b6b564ef29acab158075fade \
-                    sha256  c69a09cd190b622acca476bbc3d4c03d68d7ccf59bba61bf036ce60885f9fb65 \
-                    size    18157492
+checksums           rmd160  c06961db4f4e37d5c173feb4d228dd041ff4b38e \
+                    sha256  aff50b1b62340c24fccf453d5fad3e7fb73f4bc4b34f7e34b6c3d2d9af6a1e4f \
+                    size    18149400
 
 perl5.branches      5.34
 
@@ -94,23 +93,7 @@ variant database description {builds with support for GDA database} {
     configure.args-replace    --without-gda --with-gda
 }
 
-variant python38 conflicts python39 python310 description {Build Python plugin loader using python 3.8} {
-    configure.python          ${prefix}/bin/python3.8
-    configure.args-replace    --without-python --with-python
-    depends_lib-append        port:py38-gobject3
-    set python_framework      ${frameworks_dir}/Python.framework/Versions/3.8
-    configure.pkg_config_path ${python_framework}/lib/pkgconfig
-}
-
-variant python39 conflicts python38 python310  description {Build Python plugin loader using python 3.9} {
-    configure.python          ${prefix}/bin/python3.9
-    configure.args-replace    --without-python --with-python
-    depends_lib-append        port:py39-gobject3
-    set python_framework      ${frameworks_dir}/Python.framework/Versions/3.9
-    configure.pkg_config_path ${python_framework}/lib/pkgconfig
-}
-
-variant python310 conflicts python38 python39 description {Build Python plugin loader using python 3.10} {
+variant python310 description {Build Python plugin loader using python 3.10} {
     configure.python          ${prefix}/bin/python3.10
     configure.args-replace    --without-python --with-python
     depends_lib-append        port:py310-gobject3
@@ -118,15 +101,12 @@ variant python310 conflicts python38 python39 description {Build Python plugin l
     configure.pkg_config_path ${python_framework}/lib/pkgconfig
 }
 
-if {![variant_isset python38] && \
-    ![variant_isset python39]} {
-    default_variants +python310
-}
+default_variants +python310
 
 post-activate {
     system "${prefix}/bin/update-desktop-database ${prefix}/share/applications"
-# gtk3 provides gtk-update-icon-cache-3.0
-    system "${prefix}/bin/gtk-update-icon-cache-3.0 -f -t ${prefix}/share/icons/hicolor"
+# gtk3 provides gtk-update-icon-cache
+    system "${prefix}/bin/gtk-update-icon-cache -f -t ${prefix}/share/icons/hicolor"
     system "${prefix}/bin/glib-compile-schemas ${prefix}/share/glib-2.0/schemas"
 }
 

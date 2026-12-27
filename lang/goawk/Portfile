@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/benhoyt/goawk 1.25.0 v
-github.tarball_from archive
+go.setup            github.com/benhoyt/goawk 1.33.0 v
+go.toolchain_min    1.20
 revision            0
 
 homepage            https://benhoyt.com/writings/goawk
@@ -20,9 +20,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  5967bd540731aaf94ed82624b796f1d9ba3f9a89 \
-                    sha256  9d76415c6ce54c676428aa946ae1c4bc93863a3c680c8137711e65192628d7a2 \
-                    size    1685633
+checksums           rmd160  162f0b478a038aeca23c8914b8f6ed874027460b \
+                    sha256  94238a0fe644904c986657dc4710ecbdc7ea22339361dede2477c95d45ec211a \
+                    size    1700903
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/

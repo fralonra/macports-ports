@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                abcMIDI
-version             2024.01.04
+version             2026.11.20
 revision            0
 
 categories          audio
@@ -14,12 +14,12 @@ description         Abc to midi and vice versa converter
 long_description    ABC is a text-based music notation language. Abc2midi is a program that \
                     converts an abc music notation file to a MIDI file.
 
-homepage            https://ifdo.ca/~seymour/runabc/top.html
+homepage            https://ifdo.ca/~seymour/runabc/
 master_sites        https://ifdo.ca/~seymour/runabc/
 
-checksums           rmd160  dc988c83c29dfad3f30630d9e4a4a921c9189e59 \
-                    sha256  de6ac240ee02c6e67d1761977429f708bf46c484e286a86bbd712e46256653c7 \
-                    size    628571
+checksums           rmd160  c5cc15b1d9b0b44781f331e5012861f573334336 \
+                    sha256  24c10331dbb1681f10a121b95d3a676c45f0478f91760fa2c74290e8985b556f \
+                    size    854524
 
 use_zip             yes
 set worksrcpath     ${workpath}/abcmidi

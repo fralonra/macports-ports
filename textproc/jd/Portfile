@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/josephburnett/jd 2.5.1 v
+go.toolchain_min    1.24.0
+go.offline_build    no
+revision            0
+
+description         JSON Diff and Patch
+long_description    \
+    {*}${description} ${name} is a commandline utility and Go library for \
+    diffing and patching JSON and YAML values. It supports a native jd format \
+    \(similar to unified format\) as well as JSON Merge Patch \(RFC 7386\) \
+    and a subset of JSON Patch \(RFC 6902\).
+
+categories          textproc
+installs_libs       no
+license             MIT
+maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    openmaintainer
+
+checksums           rmd160  992e66b408955086d10185f833aaa2cf1face925 \
+                    sha256  8b9a8309e126eecc4d24ae16d10fc0a5a0c01cde00505d15c009a4a54bfdcd68 \
+                    size    2279616
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}

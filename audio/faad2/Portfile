@@ -4,9 +4,8 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cmake 1.1
 
-github.setup        knik0 faad2 2.11.1
+github.setup        knik0 faad2 2.11.4
 github.tarball_from archive
-revision            0
 
 categories      audio
 license         GPL-2+
@@ -18,6 +17,6 @@ long_description \
     Efficiency), LTP (Long Term Prediction), LD (Low Delay) and ER (Error \
     Resiliency) object type AAC files.
 
-checksums           rmd160  d48fffa15187b9cee5b7d2683a257105a6e970e1 \
-                    sha256  72dbc0494de9ee38d240f670eccf2b10ef715fd0508c305532ca3def3225bb06 \
-                    size    657255
+checksums           rmd160  a1962891900c7c353aac6949bcdc3f6299017e5e \
+                    sha256  ee479ccbae4a8387ab696e6f21a481bd83fe3881471cafa81b4ae59d7d3aed43 \
+                    size    662855

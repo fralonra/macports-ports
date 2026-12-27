@@ -3,13 +3,14 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/nextdns/nextdns 1.37.4 v
+go.setup            github.com/nextdns/nextdns 1.50.2 v
+go.toolchain_min    1.26.0
 revision            0
 categories          net sysutils
-maintainers         {@gpanders gpanders.com:greg} openmaintainer
+maintainers         nomaintainer
 license             MIT
 
-homepage            https://nextdns.io
+homepage            https://nextdns.io/
 
 description         NextDNS CLI client
 
@@ -19,60 +20,68 @@ long_description    NextDNS protects you from all kinds of security threats, \
                     all networks.
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  158fd0f8248f47ac3286ea0634b2afe06abd44a2 \
-                        sha256  d4862a5c1ef42836be9639609d842431ceeb58e4f724e4d86da4f8fa1bab03ca \
-                        size    197844
+                        rmd160  d4954b282aaad01fe9eb88eea1d7cda54ff17f83 \
+                        sha256  46ab8b64c36bb1db8fe6cd3b6ded9fbbd2af7c3ab4960c01e566ff2969fe97ee \
+                        size    267626
 
 go.vendors          golang.org/x/sys \
-                        lock    63515b42dcdf \
-                        rmd160  c00cd97dd5a737ca9049130f84fffe1b40f379b1 \
-                        sha256  24526e1ff5494c59acf642bac86dff4ec0ca6074732c557cb22eab2bfbf84f76 \
-                        size    1210631 \
+                        lock    v0.49.0 \
+                        rmd160  6ed878be1d13d77e0d3edddde72f331e07838490 \
+                        sha256  a3b736fb807cc342af8da79303e000c845e6d7a3acda8b6404de1477dad0d580 \
+                        size    1574657 \
                     golang.org/x/net \
-                        lock    60bc85c4be6d \
-                        rmd160  6a1bf501fae3881bd457e46d247c367c7c2b2346 \
-                        sha256  f1afa9c0e0e64fb09daf3555848517d902a0612da836d04c49fa01b5960e5b2e \
-                        size    1253009 \
-                    github.com/vishvananda/netns \
-                        lock    2eb08e3e575f \
-                        rmd160  efd31c7fd1f2dd28d8fa93fe477eacfcf0c47a87 \
-                        sha256  5556e54e8891b320da6ff4b1600326a480403641597b918adf9a060f7a46e27a \
-                        size    8588 \
-                    github.com/vishvananda/netlink \
-                        lock    v1.1.0 \
-                        rmd160  15afc128e3aeab2f567e39223f5aaf61af6e36ff \
-                        sha256  fd0913217d9f626e6742e638d395910d46f7f7c0fd0ddf4964dd0ff20b08664e \
-                        size    147025 \
-                    github.com/spaolacci/murmur3 \
-                        lock    f09979ecbc72 \
-                        rmd160  53215abb0d59b6c64e926e90fb33da1906a1a525 \
-                        sha256  54d6a3300600dd2f5e444f6d19fe1f91e1174329cdfff1d50dae837689214a68 \
-                        size    7396 \
-                    github.com/hashicorp/golang-lru \
-                        lock    v0.5.4 \
-                        rmd160  833d8d87b84f13bc545ecffff9358a19671d185a \
-                        sha256  c358bb5050adae91e443f59ff70b7c0ad6906fc4abe1b30066bf0c408fdf9b5c \
-                        size    13435 \
+                        lock    v0.62.0 \
+                        rmd160  13f9bc6560d6795f99ad79586796f474c6fb916d \
+                        sha256  0ea78263404d044cce6ab2ab1d0421e298c0d8a2723cd682e59dfdb809a5bcea \
+                        size    1414886 \
+                    github.com/hashicorp/golang-lru/v2 \
+                        lock    v2.0.7 \
+                        rmd160  2f1bb029285d1f25ec7b2b55623c8b8a221154c0 \
+                        sha256  7e0d056d9ae52e411de5945162e0dee0e7974dec527858f2fec39cfeff6afd3f \
+                        size    23862 \
+                    github.com/godbus/dbus/v5 \
+                        lock    v5.2.4 \
+                        rmd160  b738839837d51ffd0c07d741ab3e0b7f4653891a \
+                        sha256  35f02831049ebaa17524884ae85f3966325f90c537a0927d3e9eb2694f3db1d0 \
+                        size    81481 \
+                    github.com/dustin/go-humanize \
+                        lock    v1.0.1 \
+                        rmd160  3c799a1cbda2e82f3d35ec20e539581fd9c24b9d \
+                        sha256  aa5a5059ebd8fffc9e9b9e3c888d85cdb1f4c8f7b73944a6c027647039a83df7 \
+                        size    17709 \
+                    github.com/dgraph-io/ristretto/v2 \
+                        lock    v2.4.2 \
+                        rmd160  c885b27dd1d269f677a0a62b7f8abef4d393bf9b \
+                        sha256  7f256536b7b743c13ebf1ee1c6d154b54cf1d65da7138f68e83c85faec24d46f \
+                        size    159842 \
                     github.com/denisbrodbeck/machineid \
                         lock    v1.0.1 \
                         rmd160  c782c29a666ff8e4ad93945389ca9c395754c2c4 \
                         sha256  98e4169e90ef7e087d47c2620f94aba71f2087f41f64d85509570c2161e85101 \
                         size    27812 \
-                    github.com/cespare/xxhash \
-                        lock    v1.1.0 \
-                        rmd160  881eb63e94fa02d315ee4b023a35832a3d67d672 \
-                        sha256  509b8d4670440aa84dc4e902ed5ca2f9109bf65af830a062da91d23a007fe2e0 \
-                        size    8208 \
-                    github.com/OneOfOne/xxhash \
-                        lock    v1.2.2 \
-                        rmd160  35e2c7b623c069fc08aec00990ca5c82ad831a22 \
-                        sha256  e6a73b9f6acc9b361ea77edcb6f29103e96ac0c623c6d2882909698180e54694 \
-                        size    13444
+                    github.com/cespare/xxhash/v2 \
+                        lock    v2.3.0 \
+                        rmd160  dfed275969e04769f613bd08336420dc9009794a \
+                        sha256  79cc788ad30f0d7987fb1f259f21477a74178e30f4a2b2803af2b43c3ebcfa91 \
+                        size    12704
 
 build.args          -ldflags="-X main.version=${version}"
 
+post-build {
+    foreach shell {bash zsh fish} {
+        system -W ${worksrcpath} "./${name} completion ${shell} > ${name}.${shell}"
+    }
+}
+
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    set comp_file(bash) ${destroot}${prefix}/share/bash-completion/completions/${name}
+    set comp_file(zsh)  ${destroot}${prefix}/share/zsh/site-functions/_${name}
+    set comp_file(fish) ${destroot}${prefix}/share/fish/vendor_completions.d/${name}.fish
+    foreach shell {bash zsh fish} {
+        xinstall -d [file dirname $comp_file(${shell})]
+        xinstall -m 644 ${worksrcpath}/${name}.${shell} $comp_file(${shell})
+    }
 }
 
 notes "

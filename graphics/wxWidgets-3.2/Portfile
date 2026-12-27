@@ -6,9 +6,8 @@ PortGroup           select          1.0
 PortGroup           wxWidgets       1.0
 
 # remember to bump version of wxWidgets-common
-github.setup        wxWidgets wxWidgets 3.2.2.1 v
-github.tarball_from releases
-revision            1
+github.setup        wxWidgets wxWidgets 3.2.12 v
+revision            0
 name                wxWidgets-3.2
 wxWidgets.use       wxWidgets-3.2
 
@@ -18,20 +17,23 @@ set branch          [join [lrange [split ${version} .] 0 1] .]
 
 categories          graphics devel
 license             wxwidgets-3.1
-maintainers         {mojca @mojca} openmaintainer
+maintainers         nomaintainer
 
 description         C++ framework for cross-platform GUI development
 long_description    wxWidgets ${branch} is an open-source cross-platform C++ \
                     GUI framework for Mac OS, Unix, Linux, Windows.
 
-homepage            http://www.wxwidgets.org/
+homepage            https://wxwidgets.org
 
 distname            wxWidgets-${version}
 use_bzip2           yes
 
-checksums           rmd160  3fca1926cfab1633d76c318e08a255cdfa07b0b3 \
-                    sha256  dffcb6be71296fff4b7f8840eb1b510178f57aa2eb236b20da41182009242c02 \
-                    size    27339515
+checksums           rmd160  b3857c5eda2d202fabdb09d3fdbae66a1a7831c8 \
+                    sha256  a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0 \
+                    size    27550987
+
+# https://wxwidgets.org/about/
+platforms           {darwin >= 14}
 
 dist_subdir         wxWidgets/${version}
 worksrcdir          ${distname}/build
@@ -44,12 +46,17 @@ select.file         ${selectdir}/${subport}
 compiler.c_standard   2011
 compiler.cxx_standard 2011
 
+depends_build       port:pkgconfig
+
 depends_lib-append  path:include/turbojpeg.h:libjpeg-turbo \
                     port:tiff \
                     port:libpng \
+                    port:jbigkit \
                     port:zlib \
                     port:libiconv \
-                    port:expat
+                    port:expat \
+                    port:curl \
+                    port:pcre2
 
 depends_run         port:wxWidgets-common \
                     port:wxWidgets_select
@@ -74,6 +81,7 @@ configure.args      --prefix=${wxWidgets.prefix} \
                     --with-cocoa \
                     --without-sdl \
                     --enable-aui \
+                    --with-libcurl \
                     --disable-sdltest \
                     --enable-display \
                     --enable-xrc \
@@ -93,19 +101,13 @@ configure.args      --prefix=${wxWidgets.prefix} \
                     --enable-aui \
                     --enable-html \
                     --disable-stl \
-                    --enable-richtext
+                    --enable-richtext \
+                    --enable-webview \
+                    --enable-repro-build
 
-if { ${os.platform} eq "darwin" && ${os.major} == 11 } {
-    # https://trac.macports.org/ticket/58040
-    configure.args-replace --with-macosx-sdk=no \
-                           --with-macosx-sdk=${developer_dir}/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk
-    configure.args-replace --with-macosx-version-min=no \
-                           --with-macosx-version-min=${macosx_deployment_target}
-}
-
-post-destroot {
-    set confscript ${wxWidgets.prefix}/lib/wx/config/${wxtype}-unicode-${branch}
-    ln -sf ${confscript} ${destroot}${wxWidgets.prefix}/bin/wx-config
+# minimum SDK version per configure script is 10.11
+if { ${os.platform} eq "darwin" && ${os.major} < 15 } {
+    configure.sdk_version   10.11
 }
 
 # during the test period we could afford to disable compatibility to 3.0
@@ -148,4 +150,4 @@ variant stdlib description {add support for various standard library features} {
 
 default_variants +compat30
 
-github.livecheck.regex  {([0-9.]+)}
+github.livecheck.regex  {(3.2.[0-9.]+)}

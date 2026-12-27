@@ -1,0 +1,12 @@
+--- configure.orig	2026-11-18 14:10:00.000000000 -0800
++++ configure	2026-11-19 15:31:17.000000000 -0800
+@@ -8662,7 +8662,8 @@ printf %s "checking for $CC linker warni
+ 	   >/dev/null
+ then :
+ 
+-	suppress_ld_waring=yes
++	CC_WRAPPER=`cd -P "${tooldir}" && pwd`/darwin-cc
++	CC="$CC_WRAPPER $CC"
+ 
+ fi
+     rm -fr conftest*

@@ -1,11 +1,16 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           makefile 1.0
 
 name                ascii
-version             3.18
+version             3.33
+revision            0
+checksums           rmd160  aad5dea85c6660374aee7b54a64450be2eb16f93 \
+                    sha256  f79d31e637c66f77902ff8971304f73490b5e2a26aba2e7bd02855407d2cf312 \
+                    size    14749
+
 categories          textproc
-platforms           darwin
 maintainers         {ryandesign @ryandesign} openmaintainer
 license             BSD
 
@@ -18,26 +23,18 @@ long_description    The ascii utility provides easy conversion between various \
 homepage            http://www.catb.org/~esr/ascii/
 master_sites        ${homepage}
 
-checksums           rmd160  80b0bcfa5a89c04ce3ab4cf2bb0c08ee368c28e1 \
-                    sha256  728422d5f4da61a37a17b4364d06708e543297de0a5f70305243236d80df072d
-
-use_configure       no
-
-variant universal {}
-
-build.args          CC=${configure.cc} \
-                    CFLAGS="${configure.cflags} [get_canonical_archflags cc]"
-
-destroot.args       PREFIX=${prefix}
+# ascii.1 used to be included in the tarball but isn't in 3.33. If it reappears
+# in a later version, this dependency can probably be removed again.
+depends_build       port:asciidoctor
 
 post-destroot {
     set docdir ${prefix}/share/doc/${subport}
     xinstall -d ${destroot}${docdir}
-    xinstall -m 644 -W ${worksrcpath} \
+    xinstall -m 0644 -W ${worksrcpath} \
         COPYING \
-        README \
+        README.adoc \
         ${destroot}${docdir}
 }
 
 livecheck.type      regex
-livecheck.regex     ${name}-(\[0-9.\]+)${extract.suffix}
+livecheck.regex     ${name}-(\[0-9.\]+)[quotemeta ${extract.suffix}]

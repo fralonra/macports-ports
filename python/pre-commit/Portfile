@@ -5,8 +5,8 @@ PortGroup           python 1.0
 
 name                pre-commit
 python.rootname     pre_commit
-version             3.6.0
-revision            1
+version             4.7.0
+revision            0
 
 categories-append   devel
 supported_archs     noarch
@@ -19,17 +19,16 @@ long_description    {*}${description}
 
 homepage            https://github.com/pre-commit/pre-commit
 
-checksums           rmd160  b9094f5fd1b92984ac42c4ec7d7de28805bf7d92 \
-                    sha256  d30bad9abf165f7785c15a21a1f46da7d0677cb00ee7ff4c579fd38922efe15d \
-                    size    177069
+checksums           rmd160  9c219d751317fd760f1c5391b70a6cbef09b8d6c \
+                    sha256  1f3deee12b914c8fa184bd2b5953391c2e4f36763e403d4a23dc9983fa7c6e86 \
+                    size    198120
 
-python.default_version 312
+python.default_version 314
 
 depends_lib-append  port:py${python.version}-cfgv \
                     port:py${python.version}-identify \
                     port:py${python.version}-nodeenv \
                     port:py${python.version}-yaml \
-                    port:py${python.version}-toml \
                     port:py${python.version}-virtualenv
 
 post-destroot {

@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/lmorg/murex 5.3.7000 v
-github.tarball_from archive
+go.setup            github.com/lmorg/murex 7.4.2002 v
+go.toolchain_min    1.26.0
+go.offline_build    no
 revision            0
 
 homepage            https://murex.rocks
@@ -30,15 +31,12 @@ license             GPL-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b6a3d0eacb664529df9ed5ffea0f4dea0bd7f12c \
-                    sha256  1fce60ae88819fbf74e12c8b92d0d5489c75cec598ed04821d913c7acac9ed25 \
-                    size    3269202
+checksums           rmd160  e487a9ba3537bf284baf8ceb82c8e7521f146abb \
+                    sha256  b3b1b79d89e2ab74bd15f3632a1878a4c958e2a0db272852834095e57f8644e4 \
+                    size    31705852
 
 depends_run-append  port:aspell \
                     port:aspell-dict-en
-
-# Enable download deps at build time.
-go.offline_build no
 
 set mx_doc_dir      ${prefix}/share/doc/${name}
 set mx_share_dir    ${prefix}/share/${name}

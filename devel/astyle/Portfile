@@ -5,12 +5,11 @@ PortGroup           cmake 1.1
 PortGroup           java 1.0
 
 name                astyle
-version             3.4.10
+version             3.6.29
 set branch          [join [lrange [split ${version} .] 0 1] .]
 revision            0
 categories          devel
 license             MIT
-platforms           darwin
 maintainers         nomaintainer
 
 description         source code beautifier for the C, C++, C# and Java programming languages
@@ -21,18 +20,22 @@ long_description    Artistic Style is a source code indenter, source code format
 homepage            https://astyle.sourceforge.net
 master_sites        sourceforge:project/astyle/astyle/astyle%20${branch}
 use_bzip2           yes
-checksums           rmd160  453d07857e8e6f0c69d9fcc5339998aae76511e9 \
-                    sha256  6f67ec872b437bd3c51e0f75e112e4dbfdb26d5fb7bd9cf8a480f10af5557063 \
-                    size    229951
+checksums           rmd160  f5a5ea484814b69bf465f1108f6ca4135b0055b4 \
+                    sha256  7330b1277aaf46cafe0df7d3bf06c2a5a93adcae9db4dc3f97c9c0c9751930ae \
+                    size    317483
 
 patchfiles          dont-force-stdlib.diff
 
-compiler.cxx_standard   2011
+compiler.cxx_standard   2017
+
+# The <filesystem> header is only provided by Xcode 11 and later.
+compiler.blacklist-append {clang < 1100}
 
 # This build system can only build one thing at a time. Since we want several
-# things, we have to do each one separately.
+# things, we have to do each one separately. Docs will be installed with the
+# exectuable.
 set builds {
-                    executable  {}
+                    executable  {-DINSTALL_DOC=ON}
                     shared      {-DBUILD_SHARED_LIBS=ON}
                     static      {-DBUILD_STATIC_LIBS=ON}
 }

@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/foxcpp/maddy 0.7.0 v
-github.tarball_from archive
+go.setup            github.com/foxcpp/maddy 0.9.8 v
+go.toolchain_min    1.26.0
 revision            0
 
 homepage            https://maddy.email
@@ -27,9 +27,9 @@ license             GPL-3
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b639900d9f9b68d5e916a093caf5e46e6065b143 \
-                    sha256  d661a74a9a14e874610aba776a01aaeee742a32ef06592251d4a86306487dfa9 \
-                    size    407318
+checksums           rmd160  9728a5fc2885f3bded06deee58e862a32f9c9812 \
+                    sha256  bcf655c79a3c1315b71efea8483d4c57f477b243b9e7457aa63f6d990d80962c \
+                    size    446159
 
 depends_build-append \
                     port:scdoc

@@ -2,10 +2,8 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
-PortGroup           xcodeversion 1.0
 
-
-github.setup        realm swiftlint 0.52.4
+github.setup        realm swiftlint 0.63.2
 github.tarball_from archive
 revision            0
 
@@ -17,9 +15,9 @@ maintainers         {gmail.com:christos.koninis @csknns} \
 description         Swift linter
 long_description    A tool to enforce Swift style and conventions
 
-checksums           rmd160  87761a71e6c412ab19b055992a6659799dc65a8c \
-                    sha256  fb6ab7676f8c46d48b2f548cc95c74c2b063fd8b0e342cfca10083ce496737ab \
-                    size    828745
+checksums           rmd160  0eb914c39d3ea51811674471037117339e80bb49 \
+                    sha256  e32149f1b325f84da442180e3e2083dfaf97b692623ba8656db7fee88842ce0b \
+                    size    942912
 
 # Clearing CPATH because of header conflicts with MacOSX13.sdk when using swiftPM build system
 compiler.cpath

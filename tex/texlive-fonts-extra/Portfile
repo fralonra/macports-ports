@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-fonts-extra
-version             66328
+version             78172
 revision            0
 
 categories          tex
@@ -13,26 +13,26 @@ license             Copyleft Permissive
 description         TeX Live: Additional fonts
 long_description    Additional fonts
 
-checksums           texlive-fonts-extra-66328-run.tar.xz \
-                    rmd160  931c44dae747326ebd87ea88e19d36c1c8e5c1fd \
-                    sha256  df33d3afd83776bf1646b233814d7559f61ec12f895e2a9073121508fb9a7852 \
-                    size    727420344 \
-                    texlive-fonts-extra-66328-doc.tar.xz \
-                    rmd160  4f6e1ca54839cc2b71aa7b316e39dd7d2cd484db \
-                    sha256  169b0fb362a6d70ae0895e73bba7ab57ed2b2ac05948078775ed2421041f2522 \
-                    size    172897120 \
-                    texlive-fonts-extra-66328-src.tar.xz \
-                    rmd160  8db03e984d939a4f51052ad35b60a005ac55d6c7 \
-                    sha256  479767f70e3e4e86d2e50db33bbb5d4f7ec3e24601fd1fcbc4f62b578fec7710 \
-                    size    9239036
+checksums           texlive-fonts-extra-78172-run.tar.xz \
+                    rmd160  365d2afd4b15736c163a68286c891588bdb9a252 \
+                    sha256  a72140bc832efeaf50717ee0da39fac5cf319bcfc006b3df0f8037b97cb60260 \
+                    size    678914276 \
+                    texlive-fonts-extra-78172-doc.tar.xz \
+                    rmd160  5a11e63dbde9345958f2ecb411d0857a4948aac5 \
+                    sha256  825116da348401662fb6834ef0737dfa0dde5b30d723e7f8004646db44b17081 \
+                    size    215253440 \
+                    texlive-fonts-extra-78172-src.tar.xz \
+                    rmd160  1540f21fe24c23b09cb47fe9097b23957d436735 \
+                    sha256  34ec59e219a8eea088ec925827be6db1e23cce6dffec0ec233f2e2008426f7ea \
+                    size    8805480
 
 depends_lib         port:texlive-basic
 
 texlive.maps      \
+    {Map academicons.map} \
     {Map accanthis.map} \
-    {Map OrnementsADF.map} \
-    {Map ArrowsADF.map} \
-    {Map BulletsADF.map} \
+    {Map adforn.map} \
+    {Map adfsymbols.map} \
     {Map aesupp.map} \
     {Map Alegreya.map} \
     {Map AlphaSlabOne.map} \
@@ -74,7 +74,7 @@ texlive.maps      \
     {Map cantarell.map} \
     {Map carlito.map} \
     {Map cmin.map} \
-    {Map CascadiaCodThree.map} \
+    {Map CascadiaCode.map} \
     {Map ccicons.map} \
     {Map clm.map} \
     {Map charssil.map} \
@@ -101,6 +101,7 @@ texlive.maps      \
     {Map CrimsonPro.map} \
     {Map cuprum.map} \
     {Map cyklop.map} \
+    {Map nm.map} \
     {Map dante.map} \
     {Map dejavu-type1.map} \
     {Map dictsym.map} \
@@ -129,12 +130,15 @@ texlive.maps      \
     {Map fonetika.map} \
     {Map fontawesome.map} \
     {Map fontawesome5.map} \
+    {Map fontawesome6.map} \
+    {Map fontawesome7.map} \
     {Map forum.map} \
     {Map fourier-utopia-expert.map} \
     {Map fourier.map} \
     {Map frcursive.map} \
     {Map GaramondLibre.map} \
-    {Map gentium-type1.map} \
+    {Map gelasio.map} \
+    {Map GelasioMath.map} \
     {Map gfsartemisia.map} \
     {Map gfsbodoni.map} \
     {Map gfscomplutum.map} \
@@ -210,6 +214,8 @@ texlive.maps      \
     {Map mdugm.map} \
     {Map mdsymbol.map} \
     {Map merriweather.map} \
+    {Map metsymb.map} \
+    {Map MFBOldstyle.map} \
     {Map miama.map} \
     {Map mintspirit.map} \
     {Map mlm.map} \
@@ -257,6 +263,7 @@ texlive.maps      \
     {Map SourceSansPro.map} \
     {Map SourceSerifPro.map} \
     {Map spectral.map} \
+    {Map Splentinex.map} \
     {Map srbtiks.map} \
     {Map starfont.map} \
     {Map icelandic.map} \
@@ -265,7 +272,6 @@ texlive.maps      \
     {Map SticksTooText.map} \
     {Map stix.map} \
     {Map stix2.map} \
-    {Map superiors.map} \
     {Map svrsymbols.map} \
     {Map tempora.map} \
     {Map tfrupee.map} \
@@ -283,7 +289,8 @@ texlive.maps      \
     {Map yvo.map} \
     {Map yvt.map} \
     {Map XCharter.map} \
-    {Map yfrak.map}
+    {Map yfrak.map} \
+    {Map ysabeau.map}
 
 
 texlive.texmfport

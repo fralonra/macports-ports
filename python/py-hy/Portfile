@@ -5,7 +5,7 @@ PortGroup python 1.0
 PortGroup select 1.0
 
 name                py-hy
-version             0.28.0
+version             1.3.1
 categories-append   lang
 license             MIT
 platforms           {darwin any}
@@ -19,17 +19,14 @@ long_description    Hy is a Lisp dialect that's embedded in Python. Since Hy \
 
 homepage            https://hylang.org/
 
-checksums           rmd160  bd548338c63209ee6a840529e25d258d4760ba30 \
-                    sha256  ae202f0b5e9094489af2a41b2cee9e0f776d0572da69cb108db2935a7224e17a \
-                    size    106361
+checksums           rmd160  081330ddfac6ade2bb8a8b0a3881331bbe006ea5 \
+                    sha256  cf7b85fc59079b5da794c7ecaafc6a6e9140f73305af03836c3d52cf978b6645 \
+                    size    126935
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_lib-append      port:py${python.version}-funcparserlib
-    if {${python.version} < 39} {
-        depends_lib-append  port:py${python.version}-astor
-    }
 
     depends_run-append      port:hy_select
 

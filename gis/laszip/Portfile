@@ -4,16 +4,15 @@ PortSystem          1.0
 PortGroup           cmake   1.1
 PortGroup           github  1.0
 
-github.setup        LASzip LASzip 3.4.3
+github.setup        LASzip LASzip 3.5.0
 revision            0
-checksums           rmd160  e891c679f15544987195c0033752aa8de21db1e9 \
-                    sha256  5775eb0b97de1b77514d47534cc65c6cfb5bebdd8aed0e47a23af8e75b7ea887 \
-                    size    153819
+checksums           rmd160  9109825ce72b11ce8591083a7de1198a8824ba14 \
+                    sha256  6e9baac8689dfd2e1502ceafabb20c62b6cd572744d240fb755503fd57c2a6af \
+                    size    289388
 
 name                laszip
 categories          gis
-platforms           darwin
-maintainers         {vince @Veence}
+maintainers         {vince @Veence} openmaintainer
 license             GPL-2+
 
 description         a library to handle compressed point cloud data
@@ -21,10 +20,9 @@ description         a library to handle compressed point cloud data
 long_description    LASzip is {*}${description}.
 
 homepage            https://laszip.org
-github.tarball_from releases
-distname            laszip-src-${version}
-use_bzip2           yes
+github.tarball_from archive
 
-patchfiles          install_name.patch
+patchfiles          install_name.patch \
+                    cxx17.patch
 
-compiler.cxx_standard 2011
+compiler.cxx_standard 2017

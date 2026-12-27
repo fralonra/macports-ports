@@ -3,14 +3,15 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/StackExchange/dnscontrol 4.3.0 v
-github.tarball_from archive
+go.setup            github.com/DNSControl/dnscontrol 5.12.0 v
+go.package          github.com/DNSControl/dnscontrol/v5
+go.toolchain_min    1.27.3
 go.offline_build    no
 revision            0
 
-checksums           rmd160  d8fd71a254d3216601b8be9936a0eef1ce9ed75b \
-                    sha256  bd095638b67a3cd445b7e0fbfb50f8c5f7080087381ac4bdc349ebf489e0003a \
-                    size    4880328
+checksums           rmd160  4302e45571caef00f79c68624f11774d99b4b060 \
+                    sha256  39c12122053d14362f1dade3a1b23e91a6829d7aab56d53452f0e063408ea2f7 \
+                    size    6266289
 
 homepage            https://dnscontrol.org
 
@@ -25,7 +26,8 @@ long_description    \
     files ever. It runs anywhere Go runs (Linux, macOS, Windows). The \
     provider model is extensible, so more providers can be added.
 
-livecheck.url       ${github.homepage}/releases
+github.livecheck.regex \
+                    {(\d(\.\d+)+)}
 
 categories          sysutils
 installs_libs       no
@@ -34,10 +36,21 @@ maintainers         nomaintainer
 
 
 build.args-append   -ldflags \"-s -w \
-                                -X main.Version=${version} \
-                                -X main.SHA=MacPorts \
-                            \"
+                                -X ${go.package}/pkg/version.version=v${version} \"
+
+post-build {
+    foreach shell {bash zsh} {
+        system -W ${worksrcpath} "./${name} shell-completion ${shell} > ${name}.${shell}"
+    }
+}
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+    foreach {shell completion_path} [list \
+        bash    share/bash-completion/completions/${name} \
+        zsh     share/zsh/site-functions/_${name} \
+    ] {
+        xinstall -d ${destroot}${prefix}/[file dirname ${completion_path}]
+        xinstall -m 0644 ${worksrcpath}/${name}.${shell} ${destroot}${prefix}/${completion_path}
+    }
 }

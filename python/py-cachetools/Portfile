@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-cachetools
-version             5.3.2
+version             7.3.0
 revision            0
 
 platforms           {darwin any}
@@ -18,15 +18,15 @@ long_description    This module provides various {*}${description}, including va
 
 homepage            https://github.com/tkem/cachetools
 
-checksums           rmd160  b6b9b1beac6fff013e9ee68a2ae7d3a9186ef81e \
-                    sha256  086ee420196f7b2ab9ca2db2520aca326318b68fe5ba8bc4d49cca91add450f2 \
-                    size    26510
+checksums           rmd160  08d42df8fcc282cdf6c314c7cd3ac84f40b72ac5 \
+                    sha256  3f63fc208410f0c3a3b37883c4903ecdacd6f0b259134e6d2e82debd5b2e01de \
+                    size    48563
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-setuptools
+                    port:py${python.version}-setuptools_scm
 
     test.run        yes
 

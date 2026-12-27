@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/zyedidia/micro 2.0.13 v
-github.tarball_from archive
+go.setup            github.com/zyedidia/micro 2.0.15 v
+go.toolchain_min    1.19
+go.offline_build    no
 revision            0
 
 homepage            https://micro-editor.github.io
@@ -26,12 +27,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b331159c040b132959b927375146c12b8c93a66c \
-                    sha256  a96fff974ed6bd9a1dd58a33e54ff23b78783bbb3571b86d5c37d787b1e0e4be \
-                    size    563438
-
-# Allow Go to fetch dependencies at build time
-go.offline_build no
+checksums           rmd160  a615d1031219e92343d913b9da75101705660446 \
+                    sha256  612c775321c268c8f9e1767505ff378bca9b9ab66f5c41b69ecb2464ecf15084 \
+                    size    590215
 
 build.cmd           make
 build.target        build
@@ -45,3 +43,6 @@ post-extract {
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
 }
+
+github.livecheck.regex \
+                    {([0-9.]+)}

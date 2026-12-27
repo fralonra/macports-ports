@@ -4,8 +4,11 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-u-msgpack-python
-version             2.7.1
+version             2.9.0
 revision            0
+
+# PyPI names the sdist u_msgpack_python-<version>.tar.gz
+python.rootname     [string map {- _} ${python.rootname}]
 platforms           {darwin any}
 supported_archs     noarch
 license             MIT
@@ -18,13 +21,8 @@ long_description    {*}${description}
 
 homepage            https://github.com/vsergeev/u-msgpack-python
 
-checksums           rmd160  b5a70fb41922b391cc6db4a48ebc0c99515504cf \
-                    sha256  b7e7d433cab77171a4c752875d91836f3040306bab5063fb6dbe11f64ea69551 \
-                    size    20631
+checksums           rmd160  e4af38e222521fcb4294fb2f292a1039c6f485dc \
+                    sha256  3f632940c2db108d71210795463e249b47e89a08eec0d54a5cdc1a202505ede9 \
+                    size    19659
 
-python.versions     38 39 310 311
-
-if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-}
+python.versions     310 311 312 313 314

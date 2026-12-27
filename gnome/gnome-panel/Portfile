@@ -50,6 +50,8 @@ depends_lib         port:desktop-file-utils \
 depends_run         port:adwaita-icon-theme \
                     port:nautilus
 
+license_noconflict  python27
+
 gobject_introspection yes
 
 configure.python    ${prefix}/bin/python2.7
@@ -70,7 +72,7 @@ if {[variant_isset eds]} {
 
 post-activate {
     system "${prefix}/bin/update-desktop-database ${prefix}/share/applications"
-    system "${prefix}/bin/gtk-update-icon-cache-3.0 -f -t ${prefix}/share/icons/hicolor"
+    system "${prefix}/bin/gtk-update-icon-cache -f -t ${prefix}/share/icons/hicolor"
     system "${prefix}/bin/glib-compile-schemas ${prefix}/share/glib-2.0/schemas"
 }
 

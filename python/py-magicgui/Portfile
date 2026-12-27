@@ -4,35 +4,36 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-magicgui
-version             0.8.1
-revision            0
+version             0.10.2
+revision            1
+
 categories          python
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
 description         magicgui: build GUIs from functions, using magic.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/pyapp-kit/magicgui
 
-python.versions     38 39 310 311
+supported_archs     noarch
+platforms           {darwin any}
 
-checksums           rmd160  9fc338b643a3e687d9b1784cbd7f9f8d102c4266 \
-                    sha256  43553d8f11002a79dd5fee57caff3ba9d3e37d7d50e8ed40efe79b360adc806a \
-                    size    20936983
+checksums           rmd160  e4838a3831bd7465b173bae6ec876783dc8447b3 \
+                    sha256  ae7a4cbb7ef2028b827b1877cf0b06743d756074fe6ef849391d62448ab7b65d \
+                    size    20946219
 
-if {${name} ne ${subport}} {
-    python.pep517   yes
-    python.pep517_backend \
+python.versions     311 312 313 314 315
+
+python.pep517_backend \
                     hatch
 
+if {${name} ne ${subport}} {
     depends_build-append \
                     port:py${python.version}-hatch-vcs
 
     depends_lib-append  \
                     port:py${python.version}-docstring_parser \
                     port:py${python.version}-psygnal \
-                    port:py${python.version}-pyqt5 \
+                    port:py${python.version}-pyqt6 \
                     port:py${python.version}-qtpy \
                     port:py${python.version}-superqt \
                     port:py${python.version}-typing_extensions

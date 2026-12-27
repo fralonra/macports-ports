@@ -4,22 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Net-DNS-SEC 1.23 ../../authors/id/N/NL/NLNETLABS
+perl5.setup         Net-DNS-SEC 1.28 ../../authors/id/N/NL/NLNETLABS
 revision            0
 license             MIT
 maintainers         {devans @dbevans} openmaintainer
-description         Perl interface for DNSSEC resource records
-long_description    The Net::DSN::SEC suite provides the resource records \
-                    that are needed for DNSSEC (RFC 4033, 4034 and 4035). \
-                    It also provides support for SIG0. That latter is \
-                    useful for dynamic updates using key-pairs. \
-                    RSA and DSA crypto routines are supported.
+description         Net::DNS::SEC - DNSSEC extensions to Net::DNS
+long_description    {*}${description}
 
-platforms           darwin
-
-checksums           rmd160  e90358192ea5d7453d70b1e7e3e30982d1e6bff4 \
-                    sha256  3281a6a620665280dcfd517f9b9b64501df993b1b78afe2ff8a05f488c388590 \
-                    size    45143
+checksums           rmd160  b2df983e1460f73e6f767b36dc2397718b68d365 \
+                    sha256  7f84343598a8c73e915b4b5b05c18e53172fe83d861ec408951731a88ce0c24a \
+                    size    46559
 
 if {${perl5.major} != ""} {
     depends_lib-append \

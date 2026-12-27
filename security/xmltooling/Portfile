@@ -4,18 +4,16 @@ PortSystem          1.0
 PortGroup           boost 1.0
 
 name                xmltooling
-version             3.2.4
-revision            0
+version             3.3.1
+revision            1
 categories          security textproc xml shibboleth
 license             Apache-2
 maintainers         {snc @nerdling} {scantor @scantor}
 description         XMLTooling library for C++
 long_description    Toolkit for security-aware XML processing
-homepage            http://www.opensaml.org/
+homepage            https://www.shibboleth.net
 
-platforms           darwin
-
-depends_build       port:pkgconfig
+depends_build       path:bin/pkg-config:pkgconfig
 boost.depends_type  build
 
 depends_lib         port:curl \
@@ -25,12 +23,15 @@ depends_lib         port:curl \
                     port:zlib \
                     port:log4shib
 
-master_sites        http://shibboleth.net/downloads/c++-opensaml/3.2.1/
+master_sites        https://shibboleth.net/downloads/c++-opensaml/3.3.2/
 use_bzip2           yes
 
-checksums           rmd160  0179249a5227ad8d5113ec7b3bb5c9c3a4b974a1 \
-                    sha256  92db9b52f28f854ba2b3c3b5721dc18c8bd885c1e0d9397f0beb3415e88e3845 \
-                    size    621120
+checksums           rmd160  a725f900f41286783081739060f444cffb275844 \
+                    sha256  e09925157321f2d3924500da27ccb3def11c521881ba5017a3efc271ee03c3d9 \
+                    size    641858
+
+# Xerces_autoconf_config.hpp: error: cstdint: No such file or directory
+compiler.cxx_standard   2011
 
 configure.args      --disable-static \
                     --with-xmlsec

@@ -4,24 +4,25 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-survey
-version             4.5.4
+version             5.4.2
 revision            0
+
 categories-append   sysutils
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
+maintainers         nomaintainer
 
-python.versions     39 310 311
+python.versions     311 312 313 314
 
 homepage            https://github.com/Exahilosys/survey
 
-maintainers         nomaintainer
 description         Simple library for creating beautiful interactive prompts
 long_description    {*}${description}
 
-checksums           rmd160  d93177f3cf3ef3d6e84382d3ed8973f1aab797a2 \
-                    sha256  c23a4ed7ef405e2ef9b8f5ce4c4e7fa30122660b5f7e490c01a67e8033b4b792 \
-                    size    831109
+checksums           rmd160  fb9f910ea4ad4d989bfea256345885cb34a87795 \
+                    sha256  e2f9e3b526f0db2fe8f9f4960e5fc2a93119925d2350b18e2d445d6740692af6 \
+                    size    1569930
 
 if {${name} ne ${subport}} {
     depends_build-append \

@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-math-science
-version             66461
-revision            0
+version             78219
+revision            1
 
 categories          tex
 maintainers         {dports @drkp}
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Mathematics, natural sciences, computer science packages
 long_description    Mathematics, natural sciences, computer science packages
 
-checksums           texlive-math-science-66461-run.tar.xz \
-                    rmd160  04c02cf135e274f9a63e6ad437ed04e1da577d14 \
-                    sha256  e686e3d67a26e13e9dbe9b3848c1ec4e47fa51ca83d6d3f35eb816df6ec5f406 \
-                    size    89711540 \
-                    texlive-math-science-66461-doc.tar.xz \
-                    rmd160  b2ba6e0e2a8a603d9dc0defb959c726bfda0180f \
-                    sha256  b6163c09d32b08edcc7f76a8f13da7f5e9aa98e9bc5e5e485ebb33ab6d847d68 \
-                    size    84238552 \
-                    texlive-math-science-66461-src.tar.xz \
-                    rmd160  d7a22c0265aa169548e2f53bae4602ddc2eaceba \
-                    sha256  ef3cbbcfea0cd88ee5b28d15968495ae1e08668003580725cb410c9c2fa3848a \
-                    size    1874648
+checksums           texlive-math-science-78219-run.tar.xz \
+                    rmd160  2c2c317267d5a52162ef7ef04e4efdd3ef069475 \
+                    sha256  fb65b622b149ac5efcac4829efd5c6a2baf5ef81674dea21d936ea61eb23f2e5 \
+                    size    3976908 \
+                    texlive-math-science-78219-doc.tar.xz \
+                    rmd160  8418bdbe0e3d7b753da0378c6c2a6e2b79deb79d \
+                    sha256  212f840a2ccd42d4977da281d8132cbdfea17070b80f897f57b5ea013fa10bf9 \
+                    size    106208448 \
+                    texlive-math-science-78219-src.tar.xz \
+                    rmd160  fcc798603209670481fad5b549f259f874094b3b \
+                    sha256  3e57ee2d114644a51ea6c87d47925bcbb83f672a57fe70db07d1848bf8a3b727 \
+                    size    2194476
 
 depends_lib         port:texlive-fonts-recommended port:texlive-latex
 
@@ -36,15 +36,26 @@ texlive.maps      \
     {MixedMap stmaryrd.map} \
     {MixedMap yhmath.map}
 
-texlive.binaries    amstex axohelp ulqda
+texlive.binaries    amstex axohelp eolang ulqda
+
+PortGroup           perl5 1.0
+perl5.branches      5.34
+
+# Fix perl paths for any perl scripts that have non-core dependencies.
+post-patch {
+    reinplace -E "1 s,^#! ?(/usr/bin/env perl|/usr/bin/perl),#!${prefix}/bin/perl${perl5.major}," \
+        ${worksrcpath}/runfiles/texmf-dist/scripts/ulqda/ulqda.pl
+}
+
+# dependencies for ulqda
+depends_run-append  port:p${perl5.major}-digest-sha1
 
 pre-activate {
-    # Handle conflicts for TL2017 upgrade
+    # Handle conflicts for TL2025 upgrade
     if { ![catch {set vers [lindex [registry_active texlive-latex-extra] 0]}]
-         && ([vercmp [lindex $vers 1] 44430] < 0) } {
+         && ([vercmp [lindex $vers 1] 74512] < 0) } {
         registry_deactivate_composite texlive-latex-extra "" [list ports_nodepcheck 1]
     }
 }
-
 
 texlive.texmfport

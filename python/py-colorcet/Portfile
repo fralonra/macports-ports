@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-colorcet
-version             3.0.1
+version             3.2.1
 revision            0
+
 license             CC-BY
 maintainers         {mps @Schamschula} openmaintainer
 description         Collection of perceptually uniform colormaps
@@ -14,20 +15,16 @@ supported_archs     noarch
 platforms           {darwin any}
 homepage            https://colorcet.holoviz.org
 
-python.versions     38 39 310 311
+supported_archs     noarch
+platforms           {darwin any}
 
-checksums           rmd160  441c25abcb4e6178b24fc2752b8d62dc3a429d6e \
-                    sha256  51455a20353d12fac91f953772d8409f2474e6a0db1af3fa4f7005f405a2480b \
-                    size    3036207
+python.versions     310 311 312 313 314 315
+
+checksums           rmd160  b61b4d98ac2df5ee77000d5b1cacd335ffb6d283 \
+                    sha256  48d9a67e6e59dc5c0a965aa1b46fe5d59cdc95cc36a95949f29313f950ac59f7 \
+                    size    2202958
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                    port:py${python.version}-param \
-                    port:py${python.version}-pyct \
-                    port:py${python.version}-setuptools
-
-    if {${python.version} < 38} {
-        depends_lib-append \
-                   port:py${python.version}-importlib-metadata
-    }
+                    port:py${python.version}-setuptools_scm
 }

@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        sass dart-sass 1.57.1
+github.setup        sass dart-sass 1.109.0
+github.tarball_from archive
 categories          www textproc
-platforms           darwin
 supported_archs     x86_64 arm64
 license             MIT
 maintainers         @queensferryme openmaintainer
@@ -15,16 +15,16 @@ long_description    Dart Sass is the primary implementation of Sass, which means
                     easy to install, and it compiles to pure JavaScript which makes it \
                     easy to integrate into modern web development workflows.
 homepage            https://sass-lang.com/dart-sass
-
-checksums           rmd160  1b34fea3af9ecce52eb390b19f93e6af3fac130b \
-                    sha256  7c7c97f2cdc45f53eaa9bd118c6a4635047fa2937e8e5856798660fdac739226 \
-                    size    411329
+checksums           rmd160  e047e49f0f441b22510d197c07cc4d11c516b122 \
+                    sha256  af600b2934d89a68dd820006ca33df70fe31a6a0492e38b03cc287b82d545d60 \
+                    size    823039
 
 use_configure       no
 
-depends_build       port:dart-sdk
+depends_build       port:dart-sdk port:buf
 build               {
     system -W ${worksrcpath} "dart pub get"
+    system -W ${worksrcpath} "dart run grinder protobuf"
     system -W ${worksrcpath} "dart compile exe -Dversion=${version} bin/sass.dart"
 }
 

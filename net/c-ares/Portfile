@@ -4,13 +4,11 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        c-ares c-ares 1.25.0 cares-
-set version_        [join [split ${github.version} .] _]
-git.branch          [join ${github.tag_prefix}]${version_}[join ${github.tag_suffix}]
+github.setup        c-ares c-ares 1.34.9 v
 revision            0
+
 categories          net
 maintainers         {toby @tobypeterson}
-platforms           darwin
 license             MIT
 github.tarball_from releases
 
@@ -27,11 +25,16 @@ long_description    This is c-ares, an asynchronous resolver \
 
 homepage            https://c-ares.org
 
-checksums           rmd160  06c775794faddd378b620b6d1160b1ee3bbc7baa \
-                    sha256  71832b93a48f5ff579c505f4869120c14e57b783275367207f1a98314aa724e5 \
-                    size    1264129
+checksums           rmd160  86ec262016c642100319f888f5ec3f0bc926ae14 \
+                    sha256  9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f \
+                    size    1083895
+
+depends_build-replace \
+                    path:bin/cmake:cmake port:cmake-bootstrap
+
+patchfiles          patch-dnsinfo.h-availability.diff
+
+configure.cmd       ${prefix}/libexec/cmake-bootstrap/bin/cmake
 
 configure.args-append \
                     -DCARES_SHARED:BOOL=ON
-
-livecheck.version   ${version_}

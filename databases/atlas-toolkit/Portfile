@@ -3,10 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/ariga/atlas 0.15.0 v
+go.setup            github.com/ariga/atlas 1.4.0 v
 go.package          ariga.io/atlas
+go.toolchain_min    1.26.4
 go.offline_build    no
-github.tarball_from archive
 name                atlas-toolkit
 revision            0
 
@@ -29,12 +29,19 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  e8e2cd3e006ffd01399fad15339c888ef47dab85 \
-                    sha256  ee8ed6f61abd0e4ba0ea2e0db72f90b6eabc0bdcb318d589d17c7c2c80412d67 \
-                    size    1729332
+checksums           rmd160  b48e647e8a784e79edbd66d597f097fd94484f56 \
+                    sha256  572e85b029682e628475b4b8dfc330e10644810a4d7cba3daaa0cd7d7bdc8f34 \
+                    size    1196171
 
 build.dir           ${worksrcpath}/cmd/atlas
-build.cmd           "${go.bin} generate ./... && ${go.bin} build"
+# The ent code `go generate` would produce is committed upstream, and running
+# the generator under Go 1.27 fails inside ent's older x/tools ("package
+# context without types"), so build what is shipped.
+build.cmd           ${go.bin} build
+
+# Upstream expects the version by build flag; without it atlas reports
+# "development". The value has to be valid semver, so keep the v.
+build.args-append   -ldflags \"-X ${go.package}/cmd/atlas/internal/cmdapi.version=${github.tag_prefix}${version}\"
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/cmd/atlas/atlas ${destroot}${prefix}/bin/

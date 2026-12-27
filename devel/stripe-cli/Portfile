@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/stripe/stripe-cli 1.18.0 v
+go.setup            github.com/stripe/stripe-cli 1.56.4 v
+go.toolchain_min    1.27.3
 go.offline_build    no
-github.tarball_from archive
 revision            0
 
 homepage            https://stripe.com/docs/stripe-cli
@@ -25,9 +25,9 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  d14123c1b73377465ac9648867e33667c44f3a7e \
-                    sha256  901477d7bd493250a53a80c02fe93b986ecf7124a8905ee0ffe8f014ac3f7fa7 \
-                    size    1539346
+checksums           rmd160  12671f9c674f916745177a01ac8feca04b352dad \
+                    sha256  31eece143009581d990a60699a636abf83c48aaa4c12efd9fb1a85b988372ec3 \
+                    size    4054052
 
 # disable stripe telemetry which is otherwise enabled by default
 patchfiles          patch-disable-telemetry.diff

@@ -4,34 +4,33 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-cli-helpers
-version             2.3.0
+version             2.15.5
 revision            0
 
 license             BSD
 supported_archs     noarch
 platforms           {darwin any}
 maintainers         nomaintainer
+
 description         Helpers for building command-line apps
 long_description    CLI Helpers is a Python package that makes it easy \
                     to perform common tasks when building command-line apps. \
                     It’s a helper library for command-line interfaces.
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314 315
 
 homepage            https://pypi.python.org/pypi/${python.rootname}/
 distname            cli_helpers-${version}
 
-checksums           rmd160  ddbfa9668c69db506dc9401d56c671d6f26c0c04 \
-                    sha256  e7174d003a2b58fd3e31a73fbbc45d5aa513de62cbd42d437f78b9658bd5f967 \
-                    size    36274
+checksums           rmd160  140ad4698c21e9b0128f0a57c060aaa0b49c5d12 \
+                    sha256  f5b1ec6c49b44c35a581f7660b20f09fd4d2332b5f934f6f58e3e0fd691df8f3 \
+                    size    43795
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-
-                            # wcwidth required to enable wide mode
-                            # in python-tabulate
     depends_lib-append      port:py${python.version}-pygments \
                             port:py${python.version}-tabulate \
                             port:py${python.version}-configobj \
                             port:py${python.version}-wcwidth
+
+    test.run        yes
 }

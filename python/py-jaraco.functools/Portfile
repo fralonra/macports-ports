@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-jaraco.functools
-version             3.8.0
+version             4.6.0
 revision            0
 
 supported_archs     noarch
@@ -17,16 +17,18 @@ long_description    {*}${description}
 
 homepage            https://pypi.python.org/pypi/${python.rootname}/
 
-checksums           rmd160  941a7e701a7a272de3b1fb2ad4736290166f63dc \
-                    sha256  cb5635ae5cc953d35d8ab6744f1a73723074b31eb6be16edee7960261a79b724 \
-                    size    16251
+distname            jaraco_functools-${version}
 
-python.versions     37 38 39 310 311 312
+checksums           rmd160  3be3ce8833c81ce410ac9ee77f554c93d0c98158 \
+                    sha256  880c577ec9720b3a052d5bc611fb9f2269b3d87902ef42440df443b88e443280 \
+                    size    20837
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
     depends_build-append \
                     port:py${python.version}-setuptools_scm \
-                    port:py${python.version}-toml
+                    port:py${python.version}-coherent.licensed
 
     depends_lib-append \
                     port:py${python.version}-more-itertools
@@ -35,14 +37,4 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-jaraco.classes
 
     test.run        yes
-
-    if {${python.version} == 37} {
-        version         3.6.0
-        revision        0
-        checksums       rmd160  941a7e701a7a272de3b1fb2ad4736290166f63dc \
-                        sha256  cb5635ae5cc953d35d8ab6744f1a73723074b31eb6be16edee7960261a79b724 \
-                        size    16251
-    }
-
-    livecheck.type none
 }

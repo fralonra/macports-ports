@@ -4,7 +4,8 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cmake 1.1
 
-github.setup        geographiclib geographiclib 2.3 v
+github.setup        geographiclib geographiclib 2.7 v
+github.tarball_from archive
 revision            0
 categories          gis
 maintainers         {gmail.com:tlockhart1976 @lockhart} gmail.com:crmoore \
@@ -20,9 +21,11 @@ long_description \
 
 homepage            https://geographiclib.sourceforge.io/
 
-checksums           rmd160  9442f33f21db1464ce97a13049ad104667ae04e7 \
-                    sha256  15304369d74727b1bfb3f848a264dd2dd5bdd5d0c17ee05c2340a0244a9295d8 \
-                    size    1450621
+checksums           rmd160  b00ea4acf28188063cfb065cd1db814627bc97a0 \
+                    sha256  78d77cc8216843b78d14b41970ed9de3dedc34b9cd50ad84af2849c63a41eff8 \
+                    size    1568224
+
+compiler.cxx_standard   2014
 
 depends_build-append    path:bin/doxygen:doxygen
 

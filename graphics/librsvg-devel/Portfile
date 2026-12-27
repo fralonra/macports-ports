@@ -1,6 +1,8 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:filetype=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           gitlab 1.0
+PortGroup           gobject_introspection 1.0
 
 name                librsvg-devel
 set my_name         librsvg
@@ -9,30 +11,36 @@ conflicts           librsvg
 categories          graphics gnome
 license             {GPL-2+ LGPL-2+}
 maintainers         {mascguy @mascguy} openmaintainer
-
 description         GNOME implementation of rsvg.
 long_description    {*}${description}
-homepage            https://wiki.gnome.org/Projects/LibRsvg
+
+set py_ver          3.14
+set py_ver_nodot    [string map {. {}} ${py_ver}]
+
+# https://trac.macports.org/ticket/70693
+# new releases of librsvg depend on cargo and its libraries,
+# which became unbuildable on macOS <10.7
+set min_darwin_for_rust 11
 
 depends_build-append \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig \
+                    path:bin/vala:vala
 
 depends_lib-append \
                     path:lib/pkgconfig/cairo.pc:cairo \
-                    port:freetype \
+                    port:fontconfig \
                     path:lib/pkgconfig/gdk-pixbuf-2.0.pc:gdk-pixbuf2 \
+                    port:gettext-runtime \
                     path:lib/pkgconfig/glib-2.0.pc:glib2 \
                     path:lib/pkgconfig/harfbuzz.pc:harfbuzz \
+                    port:libiconv \
                     port:libxml2 \
-                    path:lib/pkgconfig/pango.pc:pango \
-                    path:bin/vala:vala
+                    path:lib/pkgconfig/pango.pc:pango
 
 license_noconflict \
                     gobject-introspection \
                     rust \
                     vala
-
-set min_darwin_for_rust 10
 
 #----------------------------------------------------------------------------------------
 # Developer-only override, allowing easy testing of desired behavior:
@@ -61,10 +69,8 @@ if {[info exists librsvg.override.fallback]} {
 
 if {${librsvg_fallback}} {
     # revert to latest pre-cargo version
-    PortGroup       gobject_introspection 1.0
-
     version         2.40.21
-    revision        0
+    revision        1
     epoch           1
 
     checksums       rmd160  5135ad75e976658936d03655faa37f9ed1c11a3e \
@@ -72,7 +78,11 @@ if {${librsvg_fallback}} {
                     size    1655860
 
     # https://trac.macports.org/ticket/65407
-    patchfiles-append patch-librsvg-makefile-in-vapi-deps.diff
+    patchfiles-append \
+                    patch-librsvg-makefile-in-vapi-deps.diff
+
+    patchfiles-append \
+                    patch-libxml2-2.14.6.diff
 
     # pre-cargo versions still use libcroco
     depends_lib-append \
@@ -84,73 +94,139 @@ if {${librsvg_fallback}} {
     # https://trac.macports.org/ticket/47443
     # https://trac.macports.org/ticket/47596
     variant viewer description "Build the rsvg-view-3 viewer utility." {
-        depends_lib-append  path:lib/pkgconfig/gtk+-3.0.pc:gtk3
-        depends_run-append  port:adwaita-icon-theme
+        depends_lib-append \
+                    path:lib/pkgconfig/gtk+-3.0.pc:gtk3
+        depends_run-append \
+                    port:adwaita-icon-theme
     }
+
     if {![variant_isset viewer]} {
-        patchfiles-append   patch-disable-viewer-pre-cargo.diff
+        patchfiles-append \
+                    patch-disable-viewer-pre-cargo.diff
     }
-} else {
-    # rust PG modifies `configure.ldflags` in callback function
-    # gobject_introspection uses `configure.ldflags` in callback function
-    # therefore, rust PG must precede gobject_introspection PG
-    PortGroup       rust 1.0
-    PortGroup       gobject_introspection 1.0
 
-    version         2.56.3
-    revision        0
-    epoch           2
-
-    checksums       rmd160  c8420c013294bf7abc737334a1c4bb33a54ba5ec \
-                    sha256  5a328048a02d014645cd27f61140f4e0b11280fb2c7f2a21864fe0c59ac1ce88 \
-                    size    5641500
-
-    # when CARGO_BUILD_TARGET is set, directory structure changes
-    patchfiles-append \
-                    patch-configure-rust_target_subdir.diff
-
-    compiler.c_standard 2011
-}
-
-set branch          [join [lrange [split ${version} .] 0 1] .]
-master_sites        gnome:sources/${my_name}/${branch}/
-distname            ${my_name}-${version}
-dist_subdir         ${my_name}
-use_xz              yes
-
-gobject_introspection yes
-
-configure.args-append \
+    configure.args-append \
                     --disable-Bsymbolic \
                     --disable-gtk-doc \
+                    --disable-installed-tests \
+                    --disable-always-build-tests \
                     --disable-silent-rules \
                     --enable-introspection=yes \
                     --enable-vala=yes
 
-configure.ldflags-append \
-                    -lobjc
+    variant tests description {Enable tests} {
+        configure.args-replace \
+                    --disable-installed-tests \
+                    --enable-installed-tests
+        configure.args-replace \
+                    --disable-always-build-tests \
+                    --enable-always-build-tests
 
-test.run            yes
-test.dir            ${worksrcpath}/tests
-test.target         check
+        test.run    yes
+        test.dir    ${worksrcpath}/tests
+        test.target check
+    }
+} else {
+    PortGroup       meson 1.0
+
+    version         2.63.4
+    revision        1
+    epoch           2
+
+    checksums       rmd160  50f7c6276c59331274d9ff129d4e9728423ab292 \
+                    sha256  a22fc1a804424d87bdeaeef96e948c2a880c17ac48eade874ae9ca8e567e84ed \
+                    size    7678368
+
+    # Disable unexpected download of subprojects
+    meson.wrap_mode nodownload
+
+    # Patch to properly set dylib versions; will eventually be contributed to upstream
+    patchfiles-append \
+                    patch-meson-dylib-versions.diff
+
+    depends_build-append \
+                    port:cargo \
+                    port:cargo-c \
+                    port:python${py_ver_nodot}
+
+    depends_lib-append \
+                    port:dav1d \
+                    port:freetype \
+                    port:libpng \
+                    port:zlib
+
+    if {${os.platform} eq "darwin" && ${os.major} < 20} {
+        depends_build-append \
+                    port:cctools
+
+        configure.env-append \
+                    NM=${prefix}/bin/nm
+    }
+
+    configure.python \
+                    ${prefix}/bin/python${py_ver}
+    meson.native.binaries \
+                    python=${configure.python}
+
+    compiler.c_standard 2011
+
+    configure.args-append \
+                    -Davif=enabled \
+                    -Ddocs=disabled \
+                    -Dpixbuf=enabled \
+                    -Dtests=false \
+                    -Dvala=enabled
+
+    variant tests description {Enable tests} {
+        configure.args-replace \
+                    -Dtests=false \
+                    -Dtests=true
+
+        test.run    yes
+    }
+}
+
+gitlab.instance     https://gitlab.gnome.org
+gitlab.setup        GNOME librsvg ${version}
+distname            ${my_name}-${version}
+dist_subdir         ${my_name}
+if {${librsvg_fallback}} {
+    use_xz          yes
+}
+
+gobject_introspection yes
+
+# Files which we don't want to install
+set destroot_files_to_delete [list \
+    ${prefix}/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-svg.a \
+]
 
 post-destroot {
     set docdir ${prefix}/share/doc/${name}
     xinstall -d ${destroot}${docdir}
-    xinstall -m 644 -W ${worksrcpath} AUTHORS COPYING.LIB \
+    xinstall -m 644 -W ${worksrcpath} \
+        AUTHORS COPYING.LIB \
         ${destroot}${docdir}
 
     if {${librsvg_fallback}} {
-        xinstall -m 644 -W ${worksrcpath} COPYING \
+        xinstall -m 644 -W ${worksrcpath} \
+            COPYING \
             ${destroot}${docdir}
     }
 
-    xinstall -m 755 -W ${filespath} svg2pdf \
+    xinstall -m 755 -W ${filespath} \
+        svg2pdf \
         ${destroot}${prefix}/bin
 
-    set badfile ${prefix}/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-svg.a
-    if {[file exists ${destroot}${badfile}]} {
-        file delete ${destroot}${badfile}
+    foreach fn ${destroot_files_to_delete} {
+        set f ${destroot}${fn}
+
+        if {[file exists ${f}]} {
+            ui_info "${subport}: removing file: ${f}"
+            file delete ${f}
+        } else {
+            ui_info "${subport}: no file to remove: ${f}"
+        }
     }
 }
 
@@ -162,5 +238,4 @@ post-deactivate {
     system "${prefix}/bin/gdk-pixbuf-query-loaders --update-cache"
 }
 
-livecheck.type      gnome
-livecheck.name      ${my_name}
+gitlab.livecheck.regex {(\d+(?:\.\d+)*)}

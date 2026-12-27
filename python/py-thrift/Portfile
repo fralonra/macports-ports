@@ -6,10 +6,10 @@ PortGroup       python 1.0
 name            py-thrift
 
 # NOTE: This port must be kept at the same version as port:thrift and port:p5-thrift
-version         0.19.0
-checksums       rmd160  6a9560b841762a260bb8e6cc7f9d69d663c5e99c \
-                sha256  d49c896c2724a78701e05cfccf6cf70b5db312d82a17efe951b441d300ccf275 \
-                size    4335656
+version         0.25.0
+checksums       rmd160  94b5fa34513509163d19ba692817b6820391ae80 \
+                sha256  66da4707214c54c94bac082103dc67adaf9e08925662700f269170a7b534b214 \
+                size    5068440
 revision        0
 
 license         Apache-2
@@ -28,7 +28,7 @@ dist_subdir     thrift
 master_sites    apache:${dist_subdir}/${version}
 distname        thrift-${version}
 
-python.versions 37 38 39 310 311
+python.versions 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_lib-append  port:thrift

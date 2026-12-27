@@ -1,13 +1,17 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           legacysupport 1.1
+
+# _clock_gettime
+legacysupport.newest_darwin_requires_legacy 15
 
 name                s6
-version             2.12.0.2
+version             2.15.1.1
 revision            0
 categories          sysutils
 license             ISC
-maintainers         nomaintainer
+maintainers         @bjornpagen openmaintainer
 description         toolbox for low-level process and service administration
 
 long_description \
@@ -23,17 +27,26 @@ long_description \
 homepage            https://skarnet.org/software/s6/
 master_sites        ${homepage}
 
-depends_build       port:execline \
+depends_build-append \
+                    port:execline \
+                    port:pkgconfig \
                     port:skalibs
+
 depends_run         port:execline
 
-checksums           rmd160  f8fc9c7b6142d7ea893d0dd9b9ac72a0eb21ed5b \
-                    sha256  aa917effe12ae97379090f75fda49f0d5f0f67cd65543684cff06dc881728f8c \
-                    size    255801
+patchfiles          patch-setlock-descriptor.diff
 
-configure.args      --disable-shared \
-                    --with-lib=${prefix}/lib/execline \
-                    --with-lib=${prefix}/lib/skalibs
+checksums           rmd160  0bdca0510dde96078287fc74d409d22482db1d74 \
+                    sha256  62080839eb5b04d51efd4ef6e7b43e29b5d0576efce9eb319ace32ea90c05931 \
+                    size    281491
+
+# Keep the kernel point release out of the recorded target; --build must match
+# --target or configure cross-compiles. https://trac.macports.org/ticket/74350
+configure.args-append \
+                    --enable-pkgconfig \
+                    --with-pkgconfig \
+                    --build=${build_arch}-apple-darwin${os.major} \
+                    --target=${build_arch}-apple-darwin${os.major}
 
 post-destroot {
     set docdir ${prefix}/share/doc/${name}
@@ -43,7 +56,6 @@ post-destroot {
         COPYING \
         NEWS \
         README \
-        README.macos \
         ${destroot}${docdir}
     xinstall -m 0644 {*}[glob ${worksrcpath}/doc/*.html] \
         ${destroot}${docdir}

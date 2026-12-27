@@ -5,7 +5,8 @@ PortGroup           github 1.0
 PortGroup           python 1.0
 PortGroup           select 1.0
 
-github.setup        tmux-python tmuxp 1.34.0 v
+github.setup        tmux-python tmuxp 1.84.0 v
+github.tarball_from archive
 name                py-tmuxp
 revision            0
 
@@ -20,9 +21,9 @@ maintainers         {@egorenar posteo.net:egorenar-dev} \
 description         tmux session manager.
 long_description    {*}${description}
 
-python.versions     39 310 311 312
+python.versions     310 311 312 313 314
 python.pep517       yes
-python.pep517_backend poetry
+python.pep517_backend hatch
 
 if {${name} ne ${subport}} {
     depends_lib-append \
@@ -34,9 +35,9 @@ if {${name} ne ${subport}} {
     depends_run-append \
                     port:tmuxp_select
 
-    checksums       rmd160  1ebb1988ca9188193c15beb49109c7d07896eda3 \
-                    sha256  72ce6634b2e537ec084ad27ed19cb6e5bdab2aa1b37f1fbb9354c7208729377d \
-                    size    868260
+    checksums       rmd160  26ef4aaf77f8c60922f682fa4a8b2e68d4e0635d \
+                    sha256  f8749dc55002f5ebaf5b4c3c5320d8be868aa177c2fcee778905280606009355 \
+                    size    1166647
 
     select.group    tmuxp
     select.file     ${worksrcpath}/py${python.version}-tmuxp

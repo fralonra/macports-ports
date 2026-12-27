@@ -6,10 +6,12 @@ PortGroup           github 1.0
 PortGroup           openssl 1.0
 
 github.setup        Corvusoft restbed 4.8
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 revision            0
 categories          devel
 license             AGPL-3
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         Framework that brings asynchronous RESTful functionality to C++14 applications.
 long_description    Restbed is a comprehensive and consistent programming model for building applications \
                     that require seamless and secure communication over HTTP, with the ability to model \

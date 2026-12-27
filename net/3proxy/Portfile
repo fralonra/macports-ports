@@ -2,12 +2,15 @@
 
 PortSystem              1.0
 PortGroup               github 1.0
+PortGroup               openssl 1.0
+PortGroup               cmake 1.1
 
-github.setup            3proxy 3proxy 0.9.4
+github.setup            3proxy 3proxy 1.0.5
+github.tarball_from     archive
+revision                0
 categories              net
-platforms               darwin
-license                 BSD GPL-2+ LGPL-2.1+ Apache
-maintainers             {mail.ru:nano103 @nano103}
+license                 {BSD GPL-2+ LGPL-2.1+ Apache-2+}
+maintainers             {mail.ru:nano103 @nano103} openmaintainer
 
 description             tiny free proxy server
 
@@ -18,25 +21,25 @@ long_description        3proxy is a universal proxy server. It can be used \
 
 homepage                https://3proxy.ru/
 
-checksums               rmd160  86010866b0a75d2fc3adaac1dd47645714e245dd \
-                        sha256  55bad855d6851e85e4d7a5d6d8a14f98c5dc754fa6a4e0c512682f95259bf5d1 \
-                        size    610421
+checksums               rmd160  3b06b570dbbbe0de33ada7c70030a127f833e5c0 \
+                        sha256  a3ffd3f977306f9d35b4e09eefa35134355e35c7b91650e154336aaa0173c913 \
+                        size    617269
 
-patchfiles              patch-Makefile.unix-install.diff
-post-patch {
-    reinplace "s|__PREFIX__|${prefix}|g" ${worksrcpath}/Makefile.unix-install
-    reinplace "s/-O2/-O2 ${configure.cc_archflags}/g" ${worksrcpath}/Makefile.unix
-}
+depends_lib-append      port:pcre2
 
-use_configure           no
+configure.args-append   -DCMAKE_INSTALL_SYSCONFDIR=${prefix}/etc
 
-build.args              -f Makefile.unix CC="${configure.cc}" \
-                        LN="${configure.cc}"
-destroot.args           -f Makefile.unix-install
+# 1.0 turns the FTP and mail proxies off by default; keep building them
+configure.args-append   -D3PROXY_USE_FTP=ON \
+                        -D3PROXY_USE_MAILPROXY=ON \
+                        -D3PROXY_BUILD_FTPPR=ON \
+                        -D3PROXY_BUILD_IMAPP=ON \
+                        -D3PROXY_BUILD_POP3P=ON \
+                        -D3PROXY_BUILD_SMTPP=ON
 
 post-destroot {
-    xinstall -m 755 -d ${destroot}${prefix}/share/doc/${name}
-    xinstall -m 644 -W ${worksrcpath} copying README \
+    xinstall -d ${destroot}${prefix}/share/doc/${name}
+    xinstall -m 644 -W ${worksrcpath} copying README.md \
         ${destroot}${prefix}/share/doc/${name}
 }
 

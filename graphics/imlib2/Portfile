@@ -7,11 +7,10 @@ PortGroup           legacysupport 1.1
 legacysupport.newest_darwin_requires_legacy 10
 
 name                imlib2
-version             1.12.1
-revision            1
-checksums           rmd160  77062bb99977df8b185fc9318f092cc64445bf7d \
-                    sha256  8c24d2d189c4d5ae602dbf2fc0fbb117aa923eab6c883041f0feeca4e8c6774e \
-                    size    831680
+version             1.13.0
+checksums           rmd160  ae13a5b59d2e3881dd94f70df73b3859b3a39ed5 \
+                    sha256  97d06c64f576de8a28b7e1ed78de0f7d11ec24db1823f1a0398b349515ff7216 \
+                    size    854336
 
 categories          graphics devel
 license             Permissive
@@ -29,7 +28,7 @@ homepage            https://docs.enlightenment.org/api/imlib2/html/
 master_sites        sourceforge:project/enlightenment/imlib2-src/${version}/
 use_xz              yes
 
-depends_build       port:pkgconfig
+depends_build       path:bin/pkg-config:pkgconfig
 
 depends_lib         port:bzip2 \
                     port:freetype \
@@ -47,10 +46,6 @@ depends_lib         port:bzip2 \
                     port:xorg-libXext \
                     port:xz \
                     port:zlib
-
-post-patch {
-    reinplace "s|-Wl,-z,nodelete||" ${worksrcpath}/src/modules/loaders/Makefile.in
-}
 
 configure.args      --disable-amd64
 
@@ -84,12 +79,10 @@ variant doc {
     }
 }
 
-default_variants    +doc
-
-platform darwin 8 {
-    patchfiles-append   patch-imlib2-off_t.diff
-
-    configure.args-append --disable-mmx
+# https://trac.macports.org/ticket/69159
+# not enforced by default on macOS <10.7 until Doxygen is fixed
+if {${os.platform} eq "darwin" && ${os.major} >= 11} {
+    default_variants    +doc
 }
 
 livecheck.distname  ${name}

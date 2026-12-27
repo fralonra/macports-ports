@@ -4,12 +4,11 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-pyproj
-version             3.6.1
+version             3.8.0
 categories-append   devel
 license             MIT
 
-python.versions     37 38 39 310 311 312
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -20,89 +19,44 @@ long_description    Pyrex wrapper to provide python interfaces to PROJ.4 \
 
 homepage            https://pyproj4.github.io/pyproj
 
-checksums           md5 09a67b757bc473b47fb2e247b9994228 \
-                    rmd160 4cea140c609a5e74dfb0de338e321bd670320329 \
-                    sha256 44aa7c704c2b7d8fb3d483bbf75af6cb2350d30a63b144279a09b75fead501bf \
-                    size   225131
+checksums           md5    bf9101fa60868513cfc0bf6bb9906f28 \
+                    rmd160 63e37ea00f85d8148ed8143efb8f2f2b56a24535 \
+                    sha256 efa59725bba68bf97fa808b61302df32934acdceb6a5c92a8dd0e71dc266a876 \
+                    size   242018
 
 if {${name} ne ${subport}} {
-
-    if {${python.version} == 37} {
-        version             3.2.1
+    if {${python.version} == 310} {
+        version             3.7.1
         revision            0
-        checksums           rmd160  42ab02d994e1ee4b83b5692ee8a5c2d94ea4c54d \
-                            sha256  4a936093825ff55b24c1fc6cc093541fcf6d0f6d406589ed699e62048ebf3877 \
-                            size    213342
-
-        python.pep517       no
-        depends_build-append \
-                            port:py${python.version}-setuptools
-        depends_lib-append  port:proj8
-
-        configure.env-append    PROJ_DIR=${prefix}/lib/proj8
-        build.env-append        PROJ_DIR=${prefix}/lib/proj8
-        destroot.env-append     PROJ_DIR=${prefix}/lib/proj8
-
-        patchfiles-append   patch-pyproj_datadir.py.37.diff
-
-        post-patch {
-            reinplace "s|%%INTERNAL_DATADIR%%|${prefix}/lib/proj8/share/proj|" ${worksrcpath}/pyproj/datadir.py
-        }
-    } elseif {${python.version} == 38} {
-        version             3.4.1
+        checksums           md5    ad62b11249d8e62879778190a3e3ef8c \
+                            rmd160 35caafb566dbab002c3b3331810ad4bf1de03e62 \
+                            sha256 60d72facd7b6b79853f19744779abcd3f804c4e0d4fa8815469db20c9f640a47 \
+                            size   226339
+    } elseif {${python.version} == 311} {
+        version             3.7.2
         revision            0
-        checksums           rmd160  435bff015e741fb24e21eea50b55bb0514fc2ebb \
-                            sha256  261eb29b1d55b1eb7f336127344d9b31284d950a9446d1e0d1c2411f7dd8e3ac \
-                            size    217916
-
-        variant proj8 conflicts proj9 {
-            depends_lib-append      port:proj8
-            configure.env-append    PROJ_DIR=${prefix}/lib/proj8
-            build.env-append        PROJ_DIR=${prefix}/lib/proj8
-            destroot.env-append     PROJ_DIR=${prefix}/lib/proj8
-            post-patch {
-                reinplace "s|%%INTERNAL_DATADIR%%|${prefix}/lib/proj8/share/proj|" ${worksrcpath}/pyproj/datadir.py
-            }
-        }
-
-        variant proj9 conflicts proj8 {
-            depends_lib-append      port:proj9
-            configure.env-append    PROJ_DIR=${prefix}/lib/proj9
-            build.env-append        PROJ_DIR=${prefix}/lib/proj9
-            destroot.env-append     PROJ_DIR=${prefix}/lib/proj9
-            post-patch {
-                reinplace "s|%%INTERNAL_DATADIR%%|${prefix}/lib/proj9/share/proj|" ${worksrcpath}/pyproj/datadir.py
-            }
-        }
-
-        if {![variant_isset proj8] && ![variant_isset proj9]} {
-            default_variants        +proj9
-        }
-
-        patchfiles-append   patch-pyproj_datadir.py.diff
-    } else {
-        depends_lib-append      port:proj9
-        configure.env-append    PROJ_DIR=${prefix}/lib/proj9
-        build.env-append        PROJ_DIR=${prefix}/lib/proj9
-        destroot.env-append     PROJ_DIR=${prefix}/lib/proj9
-        patchfiles-append       patch-pyproj_datadir.py.diff
-        post-patch {
-            reinplace "s|%%INTERNAL_DATADIR%%|${prefix}/lib/proj9/share/proj|" ${worksrcpath}/pyproj/datadir.py
-        }
+        checksums           md5    1c0501d6055ff26565dae8fe2e6083c5 \
+                            rmd160 b5ca716738701444b4b8093a8f01f53256319eb8 \
+                            sha256 39a0cf1ecc7e282d1d30f36594ebd55c9fae1fda8a2622cee5d100430628f88c \
+                            size   226279
     }
 
-    if {${python.version} <= 38} {
-        depends_build-append \
-                        port:py${python.version}-cython-compat
-        set compat_path [string replace ${python.pkgd} 0 [string length ${python.prefix}]-1 ${prefix}/lib/py${python.version}-cython-compat]
-        build.env-append    PYTHONPATH=${compat_path}
-        destroot.env-append PYTHONPATH=${compat_path}
-    } else {
-        depends_build-append \
-                        port:py${python.version}-cython
+    depends_build-append    port:py${python.version}-cython
+    depends_lib-append      port:proj9 \
+                            port:py${python.version}-certifi
+
+    configure.env-append    PROJ_DIR=${prefix}/lib/proj9
+    build.env-append        PROJ_DIR=${prefix}/lib/proj9
+    destroot.env-append     PROJ_DIR=${prefix}/lib/proj9
+    patchfiles-append       patch-pyproj_datadir.py.diff
+    post-patch {
+        reinplace "s|%%INTERNAL_DATADIR%%|${prefix}/lib/proj9/share/proj|" ${worksrcpath}/pyproj/datadir.py
     }
 
-    depends_lib-append  port:py${python.version}-certifi
+    if {[string match *gcc-4.* ${configure.compiler}]} {
+        # pycore_frame.h:134: error: ‘for’ loop initial declaration used outside C99 mode
+        build.cmd-prepend       CFLAGS="-std=c99"
+    }
 
     post-destroot {
         xinstall -m 0644 -W ${worksrcpath} \
@@ -110,5 +64,10 @@ if {${name} ne ${subport}} {
             ${destroot}${prefix}/share/doc/${subport}
     }
 
-    livecheck.type      none
+    test.run                yes
+    test.dir                ${destroot}${python.pkgd}
+    test.env-append         PYPATH=${worksrcpath}
+    test.args-append        --import-mode=importlib \
+                            -k 'not input_command0] and not (test_get_data_dir and not test_get_data_dir__from_user) and not test_append_data_dir__internal' \
+                            ${worksrcpath}/test
 }

@@ -3,8 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        Zettlr Zettlr 2.3.0 v
-github.tarball_from archive
+github.setup        Zettlr Zettlr 4.11.1 v
 name                zettlr
 revision            0
 
@@ -30,19 +29,28 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 supported_archs     x86_64 arm64
 
-checksums           rmd160  3e02ad655b229515a4b28d911c79aa956d6e748e \
-                    sha256  5b9bea09d48f74f0fa8e232cee4b9022d7b9b23d16c23e1acfa7093f6f6971eb \
-                    size    28392827
+fetch.type          git
 
-depends_build       port:yarn
+patchfiles-append   patch-disable-signing-forge.config.js.diff
 
-build.env-append    CSC_IDENTITY_AUTO_DISCOVERY=false
+# Zettlr pins Yarn 4 through package.json's packageManager; MacPorts' yarn is
+# Yarn 1, so run the pinned Yarn through Corepack, which checks its hash.
+depends_build-append \
+                    bin:git:git \
+                    port:npm10
+
+set corepack_cmd    "${prefix}/bin/npx --yes corepack@0.37.0 yarn"
+
+build.env-append    CSC_IDENTITY_AUTO_DISCOVERY=false \
+                    COREPACK_HOME=${workpath}/corepack \
+                    COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+                    npm_config_cache=${workpath}/npm-cache
 
 use_configure       no
 use_xcode           yes
 
 build {
-    switch $build_arch {
+    switch ${build_arch} {
         x86_64 {
             set package_target {mac-x64}
         }
@@ -52,16 +60,10 @@ build {
     }
 
     # Fetch and build JS dependencies
-    system -W ${worksrcpath} "${build.env} yarn install --frozen-lockfile"
-
-    # We allow Zettlr to download its own Pandoc bin, as:
-    # a) It seeks a more recent version than the one MacPorts provides
-    # b) It will be embedded into the .app bundle and not affect the ports
-    #    tree.
-    system -W ${worksrcpath} "${build.env} ./scripts/get-pandoc.sh darwin"
+    system -W ${worksrcpath} "${build.env} ${corepack_cmd} install --immutable"
 
     # Build electron app
-    system -W ${worksrcpath} "${build.env} yarn package:${package_target}"
+    system -W ${worksrcpath} "${build.env} ${corepack_cmd} package:${package_target}"
 }
 
 destroot {
@@ -74,7 +76,8 @@ destroot {
         }
     }
 
-    copy ${worksrcpath}/out/Zettlr-darwin-${outdir_suffix}/Zettlr.app \
+    copy \
+        ${worksrcpath}/out/Zettlr-darwin-${outdir_suffix}/Zettlr.app \
         ${destroot}${applications_dir}
 }
 

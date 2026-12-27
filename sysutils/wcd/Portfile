@@ -3,8 +3,9 @@
 PortSystem          1.0
 
 name                wcd
-version             6.0.5
+version             6.0.8
 revision            0
+
 categories          sysutils
 maintainers         {mps @Schamschula} openmaintainer
 platforms           darwin
@@ -20,12 +21,12 @@ long_description    {*}${description} It \
                     includes a full screen interactive directory tree browser \
                     with speed search.
 
-homepage            https://waterlan.home.xs4all.nl/wcd.html
-master_sites        https://waterlan.home.xs4all.nl/wcd/
+homepage            https://waterlander.net/wcd/
+master_sites        https://waterlander.net/wcd/files/
 
-checksums           rmd160  1696f80aa97c1bee9b8aefb86203731a92158b57 \
-                    sha256  f2970e01a52886d330604490fdbedd7373faff0910ff2e14889435677f563763 \
-                    size    1130436
+checksums           rmd160  27c4165a593982abbb13699acec45137a3e14561 \
+                    sha256  78b3ed41269473d7a3ec1f0ea4c93197fcbce4129f47ede730851a6595cdef19 \
+                    size    1414910
 
 depends_build       port:gettext
 

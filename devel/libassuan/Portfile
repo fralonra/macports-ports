@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                libassuan
-version             2.5.6
+version             3.0.2
 revision            0
 
 categories          devel
@@ -28,9 +28,9 @@ depends_lib-append  port:libgpg-error \
 master_sites        gnupg
 use_bzip2           yes
 
-checksums           rmd160  c03be05f869e797857a88b4132ed2220f9460984 \
-                    sha256  e9fd27218d5394904e4e39788f9b1742711c3e6b41689a31aa3380bd5aa4f426 \
-                    size    577012
+checksums           rmd160  4e39d96cee79d4a800a79ad16ff12646452694b5 \
+                    sha256  d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6 \
+                    size    593917
 
 # assuan-socket.c:723: error: 'fd_set' undeclared
 patchfiles-append   patch-src-assuan-socket-tiger-needs-sys-select.diff

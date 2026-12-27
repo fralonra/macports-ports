@@ -2,9 +2,12 @@
 
 PortSystem          1.0
 PortGroup           python 1.0
+PortGroup           gitlab 1.0
 
 name                py-pypng
-version             0.0.20
+gitlab.setup        drj11 pypng 0.20250521.0 pypng-
+revision            0
+
 platforms           {darwin any}
 supported_archs     noarch
 license             MIT
@@ -14,17 +17,16 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
 description         Pure Python PNG image encoder/decoder
 long_description    {*}${description}
 
-homepage            https://github.com/drj11/pypng
+checksums           rmd160  aace36629787cce35a096940ee3875b4291904e9 \
+                    sha256  4fa01612e6a5f88051ebf7e533173004879cb6033028c630039202814817142c \
+                    size    117946
 
-checksums           rmd160  cbc12a8c877ad7161ba3cf541dfe967bd73c2995 \
-                    sha256  1032833440c91bafee38a42c38c02d00431b24c42927feb3e63b104d8550170b \
-                    size    649538
-
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
+    test.run        yes
+    test.env-append PYTHONPATH=${destroot}${python.pkgd} \
+                    PATH=${destroot}${python.prefix}/bin:$env(PATH)
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
@@ -32,6 +34,4 @@ if {${name} ne ${subport}} {
         xinstall -m 0644 -W ${worksrcpath} LICENCE \
             ${destroot}${docdir}
     }
-
-    livecheck.type  none
 }

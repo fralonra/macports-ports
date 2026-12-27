@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-nodeenv
-version             1.8.0
+version             1.12.0
 revision            0
 
 categories-append   devel
@@ -18,13 +18,16 @@ long_description    {*}${description}
 
 homepage            https://github.com/ekalinin/nodeenv
 
-checksums           rmd160  479f80f92ba139d6357053dd869df02063357cb3 \
-                    sha256  d51e0c37e64fbf47d017feac3145cdbb58836d7eee8c6f6d3b6880c5456227d2 \
-                    size    36669
+checksums           rmd160  1983bc13dd32e9f9589ae6f83d48ae8c046035fb \
+                    sha256  4ea7f88339310afebc3253f2c7a91b94bacf97d73a36a5c108962abdfaca501e \
+                    size    131292
 
-python.versions     39 310 311 312
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
+    depends_build-append \
+                    port:py${python.version}-setuptools_scm
+
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
         xinstall -d ${destroot}${docdir}

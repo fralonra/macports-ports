@@ -4,19 +4,18 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         IO-Compress-Lzma 2.206 ../../authors/id/P/PM/PMQS
+perl5.setup         IO-Compress-Lzma 2.225 ../../authors/id/P/PM/PMQS
 revision            0
-checksums           rmd160  dc0f4db0ac7893c5702ef327908e385d08faf326 \
-                    sha256  6c600f9bbb1a2d834b1decd0bd5863dcea52e0ac17de101b5085e0e3cb27285c \
-                    size    104596
+checksums           rmd160  62f26138e4c7701512a8ab30c2b170bcf792c6a5 \
+                    sha256  bf3fb4b4b20a9cac8c1c85f3ae678a6117df16b59b62b8ffdd0ab2752ea3d4ba \
+                    size    107936
 
 platforms           {darwin any}
 supported_archs     noarch
 
 license             {Artistic-1 GPL}
 maintainers         {isi.edu:calvin @cardi} openmaintainer
-description         Perl interface to allow reading and writing of \
-                    lzma files/buffers.
+description         IO::Compress::Lzma - Write lzma files/buffers
 long_description    {*}${description}
 
 if {${perl5.major} ne ""} {
@@ -25,11 +24,8 @@ if {${perl5.major} ne ""} {
                     port:p${perl5.major}-io-compress
 
     depends_test-append \
-                    port:lzip \
                     port:p${perl5.major}-io-string \
-                    port:p${perl5.major}-test-cpan-meta \
-                    port:p${perl5.major}-test-cpan-meta-json \
-                    port:p${perl5.major}-test-pod \
+                    port:lzip \
                     port:p7zip
 
     perl5.link_binaries no

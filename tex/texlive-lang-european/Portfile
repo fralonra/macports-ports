@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-european
-version             66513
+version             78069
 revision            0
 
 categories          tex
@@ -13,22 +13,23 @@ license             Copyleft Permissive
 description         TeX Live: Other European languages
 long_description    Support for a number of European languages\; others (Greek, German, French, ...) have their own collections, depending simply on the size of the support.
 
-checksums           texlive-lang-european-66513-run.tar.xz \
-                    rmd160  3898ebcfd5daee1a35eb24e16b70146e3086e8cb \
-                    sha256  288d1a177bd34827af86923ea40c5011382ebbe14cab04d26eeb2b568595b1a4 \
-                    size    16167904 \
-                    texlive-lang-european-66513-doc.tar.xz \
-                    rmd160  dd04d79445eb4a543982ae933cdfd539f09b15e1 \
-                    sha256  8e932ca6090d237890cdf992beca5ccf54ce62f941dfd96cdbfb9064cc825be2 \
-                    size    14319972 \
-                    texlive-lang-european-66513-src.tar.xz \
-                    rmd160  ee7f5fbb1279360a02f97171c69284d165adac32 \
-                    sha256  eb1a9b35d253dae27127fdf5bad41bd946f90deee96ad764039bfd3f5ead6c07 \
-                    size    153776
+checksums           texlive-lang-european-78069-run.tar.xz \
+                    rmd160  04731c1597521d7aef7c7765fcf38e72e12a3e2f \
+                    sha256  c7c9d093bda4398e70804be96ee54580d74ba8dd54a18b75497358c4d1faa1a1 \
+                    size    1777468 \
+                    texlive-lang-european-78069-doc.tar.xz \
+                    rmd160  eb13c12f620edaffb218f24e69d2f6bb2641d419 \
+                    sha256  8519cf952546aa5d7d49b02db28fb57e6fe0bf78dca006ab015463ee29e79158 \
+                    size    14357780 \
+                    texlive-lang-european-78069-src.tar.xz \
+                    rmd160  774d798f457a0cc6de4457aa068544784da09f8b \
+                    sha256  eecdc7e5dabc9f7587ae048038593d865ae7772c2f81d8de7a8202c131c6d9c3 \
+                    size    155928
 
 depends_lib         port:texlive-basic
 
 texlive.languages      \
+    {albanian loadhyph-sq.tex 2 2 {} {hyph-sq.pat.txt} {} {} } \
     {croatian loadhyph-hr.tex 2 2 {} {hyph-hr.pat.txt} {} {} } \
     {danish loadhyph-da.tex 2 2 {} {hyph-da.pat.txt} {} {} } \
     {dutch loadhyph-nl.tex 2 2 {} {hyph-nl.pat.txt} {hyph-nl.hyp.txt} {} } \

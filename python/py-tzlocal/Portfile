@@ -4,13 +4,13 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tzlocal
-version             5.2
+version             5.4.4
 revision            0
+
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
-
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 
 description         tzinfo object for the local timezone
 long_description    This Python module returns a tzinfo object with the local \
@@ -19,25 +19,17 @@ long_description    This Python module returns a tzinfo object with the local \
 
 homepage            https://github.com/regebro/tzlocal
 
-checksums           rmd160  ee3e2e6c9788bf763afe34d27ab35c12d9e745a4 \
-                    sha256  8d399205578f1a9342816409cc1e46a93ebd5755e39ea2d85334bea911bf0e6e \
-                    size    30201
+checksums           rmd160  1b53272d56acee3175618693cbd39fef49ce0b06 \
+                    sha256  8dbb8660838688a7b6ba4fed31d18dedf842afb4d47ca050d6d891c2c15f3be4 \
+                    size    31170
 
-python.versions     37 38 39 310 311 312
-
-python.pep517       yes
+python.versions     311 312 313 314 315
 
 if { $name ne $subport } {
-    if {${python.version} < 39} {
-        depends_lib-append \
-                    port:py${python.version}-backports.zoneinfo
-    }
-
     depends_lib-append \
                     port:py${python.version}-pytzdata
 
     depends_test-append \
-                    port:py${python.version}-pytest-cov \
                     port:py${python.version}-pytest-mock
 
     test.run        yes

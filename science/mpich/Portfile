@@ -20,12 +20,11 @@ PortGroup           mpiutil 1.0
 
 # make sure to keep in sync with mpi-doc
 name                mpich
-version             4.1.2
+version             5.0.2
 revision            0
 
 license             BSD
 categories          science parallel net
-platforms           darwin
 maintainers         {eborisch @eborisch} \
                     {mascguy @mascguy}
 
@@ -47,9 +46,9 @@ long_description    MPICH is a high-performance and widely portable\
 homepage            https://www.mpich.org/
 master_sites        ${homepage}static/downloads/${version}
 
-checksums           rmd160  b4bc2115f5080ef93595597afc6d3f9f1665e051 \
-                    sha256  3492e98adab62b597ef0d292fb2459b6123bc80070a8aa0a30be6962075a12f0 \
-                    size    39250122
+checksums           rmd160  698ac3a434629a6b1dac0e4e79ee9abadea060ef \
+                    sha256  928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d \
+                    size    37616965
 
 # Disable livecheck for all subports; only enabled for main port, at end of portfile
 livecheck.type      none
@@ -74,6 +73,8 @@ dict set clist gcc10   {macports-gcc-10}
 dict set clist gcc11   {macports-gcc-11}
 dict set clist gcc12   {macports-gcc-12}
 dict set clist gcc13   {macports-gcc-13}
+dict set clist gcc14   {macports-gcc-14}
+dict set clist gcc15   {macports-gcc-15}
 dict set clist clang11 {macports-clang-11}
 dict set clist clang12 {macports-clang-12}
 dict set clist clang13 {macports-clang-13}
@@ -81,6 +82,12 @@ dict set clist clang14 {macports-clang-14}
 dict set clist clang15 {macports-clang-15}
 dict set clist clang16 {macports-clang-16}
 dict set clist clang17 {macports-clang-17}
+dict set clist clang18 {macports-clang-18}
+dict set clist clang19 {macports-clang-19}
+dict set clist clang20 {macports-clang-20}
+dict set clist clang21 {macports-clang-21}
+dict set clist clang22 {macports-clang-22}
+dict set clist clang23 {macports-clang-23}
 
 # Only enable default (gcc), and Xcode clang, for MacOS 10.7 and later
 if { ${os.major} >= 11 } {
@@ -129,6 +136,12 @@ set subport_enabled \
 # General Subport Logic
 #-------------------------------------------------------------------------------
 
+# TODO: simplify via regex capture group, for clang version
+if {[string match {*-clang1[3-9]} ${subport}]
+    || [string match {*-clang2[0-9]} ${subport}]} {
+    platforms   {darwin >= 11}
+}
+
 if {${subport_enabled}} {
     PortGroup select 1.0
     PortGroup muniversal 1.0
@@ -146,8 +159,10 @@ if {${subport_enabled}} {
     mpiutil_set_binary_eligibility \
         ${subport} ${cname}
 
-    depends_build-append        port:pkgconfig
-    depends_lib-append          port:libxml2
+    depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+    depends_lib-append \
+                    port:libxml2
 
     if {${cname} eq "mp"} {
         if {${os.major} == 10} {
@@ -159,34 +174,46 @@ if {${subport_enabled}} {
     # ch4 is hanging in finalize https://github.com/pmodels/mpich/issues/6584
     # always use ch3 for now.
 
-    configure.args  --disable-dependency-tracking    \
-                    --disable-fortran                \
-                    --disable-silent-rules           \
-                    --enable-base-cache              \
-                    --enable-cache                   \
-                    --enable-cxx                     \
-                    --enable-fast=O2                 \
-                    --enable-shared                  \
-                    --enable-versioning              \
+    configure.args-append \
+                    --disable-collalgo-tests \
+                    --disable-dependency-tracking \
+                    --disable-fortran \
+                    --disable-silent-rules \
+                    --enable-base-cache \
+                    --enable-cache \
+                    --enable-cxx \
+                    --enable-fast=O2 \
+                    --enable-shared \
                     --enable-timer-type=mach_absolute_time \
-                    --with-pm=hydra                  \
-                    --with-thread-package=posix      \
-                    --with-hwloc-prefix=${prefix}    \
-                    --disable-collalgo-tests         \
-                    --with-device=ch3:nemesis        \
-                    --enable-nemesis-shm-collectives
+                    --enable-versioning \
+                    --with-device=ch4:ofi:tcp \
+                    --with-hwloc=embedded \
+                    --with-pm=hydra \
+                    --with-thread-package=posix \
+                    --without-argobots \
+                    --without-java \
+                    --without-pbs \
+                    --without-pmix \
+                    --without-slurm \
+                    --without-valgrind
 
+    # Hopefully avoid double-rpath issues.
+    compilers.add_gcc_rpath_support no
 
     if {${os.major} < 12} {
         # MPICH requires OpenCL version 1.2, which was not introduced until OS X Mountain Lion
         configure.args-append \
                     --enable-opencl=no
+        # https://trac.macports.org/ticket/70418 (change in scandir prototype)
+        patchfiles-append \
+                    patch-scandir-lion.diff
     }
 
     patchfiles-append \
-                    patch-no_qmkshrobj.diff \
-                    patch-ch4-ipv6.diff \
-                    patch-mpich-darwin-powerpc.diff
+                    patch-no_qmkshrobj.diff
+
+    patchfiles-append \
+                    patch-powerpc.diff
 
     platform darwin powerpc {
         # libfabric calls for atomicops, on PPC at least
@@ -319,12 +346,12 @@ if {${subport_enabled}} {
     }
 
     if {${fortran_enabled}} {
-        configure.args-replace  --disable-fortran \
+        configure.args-replace \
+                                --disable-fortran \
                                 --enable-fortran
 
-        # avoid
-        #     Python 3 is required to generate F90 bindings but not found!
-        set python_branch       3.11
+        # Ensure Python 3 is found to generate F90 bindings
+        set python_branch       3.14
         set python_version      [string map {. {}} ${python_branch}]
         depends_build-append    port:python${python_version}
         depends_skip_archcheck-append   port:python${python_version}
@@ -346,7 +373,8 @@ if {${subport_enabled}} {
     # Fortran mod files can not be merged for different architectures
     # create a architecture specific folder for the non-build_arch architecture
     if {${universal_possible} && [variant_isset universal]} {
-        patchfiles-append patch-universal_fortran.diff
+        patchfiles-append \
+            patch-universal_fortran.diff
         post-patch {
             if {${build_arch} eq "ppc" || ${build_arch} eq "ppc64"} {
                 set arch32 "ppc"
@@ -384,24 +412,29 @@ if {${subport_enabled}} {
     #---------------------------------------------------------------------------
 
     variant threads description {Build with full thread support} {
-        configure.args-append   --enable-threads=multiple
+        configure.args-append \
+                    --enable-threads=multiple
     }
 
     variant gforker description {Use gforker process manager instead of the default hydra} {
-        configure.args-replace  --with-pm=hydra \
-                                --with-pm=gforker
+        configure.args-replace \
+                    --with-pm=hydra \
+                    --with-pm=gforker
     }
 
     variant native description {Build for local machine} {
-        configure.args-replace      --enable-fast=O2 \
-                                    --enable-fast=all
-        # Note these need to be above the following foreach
+        configure.args-replace \
+                    --enable-fast=O2 \
+                    --enable-fast=all
+
         if {${build_arch} in [list ppc ppc64]} {
-            configure.cflags-append     -mtune=native
-            configure.cxxflags-append   -mtune=native
+            set mtune_arg -mtune=native
         } else {
-            configure.cflags-append     -march=native
-            configure.cxxflags-append   -march=native
+            set mtune_arg -march=native
+        }
+
+        foreach c {cflags cxxflags} {
+            configure.${c}-append ${mtune_arg}
         }
     }
 

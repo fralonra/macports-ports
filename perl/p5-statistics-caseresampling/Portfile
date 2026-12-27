@@ -4,14 +4,13 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Statistics-CaseResampling 0.15
+perl5.setup         Statistics-CaseResampling 1.11 ../../authors/id/S/SM/SMUELLER
+revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
 description         Statistics::CaseResampling - Efficient resampling and calculation of medians with confidence intervals
-long_description    ${description}
+long_description    {*}${description}
 
-platforms           darwin
-
-checksums           rmd160  b24a1720263c5a26bb8090d367bd833e88cd5ab0 \
-                    sha256  851c43bd6f10d32289522a50c6a209c3b246cfd3eb566773e6861eda04a49087 \
-                    size    58153
+checksums           rmd160  1041faa804f63a6b026189176d0a0e84a6061b8c \
+                    sha256  60ad3b638d1e2206d61ecaeebea468b615b9f62bb40a75f6bfaee7433ee1fce6 \
+                    size    97997

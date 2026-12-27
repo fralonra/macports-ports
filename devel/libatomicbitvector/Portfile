@@ -5,13 +5,15 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 
 github.setup        ekg atomicbitvector e295358fea9532fa4c37197630d037a4a53ddede
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 name                libatomicbitvector
 version             2020.05.19
 categories          devel
 license             Apache-2
 platforms           any
 supported_archs     noarch
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         Atomic bitset/bitvector with size determined at runtime.
 long_description    This header-only library encodes a bitvector class with size fixed at runtime. \
                     Atomic operations allow for concurrent access and modification of the bitset. \

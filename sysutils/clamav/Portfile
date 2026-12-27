@@ -6,7 +6,8 @@ PortGroup               legacysupport 1.0
 
 name                    clamav
 conflicts               clamav-legacy
-version                 1.2.1
+version                 1.5.5
+revision                0
 categories              sysutils
 platforms               {darwin > 10}
 maintainers             {geeklair.net:dluke @danielluke}
@@ -19,9 +20,9 @@ long_description        Clam AntiVirus is a GPL anti-virus toolkit for UNIX. \
 
 homepage                https://www.clamav.net
 master_sites            https://www.clamav.net/downloads/production
-checksums               rmd160  e967b0175633add14a5d018feb41429dbd33ef34 \
-                        sha256  9a14fe870cbb8f5f79f668b789dca0f25cc6be22abe32f4f7d3677e4ee3935b0 \
-                        size    42089565
+checksums               rmd160  c59a2ba1995d1dd2cb49ec738e361056031b2272 \
+                        sha256  90284644e5568732c15fc4f4312fd0f09ac14c14e5b29fba3909d4da4e281b1e \
+                        size    63759806
 
 # Disable tests to avoid extra dependencies
 configure.args-append   -DENABLE_TESTS=OFF
@@ -59,7 +60,7 @@ variant tests description {Enable running 'port test'} {
 
     depends_test-append \
                     port:check \
-                    port:py310-pytest
+                    port:py312-pytest
 
     configure.args-delete \
                     -DENABLE_TESTS=OFF

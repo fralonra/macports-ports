@@ -4,15 +4,14 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-alembic
-version             1.11.2
+version             1.17.2
 revision            0
 categories-append   databases
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     37 38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -21,17 +20,16 @@ long_description    {*}${description}
 
 homepage            https://alembic.sqlalchemy.org/
 
-checksums           rmd160  2704ee301f0ee3569eec90d8372bdb33631dda8c \
-                    sha256  678f662130dc540dac12de0ea73de9f89caea9dbea138f60ef6263149bf84657 \
-                    size    1192900
+checksums           rmd160  0e593ce7c661e400c9a9ec1b5d3340ffaf9a0098 \
+                    sha256  bbe9751705c5e0f14877f02d46c53d10885e377e3d90eda810a016f9baa19e8e \
+                    size    1988064
 
 if {${name} ne ${subport}} {
     depends_lib-append  port:py${python.version}-sqlalchemy \
                         port:py${python.version}-mako \
                         port:py${python.version}-typing_extensions
 
-    if {${python.version} < 39} {
-        depends_lib-append  port:py${python.version}-importlib-metadata \
-                            port:py${python.version}-importlib-resources
+    if {${python.version} < 311} {
+        depends_lib-append  port:py${python.version}-tomli
     }
 }

@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/iximiuz/cdebug 0.0.14 v
-github.tarball_from archive
+go.setup            github.com/iximiuz/cdebug 0.0.19 v
+go.offline_build    no
+go.toolchain_min    1.25.0
 revision            0
 
 description         A swiss army knife of container debugging
@@ -22,11 +23,9 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  1fb82b72e3f69e543ce2aac22f119bde271f1b33 \
-                    sha256  6133fb7286fba476674b54e2f008c35a4b28f209e3072c3e0a75c69c5deeee81 \
-                    size    308525
-
-go.offline_build no
+checksums           rmd160  574a27a8472e0709d3df76577cc9bb6fe357dc41 \
+                    sha256  9bc1779fb342029e2e7b53ac4708ac939d2d55914974752cd64b040617c3b496 \
+                    size    328857
 
 build.args-append   \
     -ldflags=\" -X \'main.version=${github.tag_prefix}${version}\' \"

@@ -4,28 +4,24 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-jsonpointer
-version             2.3
+version             3.13
 revision            0
+
+license             BSD
+maintainers         nomaintainer
+description         Identify specific nodes in a JSON document (RFC 6901)
+long_description    {*}${description}
+homepage            https://github.com/stefankoegl/python-json-pointer
 
 supported_archs     noarch
 platforms           {darwin any}
-license             BSD
-maintainers         nomaintainer
 
-description         Identify specific nodes in a JSON document (RFC 6901)
-long_description    {*}${description}
+checksums           sha256  55582f38c602adab3fb6866643d5aa60c5744c716f1aec98f943f3d5bccebf20 \
+                    rmd160  2891ac4c04ad7a00ccb6eedea8152dfd236bff38 \
+                    size    24025
 
-homepage            https://github.com/stefankoegl/python-json-pointer
-
-checksums           sha256  97cba51526c829282218feb99dab1b1e6bdf8efd1c43dc9d57be093c0d69c99a \
-                    rmd160  76a846b62bab4adf17d1c1a845bc0baa9989fe3f \
-                    size    9295
-
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     test.run        yes
 }

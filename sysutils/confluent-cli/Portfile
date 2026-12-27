@@ -3,10 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/confluentinc/cli 3.45.0 v
+go.setup            github.com/confluentinc/cli 4.85.0 v
 go.offline_build    no
+go.toolchain_min    1.26.5
 name                confluent-cli
-github.tarball_from archive
 revision            0
 
 description         CLI for Confluent Cloud and Confluent Platform
@@ -21,15 +21,10 @@ license             Permissive
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  0f2ea0e49724b90f448e7569fd3f959ab6012e43 \
-                    sha256  db9bc30139cd93b038461c239a026b68b8bd60179725dac05bd7b47243cea987 \
-                    size    15315789
-
+fetch.type          git
 patchfiles-append   patch-Makefile.diff
 
 build.cmd           make
-build.pre_args-append \
-                    VERSION=${github.tag_prefix}${version}
 
 depends_build-append \
                     port:goreleaser
@@ -39,3 +34,6 @@ destroot {
         [glob ${worksrcpath}/dist/confluent_*/confluent] \
         ${destroot}${prefix}/bin/
 }
+
+github.livecheck.regex \
+                    {([0-9.]+)}

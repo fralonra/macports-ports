@@ -5,21 +5,20 @@ PortGroup           cmake 1.0
 
 name                ebook-tools
 version             0.2.2
-revision            3
+revision            4
 categories          textproc
 maintainers         nomaintainer
 license             MIT
 
 description         Access and convert various ebook file formats
-long_description    ${description}
-
-platforms           darwin
+long_description    {*}${description}
 
 homepage            https://sourceforge.net/projects/ebook-tools/
 master_sites        sourceforge
 
-checksums           sha1    1f10bef62c9125cf804366134e486a58308f07ff \
-                    rmd160  2808a20b7bc9dc01b54be0e46dfb4cf96508d1a2
+checksums           rmd160  2808a20b7bc9dc01b54be0e46dfb4cf96508d1a2 \
+                    sha256  cbc35996e911144fa62925366ad6a6212d6af2588f1e39075954973bbee627ae \
+                    size    46889
 
 depends_build-append \
                     port:pkgconfig
@@ -28,6 +27,10 @@ depends_lib         port:libzip \
                     port:libxml2
 
 depends_run         port:convertlit
+
+# error: wrong number of arguments specified for ‘deprecated’ attribute
+compiler.blacklist-append \
+                    *gcc-4.0 *gcc-4.2
 
 pre-configure {
     configure.cflags-append [exec ${prefix}/bin/pkg-config libzip --cflags]

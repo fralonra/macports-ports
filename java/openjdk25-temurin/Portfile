@@ -1,0 +1,88 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem       1.0
+
+set feature      25
+name             openjdk${feature}-temurin
+categories       java devel
+maintainers      {breun @breun} openmaintainer
+
+# JVMMinimumSystemVersion in Contents/Info.plist is set to macOS 11 for x86_64:
+# /usr/libexec/PlistBuddy -c "Print :JavaVM:JVMMinimumSystemVersion" Contents/Info.plist
+# Mapping to Darwin version: https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
+platforms        { darwin any >= 20 }
+
+license          GPL-2+
+# This port uses prebuilt binaries for a particular architecture
+# They are not universal binaries
+universal_variant no
+
+# https://adoptium.net/temurin/releases/?version=25&os=mac
+supported_archs  x86_64 arm64
+
+version      ${feature}.0.5.1
+set build    2
+revision     0
+
+# End of availability: https://adoptium.net/support
+description  Eclipse Temurin, based on OpenJDK ${feature} (Long Term Support until at least September 2031)
+long_description {*}${description} \
+    \n\nOpenJDK ${feature} (Java Development Kit) distribution from Adoptium.
+
+master_sites https://github.com/adoptium/temurin${feature}-binaries/releases/download/jdk-${version}%2B${build}/
+
+if {${configure.build_arch} eq "x86_64"} {
+    set arch_classifier x64
+    checksums    rmd160  f4b243f7ad2ef1214baa782a5b24652d3c82768d \
+                 sha256  b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36 \
+                 size    120339006
+} elseif {${configure.build_arch} eq "arm64"} {
+    set arch_classifier aarch64
+    checksums    rmd160  4c035c9f98437bb4f2e0884ac9c28de15ab2e4f4 \
+                 sha256  248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b \
+                 size    136452381
+} else {
+    set arch_classifier unsupported_arch
+}
+
+distname     OpenJDK${feature}U-jdk_${arch_classifier}_mac_hotspot_${version}_${build}
+
+worksrcdir   jdk-${version}+${build}
+
+homepage     https://adoptium.net
+
+livecheck.type      regex
+livecheck.url       https://github.com/adoptium/temurin${feature}-binaries
+livecheck.regex     jdk-(${feature}\[\.0-9\]+)\+
+
+use_configure    no
+build {}
+
+test.run    yes
+test.cmd    Contents/Home/bin/java
+test.target
+test.args   -version
+
+# macOS Java tools expect to find Java virtual machines under
+# /Library/Java/JavaVirtualMachines, which is not under ${prefix}.
+destroot.violate_mtree yes
+
+set jvms /Library/Java/JavaVirtualMachines
+set jdk ${jvms}/jdk-${feature}-eclipse-temurin.jdk
+
+destroot {
+    xinstall -m 755 -d ${destroot}${prefix}${jdk}
+    copy ${worksrcpath}/Contents ${destroot}${prefix}${jdk}
+
+    # macOS Java tools expect to find Java virtual machines under
+    # /Library/Java/JavaVirtualMachines, so let's create a symlink there
+    xinstall -m 755 -d ${destroot}${jvms}
+    ln -s ${prefix}${jdk} ${destroot}${jdk}
+}
+
+notes "
+If you have more than one JDK installed you can make ${name} the default\
+by adding the following line to your shell profile:
+
+    export JAVA_HOME=${jdk}/Contents/Home
+"

@@ -3,6 +3,10 @@
 PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           meson 1.0
+PortGroup           legacysupport 1.1
+
+# strnlen, static_assert, clock_gettime
+legacysupport.newest_darwin_requires_legacy 15
 
 # When building universal the meson test for unistd.h fails because
 # clang: error: cannot use 'cpp-output' output with multiple -arch options
@@ -10,10 +14,11 @@ PortGroup           meson 1.0
 # implicit function declarations are not allowed (Xcode 12+).
 PortGroup           muniversal 1.0
 
-github.setup        xkbcommon libxkbcommon 1.5.0 xkbcommon-
-checksums           rmd160  14b0f6183d581d19cb95cfa23e1f005961725101 \
-                    sha256  560f11c4bbbca10f495f3ef7d3a6aa4ca62b4f8fb0b52e7d459d18a26e46e017 \
-                    size    472700
+github.setup        xkbcommon libxkbcommon 1.13.2 xkbcommon-
+github.tarball_from archive
+checksums           rmd160  958dd366d0b828505f1947e356991b5ba3b69de3 \
+                    sha256  acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528 \
+                    size    1243485
 
 categories          devel
 maintainers         {ryandesign @ryandesign} openmaintainer
@@ -28,15 +33,10 @@ long_description    ${name} is a {*}${description}, including loading them from 
                     applications for proper keyboard support.
 
 homepage            https://xkbcommon.org
-master_sites        ${homepage}/download/
-use_xz              yes
-
-# https://trac.macports.org/ticket/67349
-patchfiles          patch-libxkbcommon-mesonbuild-linkages.diff
 
 depends_build-append \
                     port:bison \
-                    port:pkgconfig \
+                    path:bin/pkg-config:pkgconfig \
                     port:xorg-util-macros
 
 compiler.c_standard 2011
@@ -55,12 +55,7 @@ if {${subport} eq ${name}} {
 }
 
 subport ${name}-x11 {
-    revision        1
-
-    PortGroup       legacysupport 1.0
-
-    # strnlen
-    legacysupport.newest_darwin_requires_legacy 10
+    revision        0
 
     depends_lib-append \
                     port:${name} \

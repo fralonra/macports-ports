@@ -5,15 +5,13 @@ PortGroup           python 1.0
 PortGroup           compiler_wrapper 1.0
 
 name                py-levenshtein
-python.rootname     Levenshtein
-version             0.21.1
+version             0.27.3
 revision            0
 categories-append   textproc
 platforms           darwin freebsd
 license             GPL-2+
 
-python.versions     37 38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -28,13 +26,14 @@ long_description    The Levenshtein Python C extension module contains \
 
 homepage            https://github.com/maxbachmann/Levenshtein
 
-checksums           rmd160  7020bb3f94a481a91de3aa9622e41635fe261e98 \
-                    sha256  2e4fc4522f9bf73c6ab4cedec834783999b247312ec9e3d1435a5424ad5bc908 \
-                    size    139190
+checksums           rmd160  256668f18fbb6d1c8656495555b791bc857b2b82 \
+                    sha256  1ac326b2c84215795163d8a5af471188918b8797b4953ec87aaba22c9c1f9fc0 \
+                    size    393269
+
+python.pep517_backend scikit
 
 if {${name} ne ${subport}} {
     compiler.cxx_standard 2017
-    depends_build-append \
-                        port:py${python.version}-scikit-build
+
     depends_run-append  port:py${python.version}-rapidfuzz
 }

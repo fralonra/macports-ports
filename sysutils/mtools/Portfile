@@ -4,25 +4,27 @@ PortSystem          1.0
 
 name                mtools
 conflicts           multimarkdown
-version             4.0.43
+version             4.0.50
 revision            0
-checksums           rmd160  5b5a3ab4def822ffda89a7c20990406d61268603 \
-                    sha256  997ffe4125a19de1fd433ed63f128f7d54bc1a5915f3cdb36da6491ef917f217 \
-                    size    383347
+checksums           rmd160  e34b4b4d649f16ee7e942245cc28530ef587605b \
+                    sha256  6adccaf371081efb6cf2fe687c88746c0978bafeb9deed5c2b03992704a1a6ab \
+                    size    399830
 
 categories          sysutils
 maintainers         {ryandesign @ryandesign} openmaintainer
 license             GPL-3+
+installs_libs       no
 description         MS-DOS disk access utilities
 long_description    Utilities to access MS-DOS disks from Unix without \
                     mounting them
-homepage            https://www.gnu.org/software/mtools
 
+homepage            https://www.gnu.org/software/mtools
 master_sites        gnu:mtools
 use_lzip            yes
 
 depends_lib         port:libiconv
 
+# https://trac.macports.org/wiki/WimplicitFunctionDeclaration#strchr
 configure.checks.implicit_function_declaration.whitelist-append strchr
 
 configure.args      --without-x

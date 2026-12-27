@@ -1,30 +1,44 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
-PortGroup               github 1.0
 PortGroup               cmake  1.1
+PortGroup               ffmpeg 1.0
+PortGroup               github 1.0
 
-github.setup            dirkvdb ffmpegthumbnailer 2.2.2
-revision                1
+github.setup            dirkvdb ffmpegthumbnailer 2.4.2 v
+github.tarball_from     archive
+revision                0
 categories              multimedia gnome x11
 license                 GPL-2+
 maintainers             {mcalhoun @MarcusCalhoun-Lopez} openmaintainer
-platforms               darwin
 description             Lightweight video thumbnailer that can be used by file managers to create thumbnails for video files
 long_description        FFmpegthumbnailer is a lightweight video thumbnailer that can be used by file managers to create thumbnails for your video files.
 
-checksums               rmd160  a12f2c7843aa1bc9faecd52e37f4347d8f2c1059 \
-                        sha256  777d27ab038f40655b90f1e9229b881d58a31f1f1b14b367f6a67beb505b0a2e \
-                        size    1290064
+checksums               rmd160  83da1a584583f11a752b6119c2f1e4babd63f201 \
+                        sha256  56816a9e3f9fc2a86d37cbc970933f826937ddc4e48733748085ca72ffa776d6 \
+                        size    1369353
 
 compiler.cxx_standard   2011
 
+ffmpeg.version          8
+
 depends_build-append    port:pkgconfig
-depends_lib-append      path:lib/libavcodec.dylib:ffmpeg \
-                        path:include/turbojpeg.h:libjpeg-turbo \
+depends_lib-append      path:include/turbojpeg.h:libjpeg-turbo \
                         port:libpng \
                         port:zlib
 
-configure.args-append   -DENABLE_STATIC=ON \
-                        -DENABLE_THUMBNAILER=ON \
-                        -DENABLE_GIO=ON
+configure.args-append   -DENABLE_GIO=ON \
+                        -DENABLE_STATIC=ON \
+                        -DENABLE_TESTS=OFF \
+                        -DENABLE_THUMBNAILER=ON
+
+variant tests description {Enable tests} {
+    configure.args-replace \
+                        -DENABLE_TESTS=OFF \
+                        -DENABLE_TESTS=ON
+
+    configure.args-append \
+                        -DCMAKE_BUILD_WITH_INSTALL_RPATH=OFF
+
+    test.run            yes
+}

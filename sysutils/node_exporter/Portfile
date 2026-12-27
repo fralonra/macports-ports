@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/prometheus/node_exporter 1.7.0 v
-github.tarball_from archive
+go.setup            github.com/prometheus/node_exporter 1.13.1 v
+go.toolchain_min    1.26.0
 revision            0
 
 homepage            https://prometheus.io/docs/guides/node-exporter
@@ -22,9 +22,9 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  906671e73e7171d3543f20c5066f57ec7b6047df \
-                    sha256  5da1dcc3608db663fc1949042c6f3ec29184c9414c37c0e2bdfe9b19fd5d75c7 \
-                    size    328830
+checksums           rmd160  12987586d1f556c12f9291a926abc452071a22da \
+                    sha256  329f02a71a0bb007e7e700f12ff724b019415730fb60bdf724bf2b28f3d5f223 \
+                    size    439467
 
 set svc_name        prometheus-node-exporter
 set prom_user       prometheus

@@ -1,11 +1,11 @@
---- Makefile.orig	2023-11-12 11:56:29
-+++ Makefile	2023-11-12 11:56:33
-@@ -40,7 +40,7 @@
+--- Makefile.orig	2026-03-18 20:24:13
++++ Makefile	2026-03-18 20:28:35
+@@ -62,7 +62,7 @@
  
- PACKAGE := github.com/lima-vm/lima
+ PACKAGE := github.com/lima-vm/lima/v2
  
--VERSION=$(shell git describe --match 'v[0-9]*' --dirty='.m' --always --tags)
-+VERSION=@@VERSION@@
+-VERSION ?= $(shell git describe --match 'v[0-9]*' --dirty='.m' --always --tags 2>/dev/null)
++VERSION := @@VERSION@@
  VERSION_TRIMMED := $(VERSION:v%=%)
  
- GO_BUILD := $(GO) build -ldflags="-s -w -X $(PACKAGE)/pkg/version.Version=$(VERSION)" -tags "$(GO_BUILDTAGS)"
+ ifeq ($(VERSION),)

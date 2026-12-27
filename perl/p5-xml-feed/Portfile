@@ -5,26 +5,21 @@ PortGroup           perl5 1.0
 
 epoch               1
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         XML-Feed 0.63
+perl5.setup         XML-Feed v1.0.2 ../../authors/id/D/DA/DAVECROSS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-
-description         Syndication feed parser and auto-discovery
-long_description    An abstraction above the RSS and Atom syndication feed \
-                    formats. It supports both parsing and autodiscovery of feeds.
+description         XML::Feed - Syndication feed parser and auto-discovery
+long_description    {*}${description}
 
 platforms           {darwin any}
+supported_archs     noarch
 
-checksums           rmd160  1237fb5cbdfeabb111a7879701b0e86dd4f4b577 \
-                    sha256  9c8a996c82c2915b2fce820ef49f79184a7fef5e3aaadc688a00fb3a23c4d911 \
-                    size    64306
+checksums           rmd160  fb6a4c7a5fb6f5586dbd205452ef2dd129a4202f \
+                    sha256  3e9d2a78ed84e4637ed192f362653fbbad08a50a970044d1023af9aa63cbc0d8 \
+                    size    62783
 
 if {${perl5.major} != ""} {
-    depends_build-append \
-                    port:p${perl5.major}-xml-rss-libxml \
-                    port:p${perl5.major}-xml-xpath
-
     depends_lib-append \
                     port:p${perl5.major}-class-errorhandler \
                     port:p${perl5.major}-datetime \
@@ -37,11 +32,12 @@ if {${perl5.major} != ""} {
                     port:p${perl5.major}-html-parser \
                     port:p${perl5.major}-libwww-perl \
                     port:p${perl5.major}-module-pluggable \
+                    port:p${perl5.major}-uri \
                     port:p${perl5.major}-uri-fetch \
                     port:p${perl5.major}-xml-atom \
                     port:p${perl5.major}-xml-libxml \
-                    port:p${perl5.major}-xml-rss
+                    port:p${perl5.major}-xml-rss \
+                    port:p${perl5.major}-xml-xpath
 
     perl5.use_module_build
-    supported_archs noarch
 }

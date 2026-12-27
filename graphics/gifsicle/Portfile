@@ -4,22 +4,23 @@ PortSystem          1.0
 PortGroup           muniversal 1.0
 
 name                gifsicle
-version             1.94
+version             1.100
 revision            0
+
 categories          graphics
-platforms           darwin
+license             GPL-2
 maintainers         {mps @Schamschula} openmaintainer
 description         GIF image/animation creator/editor.
 long_description    Gifsicle is a UNIX command-line tool for creating, \
                     editing, and getting information about GIF images and \
                     animations.
 homepage            https://www.lcdf.org/gifsicle/
-license             GPL-2
-master_sites        ${homepage}
+master_sites        ${homepage} \
+                    https://fossies.org/linux/misc/
 
-checksums           rmd160  af9f4ea67bf80ade0f7ee4693f915000704367bd \
-                    sha256  4bc97005c0789620de75f89997d3c2f70758c72c61aa0a2ef04f7a671a2ff89b \
-                    size    579194
+checksums           rmd160  4a0b5385871f9e53203bc6534528ba6e511bc3f0 \
+                    sha256  abc59ee738c8c09d97a5b5e473d00cb43316dbe4af941c4c2840e32ca01df386 \
+                    size    616929
 
 depends_lib         port:xorg-libX11 \
                     port:xorg-libsm \

@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/keybase/client 6.0.4 v
+go.setup            github.com/keybase/client 6.6.2 v
 revision            0
 
 name                keybase
@@ -15,9 +15,9 @@ long_description    ${description}
 
 depends_run         path:bin/gpg:gnupg2
 
-checksums           rmd160  c71594f92b9fe4f631a421727ca44f2ea30de937 \
-                    sha256  59905cee69fffd62ff0e1fdc6eebbb7b9d42af0e98ce3a9e621cb2b104c60dec \
-                    size    57271515
+checksums           rmd160  195c2c757e9fcdf981873f817fbe61cb2c8c75d1 \
+                    sha256  b949a10588e8992cff6a73f09d39fb87112682610ed186c143370274fbeecc6a \
+                    size    89154085
 
 build.dir           ${worksrcpath}/go
 build.env           GOPATH=${gopath}

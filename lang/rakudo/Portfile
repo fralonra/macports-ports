@@ -4,14 +4,14 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           legacysupport 1.1
 
-github.setup        rakudo rakudo 2023.06
+github.setup        rakudo rakudo 2026.06
 revision            0
 description         Raku compiler
 long_description    Rakudo is a compiler for the Raku language \
                     Rakudo is built using NQP (Not Quite Perl), \
                     which in turn is targeting the Moar virtual machine. \
                     See https://raku.org for more information.
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 categories          lang perl
 license             Artistic-2
 homepage            https://rakudo.org/
@@ -19,12 +19,12 @@ homepage            https://rakudo.org/
 
 github.tarball_from releases
 
-checksums           rmd160  0f94b23d03cdded197e6f3171427be622cc1f49c \
-                    sha256  da50fed9fa99cced37f8e450c6a023150804d627bf698a5c0d88cbe84f405e72 \
-                    size    6791945
+checksums           rmd160  37d5a6cf4ce53a214e0320e99f2010dbbc21ed7d \
+                    sha256  62da87c09e9757abd19bb34329b2398ba32c3015665dfa910cc86cde2a2ea6b8 \
+                    size    8357755
 
 depends_build-append \
-                    port:perl5
+                    path:bin/perl:perl5
 
 depends_lib-append  port:MoarVM \
                     port:nqp
@@ -35,11 +35,18 @@ legacysupport.redirect_bins \
 
 configure.cmd       ${prefix}/bin/perl Configure.pl
 configure.args      --prefix=${prefix} \
-                    --backends=moar
+                    --backends=moar \
+                    --with-nqp=${prefix}/bin/nqp
+
+# Please match compiler blacklist from MoarVM port to avoid failures
+compiler.c_standard 2011
+compiler.blacklist-append \
+                    {clang < 700}
 
 # https://github.com/MoarVM/MoarVM/issues/414
 # it's also possible that i386 doesn't build at all
 universal_variant   no
+
 # Unsupported by Configure.pl
 # configure.universal_args-delete --disable-dependency-tracking
 

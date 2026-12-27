@@ -5,7 +5,7 @@ PortGroup           python 1.0
 
 name                py-pytensor
 # confirm compatibility with py-pymc before updating the version
-version             2.18.4
+version             3.4.1
 revision            0
 
 categories-append   math
@@ -18,19 +18,17 @@ long_description    {*}${description}
 
 homepage            https://github.com/pymc-devs/pytensor
 
-checksums           rmd160  f8d220b4c5e400f2cbcf67fbfe4933f746072974 \
-                    sha256  bc7f03b177ed2e1c4c0a42cde3ded8fccf55787a21770d7802fb878fdca97a34 \
-                    size    3547163
+checksums           rmd160  ceedf16303e62f2492a326edd5e00bca6d064e67 \
+                    sha256  358d4378e4a844caffa690010d7da554cb1b09c615cfd734e8b0ce70617cfc48 \
+                    size    5395148
 
-python.versions     39 310 311 312
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    patchfiles-append \
-                    patch-pyproject.toml.diff
+    patchfiles      patch-pyproject.toml.diff
 
     depends_build-append \
                     port:py${python.version}-cython \
-                    port:py${python.version}-toml \
                     port:py${python.version}-versioneer
 
     depends_lib-append \

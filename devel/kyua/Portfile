@@ -3,7 +3,7 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        jmmv kyua 0.13 kyua-
+github.setup        freebsd kyua 0.15.1 kyua-
 categories          devel
 license             BSD
 maintainers         nomaintainer
@@ -14,13 +14,13 @@ long_description    Kyua is a testing framework for infrastructure software, \
                     with a test suite.
 
 github.tarball_from releases
-checksums           rmd160  b83cd7e8d5a45896a7b148e822c1335218f8067c \
-                    sha256  db6e5d341d5cf7e49e50aa361243e19087a00ba33742b0855d2685c0b8e721d6
-
-platforms           darwin
-
-depends_build       port:pkgconfig
+checksums           rmd160  511d0a0ea68d90b3ead885d39f14a34e510c1533 \
+                    sha256  19adf19c1cce83b0484ee786ff813a1745e2aa4c2e1a0cceefb41da91c43c87c \
+                    size    1027556
+depends_build       path:bin/pkg-config:pkgconfig
 
 depends_lib         port:lutok \
                     port:lua \
                     port:sqlite3
+
+compiler.cxx_standard  2020

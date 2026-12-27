@@ -5,11 +5,11 @@ PortGroup               cmake 1.1
 PortGroup               compilers 1.0
 PortGroup               github 1.0
 
-github.setup            seqan seqan3 3.2.0
-revision                1
-checksums               rmd160  5525c4fcabc8eda171279b6d5632b37b6256ae6c \
-                        sha256  2737a9dc20c1d728674010662c0c9452aabbb3d4a64725bda24f28335468994c \
-                        size    2339440
+github.setup            seqan seqan3 3.4.0
+revision                0
+checksums               rmd160  7195095e538ba6a49210f923d1274f1807163530 \
+                        sha256  98d43fd1472d755b5d3b86ae2a7e4efddfdec70d7b7687efed195b7339c6ad17 \
+                        size    1233160
 
 categories              science
 supported_archs         noarch
@@ -32,8 +32,4 @@ use_xz                  yes
 depends_lib-append      port:bzip2 \
                         port:zlib
 
-patchfiles              patch-spin_delay.hpp-fix-for-Darwin-PPC.diff
-
-compilers.choose        cxx
-compiler.cxx_standard   2020
-compiler.whitelist      macports-gcc-12 macports-gcc-11 macports-gcc-10
+compiler.cxx_standard 2020

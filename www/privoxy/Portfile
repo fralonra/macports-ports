@@ -3,10 +3,9 @@
 PortSystem          1.0
 
 name                privoxy
-version             3.0.34
+version             4.2.0
 revision            0
 categories          www security net
-platforms           darwin
 license             GPL-2
 maintainers         {ieee.org:s.t.smith @essandess} openmaintainer
 supported_archs     arm64 x86_64
@@ -58,19 +57,29 @@ proc plutil_startup {plcmds label} {
     }
 }
 
+proc cat_inplace {dest src} {
+    copy -force $dest ${dest}.tmp      ;# copy keeps the mode bits
+    set out [open ${dest}.tmp ab]
+    set in  [open $src rb]
+    fcopy $in $out
+    close $in
+    close $out
+    move -force ${dest}.tmp $dest      ;# same-directory rename is atomic
+}
+
 if {${name} eq ${subport}} {
     PortGroup       gpg_verify 1.0
     PortGroup       perl5 1.0
 
-    master_sites    ${homepage}/sf-download-mirror/Sources/${version}%20%28stable%29
+    master_sites    ${homepage}sf-download-mirror/Sources/${version}%20%28stable%29
     distname        ${name}-${version}-stable-src
     distfiles       ${distname}${extract.suffix}
     extract.only    ${distname}${extract.suffix}
 
     checksums       ${distname}${extract.suffix} \
-                    rmd160  8ca1e475c112bfad1e8d556b12e5a6b51a122c47 \
-                    sha256  e6ccbca1656f4e616b4657f8514e33a70f6697e9d7294356577839322a3c5d2c \
-                    size    1589785
+                    rmd160  a208fc141caf3a8ec66a227f40189dc5f1d71b11 \
+                    sha256  6f91267f81f626c416994db89ab62f4d09246eebf4754b81186e13a18ee9028f \
+                    size    1791064
 
     gpg_verify.use_gpg_verification \
                     yes
@@ -98,32 +107,25 @@ if {${name} eq ${subport}} {
 
     depends_lib-append \
                     port:brotli \
-                    port:pcre \
-                    port:zlib
+                    port:pcre2 \
+                    port:zlib \
+                    port:zstd
 
     depends_run-append \
                     port:perl${perl5.major} \
                     port:p${perl5.major}-getopt-long \
                     port:p${perl5.major}-time-local
 
-    # bash commands to generate patch files from new upstream configuration files
-    ## export prefix=${prefix:-/opt/local}
-    ## mkdir privoxy-orig privoxy-new
-    ## sudo cp ${prefix}/etc/privoxy/config.new privoxy-orig/config
-    ## sudo cp ${prefix}/etc/privoxy/match-all.action.new privoxy-orig/match-all.action
-    ## sudo cp ./privoxy-orig/config ./privoxy-new/
-    ## sudo cp ./privoxy-orig/match-all.action ./privoxy-new/
-    ## sudo chown `whoami` privoxy-orig/config privoxy-new/config privoxy-orig/match-all.action privoxy-new/match-all.action
-    ## patch -p0 -f -l -N privoxy-new/config < ${prefix}/var/macports/sources/rsync.macports.org/macports/release/tarballs/ports/www/privoxy/files/patch-config.diff
-    ## patch -p0 -f -l -N privoxy-new/match-all.action < ${prefix}/var/macports/sources/rsync.macports.org/macports/release/tarballs/ports/www/privoxy/files/patch-match-all.action.diff
-    ## diff -NaurdwB ./privoxy-orig/config ./privoxy-new/config | sed -E -e 's/\.\/privoxy-(orig|new)\/(config)(\.[[:alnum:]]+)*/\.\/\2/' | sed -E -e 's|/opt/local|@@PREFIX@@|g' > ~/Downloads/patch-config.diff
-    ## diff -NaurdwB ./privoxy-orig/match-all.action ./privoxy-new/match-all.action | sed -E -e 's/\.\/privoxy-(orig|new)\/(match-all\.action)(\.[[:alnum:]]+)*/\.\/\2/' | sed -E -e 's|/opt/local|@@PREFIX@@|g' > ~/Downloads/patch-match-all.action.diff
+    # generate patch files from new upstream configuration files
+    # sudo bash -c "diff -u <(grep -v '^[[:space:]]*#' ${worksrcpath}/config) <(grep -v '^[[:space:]]*#' ${prefix}/etc/privoxy/config)"
+    # diff -Naurd privoxy-orig/config privoxy-new/config | sed -E 's#privoxy-(orig|new)/##g' > patch-config.diff
+    # diff -Naurd privoxy-orig/match-all.action privoxy-new/match-all.action | sed -E 's#privoxy-(orig|new)/##g' > patch-match-all_action.diff
 
     patchfiles-append \
                     patch-config.diff
 
     post-patch {
-        reinplace "s|@@PREFIX@@|${prefix}|g" \
+        reinplace "s|@PREFIX@|${prefix}|g" \
                     ${worksrcpath}/config
     }
 
@@ -141,7 +143,11 @@ if {${name} eq ${subport}} {
                     --mandir=${prefix}/share/man \
                     --enable-compression \
                     --enable-dynamic-pcre \
+                    --enable-extended-statistics \
+                    --enable-large-file-support \
+                    --enable-pcre-host-patterns \
                     --enable-zlib \
+                    --enable-zstd \
                     --with-brotli
 
     # work around bug 30345
@@ -152,14 +158,19 @@ if {${name} eq ${subport}} {
     # man page; reinplace paths for stability across version updates
     post-build {
         reinplace -E "s#(\\\\fI)((/(etc|var|log))+/privoxy(/\[-.*\[:alnum:]]*)*\\\\fR)#\\1${prefix}\\2#g" \
-            ${worksrcpath}/${name}.8
+            ${worksrcpath}/man/${name}.8
         reinplace -E "s#(\\\\fI)/usr((/\[-.*\[:alnum:]]*)*/privoxy(/\[-.*\[:alnum:]]*)*\\\\fR)#\\1${prefix}\\2#g" \
-            ${worksrcpath}/${name}.8
+            ${worksrcpath}/man/${name}.8
     }
 
     destroot.keepdirs \
                     ${destroot}${prefix}/var/log/${name} \
                     ${destroot}${prefix}/var/run
+
+    pre-destroot {
+        cat_inplace ${worksrcpath}/user.action \
+                    ${filespath}/user.action.tail
+    }
 
     post-destroot {
         # install Privoxy tools
@@ -179,14 +190,14 @@ if {${name} eq ${subport}} {
             xinstall -m 0755 -W ${worksrcpath} privoxy-generic.init \
                     ${destroot}${prefix}/etc/rc.d/${name}.sh
 
-            system -W ${destroot}${prefix}/etc/rc.d "patch -p0 < ${filespath}/patch-privoxy.sh.diff"
-            reinplace "s|@@PREFIX@@|${prefix}|g" \
+            system -W ${destroot}${prefix}/etc/rc.d "patch -p0 < ${filespath}/patch-privoxy_sh.diff"
+            reinplace "s|@PREFIX@|${prefix}|g" \
                     ${destroot}${prefix}/etc/rc.d/${name}.sh
             if {[existsuser ${privoxyUser}] != 0} {
-                reinplace "s|@@PRIVOXY_USER@@|${privoxyUser}|g" \
+                reinplace "s|@PRIVOXY_USER@|${privoxyUser}|g" \
                     ${destroot}${prefix}/etc/rc.d/${name}.sh
             } else {
-                reinplace "s|@@PRIVOXY_USER@@|$env(USER)|g" \
+                reinplace "s|@PRIVOXY_USER@|$env(USER)|g" \
                     ${destroot}${prefix}/etc/rc.d/${name}.sh
             }
         }
@@ -214,6 +225,16 @@ if {${name} eq ${subport}} {
             file attributes ${destroot}${prefix}/var/log/${name} \
                     -group ${privoxyGroup} -owner ${privoxyUser}
         }
+    }
+
+    # config merging script
+    post-destroot {
+        xinstall -d ${destroot}${prefix}/share/${name}
+
+        xinstall -m 0755 ${filespath}/privoxy_merge.sh \
+                    ${destroot}${prefix}/share/${name}
+        reinplace "s|@PREFIX@|${prefix}|g" \
+                    ${destroot}${prefix}/share/${name}/privoxy_merge.sh
     }
 
     post-activate {
@@ -258,12 +279,12 @@ if {${name} eq ${subport}} {
                     port:${name}-pki-bundle
 
         patchfiles-append \
-                    patch-match-all.action.diff
+                    patch-match-all_action.diff
 
         post-patch {
-            reinplace -E "s|^#(ca-directory )|\\1|" \
+            reinplace -q -E "s|^#(ca-directory )|\\1|" \
                     ${worksrcpath}/config
-            reinplace -E "s|^#(certificate-directory )|\\1|" \
+            reinplace -q -E "s|^#(certificate-directory )|\\1|" \
                     ${worksrcpath}/config
         }
 
@@ -319,7 +340,7 @@ if {${name} eq ${subport}} {
                     ${destroot}${tls_ca_dir}/${d} \
                 }
             xinstall -m 0644 \
-                    ${filespath}/openssl.cnf \
+                    ${filespath}/openssl_privoxy.cnf \
                     ${destroot}${tls_ca_dir}
         }
 
@@ -352,68 +373,70 @@ if {${name} eq ${subport}} {
                 "sh <<TLS_PRIVOXY_ROOT_CA
                 # initialize
                 touch index.txt
-                echo 1000 > serial
+                echo '01' > serial
 
                 # CA encrypted key
                 # EC
-                openssl genpkey -out private/ca.key.pem -algorithm EC \\
+                openssl genpkey -out private/privoxy.key.pem -algorithm EC \\
                     -pkeyopt ec_paramgen_curve:P-384 -aes256 \\
                     -pass file:private/passphrase.txt
 
                 # RSA
-                # openssl genpkey -out private/ca.key.pem -algorithm RSA \\
+                # openssl genpkey -out private/privoxy.key.pem -algorithm RSA \\
                 #     -pkeyopt rsa_keygen_bits:2048 -aes256 \\
                 #     -passout file:private/passphrase.txt
 
-                chmod go-rw private/ca.key.pem
+                chmod go-rw private/privoxy.key.pem
 
                 # CA certificate
-                openssl req -config openssl.cnf \\
-                    -new -x509 -days 1460 -sha256 \\
-                    -extensions v3_ca \\
-                    -out certs/ca.cert.pem -key private/ca.key.pem \\
+                openssl req -config openssl_privoxy.cnf \\
+                    -new -x509 -days 1460 -sha384 \\
+                    -extensions privoxy_ca \\
+                    -out certs/privoxy.cert.pem -key private/privoxy.key.pem \\
                     -passin file:private/passphrase.txt -batch
 
                 # CA certificate openssl self-verification
-                openssl verify -CAfile certs/ca.cert.pem certs/ca.cert.pem
+                openssl verify -CAfile certs/privoxy.cert.pem certs/privoxy.cert.pem
 
                 # Convert to .cer DER and .p12 for other uses
-                openssl x509 -outform der -in certs/ca.cert.pem -out certs/ca.cer
+                openssl x509 -outform der -in certs/privoxy.cert.pem -out certs/privoxy.cer
 
-                openssl pkcs12 -export -out certs/ca.p12 \\
-                    -inkey private/ca.key.pem -in certs/ca.cert.pem \\
+                # https://developer.apple.com/forums/thread/697030
+                openssl pkcs12 -legacy -export -out certs/privoxy.p12 \\
+                    -inkey private/privoxy.key.pem -in certs/privoxy.cert.pem \\
                     -passin file:private/passphrase.txt \\
                     -passout file:private/passphrase.txt
                 # verify .p12 passphrase
-                openssl pkcs12 -noout -in certs/ca.p12 -passin file:private/passphrase.txt
+                openssl pkcs12 -legacy -noout \\
+                    -in certs/privoxy.p12 -passin file:private/passphrase.txt
 TLS_PRIVOXY_ROOT_CA
 "
 
-            if { ![file exists ${privoxy_ca_dir}/ca.cert.pem]
-                || ![file exists ${privoxy_ca_dir}/ca.key.pem] } {
+            if { ![file exists ${privoxy_ca_dir}/privoxy.cert.pem]
+                || ![file exists ${privoxy_ca_dir}/privoxy.key.pem] } {
                 xinstall -m 0664 \
-                    ${tls_ca_dir}/certs/ca.cert.pem \
+                    ${tls_ca_dir}/certs/privoxy.cert.pem \
                     ${privoxy_ca_dir}
                 xinstall -m 0664 \
-                    ${tls_ca_dir}/private/ca.key.pem \
+                    ${tls_ca_dir}/private/privoxy.key.pem \
                     ${privoxy_ca_dir}
                 xinstall -m 0664 \
-                    ${tls_ca_dir}/certs/ca.cer \
+                    ${tls_ca_dir}/certs/privoxy.cer \
                     ${privoxy_ca_dir}
                 xinstall -m 0664 \
-                    ${tls_ca_dir}/certs/ca.p12 \
+                    ${tls_ca_dir}/certs/privoxy.p12 \
                     ${privoxy_ca_dir}
                 if {[existsuser ${privoxyUser}] != 0 && [existsgroup ${privoxyGroup}] != 0} {
-                    file attributes ${privoxy_ca_dir}/ca.cert.pem \
+                    file attributes ${privoxy_ca_dir}/privoxy.cert.pem \
                         -group ${privoxyGroup} -owner ${privoxyUser} \
                         -permissions 0664
-                    file attributes ${privoxy_ca_dir}/ca.key.pem \
+                    file attributes ${privoxy_ca_dir}/privoxy.key.pem \
                         -group ${privoxyGroup} -owner ${privoxyUser} \
                         -permissions 0664
-                    file attributes ${privoxy_ca_dir}/ca.cer \
+                    file attributes ${privoxy_ca_dir}/privoxy.cer \
                         -group ${privoxyGroup} -owner ${privoxyUser} \
                         -permissions 0664
-                    file attributes ${privoxy_ca_dir}/ca.p12 \
+                    file attributes ${privoxy_ca_dir}/privoxy.p12 \
                         -group ${privoxyGroup} -owner ${privoxyUser} \
                         -permissions 0664
                 }
@@ -423,15 +446,15 @@ TLS_PRIVOXY_ROOT_CA
             #     ${prefix}/etc/${name}/config
         }
 
-        notes \
-            "Edit ${prefix}/etc/${name}/match-all.action to specify\
+        notes-append "
+            Edit ${prefix}/etc/${name}/match-all.action to specify\
             which domains will use https-inspection.
 
             Configure HTTPS inspection by creating a local Privoxy\
             certificate authority (CA). As sudo:
 
             cp -R ${prefix}/etc/${name}/ca.macports ca.hostname && cd ca.hostname
-            # edit openssl.cnf for your local organizationName, commonName, etc.
+            # edit openssl_privoxy.cnf for your local organizationName, commonName, etc.
 
             # generate a strong password, use for both -passin and -passout
             # avoid passphrases with '#' as the passphrase is set in config
@@ -444,36 +467,37 @@ TLS_PRIVOXY_ROOT_CA
             chmod go-rwx private/passphrase.txt
 
             # private key (EC)
-            openssl genpkey -out private/ca.key.pem -algorithm EC \\
+            openssl genpkey -out private/privoxy.key.pem -algorithm EC \\
                 -pkeyopt ec_paramgen_curve:P-384 -aes256 \\
                 -pass file:private/passphrase.txt
 
             # private key (RSA)
-            # openssl genpkey -out private/ca.key.pem -algorithm RSA \\
+            # openssl genpkey -out private/privoxy.key.pem -algorithm RSA \\
             #     -pkeyopt rsa_keygen_bits:2048 -aes256 \\
             #     -pass file:private/passphrase.txt
 
             # Certificate PEM, DER, and P12
-            openssl req -config openssl.cnf -new -x509 -days 3650 -sha256 \\
-                -extensions v3_ca -out certs/ca.cert.pem \\
-                -key private/ca.key.pem -passin file:private/passphrase.txt \\
+            openssl req -config openssl_privoxy.cnf -new -x509 -days 3650 -sha384 \\
+                -extensions privoxy_ca -out certs/privoxy.cert.pem \\
+                -key private/privoxy.key.pem -passin file:private/passphrase.txt \\
                 -batch
-            openssl verify -CAfile certs/ca.cert.pem certs/ca.cert.pem
-            openssl x509 -outform der -in certs/ca.cert.pem -out certs/ca.cer
-            openssl pkcs12 -export -out certs/ca.p12 -inkey private/ca.key.pem \\
-                -in certs/ca.cert.pem -passin file:private/passphrase.txt \\
+            openssl verify -CAfile certs/privoxy.cert.pem certs/privoxy.cert.pem
+            openssl x509 -outform der -in certs/privoxy.cert.pem -out certs/privoxy.cer
+            # https://developer.apple.com/forums/thread/697030
+            openssl pkcs12 -legacy -export -out certs/privoxy.p12 -inkey private/privoxy.key.pem \\
+                -in certs/privoxy.cert.pem -passin file:private/passphrase.txt \\
                 -passout file:private/passphrase.txt
             # verify .p12 passphrase
-            openssl pkcs12 -noout -in certs/ca.p12 \\
+            openssl pkcs12 -legacy -noout -in certs/privoxy.p12 \\
                 -passin file:private/passphrase.txt
 
             # Install the Privoxy PKI
-            cp -p private/ca.key.pem certs/ca.cert.pem certs/ca.cer certs/ca.p12 \\
+            cp -p private/privoxy.key.pem certs/privoxy.cert.pem certs/privoxy.cer certs/privoxy.p12 \\
                 ${privoxy_ca_dir}
             # Edit ${prefix}/etc/${name}/config and set ca-password
 
             # Import and trust the CA in Keychain Access
-            Keychain\\ Access.app> Import ca.cer or ca.p12 into \
+            Keychain\\ Access.app> Import privoxy.cer or privoxy.p12 into \
                 the System keychain, trust for X.509.
 
             # Disable MITM for the CA on some FF configurations
@@ -486,22 +510,18 @@ TLS_PRIVOXY_ROOT_CA
                 # leave a blank line after the existing notes
                 notes-append ""
             }
-            notes-append "User PKI certificates will be added from the file\
+            notes-append "
+                User PKI certificates will be added from the file\
                     ${user_pki_bundle} (ASCII PEM file)\
             via the port '${name}-pki-bundle +user_pki_bundle'.
 "
         }
     }
 
-    variant ecc \
-        requires    https_inspection \
-        description {Use Elliptic Curve Keys for HTTPS Inspection.} {
-        # diff -NaurdwB ./privoxy-orig/openssl.c ./privoxy-new/openssl.c | sed -E -e 's/\.\/privoxy-(orig|new)\//\.\//' > ~/Downloads/patch-openssl.c.diff
-        # diff -NaurdwB ./privoxy-orig/ssl_common.h ./privoxy-new/ssl_common.h | sed -E -e 's/\.\/privoxy-(orig|new)\//\.\//' > ~/Downloads/patch-ssl_common.h.diff
-        patchfiles-append \
-                    patch-openssl.c.diff \
-                    patch-ssl_common.h.diff
-        }
+    # please remove after 2028-01-01
+    variant ecc description {Elliptic curve crypto now Privoxy's default} {
+        ui_warn "Variant +ecc is now the privoxy default and will be removed."
+    }
 
     default_variants-append \
                     +https_inspection
@@ -515,7 +535,7 @@ TLS_PRIVOXY_ROOT_CA
                     "\t&& \"\${prefix}/sbin/${name}\" \\" \
                     "\t\t--pidfile \"\${pidfile}\" \\" \
                     "\t\t--user ${privoxyUser} \\" \
-                    "\t\t\"${prefix}/etc/${name}/config\" 2>/dev/null" \
+                    "\t\t\"\${prefix}/etc/${name}/config\" 2>/dev/null" \
         ] \
         stop [list  "if \[ -f \"\${pidfile}\" \]; then" \
                     "\tkill \$(cat \"\${pidfile}\") \\" \
@@ -559,22 +579,34 @@ TLS_PRIVOXY_ROOT_CA
         }
     }
 
+    notes-append "
+                 Use the script privoxy_merge.sh to update deployed\
+                 configuration files with new feature descriptions\
+                 (check results and edit-by-hand):
+
+    sudo ${prefix}/share/privoxy/privoxy_merge.sh \\
+        --new ${prefix}/etc/privoxy/config.new \\
+        --in ${prefix}/etc/privoxy/config \\
+        --out tmp/config
+"
+
     livecheck.type  regex
-    livecheck.url   ${homepage}announce.txt
-    livecheck.regex Announcing Privoxy (\[0-9.\]+)
+    livecheck.url   ${homepage}sf-download-mirror/Sources/
+    livecheck.regex (\[0-9.]+) \\(stable\\)/
 }
 
 subport ${name}-pki-bundle {
     # Please increase the revision whenever curl-ca-bundle contents change
-    revision        1
-
+    revision        0
     license         MIT
     supported_archs noarch
+    platforms       any
 
     description     PKI Bundle for ${name}
     long_description \
                     {*}${description}
 
+    archive_sites
     master_sites
     distfiles
     extract.only
@@ -629,21 +661,15 @@ subport ${name}-pki-bundle {
     destroot.keepdirs-append \
                     ${destroot}${privoxy_ca_dir}
 
-    # Please remove this pre-activate block after 2023-07-01; see https://trac.macports.org/ticket/65367
-    pre-activate {
-        if {[file exists ${privoxy_ca_dir}/trustedCAs.pem]} {
-            delete  ${privoxy_ca_dir}/trustedCAs.pem
-        }
-    }
-
     variant user_pki_bundle \
         description "Add user PKI certificates from ${user_pki_bundle}" {
-        notes "User PKI certificates will be added from the file\
+        notes "
+            User PKI certificates will be added from the file\
                     ${user_pki_bundle} (ASCII PEM file)."
     }
 
     default_variants-append \
                     +user_pki_bundle
 
-    livecheck       none
+    livecheck.type  none
 }

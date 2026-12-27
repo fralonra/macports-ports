@@ -11,7 +11,6 @@ homepage                https://kubectl.docs.kubernetes.io/
 installs_libs           no
 
 maintainers             {@patarra gmail.com:patarra} \
-                        @pedrohdz \
                         {gmail.com:herby.gillot @herbygillot} \
                         openmaintainer
 
@@ -19,67 +18,214 @@ subport kubectl_select {}
 
 set source_build        no
 set offline_build       yes
+set toolchain_min       ""
+set platform_spec       darwin
 
 # *NOTE* Remember to update `latestVersion` on a version upgrade.
-set latestVersion       kubectl-1.29
+set latestVersion       kubectl-1.38
 
 # When source_build is yes, the checksum should be the one for the
 # kubernetes source tarball, instead of the zipped pre-built binary.
+
+subport kubectl-1.38 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.27
+
+    set patchNumber     0
+    revision            0
+    checksums           rmd160  6ba12e77966e4669b330ab5a230780486c0a44c4 \
+                        sha256  830b964b2f7a2c940c4f04dca24e15f2b47de40190f76d6a5be0e09dc8f949ac \
+                        size    47683572
+}
+
+subport kubectl-1.37 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.26
+
+    set patchNumber     4
+    revision            0
+    checksums           rmd160  c5898e96cb3d56dac369bf8deb244c9fe503557a \
+                        sha256  d60674e847e545c45746bbb87cff08136254af81485319ba14093c94e73abeea \
+                        size    42268511
+}
+
+subport kubectl-1.36 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.26
+
+    set patchNumber     8
+    revision            0
+    checksums           rmd160  f225c84127c603d6b85bf07d2b3bf07a02acef39 \
+                        sha256  82fb67ec4ecba138357b456ac8ba0c3f5720dc50d3367a4a3a6c5a8a4ceb353a \
+                        size    40002422
+}
+
+subport kubectl-1.35 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.25
+
+    set patchNumber     12
+    revision            0
+    checksums           rmd160  30b8017de34c9b723384eb444610a708207e3c49 \
+                        sha256  eb663bd45b2957106e83384e9e4be2ea7ef2871a94ad4f7048fc675eb7661b80 \
+                        size    38547789
+}
+
+subport kubectl-1.34 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.25
+
+    set patchNumber     13
+    revision            0
+    checksums           rmd160  0c1b9ffc3ceb2e57ea6066ca06b64b0f368c6a70 \
+                        sha256  20d62028fd9d2c05549d34aaefcc840d6f6a9b94aea4cfe75c366f9c5a4067b3 \
+                        size    37766832
+}
+
+subport kubectl-1.33 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.24
+
+    set patchNumber     13
+    revision            0
+    checksums           rmd160  9d2fa17e1c3fcc05b13ad9806145e4e80a560cc5 \
+                        sha256  6956d572684a8364c9172e102985bcf2aff03289db777900cf5bf18e7883d39e \
+                        size    37378128
+}
+
+subport kubectl-1.32 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.23
+
+    set patchNumber     13
+    revision            0
+    checksums           rmd160  15f6b01ab45e37c0f27b065284bd9096716eb3e0 \
+                        sha256  3b48c21be36b5d7e387dcd7bd1914b223b3aeb55ae7ded4cdc5244dd943accc1 \
+                        size    36396395
+}
+
+subport kubectl-1.31 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.22
+
+    set patchNumber     14
+    revision            0
+    checksums           rmd160  5e2847bde05b83373cb79712f17bdb9d0d52851f \
+                        sha256  ddca4935c8b6a3b4b6cd896c6b24bdd1b17d7a7004d12fca8b8b01ac727ddc5a \
+                        size    36611046
+}
+
+subport kubectl-1.30 {
+    set source_build    yes
+    set offline_build   no
+    supported_archs     x86_64 arm64
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.22
+
+    set patchNumber     14
+    revision            0
+    checksums           rmd160  d0a81f509c0a71f5addbd0e141b18e532af1b491 \
+                        sha256  ad003cc133346d20ae091a540a42bf9adbcf124ec2959004a636fd1e9694f534 \
+                        size    39640438
+}
 
 subport kubectl-1.29 {
     set source_build    yes
     set offline_build   no
     supported_archs     x86_64 arm64
-    platforms           {darwin >= 17}
+    set platform_spec   {darwin >= 17}
 
-    set patchNumber     0
+    set toolchain_min   1.21
+
+    set patchNumber     15
     revision            0
-    checksums           rmd160  645e31039568bd00df4fd63bc480f351de81861c \
-                        sha256  2b95526e6727acdf096e47f74b5ee60c15601e6fcdd6875f56c4b5928012636e \
-                        size    43612738
+    checksums           rmd160  fbd20875ebf4ac2a1d31ad18032001812b7b1aa7 \
+                        sha256  306214328ebdc42b274e7e80a5f6850e95f5b8da05123e3f92041caead0880d1 \
+                        size    41223042
 }
 
 subport kubectl-1.28 {
     set source_build    yes
     set offline_build   no
     supported_archs     x86_64 arm64
-    platforms           {darwin >= 17}
+    set platform_spec   {darwin >= 17}
 
-    set patchNumber     5
+    set toolchain_min   1.20
+
+    set patchNumber     15
     revision            0
-    checksums           rmd160  5d5fa4f0afcecdf749e1bcaa71126ac695931b82 \
-                        sha256  320c88595cf7051428471a85ace874da7b1c322ac7819572e1b174a970b25103 \
-                        size    39965011
+    checksums           rmd160  66f7671f9b665e1f8f8aa5bdf4f697abf418b147 \
+                        sha256  2d6d0a2a9e1cf207ac3090f9ad37a8f12d061b568973fcee91af9ba7c0292cb3 \
+                        size    40046030
 }
 
 subport kubectl-1.27 {
     set source_build    yes
     supported_archs     x86_64 arm64
-    platforms           {darwin >= 17}
+    set platform_spec   {darwin >= 17}
 
-    set patchNumber     9
+    set toolchain_min   1.20
+
+    set patchNumber     16
     revision            0
-    checksums           rmd160  fa2f52b9ad5cca3662415684c151642d2c096ccf \
-                        sha256  ecd9adf5d44a9a262aa2800213acde04b78ca07b19c474cea6d594625ed28cde \
-                        size    39182159
+    checksums           rmd160  11d99ae884f611b8cec2098eb523bafd8233f6aa \
+                        sha256  e1d9d96de9103e0982727acfb3d59172c7f67fa8e5371a627eaa15cd1236fe5d \
+                        size    39231976
 }
 
 subport kubectl-1.26 {
     set source_build    yes
     supported_archs     x86_64 arm64
-    platforms           {darwin >= 17}
+    set platform_spec   {darwin >= 17}
 
-    set patchNumber     12
+    set toolchain_min   1.19
+
+    set patchNumber     15
     revision            0
-    checksums           rmd160  9561a941818c817c597589fdd6375c8f9ce43c46 \
-                        sha256  e3ffeb59e4848e0d20fd22926dc3984e148ffb88e9612d69455244be6895f1a0 \
-                        size    39450451
+    checksums           rmd160  52a005df44f39f10d57fb10ecf606e867d1f90de \
+                        sha256  10ab7b287996c04dd584e781808be52a090987f893bc34008ca5321e8c414aa2 \
+                        size    41444383
 }
 
 subport kubectl-1.25 {
     set source_build    yes
     supported_archs     x86_64 arm64
-    platforms           {darwin >= 17}
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.19
 
     set patchNumber     16
     revision            0
@@ -91,7 +237,9 @@ subport kubectl-1.25 {
 subport kubectl-1.24 {
     set source_build    yes
     supported_archs     x86_64 arm64
-    platforms           {darwin >= 17}
+    set platform_spec   {darwin >= 17}
+
+    set toolchain_min   1.18
 
     set patchNumber     17
     revision            0
@@ -103,6 +251,8 @@ subport kubectl-1.24 {
 subport kubectl-1.23 {
     set source_build    yes
     supported_archs     x86_64 arm64
+
+    set toolchain_min   1.17
 
     set patchNumber     17
     revision            0
@@ -136,10 +286,16 @@ subport kubectl-1.21 {
 subport kubectl-1.20 {
     set source_build    yes
     supported_archs     x86_64
-    platforms           {darwin < 22}
+    set platform_spec   {darwin < 22}
 
     set patchNumber     15
     revision            0
+
+    # SOURCE_DATE_EPOCH is passed to GNU-only date --date
+    post-patch {
+        reinplace {s|"--date=@${SOURCE_DATE_EPOCH}"|"-r${SOURCE_DATE_EPOCH}"|} \
+            ${worksrcpath}/hack/lib/version.sh
+    }
 
     # because source_build is yes, this is the checksum of the kubernetes
     # source tarball
@@ -151,10 +307,16 @@ subport kubectl-1.20 {
 subport kubectl-1.19 {
     set source_build    yes
     supported_archs     x86_64
-    platforms           {darwin < 22}
+    set platform_spec   {darwin < 22}
 
     set patchNumber     16
     revision            0
+
+    # SOURCE_DATE_EPOCH is passed to GNU-only date --date
+    post-patch {
+        reinplace {s|"--date=@${SOURCE_DATE_EPOCH}"|"-r${SOURCE_DATE_EPOCH}"|} \
+            ${worksrcpath}/hack/lib/version.sh
+    }
 
     # because source_build is yes, this is the checksum of the kubernetes
     # source tarball
@@ -208,7 +370,7 @@ subport kubectl-1.13 {
 }
 
 subport kubectl-1.12 {
-    platforms           {darwin < 21}
+    set platform_spec   {darwin < 21}
     set patchNumber     10
     checksums           rmd160  4212a9f7709ef6a7d36f3ebd477140a7d0ef8e50 \
                         sha256  67acf17bf77b0a9729d17ad5c058a358c0cbd12dbf46478c37111cdd97a0828c \
@@ -216,7 +378,7 @@ subport kubectl-1.12 {
 }
 
 subport kubectl-1.11 {
-    platforms           {darwin < 21}
+    set platform_spec   {darwin < 21}
     set patchNumber     10
     checksums           rmd160  8c3f3121088f745bb9eb279f5531b8b61ff84bc7 \
                         sha256  cf27dd3e8d5a13439de2214b7a07e2371cdbeaf151ee4c7d63e7e7c34ebbf117 \
@@ -224,7 +386,7 @@ subport kubectl-1.11 {
 }
 
 subport kubectl-1.10 {
-    platforms           {darwin < 21}
+    set platform_spec   {darwin < 21}
     set patchNumber     13
     checksums           rmd160  fe455ab0eb7c862c8dbce970632a9e66c8987cb1 \
                         sha256  94ec5409ac6715dfec11309795da9b30254b9d818f8b1d38d1ca2e914945868d \
@@ -235,7 +397,7 @@ if {${subport} == ${name}} {
     PortGroup           obsolete 1.0
 
     replaced_by         ${latestVersion}
-    version             1.29.0
+    version             1.38.0
     revision            0
 
 } elseif {${subport} == "kubectl_select"} {
@@ -279,10 +441,12 @@ if {${subport} == ${name}} {
         go.package          k8s.io/kubernetes
         go.offline_build    ${offline_build}
 
+        if {${toolchain_min} ne ""} {
+            go.toolchain_min    ${toolchain_min}
+        }
+
         build.cmd           make
         build.target        kubectl
-
-        github.tarball_from archive
 
         use_parallel_build  no
 
@@ -321,6 +485,8 @@ if {${subport} == ${name}} {
             legacysupport::relink_libSystem ${destroot}${prefix}/bin/kubectl${baseVersion}
         }
     }
+
+    platforms           ${platform_spec}
 
     depends_run         port:kubectl_select
 

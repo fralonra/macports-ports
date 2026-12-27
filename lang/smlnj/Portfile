@@ -3,7 +3,7 @@
 PortSystem          1.0
 
 name                smlnj
-version             110.99.3
+version             110.99.9
 categories          lang ml
 license             BSD
 maintainers         {toby @tobypeterson} openmaintainer
@@ -27,31 +27,31 @@ checksums
 
 # Files needed for basic distribution.
 set srcs [list \
-    doc.tgz                 5a7f0b15564b34529693516da6face5d6d8702f91a6bf80a49e886bd752d8423 32a4a7acc31cdd838f79f55cb555dcdd9c186363 2506809 \
-    boot.amd64-unix.tgz     3464473a9434dafe165619c014e36d7b6506cf2f0826c562a342a73af9b16603 1d849cfdf7bf5d668fd374c632247566d3f0e42b 5971321 \
-    boot.ppc-unix.tgz       33c04a79625eaf6162a3e1e2c560f9e038f0191ae166edfe49cb5afb04732af0 f1a3ef274b70c977f398e760c1514eea7de7e532 5839528 \
-    boot.x86-unix.tgz       3517b9e2258da5c119363ed58fe8b8b00426070d8d3c10ead5ae5d1d7bf5a0c5 cfc478b1d9b6226bd890d5c713276b22d9960fb6 5923052 \
-    config.tgz              c04264f461c84114b2666b5a4544d0e66d8c0b4137534e137510e055de444197 9c24ec58b7096a2f9a020c0e458da64f2f1aa78b 23167   \
-    cm.tgz                  499fed8ec350e92a4c066dd40c3ec0a77434a3293958b4bb787fd1b08373847b 435c28ca9bb608ac40e737825e03746432a07262 220282  \
-    compiler.tgz            d428e00b66117df81dbf46f0f3c07bf8119e4804dfad334b89cca6acd0cf4fba 075ea80335af8492aeac536045129185a62b5cb4 856614  \
-    runtime.tgz             4d2fa1d6092af058d12f21c86f7349c8850022193fe190c7ae27008d2a521720 7e1393fa58a8ac6cc0e8acf98a4e4e8f162dbf88 334293  \
-    system.tgz              d2a4e51fc9e3ff2914902fd98eea9b8219786f9413d04155334d1f0a986486ad 38a1c84b7a24211777b3dc412b54f43ee1061719 283393  \
-    MLRISC.tgz              5677101c949a74d0a5991cf1f4f8e9e002a0db065043d160ed68ae0fd94e0534 05b4542625416ed9c1e7c80831c4d9fc8b56f344 1457337 \
-    smlnj-lib.tgz           c5bcd055746c6198288429f28f087d6e5d6e6b8df369eba35b19419461d8e1c5 30e714294f9d63e6e77197a0095348eb89a6abb8 641512  \
-    old-basis.tgz           002b69f3584b18092d82d8b25458c0da843e0ccb8eb3144df53d841c8c146b46 57ee85b9ee5a7a437f032dd8d2edbd83ba9d29cf 1363    \
-    ckit.tgz                8b1414487beafbd075a6c2ffb8252e766528abdd757412ecf089e732b571b2e5 5e9762dbaabdb01c4f910ef80cdc243e321c02b3 200785  \
-    nlffi.tgz               154dcf0839c9ce3d8a69b3264f10759021e99d42fc04be5542007272eafd2f63 2da0c69b6bb42bdd1444b59743ff41f86f948390 74810   \
-    cml.tgz                 83a72ce62fbd3a5b9aca09b4c6f5f80365becefa1cec424e10cf1b03ffff7752 b3a980c502b3f6a9a55b658a23b70674c4d01ff9 103973  \
-    eXene.tgz               981ec9ce71d4fb306b880b5cb49efeabb0079309869662fd8d1b865a0e191688 7a5f9131c60328621206bfea6915ea27c7997c37 714453  \
-    ml-lpt.tgz              937447260119657c1d2eb4ba5e91f7eb6ee900506b9c71d4b8ae37403d48f78a 2376de496d52aa2ed1a6595a7a5b80c2aa586d3b 267067  \
-    ml-lex.tgz              9e5097d532590e63680ddedffd349424ab340d27118fa57269b578945c4ab8ee 4ad54d1aa907c2d02e0557513129a0b9f9ff4127 28038   \
-    ml-yacc.tgz             218a8ad4e70808843ec25077b0060f6ddab72c088cae3150f8ffceda128c7349 2cb3f2a62dc2ec0e2b8464ae9ea96e455f754e02 101376  \
-    ml-burg.tgz             8e523d3d1d50fbf3d0e6c36a1d23b6fc850b5833e26b6f7435ee0ab9d30d4aa0 eacdc0edd575b0315bd747daf95e018a175723f6 40357   \
-    pgraph.tgz              8e24305c79142191bf300e215b12a0ef2afbedaee7bf38cbeaa091c475130d71 34a46478509ffffce1acd639ec171f5c1780103f 5367    \
-    trace-debug-profile.tgz 1d71ab09c5b9e7b991483325582dfa2b6130005af8f463afbf00aecede01f576 84c346f2e7b5bcd81fe443452745d1055b1a09a3 3890    \
-    heap2asm.tgz            aff2f65d68895e69b70b531be62fafbcc1cc7ed8b9c8504e3731e51bdf698679 ff22d2e90e9cb8148f4b5031b8e667ef2854df80 1763    \
-    smlnj-c.tgz             4dff4d93d443af9d3019607965b81ab600d67c59e7f42289473662280aaf24fe 6fafbf3981820d8211c39807a930af3e933ebf1f 10591   \
-    asdl.tgz                3e16bd262e25b95e481937d9c32382932776b033397afb6b16da313d6839700a e73b0d63d9bac95527684c8995427f39a3586a4d 241353  \
+    doc.tgz                 73a645a59545438733e5abfc4de4902553a683dd17b8445cadb6f93c5cdd12e6 8bbfd3bdf6420cbe49779fde6dd433ba8c528c6f 2518075 \
+    boot.amd64-unix.tgz     2b4c23bb4e49be040043ab70a3df8e92c26ffe1cba652ed80348cd3fe2d19c63 ff3cc1641a75007a3594ce9ecbfdb1194d4a9ef5 6022171 \
+    boot.ppc-unix.tgz       c9383de0c5bd794925d6f7e23da389dafc2c25659cf193b375ff2d1535274a8e 217d26b8ebc4711bcc21fd48f36095cc6146f3e6 5888134 \
+    boot.x86-unix.tgz       207bfdd92f137be47933545cc1f330e78f01dc76c293657971d02f589faeb1d9 2e15cee3acc6d8d8860b9fc3671e46595abe4a3c 5972700 \
+    config.tgz              bf479ba518652fc193ac0954e46c72c5356a33c6980f9fcb6bcf6e55c7731418 f1e6b8a3f02d2a43b6e2cc74235c3a060c7100ea 23345   \
+    cm.tgz                  3ae7ebec93ec649b3861cbf383b977435d26bc0e1b1c1427c08da66c9ab8ddbf a2cc50cce9c72807150ab08d91e8401d8893e345 220315  \
+    compiler.tgz            b3e4c2a14201076a195020fdb94f9d975a004fc0663611124307cd70d5f36796 c7cfb8e2010087212baa61dde0c18e4a1543cb12 895788  \
+    runtime.tgz             216e0193a193ae2e59296d27c42e61a3aa7a16ddda936d3a06a2b9459276b792 9ed12ed7959f1e9807c618add4d81a24ef22f946 338624  \
+    system.tgz              9a0ebd3c4ddcf77d83ee1557fbf8a3a1347c1c95e413e99fa6d5a8359a57ab56 c508e50a514186729dac1c328a8ca6b64440d96b 320547  \
+    MLRISC.tgz              d94df765eadaa9ec98dcabe1d8dbb29975a8d34152ce228f3deffa7d3b5f7560 63bff0f3efd14097931f3bcb49f2a7919c63d238 1457377 \
+    smlnj-lib.tgz           ebc9d6db916d4b998293dd4024760087964fd8b34bf39e7aa4f927c401fa34aa 9b00c9ec6dbbaa3e63ed96ad66a9472bcfc7e5ce 676823  \
+    old-basis.tgz           b01c005f9d14662af84c6880018476d80f2d5e48ac37ca3a906886b8c5f1c3fb 30fdb8206b4dca2d4f120a7524d4a4aa393d20ea 1364    \
+    ckit.tgz                1586fa202aa1f29a160dec09ea58710a52b74b615a603fb2cac3618301d55d9a 6bfb57e6bc68213c467b13d8d0e1e12b3ddbee79 200766  \
+    nlffi.tgz               29ccf8d3c1b1c8614f87e0b7c6ee5b2f6c6ec78cf632163f164e8b71bd86e0c1 ede256a2e23910134fe04f6e981b2b295cb59db1 74686   \
+    cml.tgz                 efeafaddc4307b602e5d13ecf76c2d522124c5e40341d9049f9f912bc8f67aee 0ddec2c30edf029b3ec02c7ea89b3830f110482b 104036  \
+    eXene.tgz               8c4c8d7823cfd3a50b53c7d66b1c1f6185477f0443121eb74b3c308508057e2b effcb32a3440703efb5b6dc0100b1f1c638c96b1 714449  \
+    ml-lpt.tgz              41b13bb84c4d139bc3743c4eabfc9b1965bc60ef771479e6c8a381e159617f98 9c91ed25561c397c47da3ec5fb2d27f9d998f949 267352  \
+    ml-lex.tgz              25b1379581fb996a732cd591d032d388338e5d1d8f95c4e187a2265b210ef686 99cf9f818bb4f76340359de167bbdb0e47415aec 28032   \
+    ml-yacc.tgz             103e26e6540f3789de77f1e99cf31550682c9ea22c3fc1f06f1251a8d5d26330 0a38b15e40e6c9721edfcf8ce7ee667036fcd91d 101368  \
+    ml-burg.tgz             f9a8a1db2b2794f6af0e2bc37878a7cf93ca3f169727c5f0166ed36140a3398b f0bcc849bf4d160f416bf598c0b0e8ae756c3798 40291   \
+    pgraph.tgz              7be4fa408e89ef3559e9cdde6fc278058754ed0b6ba187695c5c5d5400d1791f 830187757c775088167358fa8a93d3e5b60a3263 5367    \
+    trace-debug-profile.tgz af45f71fed108c4004088ec7135dbb66cfe382e71ed9a9929ffaa5f69bf4e85f 69d842de337ea5f58e4975c082a53ddf60d4e723 3888    \
+    heap2asm.tgz            1e221737c6cd6755ad4156080b3de354aa46212a531dc2304b02814c5f036f3e 79440430674339b9372ff43d557214a9f053d267 1719    \
+    smlnj-c.tgz             2168c85652aeab0ddeab339222d24fef956a960a15601aeedb2bad51ee05f054 d50b95895acfc28d30166128b9c1d268b827aa04 10587   \
+    asdl.tgz                394056b7d1bdb94c279e2f052571cd53c12c3d12f154cdb7cb7b0589a569e3dd 9741430bb8256f753b751b2d28dbe6c23c7bbaa4 241685  \
 ]
 
 foreach {tarball sha256 rmd160 size} $srcs {
@@ -64,8 +64,7 @@ extract.mkdir       yes
 extract.only        config.tgz
 
 ### patch ###
-patchfiles          patch-config__install.sh-correct-compiler.diff \
-                    patch-_arch.diff
+patchfiles          patch-config__install.sh-correct-compiler.diff
 
 post-patch {
     reinplace "s|@CC@|${configure.cc}|" ${worksrcpath}/config/install.sh
@@ -88,7 +87,7 @@ configure {
         ${worksrcpath}/config/targets
     reinplace "s|#request nowhere|request nowhere|" \
         ${worksrcpath}/config/targets
-    reinplace "s|#request heap2asm|request heap2asm|" \
+    reinplace "s|#  request heap2asm|  request heap2asm|" \
         ${worksrcpath}/config/targets
 }
 

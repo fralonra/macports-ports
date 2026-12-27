@@ -5,7 +5,7 @@ PortGroup           python 1.0
 PortGroup           select 1.0
 
 name                py-obspy
-version             1.4.0
+version             1.5.0
 revision            0
 
 categories-append   science
@@ -22,12 +22,14 @@ long_description    \
 
 homepage            https://github.com/obspy/obspy/wiki/
 
-checksums           rmd160  3e861220a8616ba1e68f16851296c197e3d80b90 \
-                    sha256  336a6e1d9a485732b08173cb5dc1dd720a8e53f3b54c180a62bb8ceaa5fe5c06 \
-                    size    16984057
+checksums           rmd160  0ff1f18c2322f33feef72033e9373ed43fcf2bf1 \
+                    sha256  88202d8a616dbe789a6c35bbf86d1008dd1b78b300cde92174a9d76d00af666e \
+                    size    17869707
 
-python.versions     38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314
+
+# aic_simple.c: error: redefinition of ‘i’
+compiler.c_standard 2011
 
 if {${name} ne ${subport}} {
     # py-scipy is not universal
@@ -41,18 +43,12 @@ if {${name} ne ${subport}} {
                             port:py${python.version}-requests \
                             port:py${python.version}-sqlalchemy
 
-    # soft dependencies added for simplicity
-    depends_lib-append      port:py${python.version}-geographiclib \
-                            port:py${python.version}-cartopy \
-                            port:py${python.version}-pyshp
-
     depends_test-append     port:py${python.version}-packaging \
                             port:py${python.version}-pyproj \
                             port:py${python.version}-pytest \
                             port:py${python.version}-pytest-json-report
 
     test.run                yes
-    test.args               -k \"not test_tsindex.py"\
 
     # add manpages
     depends_build-append    port:help2man

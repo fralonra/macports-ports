@@ -5,7 +5,7 @@ PortGroup           python 1.0
 PortGroup           select 1.0
 
 name                py-awscli
-version             1.32.14
+version             1.46.3
 revision            0
 
 categories          python devel
@@ -19,17 +19,14 @@ long_description    {*}${description}
 
 homepage            https://aws.amazon.com/cli/
 
-checksums           rmd160  e1d1a10f222163900d3aa1fcc582981f6180f311 \
-                    sha256  796f7267a8bcd5629fe8622f4c5bf8fdbeca89196fe2b6223c4386182e36c0a5 \
-                    size    1746555
+checksums           rmd160  a3387fe87cf4c61b3fdc358d1c3b9bc8c23473ec \
+                    sha256  9b1146f4159bdf98688d900e2ffd0ac05c18f7fb28641c6b0817e64574e3ce1f \
+                    size    16789069
 
-python.versions     39 310 311 312
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     conflicts           py${python.version}-awscli2
-
-    depends_build-append \
-                        port:py${python.version}-setuptools
 
     depends_lib-append \
                         port:py${python.version}-botocore \

@@ -41,9 +41,22 @@ patchfiles          patch-parsers-raptor-raptorparser.h.diff \
                     patch-serializers-raptor-raptorserializer.cpp.diff \
                     pkgconfig.patch
 
+post-patch {
+    reinplace "s|SOPRANO_LIB_SUFFIX| &|g" \
+        ${worksrcpath}/soprano/pluginmanager.cpp \
+        ${worksrcpath}/soprano/sopranodirs.cpp
+}
+
 configure.args-append \
                     -DSOPRANO_DISABLE_CLUCENE_INDEX=1 \
                     -DSOPRANO_DISABLE_SESAME2_BACKEND=1
+
+test.run yes
+configure.args-append \
+                    -DSOPRANO_BUILD_TESTS=ON
+configure.pre_args-replace \
+                    -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=ON \
+                    -DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=OFF
 
 # the JavaVM requirement is a problem, as there is no current universal JavaVM for arm64/x86_64
 # and the kde ports can't build as arm64. So they would need an x86_64 JavaVM installed if there

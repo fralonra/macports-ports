@@ -5,12 +5,12 @@ PortGroup           github 1.0
 PortGroup           python 1.0
 
 # keep this in sync with port brotli
-github.setup        google brotli 1.1.0 v
-revision            0
+github.setup        google brotli 1.2.1 v
+github.tarball_from archive
+
 name                py-brotli
 categories          python archivers
-maintainers         {raimue @raimue} \
-                    openmaintainer
+maintainers         nomaintainer
 license             MIT
 
 description         Python module for brotli compression format
@@ -22,16 +22,16 @@ long_description    \
 
 dist_subdir         brotli
 
-checksums           rmd160  cb6909cbcc7c0bb19b8e985dbd7fcbca1b651772 \
-                    sha256  10973f4b4199eafa1d5735ef661ddb2ec2f97319ee9fd1824d4aabe08cff5265 \
-                    size    512036
+checksums           rmd160  7bb33fe906875629d795c0f2420706a481b89672 \
+                    sha256  98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f \
+                    size    646598
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {$subport ne $name} {
-    depends_build-append port:py${python.version}-setuptools
-
     patchfiles      CXXFLAGS.patch
 
     test.run yes
 }
+
+github.livecheck.regex {([0-9.]+)}

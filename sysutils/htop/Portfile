@@ -4,34 +4,31 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           legacysupport 1.1
 
-github.setup        htop-dev htop 3.2.2
+github.setup        htop-dev htop 3.5.3
+github.tarball_from releases
 revision            0
 epoch               1
+use_xz              yes
 
-checksums           rmd160  ae15c339a9a162725ef2a11a661a71bbbb1ae33f \
-                    sha256  06d783175e21e3afbee3a052ee1b6cee84de2774c10c3abb54d57daf9a669d4f \
-                    size    369943
+checksums           rmd160  51640b4c7eb132f154543b3014449b6334606718 \
+                    sha256  a8b164386494cb85bb255a415a3f5f80afe7a0c4491da5d113b3a0f951087e65 \
+                    size    475676
 
 categories          sysutils
-platforms           darwin
 maintainers         {cal @neverpanic} openmaintainer
 license             GPL-2
 
 description         an interactive text-mode process viewer for Unix
 long_description    ${name} is {*}${description} systems. It aims to be a better 'top'.
 
-homepage            https://htop.dev
+homepage            https://htop.dev/
 
-depends_build       port:autoconf \
-                    port:automake \
-                    port:libtool \
-                    port:pkgconfig
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
 
-depends_lib         port:ncurses
+depends_lib-append  port:ncurses
 
-pre-configure {
-    system -W ${worksrcpath} "sh autogen.sh"
-}
+configure.args      --without-libunwind
 
 post-destroot {
     # Delete the .png and .desktop files

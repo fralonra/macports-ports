@@ -4,9 +4,9 @@ PortSystem          1.0
 PortGroup           R 1.0
 
 R.setup             cran cran GSE 4.2-1
-revision            1
+revision            2
 categories-append   math
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 license             {GPL-2 GPL-3}
 description         Robust estimation in the presence of cellwise and casewise contamination and missing data
 long_description    {*}${description}

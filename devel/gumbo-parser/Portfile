@@ -1,16 +1,14 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           github 1.0
+PortGroup           codeberg 1.0
 
-github.setup        google gumbo-parser 0.10.1 v
-revision            0
+codeberg.setup      gumbo-parser gumbo-parser 0.14.1
 
 categories          devel www
-platforms           darwin
 license             Apache-2
 
-maintainers         {pmetzger @pmetzger} openmaintainer
+maintainers         nomaintainer
 
 description         A pure C HTML5 parser
 
@@ -21,9 +19,9 @@ long_description    Gumbo is an implementation of the HTML5 parsing \
                     linters, validators, templating languages, and \
                     refactoring and analysis tools.
 
-checksums           rmd160  e7e8942dd17f0ace3b4626fa80acb647c27d2376 \
-                    sha256  22e57d8f0e2144198dd7d9174c44425445aa2b4b0d792f4fc99f4afc17a18f3d \
-                    size    2119366
+checksums           rmd160  e89ab6906d056b966467acd7e39d94db2cd44f60 \
+                    sha256  ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365 \
+                    size    2185667
 
 depends_build       port:autoconf port:automake port:libtool
 

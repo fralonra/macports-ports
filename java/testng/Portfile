@@ -1,0 +1,81 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*- vim:fenc=utf-8:ft=tcl:et:sw=8:ts=8:sts=8
+
+PortSystem              1.0
+PortGroup               github 1.0
+PortGroup               gradle 1.0
+
+github.setup            testng-team testng 7.13.0 v
+github.tarball_from     archive
+github.livecheck.regex  {([0-9.]+)}
+
+categories              java devel
+license                 Apache-2
+platforms               any
+supported_archs         noarch
+homepage                https://testng.org
+maintainers             {sethm.id.au:dev @McDaMastR} \
+                        openmaintainer
+
+description             The TestNG testing framework
+long_description        TestNG is a testing framework inspired from JUnit and \
+                        NUnit but introducing some new functionalities that \
+                        make it more powerful and easier to use.
+
+depends_test-append     port:commons-io
+
+# Building requires Java == 25
+# Running requires Java >= 11
+gradle.major            9
+java.version            25
+java.fallback           openjdk25
+
+checksums               rmd160  e767a14f75b5da7d231d5b5471b90120128fe1cb \
+                        sha256  26374f3229ff6d7e83166358de5c89359c189ef45c47f9c8711a486c6354eda0 \
+                        size    1753891
+
+patchfiles              use-installed-jars.diff
+
+post-patch {
+    reinplace -W ${worksrcpath} \
+        "s|@@PREFIX@@|${prefix}|g" \
+        testng-core/testng-core-build.gradle.kts
+}
+
+build.args              --project-prop=release=true
+
+test.run                yes
+test.args               --project-prop=release=true \
+                        --project-prop=signing.pgp.enabled=OFF
+
+destroot {
+    set destdocdir  ${destroot}${prefix}/share/doc/${name}
+    set destjavadir ${destroot}${prefix}/share/java
+
+    xinstall -d ${destjavadir}
+    xinstall -W ${worksrcpath} -m 644 \
+        ${name}/build/libs/${name}-${version}-all.jar \
+        ${destjavadir}/${name}-all.jar
+
+    xinstall -d ${destdocdir}
+    xinstall -W ${worksrcpath} -m 644 \
+        CHANGELOG.md \
+        LICENSE.txt \
+        README.md \
+        ${destdocdir}
+
+    if {[variant_isset doc]} {
+        xinstall -d ${destdocdir}/javadoc
+        foreach module {
+                testng-asserts testng-collections testng-core testng-core-api} {
+            copy \
+                ${worksrcpath}/${module}/build/docs/javadoc \
+                ${destdocdir}/javadoc/${module}
+        }
+    }
+}
+
+# 7.13.0 broke the javadoc build.  Another victim to vibecoding.  o7
+#variant doc \
+#        description {Install javadoc} {
+#    gradle.build_tasks-append   javadoc
+#}

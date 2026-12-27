@@ -3,9 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/k0sproject/k0sctl 0.17.4 v
+go.setup            github.com/k0sproject/k0sctl 0.35.0 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.27.0
+set git-commit      48ad3a5
 revision            0
 
 description         A bootstrapping and management tool for k0s clusters.
@@ -18,13 +19,14 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  b70c298d1267324bc3b04b6c669f1ce3aa9c340d \
-                    sha256  8b1f7dac34a02116030304ab09eb0ff651bbf39fc6cd9193e9881bd2b0be6b92 \
-                    size    97579
+checksums           rmd160  a2c20f486f44edf472de56bed1f5db0581315353 \
+                    sha256  3080fb4740dd54e9343535cd78753811f10d37ce31173fd965b71340f74b7dcf \
+                    size    248374
 
 build.cmd           make
 build.pre_args-append \
-                    TAG_NAME=${github.tag_prefix}${version}
+                    TAG_NAME=${github.tag_prefix}${version} \
+                    GIT_COMMIT=${git-commit}
 build.args          ${name}
 
 destroot {

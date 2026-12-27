@@ -3,9 +3,11 @@
 PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           qt6 1.0
+PortGroup           cmake 1.1
 
 name                socnetv
-github.setup        socnetv app 3.1 v
+github.setup        socnetv app 3.8 v
+github.tarball_from archive
 revision            0
 
 categories          science
@@ -19,12 +21,13 @@ long_description    Social Network Visualizer (SocNetV) is a cross-platform, \
 
 homepage            https://socnetv.org/
 
-checksums           rmd160  bfbf406ca6b6cdc13d61ad3dde608b86bec71a68 \
-                    sha256  43a9a2b26917833aff9eddf838014f0d925ec3994294eabd1a449b97f8202544 \
-                    size    808698
+checksums           rmd160  24cf8d26517463a403a19657a1228f4cdf1bd7b1 \
+                    sha256  868706102c75349ddc1c27b6eda363c7c89a2d061d63346f562da3c586adaa0e \
+                    size    1477494
 
-configure.cmd       [option qt6.dir]/bin/qmake
-configure.pre_args-replace      --prefix=${prefix} "PREFIX=${prefix}"
+compiler.cxx_standard 2017
+
+qt6.depends_build   qttools
 
 qt6.depends_lib     qt5compat \
                     qtcharts \
@@ -33,5 +36,5 @@ qt6.depends_lib     qt5compat \
 github.livecheck.regex (\\d(.\\d)*)
 
 destroot {
-    move ${worksrcpath}/SocNetV.app ${destroot}${applications_dir}
+    move ${build.dir}/SocNetV.app ${destroot}${applications_dir}
 }

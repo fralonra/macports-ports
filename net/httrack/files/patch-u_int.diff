@@ -1,0 +1,10 @@
+--- src/htsrandom.c.orig	2026-12-02 13:30:32
++++ src/htsrandom.c	2026-12-02 13:30:42
+@@ -40,6 +40,7 @@
+ #else
+ #include <errno.h>
+ #include <stdio.h>
++#include <sys/types.h>
+ /* One macro gates both, because only <sys/random.h> declares getrandom(). */
+ #if defined(HAVE_SYS_RANDOM_H) && defined(HAVE_GETRANDOM)
+ #define HTS_USE_GETRANDOM

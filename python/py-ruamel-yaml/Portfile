@@ -4,29 +4,24 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-ruamel-yaml
-
-version             0.17.35
-checksums           rmd160  e3a7713a00df9ac29bd3a1a76eb7987d34209190 \
-                    sha256  801046a9caacb1b43acc118969b49b96b65e8847f29029563b29ac61d02db61b \
-                    size    136131
+python.rootname     [string map {- _} ${python.rootname}]
+version             0.19.1
 revision            0
 
 license             MIT
-platforms           {darwin any}
-supported_archs     noarch
 maintainers         {michaelld @michaelld} openmaintainer
-
 description         YAML 1.2 loader/dumper package for Python
 long_description    {*}${description}. \
                     It is a derivative of Kirill Simonov’s PyYAML 3.11.
-
 homepage            https://yaml.readthedocs.io/
 
-python.versions     37 38 39 310 311 312
+platforms           {darwin any}
+supported_archs     noarch
 
-if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-}
+checksums           rmd160  65b5bccbdd449923108c6d8ec3c33a45e541ebec \
+                    sha256  53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993 \
+                    size    142709
 
-# project name on pypi uses "." not "-"
-python.rootname     [string map {- .} ${python.rootname}]
+python.versions     310 311 312 313 314 315
+
+worksrcdir          [string map {_ .} ${python.rootname}]-${version}

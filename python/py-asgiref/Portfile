@@ -4,11 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-asgiref
-version             3.7.2
-
-checksums           rmd160  4d3c5eff9dc994b06c5c6d94d6d70541a0d98825 \
-                    sha256  9e0ce3aa93a819ba5b45120216b23878cf6e8525eb3848653452b4192b92afed \
-                    size    33393
+version             3.12.1
+revision            0
 
 platforms           {darwin any}
 supported_archs     noarch
@@ -18,6 +15,22 @@ maintainers         nomaintainer
 description         ASGI specification and utilities
 long_description    {*}${description}
 
-homepage            https://asgi.readthedocs.io/en/latest
+homepage            https://asgi.readthedocs.io
 
-python.versions     37 38 39 310 311
+checksums           rmd160  f2b7bf3c37da6f494e05a6955d1d353d4486020f \
+                    sha256  59dcb51c272ad209d59bed5708a64a333083e86017d7fcdd67498eeab7784340 \
+                    size    42378
+
+python.versions     310 311 312 313 314 315
+
+if {${subport} ne ${name}} {
+    if {${python.version} < 311} {
+        depends_lib-append \
+                    port:py${python.version}-typing_extensions
+    }
+
+    test.run        yes
+    depends_test-append \
+                    port:py${python.version}-pytest-asyncio \
+                    port:py${python.version}-mypy
+}

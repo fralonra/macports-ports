@@ -7,19 +7,20 @@ PortGroup           github 1.0
 
 conflicts           stellarium
 github.setup        Stellarium stellarium 75d3f92af766dbeb92a1d89ff682233bec66587b
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 
 name                stellarium-qt4
 version             0.12.11-20190501
 revision            1
 categories          science
-platforms           darwin
 license             GPL-2+
 maintainers         nomaintainer
 
 description         Stellarium is a free open source planetarium for your computer. \
                     This older version is the last version based on qt4 which may \
                     run, or run more efficiently, on older or less powerful systems.
-long_description    ${description} It has been updated with some fixes and features \
+long_description    {*}${description} It has been updated with some fixes and features \
                     found in later versions of Stellarium.
 
 homepage            http://stellarium.org/
@@ -27,6 +28,9 @@ homepage            http://stellarium.org/
 checksums           rmd160  5f63a134009b478fb1ba1b8f2de8179a43a8c553 \
                     sha256  f7adb816d76d49c219c43d2da5968dcbbc3d7c16685b190c38079f83cd04b5a1 \
                     size    111785689
+
+depends_build-append \
+                    port:gettext
 
 depends_lib-append  port:freetype \
                     port:zlib \
@@ -95,4 +99,4 @@ wget https://github.com/Stellarium/stellarium-data/releases/download/stars-2.0/s
 # Supports universal builds through cmake, archs are set in post-patch
 variant universal {}
 
-livecheck none
+livecheck.type none

@@ -4,29 +4,28 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-async-lru
-version             2.0.4
+version             2.4.0
 revision            0
+
 categories-append   devel
 license             BSD
+maintainers         nomaintainer
+description         A port of Python’s built-in functools.lru_cache function for asyncio
+long_description    {*}${description}
+homepage            https://github.com/aio-libs/async-lru
+
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     38 39 310 311
+distname            async_lru-${version}
 
-maintainers         nomaintainer
+checksums           rmd160  ef3374b643f25bd89a418922b118aa33bd750e99 \
+                    sha256  b0b0077d9b7596615b3c12d0aad4f6aeccaaa0ac75ceae472608ede89e764c08 \
+                    size    22927
 
-description         A port of Python’s built-in functools.lru_cache function for asyncio
-long_description    {*}${description}
-
-homepage            https://github.com/aio-libs/async-lru
-
-checksums           rmd160  597fb64512f28317f2fcf5b3ca5ac424d48591d4 \
-                    sha256  b8a59a5df60805ff63220b2a0c5b5393da5521b113cd5465a44eb037d81a5627 \
-                    size    10019
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
-
     if {${python.version} < 311} {
         depends_lib-append  port:py${python.version}-typing_extensions
     }

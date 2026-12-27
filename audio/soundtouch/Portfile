@@ -3,7 +3,9 @@
 PortSystem          1.0
 PortGroup           codeberg 1.0
 
-codeberg.setup      soundtouch soundtouch 2.3.2
+codeberg.setup      soundtouch soundtouch 2.4.1
+# handle stealth update, remove on next upstream version update:
+master_sites        macports_distfiles
 categories          audio multimedia
 license             LGPL-2.1+
 platforms           darwin freebsd
@@ -19,11 +21,11 @@ long_description    SoundTouch is an open-source audio processing library \
                     command line tool, which allows you to change the tempo, \
                     pitch and speed of WAV files.
 
-checksums           rmd160  57c876f09ddac0cdca51411705b92064e9da6d95 \
-                    sha256  ed714f84a3e748de87b24f385ec69d3bdc51ca47b7f4710d2048b84b2761e7ff \
-                    size    583375
+checksums           rmd160  ad9483810b27064fdb5fdfef59631e7418ff15ae \
+                    sha256  e07abf20ce8f95850c280132e1f61ad400fc1f4011b7fac698a503de6aab6733 \
+                    size    607365
 
-compiler.cxx_standard 2011
+compiler.cxx_standard 2014
 
 use_autoreconf      yes
 autoreconf.args     -fvi
@@ -32,4 +34,9 @@ configure.args      --disable-silent-rules \
                     --disable-static \
                     --enable-shared
 
-destroot.args-append pkgdocdir=${prefix}/share/doc/${name}
+# make_unique
+configure.cxxflags-append \
+                    -std=c++14
+
+destroot.args-append \
+                    pkgdocdir=${prefix}/share/doc/${name}

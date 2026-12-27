@@ -6,7 +6,6 @@ PortSystem          1.0
 # 'building_qt4' so that the portgroup does not include certain parts
 set building_qt4    1
 PortGroup           qmake 1.0
-PortGroup           xcodeversion 1.0
 
 name                qt4-mac-mysql55-plugin
 version             4.8.7
@@ -47,7 +46,7 @@ configure.dir       ${worksrcpath}/${PLUGIN}
 configure.env-append \
                     QMAKESPEC=${qt_mkspecs_dir}/macx-g++
 
-set mp.ports     {mysql5 mysql51 mysql55 mysql56 mariadb mariadb-10.0 mariadb-10.1 percona}
+set mp.ports     {mysql5 mysql51 mysql55 mysql56 mariadb mariadb-10.0 mariadb-10.1}
 foreach mp.port ${mp.ports} {
 
     lappend mp.names "qt4-mac-${mp.port}-plugin"
@@ -80,6 +79,20 @@ foreach mp.name ${mp.names} {
                 reinplace "s@debug_and_release@release@" \
                     ${worksrcpath}/src/plugins/qpluginbase.pri
             }
+        }
+
+    } elseif {[regexp "mariadb-10.\[0-2]" ${mp.name}]} {
+
+        subport ${mp.name} {
+
+            PortGroup           obsolete 1.0
+
+            revision            2
+            variant debug description \
+                {Build both release and debug plugin} {}
+
+            # Remove after 2027-11-24
+            replaced_by         qt4-mac-mariadb-plugin
         }
 
     } else {

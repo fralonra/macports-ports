@@ -4,23 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Compress-Raw-Lzma 2.206 ../../authors/id/P/PM/PMQS
+perl5.setup         Compress-Raw-Lzma 2.225 ../../authors/id/P/PM/PMQS
 revision            0
-checksums           rmd160  1932e8e6f7d6116302b9226bfb8869f12162b81b \
-                    sha256  e01a7040b84bdc67592d13eec0c788590e1f696d1d4f07c7097bd72a4f886eb4 \
-                    size    118339
-
-platforms           darwin
+checksums           rmd160  be4bec36e02dfe911517632c9b3ca7a059e9f437 \
+                    sha256  1292b126d831822f6b45c6c02c4fc69cc5ffbf6dc8f2515ff4f301cfcfcf684d \
+                    size    204527
 
 license             {Artistic-1 GPL}
 maintainers         {isi.edu:calvin @cardi} openmaintainer
-description         Perl low-level interface to allow reading and \
-                    writing of lzma, lzip and xz files/buffers.
-long_description    Compress::Raw::Lzma provides an interface to the \
-                    in-memory compression/uncompression functions from \
-                    the lzma compression library for the modules \
-                    IO::Compress::Lzma, IO::Uncompress::UnLzma, \
-                    IO::Compress::Xz and IO::Uncompress::UnXz
+description         Compress::Raw::Lzma - Low-Level Perl Interface to lzma compression library
+long_description    {*}${description}
 
 if {${perl5.major} != ""} {
     depends_lib-append \

@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-boto3
-version             1.34.14
+version             1.44.23
 revision            0
 
 supported_archs     noarch
@@ -21,17 +21,14 @@ long_description    Boto3 is the Amazon Web Services (AWS) Software \
 
 homepage            https://github.com/boto/boto3
 
-checksums           rmd160  97f735f777d5373bb29527136f94aa03654ddecf \
-                    sha256  5c1bb487c68120aae236354d81b8a1a55d0aa3395d30748a01825ef90891921e \
-                    size    108375
+checksums           rmd160  cd602f4d7f527e21998ec6f814acc97b4906b62d \
+                    sha256  9f0b1f57a34c8d134fd2ad8913c143c9e9ba472cbe32259ae0a19b0fe67b003e \
+                    size    113882
 
-python.versions     39 310 311 312
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools
     depends_run-append      port:py${python.version}-botocore \
                             port:py${python.version}-jmespath \
                             port:py${python.version}-s3transfer
-
-    livecheck.type          none
 }

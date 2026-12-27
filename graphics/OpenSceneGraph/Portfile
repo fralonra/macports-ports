@@ -4,9 +4,12 @@ PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               cmake 1.1
 PortGroup               boost 1.0
+PortGroup               ffmpeg 1.0
 
 github.setup            openscenegraph OpenSceneGraph 3.6.5 OpenSceneGraph-
-revision                11
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from     tarball
+revision                25
 conflicts               OpenSceneGraph-devel
 categories              graphics
 maintainers             nomaintainer
@@ -23,14 +26,12 @@ checksums               rmd160  d51b565206bdd4d49e8374a7a72c3686965218ff \
                         sha256  b46b9bfc725daa18c40630822b58baa0ec0e504d2cff96cc4ace06a1f173ecfd \
                         size    5781086
 
-# see https://github.com/openscenegraph/OpenSceneGraph/issues/1075
-patchfiles-append       patch-openexr3.diff
+ffmpeg.version          4
 
-depends_build-append    port:pkgconfig
+depends_build-append    path:bin/pkg-config:pkgconfig
 
 depends_lib             port:curl \
                         port:dcmtk \
-                        path:lib/libavcodec.dylib:ffmpeg \
                         port:fontconfig \
                         port:freetype \
                         port:gdal \
@@ -47,8 +48,16 @@ depends_lib             port:curl \
                         port:tiff \
                         port:zlib
 
-compiler.cxx_standard   2011
+# see https://github.com/openscenegraph/OpenSceneGraph/issues/1075
+patchfiles-append       patch-openexr3.diff
+
+# dcmtk requires C++17
+compiler.cxx_standard   2017
 cmake.set_cxx_standard  yes
+
+# OpenSceneGraph is not compatible with C++17
+# https://trac.macports.org/ticket/74593
+known_fail              yes
 
 configure.args-append   -DOSG_CONFIG_HAS_BEEN_RUN_BEFORE=YES \
                         -DOSG_DEFAULT_IMAGE_PLUGIN_FOR_OSX=imageio \

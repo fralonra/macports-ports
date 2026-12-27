@@ -4,18 +4,16 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Sereal-Decoder 5.004 ../../authors/id/Y/YV/YVES
+perl5.setup         Sereal-Decoder 7.013 ../../authors/id/Y/YV/YVES
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
 description         Sereal::Decoder - Fast, compact, powerful binary deserialization
 long_description    {*}${description}
 
-platforms           darwin
-
-checksums           rmd160  2aa82e51f84973c62462fb720fcecd9b69c7eb16 \
-                    sha256  68ef0314d87d1a6e60bb0f66fcf43eb2cacdeb1754432f5e25e784e39d3e6784 \
-                    size    838692
+checksums           rmd160  ead3b14d8745f7c0e835a844f6c7ddb27c488d63 \
+                    sha256  07b42040eaded4516706834520733928f616d671b6eb63a13fe8d158348aaa6d \
+                    size    1564351
 
 use_parallel_build  no
 
@@ -24,10 +22,7 @@ if {${perl5.major} != ""} {
                     port:p${perl5.major}-data-dumper \
                     port:p${perl5.major}-devel-checklib \
                     port:p${perl5.major}-file-path \
-                    port:p${perl5.major}-test-deep \
-                    port:p${perl5.major}-test-differences \
-                    port:p${perl5.major}-test-longstring \
-                    port:p${perl5.major}-test-warn
+                    port:p${perl5.major}-test-simple
 
     depends_lib-append \
                     port:zstd

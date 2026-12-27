@@ -4,19 +4,19 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         YAML-Tiny 1.74
+perl5.setup         YAML-Tiny 1.78 ../../authors/id/E/ET/ETHER
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Read/Write YAML files with as little code as possible
+description         YAML::Tiny - Read/Write YAML files with as little code as possible
 long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  9cedc12c9e3d69103f5ed517fb38666e5db9c0f3 \
-                    sha256  7b38ca9f5d3ce24230a6b8bdc1f47f5b2db348e7f7f9666c26f5955636e33d6c \
-                    size    75036
+checksums           rmd160  9b55d362b693cf6f8131ee89493434d47c24046c \
+                    sha256  b6675c2a8a07bc0e82e3b2626ceb17b55e1329f29802de7a5149dd26ab189eee \
+                    size    75887
 
 if {${perl5.major} != ""} {
     depends_build-append \

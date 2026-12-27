@@ -4,24 +4,32 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-extension-helpers
-version             0.1
+python.rootname     extension_helpers
+version             1.5.0
+revision            0
+
 categories-append   devel science
 license             BSD
-supported_archs     noarch
-platforms           {darwin any}
 maintainers         {aronnax @lpsinger} openmaintainer
 description         Helpers to assist with building Python packages with compiled C/Cython extensions
 long_description    {*}${description}
-
 homepage            https://github.com/astropy/${python.rootname}
 
-checksums           rmd160  056e7ad8728abafa51fa2ca4742feb393e30c925 \
-                    sha256  ac8a6fe91c6d98986a51a9f08ca0c7945f8fd70d95b662ced4040ae5eb973882 \
-                    size    24306
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     37 38 39 310 311
+checksums           rmd160  072aa60dcb17e3799d9c1e5e108ea72ed3e2520b \
+                    sha256  8cd43cb148c679b7ee7d187745ca3528df3e6952a9b14bb606ec23ee6cedc0a3 \
+                    size    34826
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools_scm
-    depends_lib-append    port:py${python.version}-setuptools
+    depends_build-append \
+                    port:py${python.version}-setuptools_scm
+
+    if {${python.version} < 311} {
+        depends_lib-append  \
+                    port:py${python.version}-tomli
+    }
 }

@@ -1,0 +1,25 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           tree_sitter 1.0
+
+github.setup        tree-sitter-grammars tree-sitter-tcl 90e87ed495a04fd0bf18db4be12b7033cd7402f6
+github.tarball_from archive
+# no upstream releases so date derived version
+version             20261109
+revision            0
+
+description         A tree-sitter parser for TCL
+
+long_description    {*}${description}
+
+categories          devel
+license             MIT
+maintainers         @oytech openmaintainer
+
+checksums           rmd160  5eb67340334d16f153ad5719a5161c9e007cb302 \
+                    sha256  158bd08bd4684e179581c8e63071d11ab2bdf5477dd55e1685b84a27ba993753 \
+                    size    101949
+
+worksrcdir          ${worksrcdir}/src

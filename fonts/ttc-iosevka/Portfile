@@ -1,0 +1,261 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        be5invis Iosevka 34.9.2 v
+github.tarball_from releases
+name                ttc-iosevka
+revision            0
+
+platforms           macosx
+categories          fonts
+license             OFL-1.1
+maintainers         {judaew @judaew} openmaintainer
+
+description         Versatile typeface for code, from code.
+long_description    {*}${description}
+homepage            https://typeof.net/Iosevka
+
+dist_subdir         ${name}/${version}
+distfiles           PkgTTC-Iosevka-${version}.zip
+
+checksums           rmd160  17796f70a7942f937ad6159e10eda64099bedd71 \
+                    sha256  3edb9b373e5e9fdf1eb4723a0fd8be3e7a72afc0a196a4af90a9ab8e688d00a2 \
+                    size    144224195
+
+subport ${name}-aile {
+    distfiles           PkgTTC-IosevkaAile-${version}.zip
+    description         Iosevka font family - Aile stylistic variant.
+
+    checksums           rmd160  ac96f46b45dcbd84cf741d438ee7003aa77d3739 \
+                        sha256  5c326ece4a0b61893a1aa9d86d5fda0bb55f6a604f55de77626faf950bd39148 \
+                        size    68012216
+}
+
+subport ${name}-curly {
+    distfiles           PkgTTC-IosevkaCurly-${version}.zip
+    description         Iosevka font family - Curly stylistic variant.
+
+    checksums           rmd160  60c18e16f59198ac61df1b106bda5e9964ab3f5f \
+                        sha256  cb549d75b0fb4546c898e6cdb40c8d82836f09f08ea61d2d6f092c92c04c19c0 \
+                        size    144805478
+}
+
+subport ${name}-curly-slab {
+    distfiles           PkgTTC-IosevkaCurlySlab-${version}.zip
+    description         Iosevka font family - Curly Slab stylistic variant.
+
+    checksums           rmd160  5976c31a6fe27bd332919f9101efeb5c34d61d4f \
+                        sha256  040a44361b9ef8fdc572182cfc2962a081a726274d4160f13529b35559b4cae3 \
+                        size    147718258
+}
+
+subport ${name}-etoile {
+    distfiles           PkgTTC-IosevkaEtoile-${version}.zip
+    description         Iosevka font family - Etoile stylistic variant.
+
+    checksums           rmd160  8c01145bb44b579ac69282819c64b4b5c518035c \
+                        sha256  9e38daf5722c5d0fe19f60445703cf83950f3fd81acf0ca65dfcea4424561600 \
+                        size    73883093
+}
+
+subport ${name}-slab {
+    distfiles           PkgTTC-IosevkaSlab-${version}.zip
+    description         Iosevka font family - Slab stylistic variant.
+
+    checksums           rmd160  a846546cc76e65188c38f66b28fcc20b6e47b054 \
+                        sha256  b7debdd2f12583c1f9d5702fe7d4acb45b1224a9486e9cca0987b1e828049169 \
+                        size    147464379
+}
+
+subport ${name}-ss01 {
+    distfiles           PkgTTC-IosevkaSS01-${version}.zip
+    description         Iosevka font family - SS01 stylistic variant.
+
+    checksums           rmd160  cd68449f9c53a5f4710bcfe4d1cede25e845d5a3 \
+                        sha256  11a7f8d7b0ea045daf1a594c03b3107e91babf254fb3c448fc19884cb3a408f3 \
+                        size    32466564
+}
+
+subport ${name}-ss02 {
+    distfiles           PkgTTC-IosevkaSS02-${version}.zip
+    description         Iosevka font family - SS02 stylistic variant.
+
+    checksums           rmd160  ae580c301f30750154eede19a5b15211e1261dac \
+                        sha256  505b488bf1ed8f5dfb3312fa1a832f7a9bd5b1eb7eea3055c7dce038c02fcd72 \
+                        size    32542171
+}
+
+subport ${name}-ss03 {
+    distfiles           PkgTTC-IosevkaSS03-${version}.zip
+    description         Iosevka font family - SS03 stylistic variant.
+
+    checksums           rmd160  fdef5bd5d5c87f56459fcb9f63b85f6d8e0f5214 \
+                        sha256  25e56a56b92b3669c5cce5d6c6523f8e58790c8fd57fba03790cab00ddd078e8 \
+                        size    33182143
+}
+
+subport ${name}-ss04 {
+    distfiles           PkgTTC-IosevkaSS04-${version}.zip
+    description         Iosevka font family - SS04 stylistic variant.
+
+    checksums           rmd160  faf5f9f36254681028c0b4950e29a0e697d42d6a \
+                        sha256  cd71efa0141fe4d6ebe105eae286f7530ce86aa0da9b8ee98eed9a25a62e913d \
+                        size    31622334
+}
+
+subport ${name}-ss05 {
+    distfiles           PkgTTC-IosevkaSS05-${version}.zip
+    description         Iosevka font family - SS05 stylistic variant.
+
+    checksums           rmd160  5936191326d4611134eba4c2eb27a41408ee0ea5 \
+                        sha256  c547ccb4404595320a0c827d1a84975450a0f3798f7f2d673d9fc6ee73a12fc9 \
+                        size    32743808
+}
+
+subport ${name}-ss06 {
+    distfiles           PkgTTC-IosevkaSS06-${version}.zip
+    description         Iosevka font family - SS06 stylistic variant.
+
+    checksums           rmd160  237ff9c85f90bcb6be7ec34ebb91b3c6e0227202 \
+                        sha256  9988c9dee4cb0cb5e8dd4f45e1c9a1bcd9b004414a1bda4f00d03dfee3849e92 \
+                        size    32413398
+}
+
+subport ${name}-ss07 {
+    distfiles           PkgTTC-IosevkaSS07-${version}.zip
+    description         Iosevka font family - SS07 stylistic variant.
+
+    checksums           rmd160  b825929bc14720391a634cedf53290caaee79468 \
+                        sha256  19cda52b95372c8de98cbacd3fe441877c6a9e316969b1ee813df4786818cbfb \
+                        size    31895534
+}
+
+subport ${name}-ss08 {
+    distfiles           PkgTTC-IosevkaSS08-${version}.zip
+    description         Iosevka font family - SS08 stylistic variant.
+
+    checksums           rmd160  0438c494c162842583d2ad8fdbd3eb1c8192d43b \
+                        sha256  402cac89a0d75a49aa8219e062119a860fb1603172508606e6fdd93bf9b2f3a9 \
+                        size    33598218
+}
+
+subport ${name}-ss09 {
+    distfiles           PkgTTC-IosevkaSS09-${version}.zip
+    description         Iosevka font family - SS09 stylistic variant.
+
+    checksums           rmd160  2b6d949b52dd4af2f969fd39d9d55950f133977d \
+                        sha256  3b078d4e1503614fe7ba4fc8e607250061216ee3478c8058eaf08be666a2f326 \
+                        size    33258087
+}
+
+subport ${name}-ss10 {
+    distfiles           PkgTTC-IosevkaSS10-${version}.zip
+    description         Iosevka font family - SS10 stylistic variant.
+
+    checksums           rmd160  ddfd6a257cc3978188adc2bb6878767729a13c93 \
+                        sha256  8e81c2a4c80091c6d047d6fd4d3365ac1e495dc92f1c9b72519c93bab20ca604 \
+                        size    33802730
+}
+
+subport ${name}-ss11 {
+    distfiles           PkgTTC-IosevkaSS11-${version}.zip
+    description         Iosevka font family - SS11 stylistic variant.
+
+    checksums           rmd160  abb5a12a52d56fe49ee5b45a5107e0c8fe897a41 \
+                        sha256  51f1810faf1983b61c66a6538d10ccee3c724e29e27c9bb03a6c84020a29012d \
+                        size    34661033
+}
+
+subport ${name}-ss12 {
+    distfiles           PkgTTC-IosevkaSS12-${version}.zip
+    description         Iosevka font family - SS12 stylistic variant.
+
+    checksums           rmd160  9510f6d2a480949ed31c606b609b178be98ad4f2 \
+                        sha256  dae278a2133223fbd8ced1f1c34d5e3683a53fd0f7ad01a8d57af1e41b6583be \
+                        size    33513945
+}
+
+subport ${name}-ss13 {
+    distfiles           PkgTTC-IosevkaSS13-${version}.zip
+    description         Iosevka font family - SS13 stylistic variant.
+
+    checksums           rmd160  e905d71539af0c007102a4bdd289bd9cf525d667 \
+                        sha256  cc09aff923d21344762eafc822379d32670044e962bd0b3424c33171c3bac9b9 \
+                        size    32353634
+}
+
+subport ${name}-ss14 {
+    distfiles           PkgTTC-IosevkaSS14-${version}.zip
+    description         Iosevka font family - SS14 stylistic variant.
+
+    checksums           rmd160  b5548ece19003114b2200abc4bc1cfd03d8dc765 \
+                        sha256  c3b5774defbbfb1c90715b1a65569b5dbf6a610c911b3c7656ccbbdd42deff2c \
+                        size    32364415
+}
+
+subport ${name}-ss15 {
+    distfiles           PkgTTC-IosevkaSS15-${version}.zip
+    description         Iosevka font family - SS15 stylistic variant.
+
+    checksums           rmd160  02f4d7cb3e4df618baa57bb48abc444b27ad9aac \
+                        sha256  5ae6268821cb0dcd0740ea12c9af99fd0771b6072b14acfc8a3f102808d65eb8 \
+                        size    37109438
+}
+
+subport ${name}-ss16 {
+    distfiles           PkgTTC-IosevkaSS16-${version}.zip
+    description         Iosevka font family - SS16 stylistic variant.
+
+    checksums           rmd160  10d1db96dd77e0f50df6fe7b4ede21c991875be7 \
+                        sha256  def15ba9b1587e93ad9c71ee27db09230916102162f5be20b86e00751617b81d \
+                        size    32176704
+}
+
+subport ${name}-ss17 {
+    distfiles           PkgTTC-IosevkaSS17-${version}.zip
+    description         Iosevka font family - SS17 stylistic variant.
+
+    checksums           rmd160  73838b92921d3f603fc725f7214ab9ce207402f2 \
+                        sha256  06663df4f5cc15482537df67eae3b67f7d604026b149dead549818702ee3c0a1 \
+                        size    38845067
+}
+
+subport ${name}-ss18 {
+    distfiles           PkgTTC-IosevkaSS18-${version}.zip
+    description         Iosevka font family - SS18 stylistic variant.
+
+    checksums           rmd160  ca1bfe710c126c0a519e729ab992cb45bc3ce0d4 \
+                        sha256  7c762388a7de4719afae5902b3d304e004064e9533e309bc84aba55d0db572ce \
+                        size    32606572
+}
+
+depends_run     port:fontconfig
+
+supported_archs noarch
+use_zip         yes
+extract.mkdir   yes
+use_configure   no
+build           {}
+
+destroot.violate_mtree yes
+
+destroot {
+    set fontdir ${destroot}/Library/Fonts/${subport}
+    xinstall -m 0755 -d ${fontdir}
+
+    foreach font [glob -nocomplain -directory ${worksrcpath} *.ttc] {
+        xinstall -m 0644 ${font} ${fontdir}
+    }
+}
+
+post-activate {
+    ui_msg "Activating ${subport}: linking fonts to /Library/Fonts and updating font cache..."
+    system "${prefix}/bin/fc-cache -v /Library/Fonts"
+}
+
+post-deactivate {
+    ui_msg "Deactivating ${subport}: cleaning font cache for /Library/Fonts..."
+    system "${prefix}/bin/fc-cache -v /Library/Fonts"
+}

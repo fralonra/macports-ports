@@ -5,7 +5,7 @@ PortGroup           golang 1.0
 
 go.setup            github.com/alex067/tfstate 1.0.0
 go.package          alex067/tfstate
-github.tarball_from archive
+go.toolchain_min    1.17
 revision            0
 
 description         \

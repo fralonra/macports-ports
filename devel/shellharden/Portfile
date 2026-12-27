@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cargo   1.0
 PortGroup           github  1.0
 
-github.setup        anordal shellharden 4.3.0 v
+github.setup        anordal shellharden 4.3.2 v
 github.tarball_from archive
 revision            0
 
@@ -23,9 +23,9 @@ license             MPL-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  d107668e590ac28a8e86766a585645265289ad22 \
-                    sha256  d17bf55bae4ed6aed9f0d5cea8efd11026623a47b6d840b826513ab5b48db3eb \
-                    size    191795
+checksums           rmd160  20b862c13847445aea3c3ab5932b2cd72e51cfee \
+                    sha256  3a6721c3409c70449c24a5b33f83d0d05026f2318fe052db5c6d0834e2b29c6c \
+                    size    194166
 
 destroot {
     xinstall -m 0755 \

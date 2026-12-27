@@ -4,16 +4,14 @@ PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               cmake 1.1
 PortGroup               active_variants 1.1
-PortGroup               compiler_blacklist_versions 1.0
 PortGroup               boost 1.0
 
-github.setup            AcademySoftwareFoundation openvdb 10.0.1 v
-revision                6
+github.setup            AcademySoftwareFoundation openvdb 13.1.0 v
+github.tarball_from     archive
+revision                0
 categories              graphics
-platforms               darwin
 license                 {MPL-2 LGPL-2.1+}
-maintainers             {mcalhoun @MarcusCalhoun-Lopez} \
-                        @jasonliu-- openmaintainer
+maintainers             @jasonliu-- openmaintainer
 
 homepage                https://www.${name}.org/
 description             sparse volumetric data structure and tools
@@ -27,9 +25,16 @@ long_description        OpenVDB is an open source C++ library \
                         encountered in computer-generated graphics and \
                         animation.
 
-checksums               rmd160  acf32c4e91b9ff05863ff3966f33de144fec05a2 \
-                        sha256  2b5dee3f2d5e1802c44d040856c6ddb440af4c959286799f8c8e3d0ee9842a7a \
-                        size    3464059
+checksums               rmd160  b9a83be504da9e8509eb9e4efb0dc0ea5faf2dbf \
+                        sha256  21659ef2330a06805519dd8d4369375f181a0dfee205b0180da69b4edd3329ae \
+                        size    5607291
+
+depends_build-append    port:pkgconfig
+
+depends_lib-append      port:zlib \
+                        port:blosc \
+                        port:onetbb \
+                        path:lib/pkgconfig/glfw3.pc:glfw
 
 # it uses constexpr if statement
 compiler.cxx_standard   2017
@@ -37,15 +42,10 @@ compiler.cxx_standard   2017
 #  error: no template named 'unary_function' in namespace 'std'
 compiler.blacklist-append {macports-clang-1[6-9]}
 
-depends_build-append    port:pkgconfig
+boost.version           1.88
 
-depends_lib-append      port:zlib \
-                        port:blosc \
-                        port:tbb \
-                        path:lib/pkgconfig/glfw3.pc:glfw
-
-configure.args-append   -DTBB_INCLUDEDIR=${prefix}/libexec/tbb/include \
-                        -DTBB_LIBRARYDIR=${prefix}/libexec/tbb/lib
+# Use OpenGL framework instead of mesa
+configure.pre_args-delete   -DCMAKE_FIND_FRAMEWORK=LAST
 
 # Disable building command-line tools.
 # We control whether to build them using the +utils variant below.
@@ -59,15 +59,23 @@ configure.args-append   -DUSE_CCACHE=OFF \
                         -DOPENVDB_ABI_VERSION_NUMBER=[lindex [split ${version} .] 0]
 
 # Enable SIMD compiler flags
-configure.args-append   -DOPENVDB_SIMD=AVX
+if {${configure.build_arch} ni [list ppc ppc64]} {
+      configure.args-append \
+                        -DOPENVDB_SIMD=AVX
+}
+
+if {[string match *gcc* ${configure.compiler}] \
+    && ${configure.build_arch} in [list i386 ppc]} {
+    # https://github.com/AcademySoftwareFoundation/openvdb/issues/1801
+    patchfiles-append   patch-libatomic.diff
+}
 
 # Disable CMake uninstall target
 configure.args-append   -DOPENVDB_ENABLE_UNINSTALL=OFF
 
 pre-test {
     if {![variant_isset tests]} {
-        ui_error "'tests' variant must be activated to enable test support"
-        error "Please enable the 'tests' variant and try again"
+        ui_warn "'tests' variant must be activated to enable full test support"
     }
 }
 
@@ -145,7 +153,7 @@ variant png description {Build with PNG support} {
 variant jemalloc \
     description {Use jemalloc as the concurrent memory allocator} \
 {
-    depends_lib-append      port:jemalloc
+    depends_lib-append      path:lib/pkgconfig/jemalloc.pc:jemalloc
     configure.args-append   -DCONCURRENT_MALLOC=Jemalloc
 }
 
@@ -216,7 +224,7 @@ variant benchmark requires nanovdb examples \
 
 ############################# PyOpenVDB ##############################
 
-set python_suffixes     {27 38 39 310 311}
+set python_suffixes     {310 311 312 313 314}
 set python_ports        {}
 foreach s $python_suffixes {
     lappend python_ports python$s
@@ -236,18 +244,22 @@ foreach s $python_suffixes {
         require_active_variants [boost::depends_portname]       ${p}
         require_active_variants [boost::depends_portname]-numpy ${p}
 
-        # Find correct Python version
-        patchfiles-append       patch-python_version.diff
-
-        post-patch {
-            reinplace s|__MACPORTS_PYTHON_VERSION__|${v}|g \
-                ${worksrcpath}/${name}/${name}/python/CMakeLists.txt
-        }
-
         configure.args-append   -DOPENVDB_BUILD_PYTHON_MODULE=ON \
                                 -DUSE_NUMPY=ON
     "
 }
 
-default_variants        +docs +nanovdb +examples +openexr +jemalloc \
-                        +utils +png +jpg +alembic
+# 2026 Oct 14: OpenVDB @13.1.0 requires an older version of Doxygen.
+# Doxygen <= 1.14.0 is required, but MacPorts doxygen is already up to 1.18.
+# Therefore, remove +docs from default, until OpenVDB catches up,
+# or until MacPorts adds a legacy version.
+
+default_variants        +nanovdb +examples +openexr +jemalloc \
+                        +utils +png +jpg
+
+# While alembic builds, it does not work correctly on BE platforms:
+# https://github.com/alembic/alembic/issues/449
+if {${configure.build_arch} ni [list ppc ppc64]} {
+    default_variants-append \
+                        +alembic
+}

@@ -4,15 +4,14 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-amqp
-version             5.1.1
+version             5.3.1
 revision            0
 categories-append   devel
 license             BSD
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     37 38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -21,18 +20,17 @@ long_description    {*}${description}
 
 homepage            https://github.com/celery/py-amqp
 
-checksums           rmd160  a3d607d6a6aade5773781bdc2075dbee0ce26d22 \
-                    sha256  2c1b13fecc0893e946c65cbd5f36427861cffa4ea2201d8f6fca22e2a373b5e2 \
-                    size    127869
+checksums           rmd160  f0bcb812dbf6d09eb70af2673fc77d8171e22741 \
+                    sha256  cddc00c725449522023bad949f70fff7b48f0b1ade74d170a6f10ab044739432 \
+                    size    129013
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                        port:py${python.version}-setuptools
     depends_lib-append  port:py${python.version}-vine
 
     variant speedups description {Enable Celery speedups} {
         depends_build-append    port:py${python.version}-cython
         configure.env-append    CELERY_ENABLE_SPEEDUPS=1
+        build.env-append        CELERY_ENABLE_SPEEDUPS=1
         destroot.env-append     CELERY_ENABLE_SPEEDUPS=1
     }
 }

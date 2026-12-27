@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-tlpdb
-version             2023.66589
+version             2026.78235
 
 categories          tex
 maintainers         {dports @drkp}
@@ -17,15 +17,13 @@ platforms           any
 supported_archs     noarch
 license             Permissive
 
-master_sites        https://www.ambulatoryclam.net/texlive/ \
-                    https://alpaca.cs.washington.edu/texlive/ \
-                    https://giraffe.cs.washington.edu/texlive/
+master_sites        https://www.ambulatoryclam.net/texlive/
 
 use_xz              yes
 
-checksums           rmd160  3dcba9fe8c93dbba3f2c412b5d80be3b52975183 \
-                    sha256  1085b7b507a2bd08b6523dc132421fbf2c5021f472d578bf2713682f469a7096 \
-                    size    1395552
+checksums           rmd160  6b581068368f557667b30b885e1c7ff710be0bcd \
+                    sha256  c1fa83184ffa9de0c60c7a2ba2a74bab64142b6dcfd8b93e6f4cc75342c35dc4 \
+                    size    1570772
 
 livecheck.type  regex
 livecheck.url   [lindex ${master_sites} 0]

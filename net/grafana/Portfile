@@ -4,7 +4,8 @@ PortSystem          1.0
 PortGroup           golang 1.0
 PortGroup           legacysupport 1.1
 
-go.setup            github.com/grafana/grafana 10.2.0 v
+go.setup            github.com/grafana/grafana 13.3.2 v
+go.toolchain_min    1.27.3
 revision            0
 
 homepage            https://grafana.com
@@ -17,22 +18,19 @@ long_description    Grafana allows you to query, visualize, alert on and \
                     Create, explore, and share dashboards with your team and \
                     foster a data driven culture.
 
-platforms           darwin
 categories          net sysutils
-license             Apache-2
+license             AGPL-3
 
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     {gmail.com:slashapp @slashapp} \
                     openmaintainer
 
-checksums           rmd160  336c12028346091dc805d5bf3f5d137b11b28c40 \
-                    sha256  7fc6f826a24f509eca7ea1e03ab37f90cccdc2dbd4dd05177994bcca3fd95355 \
-                    size    27725561
-
-github.tarball_from archive
+checksums           rmd160  f4e23a0caa0d65ce3ca9d364b88c4c5f8e145dde \
+                    sha256  dd62c63c72fcdf0b334be4dbdc50347559200ad6ca3176e398bf320996d931e3 \
+                    size    53021600
 
 depends_build-append \
-                    path:bin/node:nodejs16 \
+                    path:bin/node:nodejs22 \
                     port:yarn
 
 # Allow fetching deps at build time for now
@@ -80,14 +78,16 @@ destroot.keepdirs-append \
 
 
 destroot {
-    xinstall -m 755 ${worksrcpath}/bin/${goos}-${goarch}/${name} \
+    xinstall -m 755 ${worksrcpath}/bin/${goos}/${goarch}/${name} \
         ${destroot}${prefix}/bin/
 
-    xinstall -m 755 ${worksrcpath}/bin/${goos}-${goarch}/${name}-cli \
-        ${destroot}${prefix}/bin/
-
-    xinstall -m 755 ${worksrcpath}/bin/${goos}-${goarch}/${name}-server \
-        ${destroot}${prefix}/bin/
+    # Upstream's deprecated wrappers for `grafana cli` and `grafana server`
+    foreach wrapper {grafana-cli grafana-server} {
+        xinstall -m 755 ${worksrcpath}/packaging/wrappers/${wrapper} \
+            ${destroot}${prefix}/bin/
+        reinplace "s|\\\$GRAFANA_HOME/bin/grafana|${prefix}/bin/grafana|" \
+            ${destroot}${prefix}/bin/${wrapper}
+    }
 
     xinstall -d -m 755 ${destroot}${grafana_conf_dir}
     xinstall -d -m 755 ${destroot}${grafana_share_dir}
@@ -153,6 +153,8 @@ Once the service is enabled, Grafana will:
 
   - listen by default on: http://localhost:3000
   - write logs to: ${grafana_log_dir}
+  - download its default data source plugins (Prometheus, Loki, MySQL, etc.)
+    into ${grafana_data_dir}/plugins on first start
 
 You will need to run grafana-cli with a custom homepath and config setting.
 Here is an example of doing so to set the admin password:

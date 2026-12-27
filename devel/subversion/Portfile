@@ -3,11 +3,9 @@
 PortSystem          1.0
 
 name                subversion
-version             1.14.2
-revision            1
+version             1.15.0
 
 categories          devel
-platforms           darwin
 maintainers         nomaintainer
 license             Apache-2
 
@@ -20,22 +18,21 @@ homepage            https://subversion.apache.org/
 master_sites        apache:subversion
 use_bzip2           yes
 
-checksums           rmd160  78532f052424f8698f505cbfa3467db53df9d965 \
-                    sha256  c9130e8d0b75728a66f0e7038fc77052e671830d785b5616aad53b4810d3cc28 \
-                    size    8606570
+checksums           rmd160  cca631935a9b743bfbdf09a07bed862bb9173d59 \
+                    sha256  dfb7b1e5270c7def971ccbd5938b0c03b1b5bd60b6674a2d8a74a9560839fb8c \
+                    size    8611559
 
 depends_build-append \
-                    port:pkgconfig
+                    port:gmake \
+                    port:pkgconfig \
+                    port:gettext
 
 depends_lib-append  port:apr \
                     port:apr-util \
                     port:cyrus-sasl2 \
                     port:db48 \
-                    port:dbus \
                     port:expat \
-                    port:gettext \
-                    port:libcomerr \
-                    port:libiconv \
+                    port:gettext-runtime \
                     port:libmagic \
                     port:libutf8proc \
                     port:lz4 \
@@ -46,11 +43,12 @@ depends_lib-append  port:apr \
 depends_run-append  path:share/curl/curl-ca-bundle.crt:curl-ca-bundle
 
 test.run            yes
-test.target         libsvn_test check
+test.cmd            ${prefix}/bin/gmake
+test.target         check
+test.args           SHELL=${prefix}/bin/bash
 test.env            CLEANUP=true
 
-patchfiles          config_impl.h.patch \
-                    dynamic_lookup-11.patch
+patchfiles          config_impl.h.patch
 
 post-patch {
     reinplace "s|__PREFIX__|${prefix}|" ${worksrcpath}/subversion/libsvn_subr/config_impl.h
@@ -74,12 +72,8 @@ pre-test {
         }
     }
 
-    #- System Integrity Protection breaks this :(
-    #- you can run tests after install, but since libsvn_test-1.0.dylib isn't
-    #- installed, many of them fail
-    #- see also http://openradar.appspot.com/22807197
-    #- http://apple.stackexchange.com/questions/215030/el-capitan-make-check-dyld-library-path
-    test.env-append DYLD_LIBRARY_PATH=[join ${x} ":"]
+    # Set this in the command, since MacPorts launches it through SIP-protected /bin/sh.
+    test.cmd [list "DYLD_LIBRARY_PATH=[join ${x} :]" "${prefix}/bin/gmake"]
 }
 
 pre-configure {
@@ -136,14 +130,14 @@ variant mac_os_x_server_mod_dav_svn description {Unsupported - attempt to build 
 variant tools description {Install some optional extra subversion tools} {
     post-destroot {
         xinstall -d -m 0755 ${destroot}${prefix}/share/${name}
-        delete ${worksrcpath}/tools/diff/
-        delete ${worksrcpath}/tools/server-side/mod_dontdothat
-        delete {*}[glob ${worksrcpath}/tools/server-side/*{.o,.lo,.c}]
-        delete ${worksrcpath}/tools/server-side/fsfs-stats
-        delete ${worksrcpath}/tools/server-side/svn-populate-node-origins-index
-        delete ${worksrcpath}/tools/server-side/svn-rep-sharing-stats
-        delete ${worksrcpath}/tools/server-side/svnauthz-validate
         copy ${worksrcpath}/tools ${destroot}${prefix}/share/${name}/tools
+        delete ${destroot}${prefix}/share/${name}/tools/diff/
+        delete ${destroot}${prefix}/share/${name}/tools/server-side/mod_dontdothat
+        delete {*}[glob ${destroot}${prefix}/share/${name}/tools/server-side/*{.o,.lo,.c}]
+        delete ${destroot}${prefix}/share/${name}/tools/server-side/fsfs-stats
+        delete ${destroot}${prefix}/share/${name}/tools/server-side/svn-populate-node-origins-index
+        delete ${destroot}${prefix}/share/${name}/tools/server-side/svn-rep-sharing-stats
+        delete ${destroot}${prefix}/share/${name}/tools/server-side/svnauthz-validate
     }
 }
 

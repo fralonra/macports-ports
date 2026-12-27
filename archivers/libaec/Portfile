@@ -1,18 +1,22 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           gitlab 1.0
+PortGroup           github 1.0
+PortGroup           cmake 1.1
 
-gitlab.instance     https://gitlab.dkrz.de
-gitlab.setup        k202009 libaec 1.1.2 v
+github.setup        MathisRosenhauer libaec 1.1.8 v
 revision            0
 
-maintainers         {takeshi @tenomoto} openmaintainer
+checksums           rmd160  0877424a935d54548f3cd2e16a36d2b7fad6eaf3 \
+                    sha256  660dc7cef65e1749a773439e39b25a7a6cee8f4c6d9739409dea037fac8ff4c7 \
+                    size    3180263
+
+maintainers         nomaintainer
 license             BSD
 categories          archivers science
 description         Adaptive Entropy Coding library
 long_description \
-    Libaec provides fast lossless compression of 1 up to 32 bit wide\
+    ${name} provides fast lossless compression of 1 up to 32 bit wide\
     signed or unsigned integers (samples). The library achieves best\
     results for low entropy data as often encountered in space imaging\
     instrument data or numerical model output from weather or climate\
@@ -20,11 +24,16 @@ long_description \
     supported, they can also be efficiently coded by grouping exponents\
     and mantissa.
 
-checksums           rmd160  8d11b683ee59a31d3fe140f3ee0071f961b346ff \
-                    sha256  8dd74eea399a810433686a2321efcef2149fa6734c8121996aa496621cafd19e \
-                    size    2315289
+# Workaround for "tar: Ignoring malformed pax extended attribute"
+# on older systems (macos <= 10.14)
+# Unknown xattrs make older BSD tar fail
+# Reference: https://trac.macports.org/ticket/73560 ... etc.
+# Currently affecting libaec-1.1.8.tar.gz, file date 2026 Nov 4.
+#---------------------
+if {${os.platform} eq "darwin" && ${os.major} <= 18} {
+    depends_extract port:libarchive
+    extract.post_args | ${prefix}/bin/bsdtar -xf -
+}
 
-use_autoreconf      yes
-autoreconf.args     -fvi
-
-configure.args      --prefix=${prefix}/lib/${name}
+cmake.install_prefix    ${prefix}/lib/${name}
+test.run            yes

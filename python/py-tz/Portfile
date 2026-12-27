@@ -5,7 +5,7 @@ PortGroup           python 1.0
 
 name                py-tz
 python.rootname     pytz
-version             2023.3.post1
+version             2026.5
 revision            0
 
 categories-append   devel
@@ -20,15 +20,14 @@ long_description    pytz brings the Olson tz database into Python. This library 
 
 homepage            https://pypi.python.org/pypi/pytz
 
-checksums           md5 84e6569fcc917b096cca1063819c4ab0 \
-                    rmd160 05b731bdfd054ea22168c9194101983d591e7da4 \
-                    sha256 7b4fddbeb94a1eba4b557da24f19fdf9db575192544270a9101d8509f9f43d7b \
-                    size 316899
+checksums           rmd160  d4c3024364a09f543eb6aa6cfc06c29fc1cee111 \
+                    sha256  fa23724b9c486543b9ff54a327ee7569ac83ade54bb9afd0fc18676620401c86 \
+                    size    318572
 
-python.versions     27 35 36 37 38 39 310 311 312
+python.versions     27 310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    if {${python.version} in "27 35 36"} {
+    if {${python.version} == 27} {
         conflicts   py${python.version}-tz-gae
     }
 

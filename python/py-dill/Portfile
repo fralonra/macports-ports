@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-dill
-version             0.3.7
+version             0.4.1
 revision            0
 
 platforms           {darwin any}
@@ -24,14 +24,20 @@ long_description    \
 
 homepage            https://github.com/uqfoundation/dill
 
-checksums           rmd160  3aecd09a0cf8ebdaa02fff88467523124bad3e60 \
-                    sha256  cc1c8b182eb3013e24bd475ff2e9295af86c1a38eb1aff128dac8962a9ce3c03 \
-                    size    183355
+checksums           rmd160  bad4b44482b577cb52321d156691ec8196f3488e \
+                    sha256  423092df4182177d4d8ba8290c8a5b640c66ab35ec7da59ccfa00f6fa3eea5fa \
+                    size    187315
 
-python.versions     37 38 39 310 311 312
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
+    if {${python.version} == 315} {
+        # backport upstream patches
+        patch.pre_args-replace  -p0 -p1
+        patchfiles  37d2bf717ac7ac110f06be5210f989847959c2cd.diff \
+                    7d56f9614f7dd5b3e60cb34a5a0ab648d58dccd9.diff
+    }
+
     # make sure the tests are run with the correct Python version
     post-patch {
         reinplace "s|python = 'python'|python = '${python.bin}'|g" \
@@ -39,6 +45,8 @@ if {${name} ne ${subport}} {
     }
 
     test.run        yes
+    depends_test    port:py${python.version}-numpy
+
     python.test_framework
     test.dir        ${build.dir}/dill/tests
     test.cmd        ${python.bin} __main__.py

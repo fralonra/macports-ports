@@ -3,7 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/sigstore/cosign 2.2.2 v
+go.setup            github.com/sigstore/cosign 3.1.7 v
+go.toolchain_min    1.27.3
 revision            0
 
 categories          security
@@ -15,36 +16,44 @@ long_description    \
     Container Signing, Verification and Storage in an OCI registry. Cosign \
     aims to make signatures invisible infrastructure.
 
-checksums           rmd160  c6cbc408d9aff8521b61974c18a76410bcf1cc91 \
-                    sha256  6003af3ab0636aa1567ea7c6be7ab2fceeec96e2063cc169cc71156124514eed \
-                    size    846071
+checksums           rmd160  8ef9acf128b759c412485a32176aabc04b64da87 \
+                    sha256  e938433179f2aef9ae8a24cb26bdb06e75714d407795630e26122b9f97151b88 \
+                    size    994108
 
 # FIXME: This port currently can't be built without allowing go mod to fetch
 go.offline_build no
 
-build.cmd           make
-build.pre_args      GIT_VERSION="${version}" \
-                    GIT_TAG="build from tarball" GIT_HASH="" GIT_TREESTATE=""
-build.target        cosign
+build.args-append   -ldflags \"-X sigs.k8s.io/release-utils/version.gitVersion=${version}\
+                               -X sigs.k8s.io/release-utils/version.gitCommit="macports-release" \
+                               -X sigs.k8s.io/release-utils/version.gitTreeState="clean" \
+                               -X sigs.k8s.io/release-utils/version.buildDate=\"
+
+build.post_args-append \
+                    ./cmd/${name}
+
+build.env-append    CGO_ENABLED=0
+
+post-build {
+    foreach shell {bash fish zsh} {
+        system -W ${worksrcpath} "./${name} completion ${shell} > ${name}.${shell}"
+    }
+}
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/cosign ${destroot}${prefix}/bin/
 
+    foreach {shell completion_path} [list \
+        bash    share/bash-completion/completions/${name} \
+        fish    share/fish/vendor_completions.d/${name}.fish \
+        zsh     share/zsh/site-functions/_${name}
+    ] {
+        xinstall -d ${destroot}${prefix}/[file dirname ${completion_path}]
+        xinstall -m 0644 ${worksrcpath}/${name}.${shell} ${destroot}${prefix}/${completion_path}
+    }
     xinstall -d ${destroot}${prefix}/share/doc/${name}
     xinstall -m 0644 -W ${worksrcpath} \
-        CHANGELOG.md COPYRIGHT.txt EXAMPLES.md FUN.md \
-        KEYLESS.md KMS.md LICENSE TOKENS.md USAGE.md \
+        CHANGELOG.md COPYRIGHT.txt LICENSE \
         ${destroot}${prefix}/share/doc/${name}
-}
-
-variant sget description {sget command for safer, automatic verification of signatures and integration with transparency log Rekor} {
-    post-build {
-        system -W ${worksrcpath} "${build.env} ${go.bin} build ./cmd/sget"
-    }
-    post-destroot {
-        xinstall -m 0755 ${worksrcpath}/sget \
-            ${destroot}${prefix}/bin/
-    }
 }
 
 github.livecheck.regex  "(\\d+(?:\\.\\d+)+)"

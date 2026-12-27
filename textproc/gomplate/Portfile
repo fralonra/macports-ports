@@ -3,9 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/hairyhenderson/gomplate 3.11.6 v
-go.package          github.com/hairyhenderson/gomplate/v3
-github.tarball_from archive
+go.setup            github.com/hairyhenderson/gomplate 5.3.2 v
+go.package          github.com/hairyhenderson/gomplate/v5
+go.offline_build    no
+go.toolchain_min    1.26.0
 revision            0
 
 description         \
@@ -23,11 +24,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  da44f9f2c0b6c4e6297cdb11a4e0e1b8a0256800 \
-                    sha256  fba514c022e8d797a950b43e3d4e47bf5a546ed95492651a22d95cdf2f614bfd \
-                    size    561693
-
-go.offline_build no
+checksums           rmd160  b9d9c284a1bf6eb6fcf3ed1c782fba51214fd5fa \
+                    sha256  f38076957cc5f086a8a79cd595c4d4326ff6b6019c0e6de2392b987a61d4a61f \
+                    size    715347
 
 build.cmd           make
 build.pre_args-append \

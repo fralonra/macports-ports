@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/mrusme/neonmodem 1.0.4 v
-github.tarball_from archive
+go.setup            github.com/mrusme/neonmodem 2.1.0 v
+go.offline_build    no
+go.toolchain_min    1.27.3
 revision            0
 
 homepage            https://neonmodem.com
@@ -19,15 +20,15 @@ long_description    \
 
 categories          net
 installs_libs       no
-license             GPL-3
+# SEGV License 1.1 includes restrictions on use.
+license             Restrictive
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  707a67beefe509bf23c86056d72a16d20dda90d1 \
-                    sha256  8af5151395bcc7080d32d9a921b79b1b3e862de6df92412285f3f21eb0771109 \
-                    size    2162141
+checksums           rmd160  89110898361fa3f8515a8536b294b5a44265d947 \
+                    sha256  dda3ffec09c349179e72e282444ed95d87da1e2645be847dde07c162ba7f65f7 \
+                    size    2336949
 
-go.offline_build no
 build.cmd           make
 build.pre_args      VERSION="${github.tag_prefix}${version}"
 build.args          build

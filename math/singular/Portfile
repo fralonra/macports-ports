@@ -3,18 +3,17 @@
 PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           legacysupport 1.1
-PortGroup           compiler_blacklist_versions 1.0
 
 # clock_gettime
 legacysupport.newest_darwin_requires_legacy 15
 
-github.setup        Singular Singular 4-3-2p10 Release-
+github.setup        Singular Singular 4-4-1p5 Release-
+github.tarball_from archive
 name                singular
 revision            0
 version             [string map {- .} ${github.version}]
 categories          math
-platforms           darwin
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 license             {GPL-2 GPL-3}
 description         the Singular computer algebra system
 long_description \
@@ -23,9 +22,14 @@ long_description \
     geometry, and singularity theory.
 homepage            https://www.singular.uni-kl.de/
 
-checksums           rmd160  95b404d9a59a5f4ce25f07e7513b403aea48037f \
-                    sha256  2f686b9c1752999a12dddfadc3fc282cc0ac7fdafcb053ac58aa5ebe54ad327f \
-                    size    13762803
+checksums           rmd160  820de97967786ee6db6bf2bdad3973a5a2762cff \
+                    sha256  0686af6afec4c745d2f4193330ba3cfbcf5e36db6635df1cb1fd013c756cb307 \
+                    size    13838661
+
+# Fix omalloc memory corruption on arm64 macOS 26.2+ (16K pages)
+# https://github.com/Singular/Singular/issues/1316
+# https://github.com/Singular/Singular/pull/1356
+patchfiles          patch-omalloc-arm64-macos26.diff
 
 # clang: error: unknown argument: '-fno-delete-null-pointer-checks'
 # https://trac.macports.org/ticket/65804

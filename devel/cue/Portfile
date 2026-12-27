@@ -3,7 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/cue-lang/cue 0.7.0 v
+go.setup            github.com/cue-lang/cue 0.18.1 v
+go.offline_build    no
+go.toolchain_min    1.26.0
 go.package          cuelang.org/go
 revision            0
 
@@ -21,24 +23,22 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  8d2fccb6081d87a8195f87124ee678b14fdc05eb \
-                    sha256  38c4f0afce44809891dc8dcfcd21ce9903d61c56801cd9a12b299a5ddb0a4e5d \
-                    size    1504875
+fetch.type          git
 
-# Allow Go to download dependencies at build time
-go.offline_build no
+depends_build-append \
+                    port:goreleaser
 
-build.pre_args-append \
-    -ldflags=\"-X ${go.package}/cmd/cue/cmd.version=${version}\" \
-    -o ./_dist/${name}
-build.args          ./cmd/${name}
+# Build config adapted from upstream's internal/ci/goreleaser/goreleaser.cue.
+patchfiles          patch-goreleaser.diff
 
-github.livecheck.regex  {([0-9.]+)}
-
-pre-build {
-    file mkdir ${worksrcpath}/_dist
-}
+build.cmd           ${prefix}/bin/goreleaser build
+build.args          --single-target \
+                    --skip=validate \
+                    --clean \
+                    --output ${workpath}/${name}
 
 destroot {
-    xinstall -m 0755 ${worksrcpath}/_dist/${name} ${destroot}${prefix}/bin/
+    xinstall -m 0755 ${workpath}/${name} ${destroot}${prefix}/bin/
 }
+
+github.livecheck.regex  {([0-9.]+)}

@@ -1,13 +1,17 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           legacysupport 1.1
+
+# _clock_gettime
+legacysupport.newest_darwin_requires_legacy 15
 
 name                execline
-version             2.9.4.0
+version             2.10.0.0
 revision            0
 categories          lang
 license             ISC
-maintainers         nomaintainer
+maintainers         @bjornpagen openmaintainer
 description         non-interactive scripting language
 
 long_description \
@@ -25,12 +29,20 @@ master_sites        ${homepage}
 
 depends_build       port:skalibs
 
-checksums           rmd160  ae6a2b494d4a903bca75b2d20be331e78ddb8802 \
-                    sha256  9ab55d561539dfa76ff4a97906fa995fc4a288e3de5225cb1a9d8fa9e9ebc49b \
-                    size    110097
+checksums           rmd160  70848586080024b5e11651904c653555920dcf27 \
+                    sha256  561be2ce578604644e2263a889bbdf4736e7980401ee88556a7f9017c166dbab \
+                    size    118300
 
-configure.args      --disable-shared \
-                    --with-lib=${prefix}/lib/skalibs
+depends_build-append \
+                    port:pkgconfig
+
+# Keep the kernel point release out of the recorded target; --build must match
+# --target or configure cross-compiles. https://trac.macports.org/ticket/74350
+configure.args-append \
+                    --enable-pkgconfig \
+                    --with-pkgconfig \
+                    --build=${build_arch}-apple-darwin${os.major} \
+                    --target=${build_arch}-apple-darwin${os.major}
 
 post-destroot {
     set docdir ${prefix}/share/doc/${name}
@@ -40,7 +52,6 @@ post-destroot {
         COPYING \
         NEWS \
         README \
-        README.macos \
         ${destroot}${docdir}
     xinstall -m 0644 {*}[glob ${worksrcpath}/doc/*.html] \
         ${destroot}${docdir}

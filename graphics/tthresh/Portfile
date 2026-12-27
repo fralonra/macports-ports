@@ -5,10 +5,12 @@ PortGroup           cmake 1.1
 PortGroup           github 1.0
 
 github.setup        rballester tthresh 02df038c6eb9e8003201cb1bd82c678387e4b4ec
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 version             2023.07.12
 categories          graphics
 license             LGPL-3
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         C++ compressor for multidimensional grid data using the Tucker decomposition
 long_description    {*}${description}
 checksums           rmd160  5e803fca05f570b94941572a4cbea20b32f3d30c \

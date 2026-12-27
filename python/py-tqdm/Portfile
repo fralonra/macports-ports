@@ -4,15 +4,15 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-tqdm
-version             4.66.1
+version             4.70.1
 revision            0
+
 categories-append   devel
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
 
-python.versions     37 38 39 310 311 312
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -21,9 +21,9 @@ long_description    {*}${description}
 
 homepage            https://github.com/tqdm/tqdm
 
-checksums           rmd160  d421821b7d3697eb4f494c188796baaf03d12e01 \
-                    sha256  d88e651f9db8d8551a62556d3cff9e3034274ca5d66e93197cf2490e2dcb69c7 \
-                    size    169147
+checksums           rmd160  35f77778b43f876a3eb82f0160d79c44340c35b3 \
+                    sha256  cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4 \
+                    size    171846
 
 if {${name} ne ${subport}} {
     depends_build-append \

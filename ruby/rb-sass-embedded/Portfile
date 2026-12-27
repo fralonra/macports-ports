@@ -1,0 +1,41 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           ruby 1.0
+
+ruby.branches       3.4 3.3 3.2 3.1
+ruby.setup          sass-embedded 1.109.0 gem {} rubygems
+categories-append   www
+license             MIT
+maintainers         nomaintainer
+description         Use Dart Sass compiler from Ruby
+long_description    A Ruby library that will communicate with the Dart Sass \
+                    compiler using the Embedded Sass protocol.
+homepage            https://github.com/sass-contrib/sass-embedded-host-ruby
+
+# The source gem builds a native extension whose Rakefile downloads the
+# dart-sass binary from GitHub at build time
+# (https://trac.macports.org/ticket/74205).
+# Since we need a binary anyway, use the precompiled platform gems
+# instead so that we do not fetch during the build phase.
+supported_archs     x86_64 arm64
+universal_variant   no
+
+if {${configure.build_arch} eq "arm64"} {
+    set gem_platform    arm64-darwin
+    checksums           rmd160  5e461e2a43031308ee640ea3728fddaec0e9916e \
+                        sha256  200cddff1a57168386325a13c4978b7e73950c8b98a080f35e01a05d44b84a89 \
+                        size    4230656
+} else {
+    set gem_platform    x86_64-darwin
+    checksums           rmd160  e58f4d7daf9f82ab31ac9b2f966c2b4be2a6f1fe \
+                        sha256  0499bef41ba97df4b1ea60aa0612eacc104405669220d0941733e50438caf1d9 \
+                        size    4468224
+}
+distname            sass-embedded-${version}-${gem_platform}
+worksrcdir          sass-embedded-${version}
+
+if {${name} ne ${subport}} {
+    depends_run-append \
+                    port:rb${ruby.suffix}-protobuf
+}

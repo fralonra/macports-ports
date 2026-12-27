@@ -1,13 +1,14 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           perl5 1.0
 PortGroup           github 1.0
 
-github.setup        so-fancy diff-so-fancy 1.4.4 v
+github.setup        so-fancy diff-so-fancy 1.4.14 v
 revision            0
-checksums           rmd160  d6000469b42525382fb4ffd627e1936ff6ddac84 \
-                    sha256  14ded2376a20ce089952c64a2894afeb70ff0b77e5d7b661eb1c973820208e59 \
-                    size    40934
+checksums           rmd160  7fec4245b2ec4c61d5c9d63ffa52159c2602575b \
+                    sha256  98b2eb61c132f411d6005962ca14c3b5c537770bb283eef2c92dfef196f70983 \
+                    size    70732
 
 categories          textproc
 supported_archs     noarch
@@ -33,6 +34,13 @@ extract {
 }
 
 use_configure       no
+
+perl5.branches      5.34
+depends_run-append  port:perl${perl5.major}
+
+post-patch {
+    reinplace "s|/usr/bin/env perl|${perl5.bin}|" ${worksrcpath}/${name}
+}
 
 build {}
 

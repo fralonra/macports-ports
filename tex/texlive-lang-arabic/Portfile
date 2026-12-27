@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-arabic
-version             66115
+version             78101
 revision            0
 
 categories          tex
@@ -13,24 +13,24 @@ license             Copyleft Permissive
 description         TeX Live: Arabic
 long_description    Support for Arabic and Persian.
 
-checksums           texlive-lang-arabic-66115-run.tar.xz \
-                    rmd160  30dda6a1b5c93e386930cd2c14e41171f1b1a780 \
-                    sha256  1c9070a39e8e84c0d8adcdbd0e49edf7edbcce10bf3c5b3ca4846b26b6751ab0 \
-                    size    27143512 \
-                    texlive-lang-arabic-66115-doc.tar.xz \
-                    rmd160  605a46f65af201445e5fd5816a34682beb7cefeb \
-                    sha256  2fb50d421925a42960e48195b451700c6d1968e7e0f0f6b9277c6a211e8864be \
-                    size    21752548 \
-                    texlive-lang-arabic-66115-src.tar.xz \
-                    rmd160  5f8fef991ba12785c704abe7921be49baca61472 \
-                    sha256  279968be5e0e1a7435a5279c7b0ca1b097757264492fa2180145fca505d66cba \
-                    size    274424
+checksums           texlive-lang-arabic-78101-run.tar.xz \
+                    rmd160  f57e5264ee2642308ae7d1fc81a44213cd054c9e \
+                    sha256  0f003f24571914af18bcec19740ee883d0ae54acd13ef6aaaf40d6361a584445 \
+                    size    6806528 \
+                    texlive-lang-arabic-78101-doc.tar.xz \
+                    rmd160  641ffdae04bf31057f67d151cc77d8b8a9c7ec0d \
+                    sha256  89b77f649fe75b28277d3ff97ff70062361fdda4f64c9631c1e583afb4671504 \
+                    size    22713540 \
+                    texlive-lang-arabic-78101-src.tar.xz \
+                    rmd160  11f84623b5a1a62a03a797b3eda9345d2c4df202 \
+                    sha256  af2913e16a9e8b20cdae0d51fc771c87f456199eccd1873fd8d7c64e6bb9821c \
+                    size    272152
 
 depends_lib         port:texlive-basic
 
 texlive.languages      \
-    {arabic zerohyph.tex 2 3 {} {} {} {} } \
-    {farsi zerohyph.tex 2 3 {persian} {} {} {} }
+    {arabic hyph-ar.tex 0 0 {} {} {} {} } \
+    {farsi hyph-fa.tex 0 0 {persian} {} {} {} }
 
 texlive.maps      \
     {Map arabi.map} \

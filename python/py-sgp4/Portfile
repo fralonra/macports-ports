@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-sgp4
-version             2.23
+version             2.27
 revision            0
+
 categories-append   science
 platforms           darwin
 license             MIT
@@ -19,12 +20,8 @@ long_description    \
     from a source like Celestrak.  Algorithm described in paper \
     AIAA 2006-6753\; see http://goo.gl/OaVlLh
 
-checksums           rmd160  dd99640a84a1bacbe9046e4168d5ccd91c9b4ed9 \
-                    sha256  d8addc53a2fb9f88dee6bfd401d2865b014cc0b57bf2cee69bdee8d9685d5429 \
-                    size    176937
+checksums           rmd160  c0d644cd9bdd2b35c07f685e7f49a60b2ff88ccb \
+                    sha256  06d37247c6985739b707b8b39b6b83e06e8af783b2531e31965501ba983985f9 \
+                    size    180401
 
-python.versions     38 39 310 311
-
-if {${name} ne ${subport}} {
-	depends_lib-append  port:py${python.version}-setuptools
-}
+python.versions     310 311 312 313 314 315

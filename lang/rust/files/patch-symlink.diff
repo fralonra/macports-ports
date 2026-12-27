@@ -1,0 +1,14 @@
+--- src/bootstrap/src/core/session.rs
++++ src/bootstrap/src/core/session.rs
+@@ -1546,6 +1546,11 @@
+                 metadata = t!(fs::metadata(&src), format!("target = {}", src.display()));
+             } else {
+                 let link = t!(fs::read_link(src));
++                if dst.is_dir() {
++                    t!(fs::remove_dir_all(&dst));
++                } else if dst.exists() {
++                    t!(fs::remove_file(dst));
++                }
+                 if is_symlink_dir(&metadata) {
+                     t!(symlink_dir(&self.config, &link, dst));
+                 } else {

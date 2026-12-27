@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+github.setup        testssl testssl.sh 3.2.5 v
+github.tarball_from archive
+name                testssl
+revision            0
+categories          security
+platforms           any
+supported_archs     noarch
+license             GPL-2
+maintainers         {makr @mohd-akram} openmaintainer
+
+description         Test TLS/SSL encryption anywhere on any port
+
+long_description    testssl.sh is a free command line tool which checks a \
+                    server's service on any port for the support of TLS/SSL \
+                    ciphers, protocols as well as some cryptographic flaws.
+
+homepage            https://testssl.sh
+
+checksums           rmd160  e33f8877eabaae53e6d91e19aeb9eee75b109f8e \
+                    sha256  23bb53d50ae093b89631e9fff547c087f632bf35f7a3d7dc78dd4ffff56cd779 \
+                    size    7023543
+
+use_configure       no
+build               {}
+
+destroot {
+    xinstall -d ${destroot}${prefix}/libexec/${name}
+    copy ${worksrcpath}/testssl.sh ${worksrcpath}/etc \
+        ${destroot}${prefix}/libexec/${name}
+    ln -s ../libexec/${name}/testssl.sh ${destroot}${prefix}/bin/testssl.sh
+    copy ${worksrcpath}/doc/testssl.1 ${destroot}${prefix}/share/man/man1/
+}
+
+github.livecheck.regex  {([0-9.]+)}

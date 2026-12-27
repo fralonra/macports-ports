@@ -3,11 +3,11 @@
 PortSystem          1.0
 
 name                libgphoto2
-version             2.5.31
+version             2.5.34
 revision            0
-checksums           rmd160  8153d24c2d4cfe9e850eee21d7d3d11725c95f39 \
-                    sha256  4f81c34c0b812bee67afd5f144940fbcbe01a2055586a6a1fa2d0626024a545b \
-                    size    7888497
+checksums           rmd160  b0abc97bb27d6567b1e0b1ebb4b00188750b4f7f \
+                    sha256  5df9e774eb4ab6087a193afff84dcafe9f666e3443fe29e73e6779f659ff7f28 \
+                    size    8802205
 
 categories          devel
 maintainers         {ryandesign @ryandesign} openmaintainer
@@ -25,7 +25,7 @@ use_bzip2           yes
 depends_build       path:bin/pkg-config:pkgconfig
 
 depends_lib         port:curl \
-                    path:bin/dbus-daemon:dbus \
+                    port:dbus \
                     port:gettext \
                     path:include/turbojpeg.h:libjpeg-turbo \
                     port:libexif \
@@ -37,7 +37,8 @@ depends_lib         port:curl \
 
 patchfiles          static_assert.patch
 
-configure.args      --with-drivers=all \
+configure.args      --disable-silent-rules \
+                    --with-drivers=all \
                     --with-libexif=${prefix} \
                     ac_cv_prog_AWK=/usr/bin/awk \
                     ac_cv_path_RSYNC=no

@@ -3,29 +3,36 @@
 PortSystem          1.0
 PortGroup           github 1.0
 
-github.setup        confluentinc librdkafka 2.3.0 v
+github.setup        confluentinc librdkafka 2.16.0 v
 revision            0
 
 categories          net
-platforms           darwin
 license             BSD
 maintainers         {@alexeyt820 gmail.com:alexey.trenikhin+macports} openmaintainer
 description         The Apache Kafka C/C++ library
 long_description    Full Apache Kafka protocol support, including producer and consumer
 
-checksums           sha256  2d49c35c77eeb3d42fa61c43757fcbb6a206daa560247154e60642bcdcc14d12 \
-                    rmd160  9f7373468dc7866f985fbbc08c377884cf4f1f01 \
-                    size    4380862
+checksums           sha256  e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231 \
+                    rmd160  a2c4930c4834b9f302707f4e51a48ba5d7bc4129 \
+                    size    5358616
+github.tarball_from archive
 
-configure.args-append   --disable-zstd \
+# https://github.com/confluentinc/librdkafka/issues/4759
+patchfiles-append   patch-unbreak-configure.diff
+
+configure.args-append   --disable-curl \
+                        --disable-gssapi \
                         --disable-lz4-ext \
                         --disable-ssl \
-                        --disable-gssapi \
                         --disable-syslog \
-                        --disable-curl
-depends_build-append    port:pkgconfig
+                        --disable-zstd
+
+depends_build-append    path:bin/pkg-config:pkgconfig
 depends_lib-append      port:zlib
-                    
+
+# rdkafka_queue.h: error: thread-local storage not supported for this target
+compiler.thread_local_storage yes
+
 if {[string match *clang* ${configure.cxx}] && ${configure.cxx_stdlib} ne "" && ${os.major} < 22} {
     configure.ldflags-append -stdlib=${configure.cxx_stdlib}
 }

@@ -4,35 +4,31 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-hanko-certvalidator
-python.rootname     pyhanko-certvalidator
-version             0.26.3
+python.rootname     pyhanko_certvalidator
+version             0.33.2
 revision            0
+
+license             MIT
+maintainers         nomaintainer
+description         Validates X.509 certificates and paths, forked from \
+                    wbond/certvalidator
+long_description    {*}${description}
+homepage            https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator
 
 supported_archs     noarch
 platforms           {darwin any}
 
-license             MIT
-maintainers         {@catap korins.ky:kirill} openmaintainer
+checksums           rmd160  2e4a7408cb70abe0816730bc83ce5f51671fd659 \
+                    sha256  86044f9491cbcb93b970c30424abe496c7e1e4305b8ec78197d3ea0c2768f390 \
+                    size    609403
 
-description         Validates X.509 certificates and paths, forked from \
-                    wbond/certvalidator
-long_description    {*}${description}
-
-homepage            https://pypi.org/project/pyhanko-certvalidator
-
-checksums           rmd160  a2f06306d28e85d5d797f59919d919011622c913 \
-                    sha256  47fba8e9dbf846d766f2e0a453572dd4b25b2f1397847a31fe892c8eb00391f5 \
-                    size    102722
-
-python.versions     310 311 312
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    # See: https://github.com/MatthiasValvekens/certomancer/issues/10
-    depends_build-append \
-                    port:py${python.version}-pytest-runner
-
     depends_lib-append \
+                    port:py${python.version}-aiohttp \
                     port:py${python.version}-asn1crypto \
+                    port:py${python.version}-certifi \
                     port:py${python.version}-cryptography \
                     port:py${python.version}-oscrypto \
                     port:py${python.version}-requests \

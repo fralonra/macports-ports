@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/terraform-linters/tflint 0.50.1 v
-github.tarball_from archive
+go.setup            github.com/terraform-linters/tflint 0.66.0 v
+go.offline_build    no
+go.toolchain_min    1.26.3
 revision            0
 
 description         \
@@ -19,11 +20,10 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  7aef43e35c566e402cfc6715368aced9f0876602 \
-                    sha256  ef019d3602cb6eae33443c619230b28eb47368126337f6d496a2060b7ab3f950 \
-                    size    1317399
+checksums           rmd160  f40ebbfbf9186b61c267ba6502a43c77e6025427 \
+                    sha256  e67efd787f18bbcec641a9799f983bf1965a891fc77dc8cec5b9a24681daa7b6 \
+                    size    1397630
 
-go.offline_build no
 build.cmd           make
 build.args          build
 

@@ -13,7 +13,9 @@ if {${subport} eq ${name}} {
                     sha256  9f3b99c8b778455165b4525f21505e86c7ff565f3ac319e19733d810194135df \
                     size    3332299
 
-    homepage        https://youtube-dl.org
+    homepage        https://${github.author}.github.io/${github.project}/
+
+    python.pep517_backend setuptools
 
     set symlinks [list \
         etc/bash_completion.d/${subport}.bash-completion \
@@ -35,14 +37,21 @@ if {${subport} eq ${name}} {
 }
 
 subport yt-dlp {
-    github.setup    yt-dlp ${subport} 2023.12.30
+    github.setup    yt-dlp ${subport} 2026.12.12
     revision        0
-    checksums       rmd160  3f83bb979100f80a386597cf5f56b3b9e67c7bab \
-                    sha256  5408fe5d12cd1c430ee10346770e3d60baad5c63a38b41c8967005e4956780a7 \
-                    size    5402838
-
+    checksums       rmd160  964172eaff2db6fab0b86bdd8009d87627132728 \
+                    sha256  8376e3b29d340851a8e17fe1d061dc78c9e9ff137f0e3bc21581105039acec25 \
+                    size    6048678
     dist_subdir     ${subport}/${version}
     distname        ${subport}
+
+    python.pep517_backend hatch
+
+    variant js_runtime description {add yt-dlp-ejs and javascript runtime dependency} {
+        depends_run-append port:yt-dlp-ejs
+    }
+
+    default_variants +js_runtime
 
     set symlinks [list \
         share/bash-completion/completions/${subport} \
@@ -53,7 +62,8 @@ subport yt-dlp {
 }
 
 categories          net
-maintainers         {ryandesign @ryandesign}
+maintainers         {@akierig fastmail.de:akierig} \
+                    {ryandesign @ryandesign}
 supported_archs     noarch
 platforms           {darwin any}
 license             public-domain
@@ -99,29 +109,27 @@ variant ffmpeg description {Add ffmpeg dependency, used to extract audio} {
 
 default_variants    +ffmpeg
 
-variant python38 conflicts python39 python310 python311 python312 description {Use Python 3.8} {}
-variant python39 conflicts python38 python310 python311 python312 description {Use Python 3.9} {}
-variant python310 conflicts python38 python39 python311 python312 description {Use Python 3.10} {}
-variant python311 conflicts python38 python39 python310 python312 description {Use Python 3.11} {}
-variant python312 conflicts python38 python39 python310 python311 description {Use Python 3.12} {}
+variant python311 conflicts python312 python313 python314 python315 description {Use Python 3.11} {}
+variant python312 conflicts python311 python313 python314 python315 description {Use Python 3.12} {}
+variant python313 conflicts python311 python312 python314 python315 description {Use Python 3.13} {}
+variant python314 conflicts python311 python312 python313 python315 description {Use Python 3.14} {}
+variant python315 conflicts python311 python312 python313 python314 description {Use Python 3.15} {}
 
-if {![variant_isset python38] && ![variant_isset python39] && ![variant_isset python310] && ![variant_isset python311] && ![variant_isset python312]} {
-    default_variants +python312
+if {![variant_isset python311] && ![variant_isset python312] && ![variant_isset python313] && ![variant_isset python314] && ![variant_isset python315]} {
+    default_variants +python315
 }
 
-if {[variant_isset python38]} {
-    python.default_version  38
-} elseif {[variant_isset python39]} {
-    python.default_version  39
-} elseif {[variant_isset python310]} {
-    python.default_version  310
-} elseif {[variant_isset python311]} {
+if {[variant_isset python311]} {
     python.default_version  311
 } elseif {[variant_isset python312]} {
     python.default_version  312
+} elseif {[variant_isset python313]} {
+    python.default_version  313
+} elseif {[variant_isset python314]} {
+    python.default_version  314
+} elseif {[variant_isset python315]} {
+    python.default_version  315
 }
-
-depends_build-append        port:py${python.version}-setuptools
 
 # WARNING: hlsnative has detected features it does not support, extraction will be delegated to ffmpeg
 depends_lib-append          port:py${python.version}-pycryptodome

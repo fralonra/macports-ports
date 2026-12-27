@@ -2,12 +2,13 @@
 
 PortSystem      1.0
 PortGroup       clang_dependency 1.0
+PortGroup       github 1.0
 
-name            xz
-version         5.4.5
-checksums       rmd160  3672163b6d47daf53e7ad38ad1a002a370896f53 \
-                sha256  8ccf5fff868c006f29522e386fb4c6a1b66463fbca65a4cfc3c4bd596e895e79 \
-                size    2178771
+epoch           1
+github.setup    tukaani-project xz 5.8.5 v
+checksums       rmd160  00951b7ebee1a5a40d8a2e39e19000c7e7208718 \
+                sha256  68510a9bfaf7ab6b76d2020dcbe1500d8d242b2f5fcb1402e18d31e3b8b58273 \
+                size    2246501
 
 categories      archivers
 # some executables are GPL, libs and everything else are public domain
@@ -22,7 +23,9 @@ XZ utils consist of a few relatively separate submodules: \
 \n* Scripts to ease grepping, diffing and viewing (lz*grep, lzdiff/lzcmp, lzmore/lzless)
 
 homepage        https://tukaani.org/xz/
-master_sites    sourceforge:project/lzmautils
+master_sites-append \
+                sourceforge:project/lzmautils
+
 use_bzip2       yes
 
 if {${subport} eq ${name}} {
@@ -37,9 +40,7 @@ if {${subport} eq ${name}} {
     # document that we always need legacy symlinks now that "lzmautils" refers here
     configure.args-append --enable-lzma-links
 
-    livecheck.url   ${homepage}
-    livecheck.type  regexm
-    livecheck.regex xz-(\[0-9.a-z\]*)${extract.suffix}
+    github.livecheck.regex  {([0-9.]+)}
 } else {
     livecheck.type  none
 }
@@ -50,7 +51,9 @@ subport ${name}-bootstrap {
 
     # Avoid macports-clang dep (doesn't use C++ anyway)
     configure.cxx_stdlib
-    compiler.whitelist      clang llvm-gcc-4.2 gcc-4.2 apple-gcc-4.2
+    compiler.whitelist      clang gcc-4.2 apple-gcc-4.2
+    # Hangs extracting archives when built with Xcode 3.2.6 clang
+    compiler.blacklist      {clang < 100}
 
     # sterilize MacPorts build environment; we want nothing picked up from MP prefix
     compiler.cpath
@@ -78,14 +81,6 @@ subport ${name}-bootstrap {
     # Don't install manpages
     destroot.args           dist_man_MANS=
 
-    notes "
-To use this bootstrap version of xz instead of the default xz, add the \
-following lines to the Portfile:
-
-depends_extract     port:xz-bootstrap
-extract.suffix      .tar.xz
-extract.cmd         \$\{prefix\}/libexec/${subport}/bin/xz
-"
 }
 if {${os.platform} eq "darwin" && ${os.major} < 11 && ${cxx_stdlib} eq "libc++"} {
     # This port is in the dependency chain for clang 3.7 and later
@@ -95,4 +90,6 @@ if {${os.platform} eq "darwin" && ${os.major} < 11 && ${cxx_stdlib} eq "libc++"}
 # the internal "check.h" header conflicts with port check's <check.h>
 configure.cppflags -I${worksrcpath}/src/liblzma/check -I${prefix}/include
 
-configure.checks.implicit_function_declaration.whitelist-append strchr
+configure.checks.implicit_function_declaration.whitelist-append \
+                        alignof \
+                        strchr

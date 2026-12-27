@@ -1,17 +1,15 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           meson 1.0
 PortGroup           legacysupport 1.1
-PortGroup           boost 1.0
 
 name                mpd
-version             0.23.8
-revision            7
-checksums           rmd160  45cc623a1029b010197a0233fe5ebb5f6e5fc5c4 \
-                    sha256  86bb569bf3b519821f36f6bb5564e484e85d2564411b34b200fe2cd3a04e78cf \
-                    size    773280
+version             0.24
+revision            1
+checksums           rmd160  813705fadf7e0b5b93fd841934927042d878ba51 \
+                    sha256  1c828a290816d540fb2dec90f78044b55ff5ef8b49dd47a639ac34e3e5226bc5 \
+                    size    1015904
 
 categories          audio
 license             GPL-2+ LGPL-2.1
@@ -30,21 +28,15 @@ set branch          [join [lrange [split ${version} .] 0 1] .]
 master_sites        https://www.musicpd.org/download/${name}/${branch}/
 use_xz              yes
 
-set python_branch   3.10
+set python_branch   3.13
 set python_version  [string map {. {}} ${python_branch}]
 
-# TODO: Migrate to later version, once upstream supports
-set port_libfmt     libfmt8
+set port_libfmt     libfmt11
 
 depends_build-append \
-    port:pkgconfig \
-    port:py${python_version}-sphinx
-
-# this port only uses boost headers during build
-# and does not link with any boost libraries
-# no need to rebuild due to boost library ABI changes
-#boost.version 1.71
-boost.depends_type build
+    path:bin/pkg-config:pkgconfig \
+    port:py${python_version}-sphinx \
+    port:py${python_version}-sphinx_rtd_theme
 
 depends_lib \
     port:audiofile \
@@ -137,7 +129,7 @@ configure.args \
 configure.cflags-append -I${prefix}/include
 
 # Wrap the macOS12 functions, may be added into legacy-support see PR49
-if {${os.major} < 21} {
+if {${os.platform} eq "darwin" && ${os.major} < 21} {
     configure.cflags-prepend        -isystem ${filespath}/wrappers
     configure.cxxflags-prepend      -isystem ${filespath}/wrappers
     configure.objcflags-prepend     -isystem ${filespath}/wrappers
@@ -246,11 +238,7 @@ configure.env-append \
 build.env-append    {*}${configure.env}
 destroot.env-append {*}${configure.env}
 
-# requires support for C++17.
-compiler.cxx_standard   2017
-
-# Won't compile with anything below Xcode12
-compiler.blacklist-append {clang < 1200}
+compiler.cxx_standard   2020
 
 if {${os.platform} eq "darwin" && ${os.major} > 8} {
     set mpduser       _mpd
@@ -258,7 +246,6 @@ if {${os.platform} eq "darwin" && ${os.major} > 8} {
     set mpduser       mpd
 }
 
-# Create new user for mpd:
 add_users ${mpduser} group=${mpduser} realname=Music\ Player\ Daemon
 
 startupitem.create  yes
@@ -268,14 +255,13 @@ destroot.keepdirs   ${destroot}${prefix}/var/lib/mpd/music \
     ${destroot}${prefix}/var/lib/mpd/playlists \
     ${destroot}${prefix}/var/log/mpd
 post-destroot {
-    # ensure ${prefix}/var/[lib/mpd/[music,playlists],log/mpd] exist
-    xinstall -m 755 -o ${mpduser} -g ${mpduser} -d \
+    xinstall -m 0755 -o ${mpduser} -g ${mpduser} -d \
     ${destroot}${prefix}/var/lib/mpd \
     ${destroot}${prefix}/var/lib/mpd/music \
     ${destroot}${prefix}/var/lib/mpd/playlists \
     ${destroot}${prefix}/var/log/mpd
 
-    xinstall -m 644 ${filespath}/mpd.conf ${destroot}${prefix}/etc/mpd.conf.default
+    xinstall -m 0644 ${filespath}/mpd.conf ${destroot}${prefix}/etc/mpd.conf.default
     reinplace "s|%%PREFIX%%|${prefix}|g" \
         ${destroot}${prefix}/etc/mpd.conf.default
     reinplace "s|%%MPDUSER%%|${mpduser}|g" \
@@ -312,4 +298,4 @@ options."
 
 livecheck.type      regex
 livecheck.url       ${homepage}
-livecheck.regex     "MPD (\\d+(?:\\.\\d+)*) released"
+livecheck.regex     {\mMPD (\d+(?:\.\d+)*) released}

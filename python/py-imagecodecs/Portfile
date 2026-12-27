@@ -4,9 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-imagecodecs
-epoch               1
-version             2024.1.1
+version             2026.11.11
 revision            1
+epoch               1
 
 categories-append   graphics
 license             BSD
@@ -17,20 +17,28 @@ long_description    {*}${description}
 
 homepage            https://github.com/cgohlke/imagecodecs/
 
-checksums           rmd160  f9bea8e86a4ebf829a37de2d6ff4a1cb14ef2704 \
-                    sha256  fde46bd698d008255deef5411c59b35c0e875295e835bf6079f7e2ab22f216eb \
-                    size    9452821
+checksums           rmd160  e5c02912abe6566e25371c96e5a389d0110a6a63 \
+                    sha256  f3d0762f3676a2e7caca7d50825b06ec5865c00f18c2b367bb02797aec4e10d8 \
+                    size    9820594
 
-python.versions     39 310 311 312
-
-platforms {darwin >= 17}
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    path:bin/cython-${python.branch}:py${python.version}-cython \
-                    port:py${python.version}-setuptools
+    platforms {darwin >= 17}
 
-     depends_lib-append \
+    if {${python.version} <= 311} {
+        version     2026.3.6
+        revision    1
+
+        checksums   rmd160  f0eb45e8fba6b7901cac87d54db0a8464e0ab43a \
+                    sha256  471b8a4d1b3843cbf7179b45f7d7261f0c0b28809efc1ca6c47822477b143b85 \
+                    size    9565259
+    }
+
+    depends_build-append \
+                    path:bin/cython-${python.branch}:py${python.version}-cython
+
+    depends_lib-append \
                     port:blosc \
                     port:brotli \
                     port:brunsli \
@@ -41,7 +49,9 @@ if {${name} ne ${subport}} {
                     port:libaec \
                     port:libjpeg-turbo \
                     port:libjxl \
+                    port:openexr \
                     port:openjpeg \
+                    port:openzl \
                     port:py${python.version}-numpy \
                     port:py${python.version}-pyobjc \
                     port:snappy \
@@ -50,8 +60,9 @@ if {${name} ne ${subport}} {
                     port:zopfli \
                     port:zstd
 
+    patchfiles      patch-setup.py.diff
+
     post-patch {
-        reinplace "s|%PREFIX%|${prefix}|g" \
-            ${worksrcpath}/setup.py
+        reinplace "s|%PREFIX%|${prefix}|g" ${worksrcpath}/setup.py
     }
 }

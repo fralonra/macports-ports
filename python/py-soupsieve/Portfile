@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-soupsieve
-version             2.5
+version             4.1.6
 revision            0
+
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
 description         Soup Sieve is a CSS selector library designed to be used with \
@@ -14,32 +15,27 @@ long_description    {*}${description} It aims to provide selecting, matching, an
                     modern CSS selectors. Soup Sieve currently provides selectors from \
                     the CSS level 1 specifications up through the latest CSS level 4 \
                     drafts and beyond.
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/facelessuser/soupsieve
 
-checksums           rmd160  0355169df3f3a2c5c66af7747dea4afe35565177 \
-                    sha256  5663d5a7b3bfaeee0bc4372e7fc48f9cff4940b3eec54a6451cc5299f1097690 \
-                    size    100943
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     36 37 38 39 310 311 312
+checksums           rmd160  95c1f449aefde3d4f547407b27ea0134d8007e6d \
+                    sha256  7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290 \
+                    size    206795
 
+python.versions     310 311 312 313 314 315
+
+python.pep517_backend \
+                    hatch
 
 if {${name} ne ${subport}} {
-    python.pep517           yes
-    python.pep517_backend   hatch
-
-    if {${python.version} == 36} {
-        version     2.3.1
+    if {${python.version} eq 310} {
+        version     2.10
         revision    0
 
-        python.pep517   no
-
-        checksums   rmd160  ddb88a593f7aae9cbbadc1d7e0506aa3a13fdd37 \
-                    sha256  b8d49b1cd4f037c7082a9683dfa1801aa2597fb11c3a1155b7a5b94829b4f1f9 \
-                    size    107520
-
-        depends_build-append \
-                    port:py${python.version}-setuptools
+        checksums   rmd160  8779d5f321ddec7a1361e72448c64558dcfa2e4b \
+                    sha256  49e9380d7d2905463583bafe285e818c7366a9ed7b3aee221c1ac79c905d8bc0 \
+                    size    124337
     }
 }

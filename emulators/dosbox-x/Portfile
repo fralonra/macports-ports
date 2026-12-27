@@ -4,18 +4,17 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           legacysupport 1.0
 PortGroup           app 1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           muniversal 1.0
 
-github.setup        joncampbell123 dosbox-x 2023.10.06 dosbox-x-v
+github.setup        joncampbell123 dosbox-x 2026.12.01 dosbox-x-v
+github.tarball_from archive
 revision            0
 
-checksums           rmd160  00491693be103592f5478f9ef745e6aa6ff124b7 \
-                    sha256  65f756e29f9c9b898fdbd22b0cb9b3b24c6e3becb5dcda588aa20a3fde9539a5 \
-                    size    119420489
+checksums           rmd160  d78e1ba05029264e2be9de78dc814e2c411e7c18 \
+                    sha256  992444184a171980e7d9b729a6446bacd1ad42003f0314c18587c1fabf6007fe \
+                    size    133544189
 
 categories          emulators
-platforms           darwin
 license             GPL-2+
 maintainers         nomaintainer
 
@@ -29,19 +28,19 @@ long_description    DOSBox is a DOS emulator supporting 286/386 realmode, direct
                     and 64-bit processors
 
 homepage            https://dosbox-x.com
-github.tarball_from archive
 
-patchfiles          patch-futimens.diff \
-                    patch-mactypes.diff
+patchfiles          patch-gtest_cc.diff
 
 supported_archs     i386 x86_64 arm64
+
+set ffmpeg_ver      7
 
 # build also looks for nasm, but doesn't use it even if it is found
 depends_build-append \
                     port:pkgconfig
 
 # also looks for GL/gl.h, but doesn't use mesa even if installed
-depends_lib         path:lib/libavcodec.dylib:ffmpeg \
+depends_lib         port:ffmpeg${ffmpeg_ver} \
                     port:fluidsynth \
                     port:freetype \
                     port:libpcap \
@@ -52,6 +51,8 @@ depends_lib         path:lib/libavcodec.dylib:ffmpeg \
 
 use_autoreconf      yes
 autoreconf.args     -fvi
+
+configure.pkg_config_path   ${prefix}/libexec/ffmpeg${ffmpeg_ver}/lib/pkgconfig
 
 # by default build the SDLv2 version of dosbox-x without
 # slirp (TCP/IP # emulation) support by default
@@ -110,3 +111,5 @@ post-destroot {
 }
 
 app.icon            contrib/icons/dosbox-x.png
+
+github.livecheck.regex {([0-9.]+)}

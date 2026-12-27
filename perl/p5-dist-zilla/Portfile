@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Dist-Zilla 6.031
+perl5.setup         Dist-Zilla 6.040 ../../authors/id/R/RJ/RJBS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
@@ -14,9 +14,9 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  b95b9a9782cc066e0ea1ce87e8d9c7f89fc5f9ee \
-                    sha256  f29f8d06c182b6b7900c55d9293f3f9968db27c5240e82a1f42b564abad4ad99 \
-                    size    357042
+checksums           rmd160  5e973d0711677e9f5113e50120d4c8df4ed4785b \
+                    sha256  d8d6f304022ec984612e816780336f84d0bc79036ab08621b71b26321db0bc73 \
+                    size    371176
 
 if {${perl5.major} != ""} {
     depends_build-append \
@@ -27,9 +27,7 @@ if {${perl5.major} != ""} {
 
     depends_lib-append \
                     port:p${perl5.major}-app-cmd \
-                    port:p${perl5.major}-app-cpanminus\
                     port:p${perl5.major}-archive-tar \
-                    port:p${perl5.major}-archive-tar-wrapper \
                     port:p${perl5.major}-config-ini \
                     port:p${perl5.major}-config-mvp-reader-ini \
                     port:p${perl5.major}-cpan-meta \
@@ -39,7 +37,6 @@ if {${perl5.major} != ""} {
                     port:p${perl5.major}-config-ini \
                     port:p${perl5.major}-config-mvp \
                     port:p${perl5.major}-data-dumper \
-                    port:p${perl5.major}-data-optlist \
                     port:p${perl5.major}-digest-md5 \
                     port:p${perl5.major}-datetime \
                     port:p${perl5.major}-encode \
@@ -62,7 +59,7 @@ if {${perl5.major} != ""} {
                     port:p${perl5.major}-moosex-types \
                     port:p${perl5.major}-moosex-types-perl \
                     port:p${perl5.major}-namespace-clean \
-                    port:p${perl5.major}-params-util \
+                    port:p${perl5.major}-params-someutil \
                     port:p${perl5.major}-path-tiny \
                     port:p${perl5.major}-perl-prereqscanner \
                     port:p${perl5.major}-pod-simple \
@@ -77,7 +74,6 @@ if {${perl5.major} != ""} {
                     port:p${perl5.major}-term-encoding \
                     port:p${perl5.major}-term-readkey \
                     port:p${perl5.major}-term-readline \
-                    port:p${perl5.major}-term-readline-gnu \
                     port:p${perl5.major}-term-ui \
                     port:p${perl5.major}-test-deep \
                     port:p${perl5.major}-text-glob \

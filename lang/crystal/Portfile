@@ -2,14 +2,15 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
+PortGroup           makefile 1.0
 
-github.setup        crystal-lang crystal 1.11.0
+github.setup        crystal-lang crystal 1.22.3
 github.tarball_from archive
 revision            0
 categories          lang
 supported_archs     x86_64 arm64
 license             Apache-2
-maintainers         {outlook.com:mohd.akram @mohd-akram} openmaintainer
+maintainers         {makr @mohd-akram} openmaintainer
 
 description         Crystal programming language
 
@@ -18,20 +19,31 @@ long_description    Crystal is a fast, compiled programming language with a \
 
 homepage            https://crystal-lang.org
 
-set llvm_version    17
+set llvm_version    23
 
-# pkg-config is used when compiling user programs
+depends_build       path:bin/pkg-config:pkgconfig \
+                    port:asciidoctor
+
 depends_lib         port:boehmgc \
-                    port:gmp \
-                    port:libevent \
+                    port:libffi \
                     port:libiconv \
+                    port:llvm-${llvm_version} \
+                    port:pcre2
+
+# libraries used by the standard library
+# pkg-config is used when compiling user programs
+depends_run         port:gmp \
+                    port:libevent \
                     port:libxml2 \
                     port:libyaml \
-                    port:llvm-${llvm_version} \
                     path:lib/libssl.dylib:openssl \
-                    port:pcre \
                     port:zlib \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig
+
+# dyld: Symbol not found: ____chkstk_darwin
+# bootstrap binaries use the libpthread
+# functions that were added in macOS 10.15
+platforms           {darwin >= 19}
 
 # Use a prebuilt version of Crystal to build itself
 set cr_ver          ${version}
@@ -41,13 +53,13 @@ master_sites-append https://github.com/crystal-lang/${name}/releases/download/${
 distfiles-append    ${name}-${cr_full_ver}-${os.platform}-universal${extract.suffix}:bootstrap
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  4946400941a24d3307c5d4847599611acdc914f7 \
-                    sha256  3c4eeb1191478770172a6fa7c4afb074526db9ecf0a80d434d1f4a6441414ae6 \
-                    size    3619256 \
+                    rmd160  47f4c22e50e024c5b797ddea015cedd4ee317a5a \
+                    sha256  90f2613cc004d5734fe0a0364c3fcac3918e3a50e357ae33bdcb506ac44fcbb1 \
+                    size    4373036 \
                     ${name}-${cr_full_ver}-${os.platform}-universal${extract.suffix} \
-                    rmd160  86d329bbb6e20a1e7482d091a86ce60d3e955389 \
-                    sha256  c3aed8624c76047c03b607754781d2e8380b7005dc8a0d926cc044f893368fba \
-                    size    57811159
+                    rmd160  7a28b53202a71f774707c888af4dcfa7e9c80676 \
+                    sha256  a37341e3caca06790bd89447e0c264d9f0d9824e0eae050e35bdebb027796433 \
+                    size    59789816
 
 patchfiles          patch-static.diff
 
@@ -58,12 +70,9 @@ post-patch {
         ${worksrcpath}/src/lib_c/x86_64-darwin/c/iconv.cr
 }
 
-configure.cmd       env | grep -E '^(CC?|CPP|CXX|LD)(FLAGS)?='
-configure.pre_args  > Makefile.local
-
 set llvm_config     LLVM_CONFIG=llvm-config-mp-${llvm_version}
 
-compiler.cxx_standard  2014
+compiler.cxx_standard   2014
 
 build.args          release=1 interpreter=1 FLAGS=--no-debug \
                     CRYSTAL_CONFIG_LIBRARY_PATH=${prefix}/lib
@@ -75,9 +84,10 @@ post-build {
     system -W ${worksrcpath} "${llvm_config} ${build.cmd} docs"
 }
 
+destroot.target-append  install_docs
+destroot.args       -o docs
+destroot.env        ${llvm_config}
+
 test.run            yes
 test.target         spec
 test.env            ${llvm_config}
-
-destroot.target-append  install_docs
-destroot.args       -o docs PREFIX=${prefix}

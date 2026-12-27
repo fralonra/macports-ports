@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/hashicorp/packer 1.10.0 v
-github.tarball_from archive
+go.setup            github.com/hashicorp/packer 1.16.3 v
+go.offline_build    no
+go.toolchain_min    1.26.3
 revision            0
 
 homepage            https://www.packer.io
@@ -28,14 +29,11 @@ maintainers         {gmail.com:newtonne.github @newtonne} \
                     {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  0b61ab7148f0ffc0b7d22b4cf2f78fca8905b27d \
-                    sha256  d4f8c8741786c675b01a3be14dc24fb60baf69991908b1c4644277dae47cf946 \
-                    size    2288288
+checksums           rmd160  c740a4a0f7d28b066c93db3d1e7994984fa8c4d5 \
+                    sha256  fac32fa544e6c2e20cc9a9ab850c589f1fe5bc1ec94f0a35c0a5a494060b347b \
+                    size    769728
 
 depends_build-append port:realpath
-
-# Allow deps to be fetched at runtime
-go.offline_build no
 
 build.env-append    XC_ARCH=${goarch} \
                     XC_OS=darwin

@@ -3,13 +3,13 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/moul/assh 2.16.0 v
+go.setup            github.com/moul/assh 2.17.4 v
 go.package          moul.io/assh/v2
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.25.0
 revision            0
 
-homepage            https://manfred.life/assh
+homepage            https://v1.manfred.life/assh-intro
 
 description         Make your ssh client smarter
 
@@ -24,9 +24,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  3a7f999816cea8e1dd72ae70d0e77e568888e689 \
-                    sha256  9635d4123d344779728299627be57ee7ca26aa3ca65ed2fd4510a4fdd508b3cf \
-                    size    377261
+checksums           rmd160  a4ee8bf8e61d2770d028991e465ad4919b91e624 \
+                    sha256  8fb62ecf5dbc3369cca56cebe9298c84791c688b05f98d155dc58ac208f541f2 \
+                    size    364130
 
 build.cmd           \
     "make generate && \
@@ -61,5 +61,5 @@ destroot {
 notes "
   Example configuration can be found in:
 
-    ${assh_examples_dir}    
+    ${assh_examples_dir}
 "

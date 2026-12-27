@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-metapost
-version             66264
+version             78101
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: MetaPost and Metafont packages
 long_description    MetaPost and Metafont packages
 
-checksums           texlive-metapost-66264-run.tar.xz \
-                    rmd160  8c81eed5d88a813ce78b1cc307758bbd136bcb1b \
-                    sha256  44ca5f9afae4e05a8fb8665e8e4f0c95a781f8d6759d6d4ac14c28be65b8539d \
-                    size    36650620 \
-                    texlive-metapost-66264-doc.tar.xz \
-                    rmd160  70ef0248cfdde22c93d1b8470a7328bf0d248c24 \
-                    sha256  65bc95a7f25bf32489cee15c23e1305d7ccbc01870c8ab15cca04d5f7ca2d927 \
-                    size    35969308 \
-                    texlive-metapost-66264-src.tar.xz \
-                    rmd160  ba4272d175f9678688687eebc311aa9b74c4a823 \
-                    sha256  d60acfc8124fe6aaddfa920b61c09158c5b81a0a830d3b7cb85616de133dd383 \
-                    size    325896
+checksums           texlive-metapost-78101-run.tar.xz \
+                    rmd160  1e030469f4b0db1d163214a530eb229dfd65bbc0 \
+                    sha256  bb59c5240d33f39e9673beea0b5a807a691323e3b878a82f73b76e1a86260e29 \
+                    size    565232 \
+                    texlive-metapost-78101-doc.tar.xz \
+                    rmd160  7be306adaebdaaf3947a63e51563e89d62f9f0e5 \
+                    sha256  6bd06a790df678b054f722fa1a000ddcbbbce264e11b26776c74ca6982920dcb \
+                    size    42126324 \
+                    texlive-metapost-78101-src.tar.xz \
+                    rmd160  26fac4c31de716d5f61d5fda23970ac2ad41601d \
+                    sha256  f93fc6f2caee3e5d19937422859f31d93b3f6e5fc576a24868909fe24321c625 \
+                    size    327004
 
 depends_lib         port:texlive-basic
 

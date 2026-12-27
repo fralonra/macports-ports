@@ -4,12 +4,11 @@ PortSystem      1.0
 PortGroup       gnu_info 1.0
 
 name            ddrescue
-version         1.27
+version         1.30
 revision        0
 categories      sysutils
-platforms       darwin
 license         GPL-2+
-maintainers     {raimue @raimue}
+maintainers     {@aeiouaeiouaeiouaeiouaeiouaeiou outlook.com:aeioudev} {raimue @raimue}
 description     GNU ddrescue is a data recovery tool.
 
 long_description \
@@ -22,9 +21,9 @@ master_sites    gnu:ddrescue
 
 use_lzip        yes
 
-checksums       rmd160  c9634f6bb2203f73d399d02780575ea84cb57f57 \
-                sha256  38c80c98c5a44f15e53663e4510097fd68d6ec20758efdf3a925037c183232eb \
-                size    93496
+checksums       rmd160  7389b637ae630069bfa3c4782c853560947454b1 \
+                sha256  2264622d309d6c87a1cfc19148292b8859a688e9bc02d4702f5cd4f288745542 \
+                size    101615
 
 variant universal {}
 configure.args  CXX="${configure.cxx}" \

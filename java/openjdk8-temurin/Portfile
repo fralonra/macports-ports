@@ -2,11 +2,16 @@
 
 PortSystem       1.0
 
-name             openjdk8-temurin
+set feature 8
+name             openjdk${feature}-temurin
 categories       java devel
-maintainers      {breun.nl:nils @breun} openmaintainer
-# See https://adoptium.net/supported_platforms.html
-platforms        {darwin any} {darwin >= 16}
+maintainers      {breun @breun} openmaintainer
+
+# JVMMinimumSystemVersion in Contents/Info.plist is set to macOS 10.6.0:
+# /usr/libexec/PlistBuddy -c "Print :JavaVM:JVMMinimumSystemVersion" Contents/Info.plist
+# Mapping to Darwin version: https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
+platforms        {darwin any >= 10 }
+
 # This port uses prebuilt binaries; 'NoMirror' makes sure MacPorts doesn't mirror/distribute these third-party binaries
 license          GPL-2 NoMirror
 # This port uses prebuilt binaries for a particular architecture; they are not universal binaries
@@ -15,26 +20,26 @@ universal_variant no
 # https://adoptium.net/temurin/releases/
 supported_archs  x86_64
 
-version      8u392
-set build    08
+version      ${feature}u514
+set build    01
 revision     0
 
-description  Eclipse Temurin, based on OpenJDK 8
+description  Eclipse Temurin, based on OpenJDK ${feature} (Long Term Support until at least December 2030)
 long_description Eclipse Temurin provides secure, TCK-tested and compliant, production-ready Java runtimes.
 
-master_sites https://github.com/adoptium/temurin8-binaries/releases/download/jdk${version}-b${build}/
-distname     OpenJDK8U-jdk_x64_mac_hotspot_${version}b${build}
+master_sites https://github.com/adoptium/temurin${feature}-binaries/releases/download/jdk${version}-b${build}/
+distname     OpenJDK${feature}U-jdk_x64_mac_hotspot_${version}b${build}
 worksrcdir   jdk${version}-b${build}
 
-checksums    rmd160  d31bab8af590c3260da5d78b4955de549469388e \
-             sha256  d152f5b2ed8473ee0eb29c7ee134958d75ea86c8ccbafb5ee04a5545dd76108f \
-             size    109468323
+checksums    rmd160  dcb3a3b3bcc25009a8cf49d72e54ed8f40734358 \
+             sha256  c365dded7ceab54c69de6834ba59ff9405c21731770bd929c19b82106e72c7fd \
+             size    108075599
 
 homepage     https://adoptium.net
 
 livecheck.type      regex
-livecheck.url       https://github.com/adoptium/temurin8-binaries/releases
-livecheck.regex     OpenJDK8U-jdk_x64_mac_hotspot_(8u\[0-9\]+)b\[0-9\]+\.tar\.gz
+livecheck.url       https://github.com/adoptium/temurin${feature}-binaries
+livecheck.regex     jdk(${feature}u\[0-9\]+)-b
 
 use_configure    no
 build {}
@@ -61,12 +66,19 @@ test.args   -version
 # macOS Java tools expect to find Java virtual machines under /Library/Java/JavaVirtualMachines, which is not under ${prefix}.
 destroot.violate_mtree yes
 
+set jvms /Library/Java/JavaVirtualMachines
+set jdk ${jvms}/${name}
+
 set target /Library/Java/JavaVirtualMachines/${name}
 set destroot_target ${destroot}${target}
 
 destroot {
-    xinstall -m 755 -d ${destroot_target}
-    copy ${worksrcpath}/Contents ${destroot_target}
+    xinstall -m 755 -d ${destroot}${prefix}${jdk}
+    copy ${worksrcpath}/Contents ${destroot}${prefix}${jdk}
+
+    # macOS Java tools expect to find Java virtual machines under /Library/Java/JavaVirtualMachines, so let's create a symlink there
+    xinstall -m 755 -d ${destroot}${jvms}
+    ln -s ${prefix}${jdk} ${destroot}${jdk}
 }
 
 notes "

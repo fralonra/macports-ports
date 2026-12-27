@@ -1,31 +1,33 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:filetype=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
+PortGroup               github 1.0
 PortGroup               php 1.1
 
 name                    php-solr
 categories-append       devel
 license                 PHP-3.01
-maintainers             {ryandesign @ryandesign} openmaintainer
+maintainers             {ryandesign @ryandesign} {mathiesen.info:macintosh @BjarneDMat} openmaintainer
 
-php.branches            5.3 5.4 5.5 5.6 7.0 7.1 7.2 7.3 7.4 8.0 8.1 8.2 8.3
-php.pecl                yes
+# Compatible with PHP 8.4 as of 2.8.0
+php.branches            5.3 5.4 5.5 5.6 7.0 7.1 7.2 7.3 7.4 8.0 8.1 8.2 8.3 8.4 8.5 8.6
 
 if {[vercmp ${php.branch} >= 7.4]} {
-    version             2.7.0
+    version             2.10.1
     revision            0
-    checksums           rmd160  eaf931cea2a0688073f8c850346511340f6a5879 \
-                        sha256  bfbf7fad1a8738ae5518bd664ca963ea8584cc87ed9d813df29a82170b071ea2 \
-                        size    628024
+    checksums           rmd160  83a6b0d7050c258a2b7857bfd1a3a8c535c51e0a \
+                        sha256  66f7e3c6efc9e357c76b82107470a7927566af5cffb968dace77c05c040c44a7 \
+                        size    232443
+
 } elseif {[vercmp ${php.branch} >= 7.0]} {
     version             2.6.0
-    revision            1
+    revision            2
     checksums           rmd160  741556911dc4667f2a9ec08042239cccd20bded5 \
                         sha256  7cbee19bd62d3fc89aea266cbf51c0e1d9d4127098f46848910419e8733a4dc7 \
                         size    621852
 } elseif {[vercmp ${php.branch} >= 5.3]} {
     version             2.4.0
-    revision            2
+    revision            3
     checksums           rmd160  e4f025a3833b53dae8e066c4604c37026310d6c1 \
                         sha256  22865dafb76fc5839e84a5bd423bb37d5062883e5dfc4d064b43129ac9f2752c \
                         size    256316
@@ -40,6 +42,16 @@ long_description        ${name} is an extremely fast, light-weight, feature-rich
                         and efficiently with Apache Solr server instances.
 
 if {${name} ne ${subport}} {
+    if {[vercmp ${php.branch} >= 7.4]} {
+        github.tarball_from     releases
+        github.setup            php pecl-search_engine-solr ${version}
+        git.branch              ${version}
+        distname                [lindex [split ${name} "-"] 1]-${version}
+        extract.suffix          .tgz
+    } elseif {[vercmp ${php.branch} >= 5.3]} {
+        php.pecl                yes
+    }
+
     depends_lib-append      port:curl \
                             port:libxml2 \
                             port:${php}-curl
@@ -51,6 +63,4 @@ if {${name} ne ${subport}} {
 
     configure.args-append   --with-curl=${prefix} \
                             --with-libxml-dir=${prefix}
-
-    use_parallel_build      yes
 }

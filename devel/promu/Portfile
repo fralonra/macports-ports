@@ -3,8 +3,7 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/prometheus/promu 0.15.0 v
-github.tarball_from archive
+go.setup            github.com/prometheus/promu 0.21.0 v
 revision            0
 
 description         The Prometheus Utility Tool
@@ -18,16 +17,17 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  d072678e8106a4346d8b285335352888e2d939b3 \
-                    sha256  246c9f0c7bce5058093af174a89307b12ad826daa9a51570e0e47fcbfca3c785 \
-                    size    33465
+checksums           rmd160  2f87f016aa7f4acce1f3edde33f92500f64d40b2 \
+                    sha256  f288090e4f702443e38bc21c93a8a92f801c72a034f65175fc2ee838506975f2 \
+                    size    36946
 
 depends_build-append \
                     port:golangci-lint
 
 use_parallel_build  no
 
-go.offline_build no
+go.offline_build    no
+go.toolchain_min    1.26.0
 build.cmd           make
 build.args          build
 

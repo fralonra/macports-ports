@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-hyrule
-version             0.3.0
+version             1.0.1
 revision            0
 categories-append   devel
 license             MIT
@@ -21,17 +21,12 @@ long_description    Hyrule is a utility library for the Hy programming \
 
 homepage            https://hyrule.readthedocs.io/
 
-checksums           rmd160 635180f049af1e3dd8e0ed0d6da247ed476b8ff1 \
-                    sha256 b65127d94d71aa7c05e7eb1c3e550b389247c66f41af24c73f1fe743d39410b4  \
-                    size   45291
+checksums           rmd160 9f97e4e5de5cb17e11972a3120327dd3db36c5d7 \
+                    sha256 3647d5650cf5b0c728fcbbe3a74f551752a637c69b1a85aef91f6573e81009e7  \
+                    size   33503
 
-python.versions     38 39 310 311
-
-python.pep517       no
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:py${python.version}-setuptools \
-                            port:py${python.version}-wheel
-
     depends_lib-append      port:py${python.version}-hy
 }

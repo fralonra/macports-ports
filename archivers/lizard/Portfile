@@ -5,7 +5,7 @@ PortSystem          1.0
 PortGroup           github      1.0
 PortGroup           makefile    1.0
 
-github.setup        inikep lizard 2.0 v
+github.setup        inikep lizard 2.2 v
 github.tarball_from archive
 revision            0
 
@@ -23,6 +23,6 @@ license             BSD GPL-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  7e6a69074be96931eb5e66bff5c6def86ac27968 \
-                    sha256  85456b7274c9f0e477ff8e3f06dbc2f8ee8619d737a73c730c8a1adacb45f6da \
-                    size    207523
+checksums           rmd160  ec5c60e371cc660e760579b347a0b13521310abe \
+                    sha256  5415fe5d5e54e7075ba482f65e6a227375c4d2c50e5323efc904e447fc85310c \
+                    size    229075

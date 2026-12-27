@@ -3,7 +3,7 @@
 PortSystem 1.0
 
 name            byacc
-version         20240109
+version         20260126
 categories      devel
 maintainers     {toby @tobypeterson}
 license         public-domain
@@ -20,9 +20,9 @@ master_sites    https://invisible-island.net/archives/${name}/ \
                 https://invisible-mirror.net/archives/${name}/
 extract.suffix  .tgz
 
-checksums       rmd160  fc2b09c2271fcf1a183bacb8a56cbfd8f51c8fc0 \
-                sha256  f2897779017189f1a94757705ef6f6e15dc9208ef079eea7f28abec577e08446 \
-                size    905961
+checksums       rmd160  267cde5aa917c7fee13f25823fdb6bb1c5bf8827 \
+                sha256  b618c5fb44c2f5f048843db90f7d1b24f78f47b07913c8c7ba8c942d3eb24b00 \
+                size    914130
 
 configure.args  --mandir=${prefix}/share/man \
                 --program-prefix=b

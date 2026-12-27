@@ -5,39 +5,39 @@ PortGroup           github 1.0
 PortGroup           python 1.0
 
 name                py-acme
-github.setup        certbot certbot 2.8.0 v
+github.setup        certbot certbot 5.12.1 v
+github.tarball_from archive
 revision            0
+
 categories-append   security
 license             Apache-2
 maintainers         {mps @Schamschula} openmaintainer
 description         ACME protocol implementation in Python.
 long_description    {*}${description}
+homepage            https://github.com/certbot/certbot
+
+distname            acme-${version}
+
 supported_archs     noarch
 platforms           {darwin any}
-homepage            https://certbot.eff.org/
 
-python.versions     38 39 310 311
+checksums           rmd160  d890a24828026b55b251e98ec429ef9dfa3637c3 \
+                    sha256  bbbe4c339e462a5212e8da5a7146a714c0fc76cb2973af2e8f5b6b7383a4d549 \
+                    size    2374267
 
-checksums           rmd160  087c1bd43b4dce58c242c663edaa764307b3b708 \
-                    sha256  1c3d4d3b21d898280e71892e7ebd8f0fb7cbde8bdcfc199fbd1e1d0848080029 \
-                    size    1344270
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
-    build.dir       ${worksrcpath}/acme
-
-    depends_build-append \
-                    port:py${python.version}-funcsigs \
-                    port:py${python.version}-mock \
-                    port:py${python.version}-setuptools
-
     depends_lib-append  \
                     port:py${python.version}-cryptography \
                     port:py${python.version}-josepy \
                     port:py${python.version}-openssl \
-                    port:py${python.version}-requests \
                     port:py${python.version}-pyrfc3339 \
-                    port:py${python.version}-tz
+                    port:py${python.version}-requests
 
+    configure.dir   ${worksrcpath}/acme
+    build.dir       ${configure.dir}
+    
     variant docs description {Build man pages} {
         depends_lib-append \
             port:py${python.version}-repoze.sphinx.autointerface \
@@ -52,10 +52,9 @@ if {${name} ne ${subport}} {
 
         post-destroot {
             xinstall -d ${destroot}${prefix}/share/man/man1
-            xinstall -d ${destroot}${prefix}/share/man/man7
-            xinstall -m 640 ${worksrcpath}/acme/docs/_build/man/acme-python.1 \
+            xinstall -m 640 ${configure.dir}/docs/_build/man/acme-python.1 \
                 ${destroot}${prefix}/share/man/man1/
-            xinstall -m 640 ${worksrcpath}/acme/docs/_build/man/jws.1 \
+            xinstall -m 640 ${configure.dir}/docs/_build/man/jws.1 \
                 ${destroot}${prefix}/share/man/man1/
         }
     }

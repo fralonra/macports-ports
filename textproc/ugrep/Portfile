@@ -2,10 +2,9 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           legacysupport 1.1
 
-github.setup        Genivia ugrep 4.4.1 v
+github.setup        Genivia ugrep 7.8.5 v
 github.tarball_from archive
 revision            0
 
@@ -18,9 +17,9 @@ long_description    {*}${description}: search file systems, source code, text, \
                     binary files, archives (cpio/tar/pax/zip), compressed files \
                     (gz/Z/bz2/lzma/xz/lz4/zstd), documents and more.
 
-checksums           rmd160  2bce98e8f1c7991d3f7c117d388106b829494bde \
-                    sha256  e134f5080412dec8023ca8d10433c4860e95557c1ac05140285a203b06ebab61 \
-                    size    5957895
+checksums           rmd160  27f402ce9b877c4f220b7fe6b42beb8f8df4a1c5 \
+                    sha256  f080ab6cd9d96a5357570cb60a99e09ebe5eef11cf322c35373dbe815378a1f2 \
+                    size    7226751
 
 compiler.cxx_standard 2011
 
@@ -47,13 +46,15 @@ configure.args      --disable-silent-rules \
                     --with-lzma=${prefix} \
                     --with-lz4=${prefix} \
                     --with-zstd=${prefix} \
-                    --disable-avx \
+                    --without-brotli \
+                    --without-bzip3 \
+                    --disable-avx2 \
                     --disable-sse2 \
                     --disable-neon
 
 variant native description {Enable CPU-specific optimizations} {
     configure.args-delete \
-                    --disable-avx \
+                    --disable-avx2 \
                     --disable-sse2 \
                     --disable-neon
 }

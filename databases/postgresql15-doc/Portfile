@@ -3,9 +3,9 @@
 PortSystem 1.0
 
 name                postgresql15-doc
-conflicts           postgresql96-doc postgresql10-doc postgresql11-doc postgresql12-doc \
-    postgresql13-doc postgresql14-doc
-version             15.5
+conflicts           postgresql96-doc postgresql10-doc postgresql11-doc \
+                    postgresql12-doc postgresql13-doc postgresql14-doc
+version             15.20
 revision            0
 categories          databases
 platforms           any
@@ -14,19 +14,19 @@ maintainers         {jwa @jyrkiwahlstedt}
 license             Permissive
 description         Documentation for the PostgreSQL database version 15
 long_description    PostgreSQL is Object-Relational Database Management System.\
-                It supports almost all SQL constructs, including transactions, \
-                subselects, and user-defined types and functions. Write-ahead \
-                logging means increased performance while retaining data \
-                integrity. This is the documentation.
+                    It supports almost all SQL constructs, including transactions, \
+                    subselects, and user-defined types and functions. Write-ahead \
+                    logging means increased performance while retaining data \
+                    integrity. This is the documentation.
 
 homepage            https://www.postgresql.org/
 master_sites        postgresql:source/v${version}
 distname            postgresql-${version}
 set rname           postgresql15
 
-checksums           rmd160  3b5202b1a3d1e481f3861b77c1b8bcca8806a39b \
-                    sha256  8f53aa95d78eb8e82536ea46b68187793b42bba3b4f65aa342f540b23c9b10a6 \
-                    size    23091780
+checksums           rmd160  cc134c10a97416257ba5731545ef62231bc74636 \
+                    sha256  30e65cbbb771a39b553ed2df7e65622e65647aed55dbc19bd0fe853ff0a08442 \
+                    size    23930664
 
 use_bzip2           yes
 dist_subdir         ${rname}

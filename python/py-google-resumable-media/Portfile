@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-google-resumable-media
+python.rootname     google_resumable_media
+version             2.11.1
+revision            0
+
+categories-append   www
+license             Apache-2
+maintainers         {mps @Schamschula} openmaintainer
+description         Utilities for Google Media downloads and resumable uploads
+long_description    {*}${description}
+homepage            https://github.com/googleapis/google-cloud-python/tree/main/packages/google-resumable-media
+
+platforms           {darwin any}
+supported_archs     noarch
+
+checksums           rmd160  2f957c28b6fc5f78be03c571f51021dc3ef2c23d \
+                    sha256  e00ecb2af9297fcd49a5b5fd444130f62b3b239f93ced529d61c0046d022e0af \
+                    size    2165211
+
+python.versions     311 312 313 314 315
+
+if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-google-crc32c
+}

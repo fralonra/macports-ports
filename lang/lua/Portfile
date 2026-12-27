@@ -1,6 +1,7 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem                  1.0
+PortGroup                   legacysupport 1.1
 PortGroup                   makefile    1.0
 
 # each version of Lua can (and does) break backwards compatibility
@@ -37,6 +38,9 @@ checksums                   rmd160  cc715df991bccaec75a022404902200d984b002e \
                             sha256  fc5fd69bb8736323f026672b1b7235da613d7177e72558893a0bdcd320466d60 \
                             size    303770
 
+# localtime_r gmtime_r
+legacysupport.newest_darwin_requires_legacy 8
+
 # Semantic Versioning uses x.y.z as the "version"
 # in the Lua nomenclature, x.y is the version and z is the release
 #     this causes notation conflict within the port
@@ -58,14 +62,39 @@ subport                     ${name} {
     configure.cppflags-append   -DLUA_COMPAT_5_1
 }
 
+subport                     lua55 {
+    version                 5.5.1
+    revision                0
+    checksums               rmd160  e6ba0ea658f9bfdfcca41387c4540643182da800 \
+                            sha256  1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce \
+                            size    398643
+
+    # luac stays linked to the static library: Lua 5.5 marks internal
+    # functions (LUAI_FUNC) hidden on Mach-O as well as ELF, so luac
+    # cannot resolve them from the shared library
+    patchfiles              patch-src-Makefile-55.diff
+
+    if {${configure.build_arch} in [list arm i386 ppc]} {
+        configure.cppflags-append \
+                            -DLUA_RAND32
+    }
+}
+
 subport                     lua54 {
-    version                 5.4.4
-    revision                3
-    checksums               rmd160  fc2d63300da19e1c2cdb35011034d44cfd590b0e \
-                            sha256  164c7849653b80ae67bec4b7473b884bf5cc8d2dca05653475ec2ed27b9ebf61 \
-                            size    360876
+    version                 5.4.9
+    revision                0
+    checksums               rmd160  5c01b1263fb5c1263a4e570a2e671b440e122fbd \
+                            sha256  2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6 \
+                            size    373429
 
     patchfiles              patch-src-Makefile-54.diff
+
+    # https://trac.macports.org/ticket/67799
+    # lmathlib.c: error: integer constant is too large for ‘unsigned long’ type
+    if {${configure.build_arch} in [list arm i386 ppc]} {
+        configure.cppflags-append \
+                            -DLUA_RAND32
+    }
 }
 
 subport                     lua53 {
@@ -163,28 +192,26 @@ if {${subport} ne ${name}} {
 makefile.override-delete    CC
 
 set proc_build              [ditem_key ${org.macports.build} procedure]
-rename                      ${proc_build} \
-                            ${proc_build}_orig
-proc ${proc_build} {{args ""}} "
+build {
     build.args-append       CC=${configure.cxx} \
-                            MYCFLAGS=\"\\\$CPPFLAGS \\\$CXXFLAGS\" \
-                            MYLDFLAGS=\"\\\$LDFLAGS \[portconfigure::construct_cxxflags {}\]\" \
+                            MYCFLAGS="\$CPPFLAGS \$CXXFLAGS" \
+                            MYLDFLAGS="\$LDFLAGS [portconfigure::construct_cxxflags {}]" \
                             LUA_A=liblua${branch_name}-c++.a \
                             MACPORTS_SHARED_LIB=liblua${branch_name}-c++.${dylib_suffix}
 
-    ${proc_build}_orig
+    $proc_build
 
-    delete file             {*}\[glob ${worksrcpath}/src/*.o\] \
+    delete                  {*}[glob ${worksrcpath}/src/*.o] \
                             ${worksrcpath}/src/lua \
                             ${worksrcpath}/src/luac
 
     build.args-append       CC=${configure.cc} \
-                            MYCFLAGS=\"\\\$CPPFLAGS \\\$CFLAGS\" \
-                            MYLDFLAGS=\"\\\$LDFLAGS\" \
+                            MYCFLAGS="\$CPPFLAGS \$CFLAGS" \
+                            MYLDFLAGS="\$LDFLAGS" \
                             LUA_A=liblua${branch_name}.a \
                             MACPORTS_SHARED_LIB=liblua${branch_name}.${dylib_suffix}
-    ${proc_build}_orig
-"
+    $proc_build
+}
 
 post-destroot {
     # documentation

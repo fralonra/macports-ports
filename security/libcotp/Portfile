@@ -3,23 +3,51 @@
 PortSystem              1.0
 PortGroup               cmake 1.1
 PortGroup               github 1.0
+PortGroup               legacysupport 1.1
 
-github.setup            paolostivanin libcotp 3.0.0 v
-revision                0
-categories              security devel crypto
-maintainers             {@barracuda156 gmail.com:vital.had} openmaintainer
-license                 Apache-2
-description             C library that generates TOTP and HOTP
-long_description        {*}${description}
-checksums               rmd160  e53162f27e7a6aeee88f454eec5ee436e12d0ae0 \
-                        sha256  ff0b9ce208c4c6542a0f1e739cf31978fbf28848c573837c671a6cb7b56b2c12 \
-                        size    18900
+# strnlen
+legacysupport.newest_darwin_requires_legacy 10
+
+github.setup            paolostivanin libcotp 4.3.0 v
 github.tarball_from     archive
+revision                0
 
-depends_build-append    port:pkgconfig
+categories              security devel crypto
+license                 Apache-2
+maintainers             {sethm.id.au:dev @McDaMastR} \
+                        openmaintainer
+
+description             C library for generating one-time passwords
+long_description        A {*}${description}, supporting TOTP, HOTP, YAOTP, and \
+                        Steam Guard.
+
+checksums               rmd160  14162ec6b2614d623e1cd92e260597399d84121e \
+                        sha256  ee727c977a0052ea26b567656068e436549dd4b05655bfc886bccc9adb8080f6 \
+                        size    58899
+
+depends_build-append    path:bin/pkg-config:pkgconfig
 depends_lib-append      port:libgcrypt
 
-compiler.cxx_standard   2011
+compiler.c_standard     2011
+# -fstack-protector-strong
+compiler.blacklist-append \
+                        {clang < 800} \
+                        {*gcc-4.[0-8]} \
+                        {macports-clang-3.[0-6]}
 
 # TODO: tests require criterion, which is not yet in Macports: https://github.com/Snaipe/Criterion
-configure.args-append   -DBUILD_TESTING=OFF
+configure.args-append   -DBUILD_SHARED_LIBS=ON \
+                        -DBUILD_TESTS=OFF \
+                        -DCOTP_ENABLE_VALIDATION=ON \
+                        -DHMAC_WRAPPER=gcrypt
+
+post-destroot {
+    set destdocdir  ${destroot}${prefix}/share/doc/${name}
+
+    xinstall -d ${destdocdir}
+    xinstall -W ${cmake.source_dir} -m 644 \
+        LICENSE \
+        README.md \
+        SECURITY.md \
+        ${destdocdir}
+}

@@ -4,25 +4,22 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-sunpy
-version             5.1.0
+version             8.0.2
 revision            0
-categories          python
+
+categories-append   science
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
 description         SunPy is an open-source Python library for Solar Physics data \
                     analysis and visualization.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://sunpy.org
 
-python.versions     38 39 310 311
+checksums           rmd160  7bfcf9a1668f014b29e293bae453bffa57519fdc \
+                    sha256  6478ada94a08fd2f7a0c538f64686a6767a6b96ddb5ab5776cb790b75f21c860 \
+                    size    4974770
 
-checksums           rmd160  c7faa39b9c9b035cc8849812cf1a7bcfb88361c0 \
-                    sha256  0b95272a9d04ab3c521d3a247522667c838c048eb25e95926b34f17122ce22f2 \
-                    size    3654497
-
-platforms {darwin >= 11}
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \
@@ -31,28 +28,15 @@ if {${name} ne ${subport}} {
 
     depends_lib-append \
                     port:py${python.version}-astropy \
+                    port:py${python.version}-fsspec \
                     port:py${python.version}-numpy \
                     port:py${python.version}-packaging \
-                    port:py${python.version}-parfive
+                    port:py${python.version}-parfive \
+                    port:py${python.version}-pyerfa
 
-    if {${python.version} == 38} {
-        version     4.1.7
-        revision    0
-
-        checksums   rmd160  88ef7c6b361e37f86e18b89c7cb70aaf55c2c87b \
-                    sha256  51e5a312c69f21b4f05eeb15749cddfa843144b27d773ebee7ce1c748ef29230 \
-                    size    3612301
-    } else {
-        python.pep517   yes
-    }
-
-    # Note:
-    # the asdf variant requires py311-obspy which is missing dependencies.
-    if {${python.version} < 311} {
-        variant asdf {
-            depends_lib-append \
-                        port:py${python.version}-pyasdf
-        }
+    variant asdf {
+        depends_lib-append \
+                    port:py${python.version}-asdf-astropy
     }
 
     variant dask {
@@ -65,12 +49,18 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-sqlalchemy
     }
 
-    variant image {
+    variant image {}
+
+    variant jpeg2000 {
         depends_lib-append \
-                    port:py${python.version}-scikit-image
+                    port:py${python.version}-glymur
     }
 
-    variant map {}
+    variant jupyter {
+        depends_lib-append \
+                    port:py${python.version}-itables \
+                    port:py${python.version}-ipywidgets
+    }
 
     variant net {
         depends_lib-append \
@@ -81,10 +71,28 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-zeep
     }
 
+    variant opencv {
+        depends_lib-append \
+                    port:py${python.version}-opencv4
+    }
+
+    variant scikit_image {
+        depends_lib-append \
+                    port:py${python.version}-scikit-image
+    }
+
+    # Note:
+    # the spice variant is only available for the x86_64 platform
+    variant spice {
+        depends_lib-append \
+                    port:py${python.version}-spiceypy
+    }
+
     variant timeseries {
         depends_lib-append \
-                    port:py${python.version}-h5netcdf
-    }
+                    port:py${python.version}-cdflib \
+                    port:py${python.version}-h5netcdf \
+                    port:py${python.version}-h5py    }
 
     variant visualization {}
 
@@ -92,6 +100,11 @@ if {${name} ne ${subport}} {
             || [variant_isset visualization]} {
         depends_lib-append \
                     port:py${python.version}-matplotlib
+    }
+
+    if {[variant_isset map] || [variant_isset visualization]} {
+        depends_lib-append \
+                    port:py${python.version}-mpl-animators
     }
 
     if {[variant_isset net] || [variant_isset timeseries]} {
@@ -104,9 +117,6 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-scipy
     }
 
-    default_variants +database +image +map +net +timeseries +visualization
-
-    post-patch {
-        reinplace "s|oldest-supported-numpy|numpy|g" ${worksrcpath}/pyproject.toml
-    }
+    default_variants    +database +image +jpeg2000 +jupyter +map +net +scikit_image \
+                        +timeseries +visualization
 }

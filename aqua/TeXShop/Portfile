@@ -5,33 +5,19 @@ PortGroup           xcode 1.0
 PortGroup           xcodeversion 1.0
 
 name                TeXShop
-version             5.24
-revision            0
 
-set major           [lindex [split ${version} .] 0]
 categories          aqua editors
 license             GPL-2+
 maintainers         {mps @Schamschula} openmaintainer
 description         TeX previewer for Mac OS X
-long_description   \
-    TeXShop is a TeX previewer for Mac OS X, written in Cocoa.  \
-    Since pdf is a native file format on OS X, TeXShop uses     \
-    "pdftex" and "pdflatex" rather than "tex" and "latex" to    \
-    typeset, these programs in the standard teTeX distribution  \
-    of TeX produce pdf output instead of dvi output.
-homepage            http://pages.uoregon.edu/koch/texshop
-master_sites        ${homepage}/texshop-64
+long_description    TeXShop is a TeX previewer for Mac OS X, written in Cocoa.  \
+                    Since pdf is a native file format on OS X, TeXShop uses     \
+                    "pdftex" and "pdflatex" rather than "tex" and "latex" to    \
+                    typeset, these programs in the standard teTeX distribution  \
+                    of TeX produce pdf output instead of dvi output.
+homepage            https://texshop.app
+
 use_zip             yes
-
-distname            texshopsource[strsed ${version} {/\.//}]
-dist_subdir         TeXShop/
-worksrcdir          ${name}-${version}
-
-checksums           rmd160  ae056a6d2a27775f5347f91b9216f02e74281e9f \
-                    sha256  22a617b514d69e5df6ef6140b337f4dca4955ac0662cacae1646ba103547df6c \
-                    size    218110076
-
-minimum_xcodeversions   {21 13.4}
 
 # This is a temporary kludge. The new Xcode build system fails to
 # destroot this for reasons that are poorly understood.
@@ -43,29 +29,106 @@ if {[vercmp ${xcodeversion} 10.0] >= 0} {
 
 configure.cxx_stdlib    libstdc++
 
+
 platform darwin {
-    if {${os.major} > 20} {
+    if { [vercmp ${macosx_deployment_target} >= 15.0]} {
+        # See: https://trac.macports.org/ticket/70901
+        macosx_deployment_target 14.6
+    }
+
+    if {${os.major} >= 27} {
+        PortGroup   github 1.0
+
+        github.setup        TeXShopProject TeXShop 6.01 v.
+        github.tarball_from releases
+        revision            0
+
+        distname    TeXShop-${version}-source
+
+        # stealth update
+        #dist_subdir ${name}/${version}_${revision}
+
+        checksums   rmd160  2ae42bf46b11b2909f3ba3e7d15e657f46dd846e \
+                    sha256  26ce0beaee71a1df8fd60084d84b2e34dd88188c8649cd6b17cfacf74a326f15 \
+                    size    227905922
+
+        worksrcdir  ${name}-v.${version}
+
+        minimum_xcodeversions   {27 27.0}
+
         # Don't build Sparkle
         # See: https://trac.macports.org/ticket/66382
-        patchfiles  patch-Sources-UseSparkle.h.diff \
+        patchfiles-append \
+                    patch-Sources-UseSparkle.h.diff \
                     patch-TeXShop.xcodeproj-project.pbxproj.diff
+
+        post-patch {
+            delete ${worksrcpath}/Frameworks/Sparkle.framework
+        }
+
+        xcode.build.settings \
+                    FRAMEWORK_SEARCH_PATHS=${worksrcpath}/Frameworks \
+                    CONFIGURATION_BUILD_DIR=${worksrcpath}/build \
+                    CODE_SIGN_IDENTITY=
+
+        github.livecheck.regex  {(\d\.\d+)}
+    } else {
+        # unzip fails
+        # see https://github.com/TeXShopProject/TeXShop/issues/4
+        extract.pre_args ""
+        extract.suffix       .zip
+        extract.cmd          "tar -xf"
+        extract.post_args    ""
+
+        master_sites \
+                    https://github.com/TeXShopProject/TeXShop/releases/download/historical-downloads/
+    }
+
+    if {${os.major} > 22 && ${os.major} < 27} {
+        PortGroup   github 1.0
+
+        github.setup        TeXShopProject TeXShop 5.59 v.
+        github.tarball_from releases
+        revision            0
+
+        distname    TeXShop-${version}-source
+
+        checksums   rmd160  e86334be3aeaf85a777245737f1b9a37e536fcbe \
+                    sha256  baff00e89750a0b4c993d184dda3b39585e1d7140e9c9ada49bdc0294793b88f \
+                    size    193188464
+
+        worksrcdir  ${name}-v.${version}
+
+        minimum_xcodeversions   {21 13.4}
+
+        # Don't build Sparkle
+        # See: https://trac.macports.org/ticket/66382
+        patchfiles-append \
+                    patch-TeXShop-5.59-Sources-UseSparkle.h.diff \
+                    patch-TeXShop-5.59.xcodeproj-project.pbxproj.diff
 
         post-patch {
             delete ${worksrcpath}/Sparkle.framework
         }
     }
 
-    if {${os.major} == 20} {
+    if {${os.major} > 19 && ${os.major} < 23} {
         version     4.79
-        revision    1
-        checksums   rmd160  ba6ff730a0ab391b039bdac315c41404cd99959c \
-                    sha256  dfa9f54b93502a6487c31adf39c47051483a4b4bd1f974d8b35e66a90c6c660d \
-                    size    158553155
+        revision    2
+
+        distname    TeXShop-${version}-source
+
+        checksums   rmd160  52fee7e92a589bef579f247161daf735a32996bd \
+                    sha256  02e0933abb4abe86b7021a17b815f05de9310e2153725fb72716dc11b14fdb1c \
+                    size    152510597
+
+        worksrcdir  ${name}-${version}
 
         minimum_xcodeversions   {20 12.2}
 
-        distname    texshopsource[strsed ${version} {/\.//}]
-        worksrcdir  ${name}-${version}
+        post-extract {
+            move [glob ${workpath}/*-*] ${workpath}/${worksrcdir}
+        }
 
         # Don't build Sparkle
         # See: https://trac.macports.org/ticket/66382
@@ -79,16 +142,73 @@ platform darwin {
         livecheck.type  none
     }
 
+    if {${os.major} > 15 && ${os.major} < 20} {
+        version     4.44
+        revision    1
+
+        distname    TeXShop-${version}-source
+
+        checksums   rmd160  7edeb3dc56ae0f53f75ee31069a19b721dc7b478 \
+                    sha256  d2a8a978e7783eb1721024f7c8737313ccba9743db3f706843707e3bbd4bff86 \
+                    size    148328778
+
+        minimum_xcodeversions   {15 8.0}
+
+        worksrcdir  ${name}-${version}
+
+        post-extract {
+            move [glob ${workpath}/*-*] ${workpath}/${worksrcdir}
+        }
+
+        # Don't build Sparkle
+        # See: https://trac.macports.org/ticket/66382
+        patchfiles  patch-TeXShop-4.44.xcodeproj-project.pbxproj.diff \
+                    patch-TeXShop-4.44-Sources-TSPreferences.diff
+
+        post-patch {
+            if {${os.major} < 17} {
+                reinplace "s|#define HIGHSIERRAORHIGHER|// #define HIGHSIERRAORHIGHER|g" ${worksrcpath}/Sources/globals.h
+            }
+            if {${os.major} < 18} {
+                reinplace "s|#define MOJAVEORHIGHER|// #define MOJAVEORHIGHER|g" ${worksrcpath}/Sources/globals.h
+            }
+        }
+
+        livecheck.type  none
+    }
+
+    if {${os.major} > 10 && ${os.major} < 16} {
+        version     4.15
+        revision    0
+
+        master_sites \
+                    macports_distfiles
+
+        distname    texshopsource415
+
+        checksums   rmd160  cbad7388bce6932b2c8a77a8553f22d48e2721a0 \
+                    sha256  19c97d5a5b74a54dd02098b24c7336174b6c51c3a12f8fdb2aea4df363561d45 \
+                    size    142699767
+
+        minimum_xcodeversions   {11 4.4}
+
+        worksrcdir  ${distname}
+
+        livecheck.type  none
+    }
+
     if {${os.major} < 11} {
         # Version for legacy systems.
         version     2.47
         revision    0
+
+        distname    TeXShop-${version}-source
+
         checksums   rmd160  cd02b93bafa72de885338d32e98c61de39e11aa6 \
                     sha256  cd8f9fd827d9b080423da0f1d9664bdbfdfebb4525bbb7542ee54c44e2f9ce19 \
                     size    75049777
 
-        distname    texshopsource[strsed ${version} {/\.//}]
-        worksrcdir  texshopsource-${version}
+        worksrcdir  texshopsource-2.47
 
         post-extract    {
             set sparkle "Sparkle.framework/Versions/A/Sparkle"
@@ -114,40 +234,22 @@ platform darwin {
         notes "If you intend to use the Lilypond engine, please copy ${applications_dir}/${name}.app/Contents/Resources/${name}/Engines/Lilypond.engine to ~/Library/${name}/Engines/Lilypond.engine"
 
         livecheck.type  none
-
-    } elseif {${os.major} < 20} {
-        version     4.44
-        revision    0
-        checksums   rmd160  bcbccbd35ecbf9f09d38e43a7bc5392f1e0f419c \
-                    sha256  e73f79a87cb02faa37b080fbdddec5edc384b7e80ff5b1d3828f86a3160da032 \
-                    size    151971878
-
-        minimum_xcodeversions   {13 6.2}
-
-        distname    texshopsource[strsed ${version} {/\.//}]
-        worksrcdir  ${distname}
-
-        post-patch {
-            if {${os.major} < 17} {
-                reinplace "s|#define HIGHSIERRAORHIGHER|// #define HIGHSIERRAORHIGHER|g" ${worksrcpath}/Sources/globals.h
-            }
-            if {${os.major} < 18} {
-                reinplace "s|#define MOJAVEORHIGHER|// #define MOJAVEORHIGHER|g" ${worksrcpath}/Sources/globals.h
-            }
-        }
-
-        livecheck.type  none
     }
 
+    # Set after the version blocks above, since ${worksrcpath} needs the
+    # version each of them sets.
+    if {${os.major} < 27} {
+        xcode.build.settings \
+                    FRAMEWORK_SEARCH_PATHS=${worksrcpath} \
+                    CONFIGURATION_BUILD_DIR=${worksrcpath}/build \
+                    CODE_SIGN_IDENTITY=
+    }
 }
 
 build.target            ${name}
 
 xcode.project           ${name}.xcodeproj
 xcode.configuration     Release
-xcode.build.settings    FRAMEWORK_SEARCH_PATHS=${worksrcpath} \
-                        CONFIGURATION_BUILD_DIR=${worksrcpath}/build \
-                        CODE_SIGN_IDENTITY=
 
 xcode.destroot.settings INSTALL_MODE_FLAG=755 {*}${xcode.build.settings}
 
@@ -159,6 +261,3 @@ post-destroot {
         reinplace s|@@PREFIX@@|${prefix}|g ${destroot}${applications_dir}/${name}.app/Contents/Resources/${name}/Engines/Lilypond.engine
     }
 }
-
-livecheck.type      regex
-livecheck.regex     TeXShop \\(v (${major}\.\[0-9.\]+)\\)

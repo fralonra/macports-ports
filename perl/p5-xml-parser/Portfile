@@ -4,24 +4,31 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         XML-Parser 2.47
-revision            0
+perl5.setup         XML-Parser 2.61 ../../authors/id/T/TO/TODDR
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
 categories-append   textproc
-description         This is a Perl extension interface to expat.
-long_description    A perl module for parsing XML documents using expat.
+description         XML::Parser - A perl module for parsing XML documents
+long_description    {*}${description}
 
-checksums           rmd160  f8c36ff76e98fd6d1c6cc41915396c521426142e \
-                    sha256  ad4aae643ec784f489b956abe952432871a622d4e2b5c619e8855accbfc4d1d8 \
-                    size    279029
+checksums           rmd160  f28be4fa285da4f062c743f5ccaf0d8b5e71b706 \
+                    sha256  d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311 \
+                    size    484123
 
-if {${perl5.major} != ""} {
+if {${perl5.major} ne ""} {
+    depends_build-append \
+                    port:p${perl5.major}-file-sharedir-install
+
     depends_lib-append \
                     port:expat \
-                    port:p${perl5.major}-libwww-perl
+                    port:p${perl5.major}-file-sharedir
 
     patchfiles      _findcc.patch
+
+    if {${os.platform} eq "darwin" && [vercmp ${macosx_deployment_target} < 10.5]} {
+        patchfiles-append \
+                    no-rpath.patch
+    }
 
     configure.post_args-append \
                     EXPATLIBPATH=${prefix}/lib \

@@ -1,7 +1,7 @@
 PortSystem 1.0
 
 name                    diffstat
-version                 1.65
+version                 1.69
 categories              devel
 license                 MIT
 maintainers             {toby @tobypeterson}
@@ -14,9 +14,9 @@ platforms               darwin
 master_sites            https://invisible-island.net/archives/${name}/ \
                         https://invisible-mirror.net/archives/${name}/
 extract.suffix          .tgz
-checksums               rmd160 8a0ff6ff8004177c8014e3a3d14574d63b9042d7 \
-                        sha256 8cf27424926debcd85921755c3915559288244bd103f62d740dc6b83b557a28a \
-                        size 295596
+checksums               rmd160 5abc1031d86f14b112ca6789bc0102f7596f98f8 \
+                        sha256 bb02464072f769dd9832fd999526734c90eb4d66fb56d5351540a750c88a77f6 \
+                        size 308075
 
 configure.args          --mandir=${prefix}/share/man
 

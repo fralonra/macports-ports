@@ -1,15 +1,11 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           python 1.0
 
 name                py-astropy
-version             6.0.0
+version             8.0.3
 revision            0
-checksums           rmd160  2ee5ec32e658e6f345cdc1920508728bcfa0b710 \
-                    sha256  03cd801a55305da523cd8d780d76359f57255dcdc59fe0bdd71fd5154fc777d9 \
-                    size    7064934
 
 maintainers         {mps @Schamschula} openmaintainer
 categories-append   science
@@ -20,14 +16,29 @@ license             BSD
 
 homepage            https://www.astropy.org
 
-python.versions     38 39 310 311
+python.versions     311 312 313 314 315
 
-platforms {darwin >= 11}
+checksums           rmd160  ff1c9832bc547df4174192925036f5907c55a905 \
+                    sha256  ac61e25a291a45c1611e7d21cee42bd93484febafe3bc62ecb90d2f56aba9e3f \
+                    size    7199272
 
 # see https://trac.macports.org/ticket/48941
 compiler.blacklist  {*llvm-gcc42}
 
 if {${name} ne ${subport}} {
+    platforms       {darwin >= 11}
+
+    if {${python.version} <= 310} {
+        version     6.1.6
+        revision    2
+
+        checksums   rmd160  82c6865426bb786aa9d753228f01bf6362f4ecaf \
+                    sha256  63e153747de7892138860925f0395de66d0bd036c69837f68bf93aeadaac6847 \
+                    size    7062175
+
+        patchfiles  patch-cython-version-pyproject.toml.diff
+    }
+
     depends_build-append \
                     port:pkgconfig \
                     port:py${python.version}-cython \
@@ -40,27 +51,33 @@ if {${name} ne ${subport}} {
                     port:cfitsio \
                     port:erfa \
                     port:expat \
+                    port:py${python.version}-astropy-iers-data \
                     port:py${python.version}-colorlog \
                     port:py${python.version}-h5py \
                     port:py${python.version}-matplotlib \
+                    port:py${python.version}-narwhals \
                     port:py${python.version}-numpy \
                     port:py${python.version}-packaging \
-                    port:py${python.version}-pandas \
                     port:py${python.version}-pyerfa \
-                    port:py${python.version}-pyobjc \
-                    port:py${python.version}-pythran \
                     port:py${python.version}-scipy \
                     port:py${python.version}-yaml \
                     port:wcslib
 
-    if {${python.version} >= 39} {
-        python.pep517   yes
+# Currently the build of py-ipydatagrid is broken
+# See: https://github.com/jupyter-widgets/ipydatagrid/issues/571
+#     variant jupyter description {Optional dependencies for utils.console and table} {
+#         depends_lib-append  \
+#                     port:py${python.version}-ipydatagrid \
+#                     port:py${python.version}-ipykernel \
+#                     port:py${python.version}-ipywidgets \
+#                     port:py${python.version}-jupyter_core \
+#                     port:py${python.version}-pandas
+#     }
 
+    # py-asdf-astropy has a circular dependence on py-astropy
+    # first install py-astropy without the +all variant
+    variant all description {Full install} {
         depends_lib-append  \
-                    port:py${python.version}-astropy-iers-data
-
-        variant all description {Full install} {
-            depends_lib-append  \
                     port:pre-commit \
                     port:py${python.version}-asdf-astropy \
                     port:py${python.version}-beautifulsoup4 \
@@ -73,28 +90,16 @@ if {${name} ne ${subport}} {
                     port:py${python.version}-ipython \
                     port:py${python.version}-jplephem \
                     port:py${python.version}-mpmath \
+                    port:py${python.version}-pyarrow \
                     port:py${python.version}-pytest \
                     port:py${python.version}-s3fs \
                     port:py${python.version}-sortedcontainers \
                     port:py${python.version}-typing_extensions \
-                    port:py${python.version}-tz
-
-                  # this is currently incompatible with py-cython-devel
-                  # port:py${python.version}-pyarrow
-       }
-
-        patchfiles  patch-pyproject.toml.6.0.diff
-    }
-
-    if {${python.version} == 38} {
-        version     5.2.2
-        revision    0
-
-        checksums   rmd160  4dcc891fdfd66aa7233970dab9f76d80242302e4 \
-                    sha256  e6a9e34716bda5945788353c63f0644721ee7e5447d16b1cdcb58c48a96b0d9c \
-                    size    8288550
-
-        patchfiles  patch-pyproject.toml.5.2.diff
+                    port:py${python.version}-tz \
+                    port:py${python.version}-uncompresspy
+ 
+#         default_variants \
+#                     +jupyter
     }
 
     dist_subdir     ${name}/${version}

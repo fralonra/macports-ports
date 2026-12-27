@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cmake 1.1
 
-github.setup        PDB-REDO dssp 4.4.5 v
+github.setup        PDB-REDO dssp 4.6.1 v
 github.tarball_from archive
 revision            0
 
@@ -15,16 +15,31 @@ maintainers         {reneeotten @reneeotten} openmaintainer
 description         DSSP automates protein secondary structure assignment.
 long_description    {*}${description}
 
-checksums           rmd160  4cbcd6e2be73b51c6e29aeb8bf8a7ef1ebedbdc4 \
-                    sha256  f0e96d6a635dc5bb9ac9ceff5ad19e6074fcc8d2105c03d17867c023c6fd5863 \
-                    size    162830
+checksums           rmd160  a491c1dbc9f7b18961c90833850a8da151e8e437 \
+                    sha256  5ddb8274f03ac0338adffcd661989f515fffb95d40afca404cf2677024256ae3 \
+                    size    247855
 
-compiler.cxx_standard   2017
+compiler.cxx_standard 2020
+
+patchfiles-append   patch-CMakeLists.txt.diff
 
 depends_lib-append  port:libcifpp \
                     port:libmcfp \
-                    port:zlib
+                    port:zlib \
+                    port:fast-float
 
 configure.args-append \
                     -DBUILD_SHARED_LIBS=ON \
+                    -DINSTALL_LIBRARY=ON \
                     -DBUILD_TESTING=OFF
+
+# ___atomic_store_8, ___atomic_load_8, ___atomic_fetch_add_8
+# https://github.com/PDB-REDO/dssp/issues/84
+if {[string match *gcc* ${configure.compiler}]} {
+    configure.ldflags-append \
+                    -latomic
+}
+
+post-destroot {
+    file delete -force ${destroot}${prefix}/share/libcifpp/mmcif_pdbx.dic
+}

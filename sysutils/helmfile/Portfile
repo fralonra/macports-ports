@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/helmfile/helmfile 0.160.0 v
-github.tarball_from archive
+go.setup            github.com/helmfile/helmfile 1.9.0 v
+go.offline_build    no
+go.toolchain_min    1.27.1
 revision            0
 
 homepage            https://helmfile.readthedocs.io
@@ -23,19 +24,20 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-# Allow Go to fetch dependencies at buld time
-go.offline_build no
 build.cmd           make
 build.pre_args-append \
                     TAG=v${version}
 build.args          build
 
-checksums           rmd160  3bc36186b12f2e35d13d6f5efaa5d761770b709d \
-                    sha256  e34b7e491e177effd71686f059be978dcf51ba63d9fa13c74b5956786aafd0c0 \
-                    size    1028335
+checksums           rmd160  fd533ba8a894cdba08fce8c1db7178bebd31781a \
+                    sha256  d9f4068c7be1a9501426aeb9f4f76f7091ca29fa6d34f2bfd82250fbc9c0b360 \
+                    size    1564454
 
 use_parallel_build  no
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
 }
+
+github.livecheck.regex \
+                    {([0-9.]+)}

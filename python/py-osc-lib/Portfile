@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-osc-lib
-version             2.8.0
+version             4.7.1
 maintainers         nomaintainer
 license             Apache-2
 supported_archs     noarch
@@ -13,23 +13,21 @@ platforms           {darwin any}
 description         Common support modules for writing OpenStackClient plugins
 long_description    {*}${description}
 homepage            https://docs.openstack.org/osc-lib/latest/
-checksums           rmd160  a253a41441b877be98853f2d3246abb5fcff34b3 \
-                    sha256  67e0d413911e8d49cb9601e80eb28dc4b391b3d7dbd70adc9a69a204516d9452 \
-                    size    98870
+distname            osc_lib-${version}
+checksums           rmd160  1f704f8662fc5ddd01db4363b8e0f801962251c3 \
+                    sha256  7b569ab6cd96b18eb4e32654538b43249fd1b45b15aee8b9eb91694d2ffed1a4 \
+                    size    106248
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314
 
 if {${subport} ne ${name}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools \
-                    port:py${python.version}-pbr
-
     depends_run-append \
                     port:py${python.version}-cliff \
                     port:py${python.version}-keystoneauth1 \
                     port:py${python.version}-openstacksdk \
                     port:py${python.version}-oslo-i18n \
                     port:py${python.version}-oslo-utils \
-                    port:py${python.version}-simplejson \
+                    port:py${python.version}-pbr \
+                    port:py${python.version}-requests \
                     port:py${python.version}-stevedore
 }

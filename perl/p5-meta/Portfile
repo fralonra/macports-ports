@@ -1,0 +1,24 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           perl5 1.0
+
+perl5.branches      5.28 5.30 5.32 5.34
+perl5.setup         meta 0.016 ../../authors/id/P/PE/PEVANS
+revision            0
+license             {Artistic-1 GPL}
+maintainers         {devans @dbevans} openmaintainer
+description         meta - meta-programming API
+long_description    {*}${description}
+
+checksums           rmd160  ecd6ee2a30e7a60035fc529e5fbe4c12681d560d \
+                    sha256  5b479fd95c9a0fc2fa403bf81be587c5ccba5330b4f62d2692909a32bb189883 \
+                    size    43639
+
+if {${perl5.major} != ""} {
+    depends_build-append \
+                    port:p${perl5.major}-extutils-cbuilder \
+                    port:p${perl5.major}-test-simple
+
+    perl5.use_module_build
+}

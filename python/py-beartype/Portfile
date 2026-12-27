@@ -4,11 +4,12 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-beartype
-version             0.16.4
+version             0.22.9
+revision            0
+
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
-
 maintainers         {@harens harens} openmaintainer
 
 description         Unbearably fast O(1) runtime type-checking in pure Python
@@ -18,9 +19,14 @@ long_description    Beartype is an open-source pure-Python PEP-compliant \
 
 homepage            https://github.com/beartype/beartype
 
-checksums           rmd160 078ec9236ae6c390c2dd1532305726b4839b2aa7 \
-                    sha256 1ada89cf2d6eb30eb6e156eed2eb5493357782937910d74380918e53c2eae0bf \
-                    size   1063638
+checksums           rmd160 d4e31896dcbd024cc77a93ed054b0a465eb294b1 \
+                    sha256 8f82b54aa723a2848a56008d18875f91c1db02c32ef6a62319a002e3e25a975f \
+                    size   1608866
 
-python.versions     38 39 310 311 312
-python.pep517       yes
+python.versions     310 311 312 313 314
+python.pep517_backend hatch
+
+if {${subport} ne ${name}} {
+    test.run        yes
+    test.env-append PYTHONPATH=${destroot}${python.pkgd}
+}

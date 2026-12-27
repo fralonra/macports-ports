@@ -3,15 +3,15 @@
 PortSystem          1.0
 
 name                tin
-version             2.6.2
-revision            2
+version             2.6.6
+revision            0
 set branch          [join [lrange [split ${version} .] 0 1] .]
 categories          news
 license             BSD
-platforms           darwin
+installs_libs       no
 maintainers         nomaintainer
 
-homepage            http://www.tin.org/
+homepage            https://www.tin.org/
 description         A threaded NNTP and spool based UseNet newsreader
 
 long_description    tin is a full-screen easy to use Usenet reader. It can read news \
@@ -19,18 +19,23 @@ long_description    tin is a full-screen easy to use Usenet reader. It can read 
             server. It will automatically utilize NOV (News OVerview) style \
             index files if available locally or via the NNTP XOVER command.
 
-master_sites        ftp://ftp.tin.org/pub/news/clients/tin/v${branch}
+master_sites        ftp://ftp.tin.org/pub/news/clients/${name}/v${branch} \
+                    ftp://ftp.funet.fi/pub/unix/news/${name}/v${branch}
 
 use_xz              yes
-checksums           rmd160  57a3128be722ccf3b2166aed7fb6a2ce3c4df2ef \
-                    sha256  91df3cc009017ac0fcc6bb8b625784a0a006f921fb0fd5b87229f74edb1d068c \
-                    size    1598732
+checksums           rmd160  ecbe492a8a7033daf854c1c4178ee614962f0c16 \
+                    sha256  bf8a2ed051bc33d0bfce8bf2163ac80691c91ab3bbe380dce764481f0aae6338 \
+                    size    1977860
 
+
+depends_build       port:gettext
 depends_lib         path:lib/pkgconfig/icu-uc.pc:icu \
                     port:libiconv \
                     port:libidn \
                     port:ncurses \
-                    port:pcre
+                    port:pcre2 \
+                    port:gettext-runtime \
+                    port:zlib
 
 distname            tin-${version}
 
@@ -47,6 +52,7 @@ configure.args      --enable-break-long-lines \
                     --with-defaults-dir=${prefix}/etc/${name} \
                     --disable-pgp-gpg \
                     --without-ispell \
+                    --with-pcre2-config=${prefix}/bin/pcre2-config \
                     --with-screen=ncursesw
 
 build.dir           "${worksrcpath}/src"

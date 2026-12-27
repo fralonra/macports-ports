@@ -6,7 +6,7 @@ PortGroup           cmake 1.1
 name                swi-prolog
 conflicts           swi-prolog-devel
 epoch               20051223
-version             9.0.4
+version             11.0.4
 revision            0
 
 categories          lang
@@ -31,29 +31,33 @@ master_sites        https://www.swi-prolog.org/download/stable/src/
 distname            swipl-${version}
 dist_subdir         swi-prolog
 
-checksums           rmd160  8ef186348c85bcb5183f4fb93c653f607cb2133b \
-                    sha256  feb2815a51d34fa81cb34e8149830405935a7e1d1c1950461239750baa8b49f0 \
-                    size    11854471
+checksums           rmd160  92cb82f779cd592bf320328a1d661ec38c260613 \
+                    sha256  d25db049f58846c5c3faed19501c0c004d13c568ac5b6e1798357efac6690bb6 \
+                    size    18386729
 
 depends_build-append \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig
 
 depends_lib-append  port:db62 \
                     port:gmp \
-                    port:gperftools \
-                    path:include/turbojpeg.h:libjpeg-turbo \
+                    port:libutf8proc \
                     port:libarchive \
                     port:libmcrypt \
                     port:ncurses \
                     port:ossp-uuid \
                     port:pcre2 \
-                    port:readline \
-                    port:Xft2 \
-                    port:xorg-libXinerama \
-                    port:xorg-libXt \
-                    port:xpm \
+                    port:SDL3 \
+                    port:SDL3_image \
+                    path:lib/pkgconfig/cairo.pc:cairo \
+                    path:lib/pkgconfig/pango.pc:pango \
+		    path:lib/pkgconfig/libgvc.pc:graphviz \
                     port:libyaml \
-                    port:zlib
+                    port:zlib \
+                    port:python314
+
+compiler.c_standard 2011
+compiler.cxx_standard 2017
+compiler.thread_local_storage yes
 
 configure.cmd       cmake
 cmake.generator     Ninja
@@ -61,24 +65,9 @@ configure.pre_args  -DCMAKE_INSTALL_PREFIX=${prefix} \
                     -DCMAKE_BUILD_TYPE=Release \
                     -DCMAKE_INCLUDE_PATH=${prefix}/include \
                     -DCMAKE_LIBRARY_PATH=/usr/lib:${prefix}/lib \
-                    -DSWIPL_PACKAGES_QT=OFF
+                    -DCPYTHON_VERSION="3.14\;EXACT"
 
-platform darwin 21 {
-    if {[vercmp ${version} 8.4.2] < 0} {
-        configure.args-append -DUSE_TCMALLOC=OFF
-    }
-}
-
-variant qt5 description {Add Qt5 GUI} {
-    depends_lib-append          port:qt5-qtbase
-    configure.pre_args-delete   -DSWIPL_PACKAGES_QT=OFF
-}
-
-post-destroot {
-    if {[variant_isset qt5]} {
-        move ${destroot}/${prefix}/swipl-win.app ${destroot}${applications_dir}
-    }
-}
+build.env-append    SDL_VIDEODRIVER=dummy
 
 test.run            yes
 test.cmd            ctest --output-on-failure

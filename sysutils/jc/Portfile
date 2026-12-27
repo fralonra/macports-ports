@@ -4,7 +4,7 @@ PortSystem              1.0
 PortGroup               python 1.0
 
 name                    jc
-version                 1.24.0
+version                 1.26.3
 revision                0
 
 homepage                https://pypi.org/project/jc
@@ -23,14 +23,19 @@ maintainers             {gmail.com:herby.gillot @herbygillot} \
 supported_archs         noarch
 platforms               {darwin any}
 
-checksums               rmd160  a5c7337d0b9219f71ae341686001af9a75ca908d \
-                        sha256  13af052923db3eabd3a8118048763f852c7be9773e81f00035e18402726de05b \
-                        size    462436
+checksums               rmd160  e389991b53fa38acc27935878efba0b6eaa70a44 \
+                        sha256  19fcfa9c3d7ad4261bf9dd4accb4a1038c82902efe2463723fd2a3f163ce1ae9 \
+                        size    831073
 
-python.default_version  312
-
-depends_build-append    port:py${python.version}-setuptools
+python.default_version  314
 
 depends_lib-append      port:py${python.version}-ruamel-yaml  \
                         port:py${python.version}-pygments     \
                         port:py${python.version}-xmltodict
+
+post-destroot {
+    xinstall -d ${destroot}${prefix}/share/man/man1
+    xinstall -m 0444 \
+        ${worksrcpath}/man/${name}.1 \
+        ${destroot}${prefix}/share/man/man1/
+}

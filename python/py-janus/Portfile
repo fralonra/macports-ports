@@ -4,27 +4,26 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-janus
-version             0.6.1
-platforms           {darwin any}
-supported_archs     noarch
-license             Apache-2
-maintainers         nomaintainer
+version             2.1.1
+revision            0
 
+license             Apache-2
+maintainers         {mps @Schamschula} openmaintainer
 description         Mixed sync async queue to interoperate between asyncio \
                     tasks and classic threads
 long_description    {*}${description}
-
 homepage            https://github.com/aio-libs/janus/
 
-checksums           rmd160  0c3cff78e16cfe597408b206c074540f5d7cd34a \
-                    sha256  4712e0ef75711fe5947c2db855bc96221a9a03641b52e5ae8e25c2b705dd1d0c \
-                    size    19226
+platforms           {darwin any}
+supported_archs     noarch
 
-python.versions     38 39
+checksums           rmd160  71ccc5a2ced15dcc0b9f1a97aa623d4fca199082 \
+                    sha256  da6197870a8c634fed91698b5fd9725c33b83cb693baabf264320d7773e53659 \
+                    size    22588
 
-if {${name} ne ${subport}} {
-    depends_build-append \
-                        port:py${python.version}-setuptools
+python.versions     311 312 313 314 315
 
-    livecheck.type      none
-}
+python.pep517_backend \
+                    uv
+
+patchfiles          patch-pyproject.toml.diff

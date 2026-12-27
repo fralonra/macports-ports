@@ -5,46 +5,51 @@ PortGroup           app 1.0
 PortGroup           python 1.0
 
 name                napari
-version             0.4.18
+version             0.10.1
 revision            0
+
 categories-prepend  science
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
+
 description         napari is a fast, interactive, multi-dimensional image viewer for \
                     Python.
 long_description    {*}${description} It's designed for browsing, annotating, and \
                     analyzing large multi-dimensional images. It's built on top of Qt \
                     (for the GUI), vispy (for performant GPU-based rendering), and the \
                     scientific Python stack (numpy, scipy).
-supported_archs     noarch
 homepage            https://github.com/napari/napari
 
-checksums           rmd160  982482a9ba871b7832425a336718ba4a6f309090 \
-                    sha256  daea9ab94124140fc0f715e945dd1dd6dc3056a1cb2f2cc31fc29b80162943e4 \
-                    size    10554255
+supported_archs     noarch
+platforms           {darwin any}
 
-variant python38 conflicts python39 python310 python311 description {Use Python 3.8} {}
-variant python39 conflicts python38 python310 python311 description {Use Python 3.9} {}
-variant python310 conflicts python38 python39 python311 description {Use Python 3.10} {}
-variant python311 conflicts python38 python39 python310 description {Use Python 3.11} {}
+checksums           rmd160  0f4e16aeac7cc0ac85c0b1117259151892c1e467 \
+                    sha256  617373b4f2c5356cf2bc3e8ab0111be5b6f8b9004e069fa9deff81bd58fa6c08 \
+                    size    3474750
 
-if {![variant_isset python38] && ![variant_isset python39] && ![variant_isset python310]} {
-    default_variants +python311
+variant python311 conflicts python312 python313 python314 python315 description {Use Python 3.11} {}
+variant python312 conflicts python311 python313 python314 python315 description {Use Python 3.12} {}
+variant python313 conflicts python311 python312 python314 python315 description {Use Python 3.13} {}
+variant python314 conflicts python311 python312 python313 python315 description {Use Python 3.14} {}
+variant python315 conflicts python311 python312 python313 python314 description {Use Python 3.15} {}
+
+if {![variant_isset python311] && ![variant_isset python312] \
+    && ![variant_isset python313] && ![variant_isset python315]} {
+        default_variants +python314
 }
 
-foreach pv {311 310 39 38} {
+foreach pv {315 314 313 312 311} {
     if {[variant_isset python${pv}]} {
         python.default_version ${pv}
         break
     }
 }
 
-python.pep517       yes
-
 depends_build-append \
                     port:py${python.version}-setuptools_scm
 
 depends_lib-append  \
+                    port:py${python.version}-aiohttp \
                     port:py${python.version}-app-model \
                     port:py${python.version}-appdirs \
                     port:py${python.version}-cachey \
@@ -52,12 +57,14 @@ depends_lib-append  \
                     port:py${python.version}-click \
                     port:py${python.version}-dask \
                     port:py${python.version}-imageio \
-                    port:py${python.version}-importlib-metadata \
                     port:py${python.version}-in-n-out \
                     port:py${python.version}-jsonschema \
+                    port:py${python.version}-lazy_loader \
+                    port:py${python.version}-lxml_html_clean \
                     port:py${python.version}-magicgui \
                     port:py${python.version}-napari-console \
                     port:py${python.version}-napari-plugin-engine \
+                    port:py${python.version}-napari-resources \
                     port:py${python.version}-napari-svg \
                     port:py${python.version}-npe2 \
                     port:py${python.version}-numpy \
@@ -66,12 +73,17 @@ depends_lib-append  \
                     port:py${python.version}-pandas \
                     port:py${python.version}-Pillow \
                     port:py${python.version}-pint \
+                    port:py${python.version}-platformdirs \
                     port:py${python.version}-psutil \
+                    port:py${python.version}-psygnal \
                     port:py${python.version}-pydantic \
+                    port:py${python.version}-pydantic-compat \
+                    port:py${python.version}-pydantic-extra-types \
+                    port:py${python.version}-pydantic_settings \
+                    port:py${python.version}-pygments \
                     port:py${python.version}-qtpy \
                     port:py${python.version}-scikit-image \
                     port:py${python.version}-scipy \
-                    port:py${python.version}-sphinx \
                     port:py${python.version}-superqt \
                     port:py${python.version}-tifffile \
                     port:py${python.version}-toolz \
@@ -79,7 +91,12 @@ depends_lib-append  \
                     port:py${python.version}-typing_extensions \
                     port:py${python.version}-vispy \
                     port:py${python.version}-wrapt \
-                    port:py${python.version}-yaml
+                    port:py${python.version}-yaml \
+                    port:py${python.version}-zarr
+
+post-extract {
+    copy ${filespath}/icon.icns ${worksrcpath}/icon.icns
+}
 
 app.executable      ${python.prefix}/bin/napari
-app.icon            ${worksrcpath}/napari/resources/icon.icns
+app.icon            ${worksrcpath}/icon.icns

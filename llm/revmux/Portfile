@@ -1,0 +1,28 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/umputun/revmux 0.6.0 v
+revision            0
+categories          llm
+maintainers         {@sikmir disroot.org:sikmir} openmaintainer
+license             MIT
+
+description         Multi-agent code review, supervised and auditable
+long_description    {*}${description}
+homepage            https://revmux.com/
+
+build.cmd           make
+build.pre_args-append \
+                    REV=v${version} \
+                    TAG=v${version}
+build.args          build
+
+checksums           rmd160  bf5ddf6501f45d5e81f6e4ab36697f04d770ef37 \
+                    sha256  f5155fd5c4d1f22978f5e4a55d7038b1fde57d72883ad6063ddbc26e979bda26 \
+                    size    7581342
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/.bin/revmux ${destroot}${prefix}/bin/revmux
+}

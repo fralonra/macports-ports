@@ -4,20 +4,22 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 PortGroup           github 1.0
 
-github.setup        get-iplayer get_iplayer 3.34 v
+github.setup        get-iplayer get_iplayer 3.37 v
+github.tarball_from archive
 revision            0
 categories          net multimedia
 maintainers         {gmail.com:davide.liessi @dliessi} openmaintainer
+platforms           any
 supported_archs     noarch
 license             GPL-3+
 
 description         A utility for downloading TV and radio from BBC iPlayer
-long_description    ${description}. \
+long_description    {*}${description}. \
                     \nThis port does not install the Web PVR Manager (get_iplayer.cgi).
 
-checksums           rmd160  883ecf6b903adaa15c6f452777a2ac9856a04b69 \
-                    sha256  5022a0bdf0b5c5ed6e7dc66087f3cb30724a8d68ef0e2d2efc30c5932a94128d \
-                    size    149732
+checksums           rmd160  0585b2c14a26088cc54c620abfdea323c2348ff5 \
+                    sha256  8986ddb5317847c8c00735e0f688ae48a355aaa541ab3eb72bed7096becc3ccc \
+                    size    151363
 
 perl5.major         5.34
 

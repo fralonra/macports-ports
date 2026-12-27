@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           R 1.0
 
 R.setup             cran cjvanlissa pema 0.1.3
-revision            2
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+revision            4
+maintainers         nomaintainer
 license             GPL-3+
 description         Penalized Meta-Analysis
 long_description    {*}${description}

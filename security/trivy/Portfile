@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/aquasecurity/trivy 0.48.1 v
+go.setup            github.com/aquasecurity/trivy 0.77.0 v
 go.offline_build    no
+go.toolchain_min    1.27.0
 revision            0
 
 description         \
@@ -25,27 +26,17 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 platforms           darwin linux freebsd
 
-fetch.type          git
+checksums           rmd160  cf8f083a0569cf13fe304e4286bd82b05aea1fe0 \
+                    sha256  88eea432e845c9737c1954e2169c28bf70a3d30743d3c99e4d7b13677b37612f \
+                    size    55371171
 
-depends_build-append \
-                    port:goreleaser
-
-build.cmd           goreleaser
-build.args          build --single-target
-
-platform darwin {
-    build.args-append --id=build-macos
-}
-
-platform linux {
-    build.args-append --id=build-linux
-}
-
-platform freebsd {
-    build.args-append --id=build-bsd
-}
+# trivy imports encoding/json/v2, which Go 1.27 still keeps behind the jsonv2
+# experiment.
+build.env-append    CGO_ENABLED=0 GOEXPERIMENT=jsonv2
+build.args-append   -trimpath \
+                    -ldflags \"-s -w -X ${go.package}/pkg/version/app.ver=${version}\" \
+                    ./cmd/${name}
 
 destroot {
-    xinstall -m 0755 \
-        [glob ${worksrcpath}/dist/build-*/${name}] ${destroot}${prefix}/bin/
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
 }

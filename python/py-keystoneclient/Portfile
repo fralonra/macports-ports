@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-keystoneclient
-version             5.1.0
+version             6.0.0
 categories-append   net
 platforms           {darwin any}
 maintainers         nomaintainer
@@ -15,16 +15,16 @@ description         Client for the OpenStack Identity API
 long_description    {*}${description}
 homepage            https://docs.openstack.org/python-keystoneclient/latest/
 python.rootname     python-keystoneclient
-checksums           md5     11ed4119004ba511e616afd75411a4d4 \
-                    rmd160  927c8c4ae1532c7b60af1fd2b739502ca745ede9 \
-                    sha256  ba09bdfeafa2a2196450a327cd3f46f2a8a9dd9d21b838f8cb9b17a99740c6a1 \
-                    size    325232
+distname            python_keystoneclient-${version}
+checksums           md5     ac6d3b7aa4262db13b723527e851cacf \
+                    rmd160  884fdc30d8e69da36e27ec91dbf4a23963f2902a \
+                    sha256  d6ac3a09adf2319aaac5728e3bf7cbeaf952c295bd7831f1df9a573b25fbcf82 \
+                    size    322900
 
-python.versions     37 38 39 310 311
+python.versions     311 312 313 314
 
 if {${subport} ne ${name}} {
     depends_build-append \
-                    port:py${python.version}-setuptools \
                     port:py${python.version}-pbr
 
     depends_run-append \
@@ -34,9 +34,7 @@ if {${subport} ne ${name}} {
                     port:py${python.version}-oslo-i18n \
                     port:py${python.version}-oslo-serialization \
                     port:py${python.version}-oslo-utils \
+                    port:py${python.version}-packaging \
                     port:py${python.version}-requests \
-                    port:py${python.version}-six \
                     port:py${python.version}-stevedore
-
-    livecheck.type  none
 }

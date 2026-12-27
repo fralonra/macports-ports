@@ -2,11 +2,10 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
-PortGroup           compiler_blacklist_versions 1.0
 
-github.setup        hpjansson chafa 1.14.0
+github.setup        hpjansson chafa 1.18.3
 github.tarball_from releases
-revision            0
+revision            1
 
 homepage            https://hpjansson.org/chafa
 
@@ -26,19 +25,29 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 platforms           darwin linux
 
-checksums           rmd160  473d2964211bb8b9e649aa98be836edeecc053fe \
-                    sha256  670e55c28b5ecd4c8187bd97f0898762712a480ec8ea439dae4a4836b178e084 \
-                    size    988028
+checksums           rmd160  59f8d726f63e9dbcf50cbeb3f2bcbb8a59127ee8 \
+                    sha256  fb995ef21dce6c73dd0dd454ba3e0f7fac08e053ea16060a2e5ce69a3746ee27 \
+                    size    1070576
 
 depends_build-append \
                     port:gtk-doc    \
-                    port:pkgconfig
+                    bin:pkg-config:pkgconfig
 
 depends_lib-append  path:lib/pkgconfig/glib-2.0.pc:glib2 \
-                    port:ImageMagick
+                    port:ImageMagick \
+                    port:gettext-runtime \
+                    port:freetype \
+                    port:libavif \
+                    port:libjpeg-turbo \
+                    port:libjxl \
+                    port:tiff \
+                    port:webp
 
 use_xz              yes
 
+# smolscale.c:640:5: error: use of unknown
+# builtin '__builtin_cpu_init'
+# uses newer intrinsic functions
 # https://trac.macports.org/ticket/66729
 compiler.blacklist-append \
-                    *gcc-4.* {clang < 400}
+                    {*gcc-[3-4].*} {clang < 1001}

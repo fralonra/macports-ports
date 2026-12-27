@@ -1,37 +1,33 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem                      1.0
-PortGroup                       cmake 1.1
-PortGroup                       github 1.0
-PortGroup                       legacysupport 1.1
+PortGroup                       cmake           1.1
+PortGroup                       github          1.0
+PortGroup                       legacysupport   1.1
 
-github.setup                    AcademySoftwareFoundation openexr 3.1.11 v
+github.setup                    AcademySoftwareFoundation openexr 3.5.5 v
+github.tarball_from             releases
 revision                        0
 
-checksums                       rmd160  77fb1f555357ea89eae2acf0b50ed4aa4ef28389 \
-                                sha256  8bf15141b549f33e4d9cefe20f4e4ffa43399888ca2b500411120d673de2464a \
-                                size    20540365
+checksums                       rmd160  6cb3464d5c915168261cab3f6a2bbf30174cb57d \
+                                sha256  66699e84a31fb787461f0fdbeff7507479ae4096119d3a12670f9baedb8288eb \
+                                size    26498349
 
 categories                      graphics
 license                         BSD
-maintainers                     {mcalhoun @MarcusCalhoun-Lopez} {mascguy @mascguy} openmaintainer
-
+maintainers                     {mascguy @mascguy} openmaintainer
 description                     OpenEXR Graphics Library
 long_description                OpenEXR is the professional-grade high dynamic range image \
                                 storage format of the motion picture industry.
-
 homepage                        https://www.openexr.com
 
-github.tarball_from             tarball
+# Python only used for tests
+set py_ver                      3.14
+set py_ver_nodot                [string map {. {}} ${py_ver}]
 
-# NOTE: legacysupport needed for 'sys/fcntl.h'
-legacysupport.newest_darwin_requires_legacy 12
-platform darwin {
-    # Also need macports-libcxx for 10.7/10.8
-    if { (${os.major} >= 11) && (${os.major} <= 12) } {
-        legacysupport.use_mp_libcxx         yes
-    }
-}
+# std::filesystem
+legacysupport.newest_darwin_requires_legacy 18
+legacysupport.use_mp_libcxx     yes
 
 if { (!(${universal_possible} && [variant_isset universal]) && ${configure.build_arch} eq "ppc")
      ||
@@ -41,14 +37,36 @@ if { (!(${universal_possible} && [variant_isset universal]) && ${configure.build
     patchfiles-append           patch-ensure_pack.diff
 }
 
-depends_build-append            port:pkgconfig
-depends_lib-append              port:imath \
-                                port:zlib
+# https://trac.macports.org/ticket/74524
+# aligned_alloc is missing on macOS <= 10.14
+if {${os.platform} eq "darwin" && ${os.major} <= 18} {
+    patchfiles-append           patch-src-lib-OpenEXRCore-internal_zstd.c.diff
+}
 
-compiler.cxx_standard           2014
+depends_build-append \
+                                path:bin/pkg-config:pkgconfig
 
-test.run                        yes
-test.target                     test
+depends_lib-append \
+                                port:imath \
+                                port:libdeflate \
+                                port:OpenJPH \
+                                port:zstd
+
+compiler.cxx_standard           2017
+
+configure.args-append \
+                                -DBUILD_TESTING=OFF \
+                                -DOPENEXR_BUILD_PYTHON=OFF
+
+variant tests description {Enable test support} {
+    depends_build-append        port:python${py_ver_nodot}
+
+    configure.args-replace      -DBUILD_TESTING=OFF \
+                                -DBUILD_TESTING=ON
+
+    test.run                    yes
+    test.target                 test
+}
 
 # only allow numbers, to avoid pre-release versions
 github.livecheck.regex          {([0-9.]+)}

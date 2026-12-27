@@ -2,9 +2,10 @@
 
 PortSystem          1.0
 PortGroup           github 1.0
-PortGroup           qmake5 1.0
+PortGroup           qmake6 1.0
 
-github.setup        radareorg iaito 5.8.8
+github.setup        radareorg iaito 6.2.6
+github.tarball_from archive
 revision            0
 
 categories          devel aqua
@@ -20,26 +21,35 @@ long_description    iaito (formerly Cutter) is a free and open-source reverse en
 
 homepage            https://www.radare.org/n/iaito.html
 
-checksums           rmd160  77aac413cd3d2dd63b1fee188f3149f8087dd913 \
-                    sha256  c6541404b0eb8fddf4a34093c2f4c0507a51e4e6d9e90bf5ed09a3ce96d4b4d4 \
-                    size    2345342
-# port prone to stealth upgrade after release, consider waiting for a few days before updating to a new version
+checksums           rmd160  5ea46c419a6909565abd7e188811cbb66bd95e5f \
+                    sha256  5e1e9d1729ac487d7b1fb4d67b41515704b978a24a51938d4c7bf76e17423a07 \
+                    size    2672349
 
-depends_lib-append  port:radare2
+# Port prone to stelth updates even after releasing
+# Consider waiting for a few days before updating to a new version
+depends_build-append \
+                    path:bin/pkg-config:pkgconfig
+depends_lib-append  port:radare2 \
+                    port:capstone
 depends_run-append  path:bin/dot:graphviz
-qt5.depends_component \
-                    qtsvg
 
-                    
+qt6.depends_build   qttools
+qt6.depends_lib     qtsvg
+
 compiler.cxx_standard \
-                    2017
-configure.args-append \
-                    src/Iaito.pro \
-                    INCLUDEPATH+=${prefix}/include/libr
+                    2020
 
-# Workaround xcrun: error: SDK "macosx12" cannot be located
-configure.sdk_version
+post-patch {
+    system -W ${worksrcpath}/src "sed -i '' '1i\\\nQMAKE_MACOSX_DEPLOYMENT_TARGET = ${macosx_deployment_target}\\\n' Iaito.pro"
+    reinplace -E "s|-mmacosx-version-min=\[0-9\]+\\.\[0-9\]+|-mmacosx-version-min=${macosx_deployment_target}|g" src/Iaito.pro
+}
+
+configure.args-append \
+                    ${worksrcpath}/src/Iaito.pro \
+                    -config release
 
 destroot {
-    copy ${worksrcpath}/iaito.app ${destroot}${applications_dir}
+    file copy ${worksrcpath}/${name}.app ${destroot}${applications_dir}
+    ln -s ${applications_dir}/${name}.app/Contents/MacOS/${name} ${destroot}${prefix}/bin/
+    xinstall -m 644 ${worksrcpath}/src/${name}.1 ${destroot}${prefix}/share/man/man1/
 }

@@ -1,17 +1,21 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           legacysupport 1.1
+
+# fdopendir
+legacysupport.newest_darwin_requires_legacy 13
 
 set my_name         gnupg
 name                ${my_name}2
-version             2.4.3
-revision            1
+version             2.5.25
+revision            0
 
 # Putting the SHA1 hash because that is published on the website
-checksums           rmd160  390bc6ae2011fa691f09cc65f0dee38c6ca73f2f \
-                    sha1    79a60c8e415e3daaa33d0546398174252a56f7ac \
-                    sha256  a271ae6d732f6f4d80c258ad9ee88dd9c94c8fdc33c3e45328c4d7c126bd219d \
-                    size    7351327
+checksums           rmd160  c9fc7458c66c2b8827e5576b07a5d3672ea5cbc0 \
+                    sha1    2ae374838002d2c324c49b37981a87d95158ea1e \
+                    sha256  cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091 \
+                    size    8443461
 
 # https://trac.macports.org/ticket/63552
 epoch               1
@@ -33,11 +37,6 @@ master_sites        ${my_name}:${my_name}
 use_bzip2           yes
 default_variants    +openldap
 
-# See: https://dev.gnupg.org/T6579
-patchfiles-append   patch-fix-build-without-openldap.diff
-# See: https://dev.gnupg.org/T6481
-patchfiles-append   patch-fix-emacs-easypg.diff
-
 platform darwin {
     if {![variant_isset pinentry] && ![variant_isset pinentry_mac]} {
         # Automatically switch between pinentry and pinentry-mac, with pinentry-mac being
@@ -54,16 +53,12 @@ platform darwin {
             default_variants-append +pinentry_mac
         }
     }
-
-    if {${os.major} < 9} {
-        patchfiles-append   patch-common_sysutils.c-fix-unsetenv-usage-on-10.4.diff
-    }
 }
 
 compiler.c_standard 2011
 
 depends_build       port:gettext \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig
 
 depends_lib         port:libiconv           \
                     port:gettext-runtime    \

@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/turbot/steampipe 0.21.1 v
-github.tarball_from archive
+go.setup            github.com/turbot/steampipe 2.5.3 v
+go.offline_build    no
+go.toolchain_min    1.26.7
 revision            0
 
 homepage            https://steampipe.io
@@ -22,11 +23,11 @@ license             AGPL-3
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  3ca0d69c086651471bb18638ca8b312d5b6238b1 \
-                    sha256  749d5ee59a8e07aae85c59fc45fd51f8549c49e2608221a3dba1ce576647bdb7 \
-                    size    1239986
+checksums           rmd160  7f9d34b6b779906e9964fd8025d6579f18f6d2bd \
+                    sha256  76ad372e658406ca38c2cb4bf5b2f79cf5068aaddb6a2c21d638cb8256ef16c1 \
+                    size    608962
 
-go.offline_build no
+build.args          -ldflags '-X main.version=${version}'
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/

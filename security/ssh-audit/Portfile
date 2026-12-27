@@ -4,36 +4,40 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           python 1.0
 
-github.setup        jtesta ssh-audit 3.1.0 v
+github.setup        jtesta ssh-audit 4.0.0 v
+github.tarball_from archive
 revision            0
+
 categories          security python
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
 description         ssh-audit is a tool for ssh server & client configuration auditing.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/jtesta/ssh-audit
 
-checksums           rmd160  2446747b4766f7d8f429048bfa89349cd247133f \
-                    sha256  7f497b181387b90a4cf83914c50257b1795f0748358ccb986cb9bb3de8337482 \
-                    size    154322
+supported_archs     noarch
+platforms           {darwin any}
 
-variant python38 conflicts python39 python310 python311 python312 description {Build using Python 3.8} {}
-variant python39 conflicts python38 python310 python311 python312 description {Build using Python 3.9} {}
-variant python310 conflicts python38 python39 python311 python312 description {Build using Python 3.10} {}
-variant python311 conflicts python38 python39 python310 python312 description {Build using Python 3.11} {}
-variant python312 conflicts python38 python39 python310 python311 description {Build using Python 3.12} {}
+distname            v${version}
 
-if {![variant_isset python38] && ![variant_isset python39] && ![variant_isset python310] && ![variant_isset python312]} {
-    default_variants +python311
+checksums           rmd160  452c267d9da02beea4a0927107167940927ae1fa \
+                    sha256  2443cf02146ad109343a4faf3d70d1367df569a06e5f1a868d306320acacce3b \
+                    size    194495
+
+variant python311 conflicts python312 python313 python314 python315 description {Build using Python 3.11} {}
+variant python312 conflicts python311 python313 python314 python315 description {Build using Python 3.12} {}
+variant python313 conflicts python311 python312 python314 python315 description {Build using Python 3.13} {}
+variant python314 conflicts python311 python312 python313 python315 description {Build using Python 3.14} {}
+variant python315 conflicts python311 python312 python313 python314 description {Build using Python 3.15} {}
+
+if {![variant_isset python311] && ![variant_isset python312] \
+        && ![variant_isset python313] && ![variant_isset python314]} {
+    default_variants +python315
 }
 
-foreach pv {312 311 310 39 38} {
+foreach pv {315 314 313 312 311} {
     if {[variant_isset python${pv}]} {
         python.default_version ${pv}
         break
     }
 }
-
-depends_build       port:py${python.version}-setuptools

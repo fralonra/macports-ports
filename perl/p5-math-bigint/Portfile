@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Math-BigInt 2.003002 ../../authors/id/P/PJ/PJACKLAM
+perl5.setup         Math-BigInt 2.005003 ../../authors/id/P/PJ/PJACKLAM
 revision            0
 categories-append   math
 license             {Artistic-1 GPL}
@@ -16,9 +16,9 @@ supported_archs     noarch
 description         Math::BigInt - arbitrary size integer math package
 long_description    {*}${description}
 
-checksums           rmd160  ec2a8959c47de2a408fd8bfdb2f0dfa301484241 \
-                    sha256  5ac1fd255cca29d7cf5cb9283e6bb8177cdb07c5bb97502a58084b1c6eace35c \
-                    size    2978287
+checksums           rmd160  e7c717159354af67bad351ede9d409e451e0028a \
+                    sha256  c4adc1202349f7fcd14d01e6949fee0ec969049d45c9ca59aa29ec58a65966db \
+                    size    3108623
 
 if {${perl5.major} != ""} {
     depends_lib-append \

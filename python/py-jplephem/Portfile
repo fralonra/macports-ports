@@ -4,28 +4,27 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-jplephem
-version             2.21
+version             2.24
 revision            0
-categories          python
+
+categories-append   science
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
 description         The package is a Python implementation of the math that standard JPL \
                     ephemerides use to predict raw (x,y,z) planetary positions.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://github.com/brandon-rhodes/python-jplephem/
 
-checksums           rmd160  0f7d30fc71497e215fd821e9ed469f1070045fa9 \
-                    sha256  34194b610695f21b89217b9852b8dabadbce80848cb369d9567ef12dc4828d55 \
-                    size    44359
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     38 39 310 311
+checksums           rmd160  c0dbf40eb4ceefb25b42b46f6715a1e89b9a4ed7 \
+                    sha256  354fe1adae022264ab46f18afb6af26211277cfd7b3ef90400755fcabe93bc11 \
+                    size    45289
+
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append  \
                     port:py${python.version}-numpy
 }

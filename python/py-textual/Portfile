@@ -4,10 +4,8 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-textual
-version             0.1.17
+version             8.2.8
 revision            0
-
-homepage            https://github.com/willmcgugan/textual
 
 description         \
     Textual is a TUI (Text User Interface) framework for Python inspired by \
@@ -29,17 +27,21 @@ maintainers         {gmail.com:herby.gillot @herbygillot} openmaintainer
 supported_archs     noarch
 platforms           {darwin any}
 
-checksums           rmd160  db39315de91e7bc4b4b0fcaf3923041dbcb2dd48 \
-                    sha256  af6aa1fa34fe6d40689ce55a7bf519a07e48523a75b95cbed572990e0d6b6f84 \
-                    size    76759
+homepage            https://github.com/willmcgugan/textual
 
-python.versions     39 310
-python.pep517       yes
+checksums           rmd160  5c05ca9fc1ab2b79739b4cfe509f4cab521d8beb \
+                    sha256  3f106a9fbc73e39dd266c9712432087de78a6d644084c7c241d6a25c3169115b \
+                    size    1860502
+
+python.versions     310 311 312 313 314
 python.pep517_backend   poetry
 
 if {${name} ne ${subport}} {
-    depends_build-append    port:poetry
-
-    depends_lib-append      port:py${python.version}-rich \
-                            port:py${python.version}-typing_extensions
+    depends_lib-append \
+                    port:py${python.version}-rich \
+                    port:py${python.version}-markdown-it-py \
+                    port:py${python.version}-linkify-it-py \
+                    port:py${python.version}-mdit-py-plugins \
+                    port:py${python.version}-typing_extensions \
+                    port:py${python.version}-platformdirs
 }

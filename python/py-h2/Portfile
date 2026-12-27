@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-h2
-version             4.1.0
+version             4.4.1
 revision            0
 
 categories-append   net www
@@ -27,17 +27,21 @@ long_description    \
 
 homepage            https://python-hyper.org/projects/${python.rootname}/
 
-checksums           rmd160  c8f244f44be71fb157597ffb1213cd531f74763e \
-                    sha256  a83aca08fbe7aacb79fec788c9c0bac936343560ed9ec18b82a13a12c28d2abb \
-                    size    2145593
+checksums           rmd160  6b35ecdc23243f3e0809ddebfa98adefdb364b50 \
+                    sha256  4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516 \
+                    size    2157281
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
+    patchfiles      patch-pyproject.toml.diff
 
     depends_lib-append \
                     port:py${python.version}-hpack \
                     port:py${python.version}-hyperframe
+
+    test.run        yes
+
+    depends_test-append \
+                    port:py${python.version}-hypothesis
 }

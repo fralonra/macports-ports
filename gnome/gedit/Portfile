@@ -2,65 +2,65 @@
 
 PortSystem          1.0
 PortGroup           active_variants 1.1
-PortGroup           compiler_blacklist_versions 1.0
-PortGroup           app   1.0
+PortGroup           app 1.0
+PortGroup           gitlab 1.0
 PortGroup           meson 1.0
-PortGroup           yelp  1.0
+PortGroup           yelp 1.0
 
 name                gedit
-version             3.38.2
-revision            4
-license             GPL-2+
-set branch          [join [lrange [split ${version} .] 0 1] .]
-description         GNOME editor.
-long_description    ${description}
-maintainers         {devans @dbevans} openmaintainer
-categories          gnome editors
-platforms           darwin
-homepage            https://wiki.gnome.org/Apps/Gedit
-master_sites        gnome:sources/${name}/${branch}/
+version             51.1
+revision            0
 
-use_xz              yes
+gitlab.instance     https://gitlab.gnome.org
+gitlab.setup        World/gedit ${name} ${version}
+
+categories          gnome editors
+license             GPL-2+
+maintainers         {devans @dbevans} {mascguy @mascguy} openmaintainer
+description         GNOME editor.
+long_description    {*}${description}
+
+# Disable unexpected download of subprojects
+meson.wrap_mode     nodownload
+
+# Needed for project submodule 'libgd'
+fetch.type          git
 
 # redefinition of typedef error
 compiler.c_standard 2011
 
-checksums           rmd160  16148da5e7f20dba54313fc5687d632e147dbef9 \
-                    sha256  0e3573508add1777f06c05a66c3fe6fba97694d66cb577b98dbe0166a222c62d \
-                    size    6858676
+checksums           rmd160  cbb6f530ee8b86ccea0800a805dfad9fd1f09ab4 \
+                    sha256  c2d064001b95196f046a6f9705245e3a02dc427265f4e24af9bd2d5f3cb619ee \
+                    size    3411352
 
 depends_build-append \
-                    port:pkgconfig \
                     port:appstream-glib \
                     port:gettext \
                     bin:git:git \
                     port:gtk-doc \
-                    port:itstool
+                    port:itstool \
+                    path:bin/pkg-config:pkgconfig \
+                    path:bin/vala:vala
 
-depends_lib-append  port:desktop-file-utils \
-                    port:amtk \
+depends_lib-append \
+                    port:desktop-file-utils \
                     port:gettext-runtime \
                     path:lib/pkgconfig/glib-2.0.pc:glib2 \
-                    path:lib/pkgconfig/gtk+-3.0.pc:gtk3 \
                     path:lib/pkgconfig/gobject-introspection-1.0.pc:gobject-introspection \
                     port:gsettings-desktop-schemas \
                     port:gspell \
+                    path:lib/pkgconfig/gtk+-3.0.pc:gtk3 \
                     port:gtksourceview4 \
                     port:iso-codes \
-                    port:libpeas \
-                    path:lib/pkgconfig/libsoup-2.4.pc:libsoup \
-                    port:libxml2 \
-                    port:tepl \
-                    path:bin/vala:vala
+                    port:libgedit-tepl \
+                    port:libpeas1 \
+                    port:libxml2
 
-depends_run         port:adwaita-icon-theme
-
-patchfiles-append   patch-gedit-meson-build-python3.diff \
-                    patch-meson-61.0.diff
+depends_run-append \
+                    port:adwaita-icon-theme
 
 post-patch {
-    reinplace "s|@@PYTHON3@@|${configure.python}|g" ${worksrcpath}/meson.build
-    reinplace "s|#!.*|#!${configure.python}|" ${worksrcpath}/build-aux/meson/post_install.py
+    reinplace "s|#!.*|#!${configure.python}|" ${worksrcpath}/tools/generate-message.py
 }
 
 configure.args      -Dgtk_doc=true
@@ -68,7 +68,7 @@ configure.args      -Dgtk_doc=true
 # gobject-introspection uses g-ir-scanner, which uses $CC from env
 if {${universal_possible} && [variant_isset universal]} {
     foreach arch ${configure.universal_archs} {
-        lappend merger_build_env(${arch})  "CC=${configure.cc} -arch ${arch}"
+        lappend merger_build_env(${arch})     "CC=${configure.cc} -arch ${arch}"
         lappend merger_destroot_env(${arch})  "CC=${configure.cc} -arch ${arch}"
     }
 } else {
@@ -76,26 +76,71 @@ if {${universal_possible} && [variant_isset universal]} {
     destroot.env-append    "CC=${configure.cc} ${configure.cc_archflags}"
 }
 
-variant python38 conflicts python39 python310 description {Use python 3.8} {
-    depends_lib-append        port:py38-gobject3
-    configure.python          ${prefix}/bin/python3.8
-    set python_framework      ${frameworks_dir}/Python.framework/Versions/3.8
-    configure.pkg_config_path ${python_framework}/lib/pkgconfig
+# Obsolete port 'gedit-plugins' clashes, so deactivate if installed
+pre-activate {
+    set port_name "gedit-plugins"
+
+    if {![catch {set installed [lindex [registry_active ${port_name}] 0]}]} {
+        ui_info "Deactivating obsolete port: ${port_name}"
+        registry_deactivate_composite ${port_name} "" [list ports_nodepcheck 1]
+    }
 }
 
+proc py_setup {py_ver} {
+    global env prefix frameworks_dir
+    set py_ver_nodot [string map {. {}} ${py_ver}]
 
-variant python39 conflicts python38 python310 description {Use python 3.9} {
-    depends_lib-append        port:py39-gobject3
-    configure.python          ${prefix}/bin/python3.9
-    set python_framework      ${frameworks_dir}/Python.framework/Versions/3.9
-    configure.pkg_config_path ${python_framework}/lib/pkgconfig
+    set python_frameworks_dir \
+                    ${frameworks_dir}/Python.framework/Versions/${py_ver}
+
+    configure.python \
+                    ${prefix}/bin/python${py_ver}
+
+    configure.pkg_config_path-append \
+                    ${python_frameworks_dir}/lib/pkgconfig
+
+    configure.env-append \
+                    PATH=${python_frameworks_dir}/bin:$env(PATH)
+    build.env-append \
+                    PATH=${python_frameworks_dir}/bin:$env(PATH)
+    destroot.env-append \
+                    PATH=${python_frameworks_dir}/bin:$env(PATH)
+
+    depends_lib-append \
+                    port:py${py_ver_nodot}-gobject3
 }
 
-variant python310 conflicts python38 python39 description {Use python 3.10} {
-    depends_lib-append        port:py310-gobject3
-    configure.python          ${prefix}/bin/python3.10
-    set python_framework      ${frameworks_dir}/Python.framework/Versions/3.10
-    configure.pkg_config_path ${python_framework}/lib/pkgconfig
+variant python310 conflicts python311 python312 python313 python314 \
+        description {Use python 3.10} {
+    py_setup 3.10
+}
+
+variant python311 conflicts python310 python312 python313 python314 \
+        description {Use python 3.11} {
+    py_setup 3.11
+}
+
+variant python312 conflicts python310 python311 python313 python314 \
+        description {Use python 3.12} {
+    py_setup 3.12
+}
+
+variant python313 conflicts python310 python311 python312 python314 \
+        description {Use python 3.13} {
+    py_setup 3.13
+}
+
+variant python314 conflicts python310 python311 python312 python313 \
+        description {Use python 3.14} {
+    py_setup 3.14
+}
+
+if {![variant_isset python310] && \
+    ![variant_isset python311] && \
+    ![variant_isset python312] && \
+    ![variant_isset python313] && \
+    ![variant_isset python314]} {
+    default_variants-append +python314
 }
 
 variant x11 conflicts quartz {
@@ -112,12 +157,6 @@ if {![variant_isset quartz]} {
     default_variants-append +x11
 }
 
-if {![variant_isset python38] && \
-    ![variant_isset python39] && \
-    ![variant_isset python310]} {
-    default_variants-append +python310
-}
-
 app.use_launch_script   yes
 app.icon                ./logo.png
 
@@ -127,11 +166,9 @@ post-destroot {
     ln -s ${prefix}/lib/gedit/libgedit-3.38.dylib  ${destroot}${prefix}/lib/libgedit-3.38.dylib
 }
 
-notes               "For extra functionality install gedit-plugins"
-
 post-activate    {
     system "${prefix}/bin/update-desktop-database ${prefix}/share/applications"
     system "${prefix}/bin/glib-compile-schemas ${prefix}/share/glib-2.0/schemas"
 }
 
-livecheck.type      gnome
+gitlab.livecheck.regex {([0-9.]+)}

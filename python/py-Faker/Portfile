@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-Faker
-version             22.0.0
+version             40.69.0
 revision            0
 supported_archs     noarch
 platforms           {darwin any}
@@ -18,27 +18,26 @@ long_description    \
     or anonymize data taken from a production service, Faker is for you.
 homepage            https://github.com/joke2k/faker
 
-checksums           rmd160  e224f67d4822d28104211faf8362f3e74d880738 \
-                    sha256  1d5dc0a75da7bc40741ee4c84d99dc087b97bd086d4222ad06ac4dd2219bcf3f \
-                    size    1702044
+checksums           rmd160  28c9e0f6f00a6756c690011dd6166421a7c78433 \
+                    sha256  1ccba55ab7fcdd47cff18d9e6454130e700b3785c2d4723d66c8180e4883665e \
+                    size    2043132
 
-python.versions     37 38 39 310 311 312
+python.versions     310 311 312 313 314
+
+distname            faker-${version}
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_run-append \
-                    port:py${python.version}-Pillow \
                     port:py${python.version}-dateutil \
-                    port:py${python.version}-text-unidecode
+                    port:py${python.version}-typing_extensions
 
     depends_test-append \
                     port:py${python.version}-decorator \
                     port:py${python.version}-freezegun \
-                    port:py${python.version}-random2 \
                     port:py${python.version}-ukpostcodeparser \
-                    port:py${python.version}-validators
+                    port:py${python.version}-validators \
+                    port:py${python.version}-Pillow \
+                    port:py${python.version}-xmltodict
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
@@ -48,4 +47,7 @@ if {${name} ne ${subport}} {
     }
 
     test.run        yes
+    # many test fails with:
+    #  recursive dependency involving fixture 'faker' detected
+    # however, once the package is insalled all test pass
 }

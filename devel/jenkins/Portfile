@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           java 1.0
 
 name                jenkins
-version             2.426.2
+version             2.580.1
 revision            0
 categories          devel java
 maintainers         {gmail.com:slashapp @slashapp} openmaintainer
@@ -24,9 +24,9 @@ dist_subdir         ${name}/${version}
 set jenkins_war     ${name}.war
 distfiles           ${jenkins_war}
 
-checksums           rmd160  61fffaf0b263756dfa3fd0a424f2ef305aa2d001 \
-                    sha256  3731b9f44973fbbf3e535f98a80c21aad9719cb4eea8a1e59e974c11fe846848 \
-                    size    89541027
+checksums           rmd160  2d7df3b9ae52b1307f07018b9ffe7bd9be667a24 \
+                    sha256  393bf2476352dd726519fd1f92ce66eac7d23c0936e6967420b717060c4c40d0 \
+                    size    54011943
 
 java.version        11+
 java.fallback       openjdk11
@@ -36,7 +36,9 @@ extract {}
 build {}
 test {}
 
-set jenkins_wrapper     ${prefix}/etc/LaunchDaemons/org.macports.${name}/${name}.wrapper
+set jenkins_conf_dir    ${prefix}/etc/${name}
+set jenkins_conf        ${jenkins_conf_dir}/${name}.conf
+set jenkins_conf_sample ${jenkins_conf}.sample
 set jenkins_exec_dir    ${prefix}/libexec/${name}
 set jenkins_home_dir    ${prefix}/var/lib/${name}
 set jenkins_log_dir     ${prefix}/var/log/${name}
@@ -76,11 +78,31 @@ destroot {
             ${f} \
             ${destroot}${jenkins_exec_dir}
     }
+
+    xinstall -d -m 0755 ${destroot}${jenkins_conf_dir}
+    xinstall -m 0644 ${filespath}/${name}.conf.sample \
+        ${destroot}${jenkins_conf_sample}
+}
+
+post-activate {
+    if {![file exists ${jenkins_conf}]} {
+        copy ${jenkins_conf_sample} ${jenkins_conf}
+    }
 }
 
 post-deactivate {
     # Cleanup all Jenkins-created files, which are significant
     foreach d ${jenkins_dir_list} {
+        if {${d} eq ${jenkins_home_dir}} {
+            if { [file exists "${d}/.jenkins" ]} {
+                ui_msg "********************************************************"
+                ui_msg "To revert the system after uninstalling the port,"
+                ui_msg "delete jenkins working directory:"
+                ui_msg "$ sudo rm -fr ${jenkins_home_dir}"
+                ui_msg "********************************************************"
+                continue
+            }
+        }
         if { [file exists ${d}] } {
             ui_info "post-deactivate: dir exists, deleting: ${d}"
             delete -force ${d}
@@ -108,15 +130,24 @@ startupitem.group       ${jenkins_group}
 #       java_home version filter not support wildcards
 set java_version [regsub {[^0-9.]} ${java.version} ""]
 startupitem.init "
+if test -r ${jenkins_conf}; then
+    . ${jenkins_conf}
+fi
+: \${JENKINS_HOST:=${jenkins_host}}
+: \${JENKINS_PORT:=${jenkins_port}}
+: \${JENKINS_JAVA_OPTS:=}
+: \${JENKINS_ARGS:=}
 export JAVA_HOME=\$(/usr/libexec/java_home --failfast --version ${java_version} 2>/dev/null || /usr/libexec/java_home)
 "
 
 startupitem.start \
     "\${JAVA_HOME}/bin/java \
+    \${JENKINS_JAVA_OPTS} \
     -Duser.home=${jenkins_home_dir} \
     -jar ${jenkins_exec} \
-    --httpListenAddress=${jenkins_host} \
-    --httpPort=${jenkins_port}"
+    --httpListenAddress=\${JENKINS_HOST} \
+    --httpPort=\${JENKINS_PORT} \
+    \${JENKINS_ARGS}"
 
 startupitem.stop \
     "kill \$(cat ${jenkins_pid})"
@@ -128,10 +159,15 @@ startupitem.pidfile \
     manual ${jenkins_pid}
 
 notes-append "
-To configure the Jenkins service, edit parameters as follows:
-  - Read document at https://jenkins.io/doc/book/installing/initial-settings/
-  - \$ sudo vi ${jenkins_wrapper}
-Once the service is enabled, Jenkins will:
+To configure the Jenkins service, edit:
+  - \$ sudo vi ${jenkins_conf}
+Supported settings include JENKINS_HOST, JENKINS_PORT, JENKINS_JAVA_OPTS, and JENKINS_ARGS.
+On activation, if ${jenkins_conf} does not exist, it will be created from:
+  - ${jenkins_conf_sample}
+User changes to ${jenkins_conf} are preserved across port upgrades. After upgrading,
+compare ${jenkins_conf} with ${jenkins_conf_sample} for any new defaults.
+Read document at https://jenkins.io/doc/book/installing/initial-settings/
+Once the service is enabled, Jenkins will by default:
   - Listen by default on: http://${jenkins_host}:${jenkins_port}
 The default Administrator password, created after port first loaded, will be available here:
   - \$ sudo cat ${jenkins_home_dir}/.jenkins/secrets/initialAdminPassword

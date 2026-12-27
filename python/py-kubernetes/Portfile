@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-kubernetes
-version             28.1.0
+version             37.0.3
 revision            0
 
 homepage            https://github.com/kubernetes-client/python
@@ -20,26 +20,31 @@ platforms           {darwin any}
 supported_archs     noarch
 categories-append   sysutils
 
-python.versions     39 310 311
+python.versions     310 311
 
-checksums           rmd160  9465a5cf732e61c73b2fb8b052574be419246e0c \
-                    sha256  1468069a573430fb1cb5ad22876868f57977930f80a6749405da31cd6086a7e9 \
-                    size    817854
+checksums           rmd160  8cc6b8ee2f45301aef95131a79f7c42258a32dea \
+                    sha256  862069ade8490916018a0a4e303050700f96f887edb5ec25db325a5212cb3923 \
+                    size    3358005
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
+    # Use upstream's release setup to include the asynchronous client.
+    post-extract {
+        copy -force ${worksrcpath}/setup-release.py ${worksrcpath}/setup.py
+    }
 
     depends_lib-append \
+                    port:py${python.version}-aiohttp \
+                    port:py${python.version}-aiohttp-retry \
                     port:py${python.version}-certifi \
                     port:py${python.version}-dateutil \
+                    port:py${python.version}-durationpy \
                     port:py${python.version}-google-auth \
+                    port:py${python.version}-oauthlib \
+                    port:py${python.version}-pydantic \
                     port:py${python.version}-requests \
                     port:py${python.version}-requests-oauthlib \
-                    port:py${python.version}-six \
+                    port:py${python.version}-typing_extensions \
                     port:py${python.version}-urllib3 \
                     port:py${python.version}-websocket-client \
                     port:py${python.version}-yaml
-
-    livecheck.type  none
 }

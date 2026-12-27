@@ -2,13 +2,15 @@
 
 PortSystem       1.0
 
-name             openjdk17-corretto
+set feature 17
+name             openjdk${feature}-corretto
 categories       java devel
-maintainers      {breun.nl:nils @breun} openmaintainer
+maintainers      {breun @breun} openmaintainer
 
-# See https://github.com/corretto/corretto-17/blob/release-17.0.9.8.1/CHANGELOG.md
-# and https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
-platforms        {darwin any} {darwin >= 20}
+# JVMMinimumSystemVersion in Contents/Info.plist is set to macOS 10.6.0 for x86_64:
+# /usr/libexec/PlistBuddy -c "Print :JavaVM:JVMMinimumSystemVersion" Contents/Info.plist
+# Mapping to Darwin version: https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
+platforms        {darwin any >= 10 }
 
 # This port uses prebuilt binaries; 'NoMirror' makes sure MacPorts doesn't mirror/distribute these third-party binaries
 license          GPL-2 NoMirror
@@ -19,33 +21,39 @@ universal_variant no
 # https://github.com/corretto/corretto-17/releases
 supported_archs  x86_64 arm64
 
-version      17.0.9.8.1
+version      ${feature}.0.21.1.2
 revision     0
 
-description  Amazon Corretto OpenJDK 17 (Long Term Support)
-long_description No-cost, multiplatform, production-ready distribution of OpenJDK from Amazon.
+# Amazon Corretto's support dates: https://aws.amazon.com/corretto/faqs/#topic-0
+description  Amazon Corretto OpenJDK ${feature} (Long Term Support until October 2029)
+long_description {*}${description} \
+\n\nOpenJDK ${feature} distribution from Amazon.
 
 master_sites https://corretto.aws/downloads/resources/${version}/
 
 if {${configure.build_arch} eq "x86_64"} {
-    distname     amazon-corretto-${version}-macosx-x64
-    checksums    rmd160  7022d6eac1e19f4ae0ea4d0d6c737c59b5534ef8 \
-                 sha256  7eed832eb25b6bb9fed5172a02931804ed0bf65dc86a2ddc751aa7648bb35c43 \
-                 size    188321953
+    set arch_classifier x64
+    checksums    rmd160  f82758b5b3751a0e7f75e1ebc47fb2b6140487d5 \
+                 sha256  015521f588ea39cb595a05b8b40ae7151ee6b68ea56813f3011924e2e21cfcb0 \
+                 size    189054887
 } elseif {${configure.build_arch} eq "arm64"} {
-    distname     amazon-corretto-${version}-macosx-aarch64
-    checksums    rmd160  3f8134fe8c3c1c28beef2dcf827ea123eeb9b150 \
-                 sha256  8a0c542e78e47cb5de1db40763692d55b977f1d0b31c5f0ebf2dd426fa33a2f4 \
-                 size    186351524
+    set arch_classifier aarch64
+    checksums    rmd160  512afc214febe86b80c420da5424edcc9aec2087 \
+                 sha256  111f743800958e4b013f46a53c7f86dd43a0815a0ca8407a52ed699d2d855b60 \
+                 size    187040300
+} else {
+    set arch_classifier unsupported_arch
 }
 
-worksrcdir   amazon-corretto-17.jdk
+distname     amazon-corretto-${version}-macosx-${arch_classifier}
+
+worksrcdir   amazon-corretto-${feature}.jdk
 
 homepage     https://aws.amazon.com/corretto/
 
 livecheck.type      regex
-livecheck.url       https://github.com/corretto/corretto-17/releases
-livecheck.regex     amazon-corretto-(17\.\[0-9\.\]+)-macosx-.*\.tar\.gz
+livecheck.url       https://github.com/corretto/corretto-${feature}/releases
+livecheck.regex     amazon-corretto-(${feature}\.\[0-9\.\]+)-macosx-.*\.tar\.gz
 
 use_configure    no
 build {}

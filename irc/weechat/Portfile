@@ -5,15 +5,15 @@ PortGroup           cmake 1.1
 PortGroup           conflicts_build 1.0
 
 # Need strndup()
-PortGroup           legacysupport 1.0
+PortGroup           legacysupport 1.1
 legacysupport.newest_darwin_requires_legacy 10
 
 name                weechat
-version             4.1.2
+version             4.10.5
 revision            0
-checksums           rmd160  a9f09efe4f87789e1c394a2ecf4668a640078d86 \
-                    sha256  9a9b910fbe768bb9de7c7ac944f5db8f233833f345b2e505e16ec6ef35effbb5 \
-                    size    2635776
+checksums           rmd160  7fc54ce78dc4aec6ed40c25cf772085ace3974e7 \
+                    sha256  1ad22c0ede147d952cf9eaa35a61c2327b05fb3d90b295234392559cb2f866ad \
+                    size    2879124
 
 master_sites        https://weechat.org/files/src/
 use_xz              yes
@@ -39,18 +39,18 @@ long_description    WeeChat (Wee Enhanced Environment for Chat) is \
                     \n - and much more!
 
 categories          irc
-maintainers         {isi.edu:calvin @cardi} openmaintainer
-platforms           darwin
+maintainers         {acm.org:cardi @cardi} openmaintainer
 
 depends_build-append \
                     port:asciidoctor \
                     port:docbook-xsl-nons \
-                    port:pkgconfig \
-                    port:libxslt
+                    port:libxslt \
+                    path:bin/pkg-config:pkgconfig
 
 depends_lib-append  port:curl \
                     port:gettext \
                     path:lib/pkgconfig/gnutls.pc:gnutls \
+                    port:libcjson \
                     port:libgcrypt \
                     port:libiconv \
                     port:ncurses
@@ -61,6 +61,8 @@ depends_test-append port:cpputest
 
 license_noconflict  asciidoctor
 
+patchfiles          no-extra-gcc-warnings.patch
+
 configure.args-append \
                     -DENABLE_GUILE=OFF \
                     -DENABLE_JAVASCRIPT=OFF \
@@ -69,88 +71,58 @@ configure.args-append \
                     -DENABLE_PERL=OFF \
                     -DENABLE_PHP=OFF \
                     -DENABLE_PYTHON=OFF \
-                    -DENABLE_PYTHON2=OFF \
                     -DENABLE_RUBY=OFF \
                     -DENABLE_SPELL=OFF \
                     -DENABLE_TCL=OFF \
                     -DENABLE_TESTS=OFF
 
-variant python requires python312 description {Compatibility variant, requires +python312} {}
 
-variant python38 description "Bindings for Python 3.8 plugins" conflicts python39 python310 python311 python312 {
-    configure.args-replace  -DENABLE_PYTHON=OFF -DENABLE_PYTHON=ON
-    configure.pkg_config_path-append \
-                            ${frameworks_dir}/Python.framework/Versions/3.8/lib/pkgconfig
-    depends_lib-append      port:python38
+set python_suffixes {311 312 313 314 315}
+
+set python_ports {}
+foreach s ${python_suffixes} {
+    lappend python_ports python${s}
 }
 
-variant python39 description "Bindings for Python 3.9 plugins" conflicts python38 python310 python311 python312 {
-    configure.args-replace  -DENABLE_PYTHON=OFF -DENABLE_PYTHON=ON
-    configure.pkg_config_path-append \
-                            ${frameworks_dir}/Python.framework/Versions/3.9/lib/pkgconfig
-    depends_lib-append      port:python39
-}
+variant python requires python[lindex ${python_suffixes} end] \
+    description "Compatibility variant, requires +python[lindex ${python_suffixes} end]" {}
 
-variant python310 description "Bindings for Python 3.10 plugins" conflicts python38 python39 python311 python312 {
-    configure.args-replace  -DENABLE_PYTHON=OFF -DENABLE_PYTHON=ON
-    configure.pkg_config_path-append \
-                            ${frameworks_dir}/Python.framework/Versions/3.10/lib/pkgconfig
-    depends_lib-append      port:python310
-}
-
-variant python311 description "Bindings for Python 3.11 plugins" conflicts python38 python39 python310 python312 {
-    configure.args-replace  -DENABLE_PYTHON=OFF -DENABLE_PYTHON=ON
-    configure.pkg_config_path-append \
-                            ${frameworks_dir}/Python.framework/Versions/3.11/lib/pkgconfig
-    depends_lib-append      port:python311
-}
-
-variant python312 description "Bindings for Python 3.12 plugins" conflicts python38 python39 python310 python311 {
-    configure.args-replace  -DENABLE_PYTHON=OFF -DENABLE_PYTHON=ON
-    configure.pkg_config_path-append \
-                            ${frameworks_dir}/Python.framework/Versions/3.12/lib/pkgconfig
-    depends_lib-append      port:python312
-}
-
-variant ruby requires ruby32 description {Compatibility variant, requires +ruby32} {}
-
-variant ruby30 description "Bindings for Ruby 3.0 plugins" conflicts ruby31 ruby32 {
-    configure.args-replace  -DENABLE_RUBY=OFF -DENABLE_RUBY=ON
-    configure.env-append    PKG_CONFIG_PATH=${prefix}/lib/pkgconfig
-    depends_lib-append      port:ruby30
-
-    patchfiles              FindRuby.cmake.diff
-}
-
-variant ruby31 description "Bindings for Ruby 3.1 plugins" conflicts ruby30 ruby32 {
-    configure.args-replace  -DENABLE_RUBY=OFF -DENABLE_RUBY=ON
-    configure.env-append    PKG_CONFIG_PATH=${prefix}/lib/pkgconfig
-    depends_lib-append      port:ruby31
-
-    patchfiles              FindRuby.cmake.diff
-}
-
-variant ruby32 description "Bindings for Ruby 3.2 plugins" conflicts ruby30 ruby31 {
-    configure.args-replace  -DENABLE_RUBY=OFF -DENABLE_RUBY=ON
-    configure.env-append    PKG_CONFIG_PATH=${prefix}/lib/pkgconfig
-    depends_lib-append      port:ruby32
-
-    patchfiles              FindRuby.cmake.diff
+foreach s ${python_suffixes} {
+    set p python${s}
+    set v [string index ${s} 0].[string range ${s} 1 end]
+    set i [lsearch -exact ${python_ports} ${p}]
+    set c [lreplace ${python_ports} ${i} ${i}]
+    variant ${p} description "Bindings for Python ${v} plugins" conflicts {*}${c} "
+        configure.args-replace  -DENABLE_PYTHON=OFF -DENABLE_PYTHON=ON
+        configure.args-append   -DPython_EXECUTABLE=\${prefix}/bin/python${v}
+        depends_lib-append      port:${p}
+    "
 }
 
 
-post-patch {
-    # specify Ruby version for CMake to find and use
-    set patchfile ${worksrcpath}/cmake/FindRuby.cmake
+set ruby_suffixes {33 34 40}
 
-    if {[variant_isset ruby30]} {
-        reinplace -E {s|pkg_search_module\(RUBY (.*)\)|pkg_search_module\(RUBY ruby-3.0\)|g} ${patchfile}
-    } elseif {[variant_isset ruby31]} {
-        reinplace -E {s|pkg_search_module\(RUBY (.*)\)|pkg_search_module\(RUBY ruby-3.1\)|g} ${patchfile}
-    } elseif {[variant_isset ruby32]} {
-        reinplace -E {s|pkg_search_module\(RUBY (.*)\)|pkg_search_module\(RUBY ruby-3.2\)|g} ${patchfile}
-    }
+set ruby_ports {}
+foreach s ${ruby_suffixes} {
+    lappend ruby_ports ruby${s}
 }
+
+variant ruby requires ruby[lindex ${ruby_suffixes} end] \
+    description "Compatibility variant, requires +ruby[lindex ${ruby_suffixes} end]" {}
+
+foreach s ${ruby_suffixes} {
+    set p ruby${s}
+    set v [string index ${s} 0].[string range ${s} 1 end]
+    set i [lsearch -exact ${ruby_ports} ${p}]
+    set c [lreplace ${ruby_ports} ${i} ${i}]
+    variant ${p} description "Bindings for Ruby ${v} plugins" conflicts {*}${c} "
+        configure.args-replace  -DENABLE_RUBY=OFF -DENABLE_RUBY=ON
+        configure.args-append   -DRuby_EXECUTABLE=\${prefix}/bin/ruby${v} \
+                                -DRuby_LIBRARY=\${prefix}/lib/libruby${v}.dylib
+        depends_lib-append      port:${p}
+    "
+}
+
 
 variant aspell description {Support for Spellcheck (aspell)} {
     configure.args-delete   -DENABLE_SPELL=OFF
@@ -180,7 +152,7 @@ variant perl description {Bindings for Perl plugins} {
 variant scheme description {Bindings for Scheme (guile) plugins} {
     configure.args-delete   -DENABLE_GUILE=OFF
     configure.args-append   -DENABLE_GUILE=ON
-    depends_lib-append      port:guile
+    depends_lib-append      port:guile-3.0
 }
 
 variant tcl description {Bindings for Tcl plugins} {
@@ -191,6 +163,6 @@ variant tcl description {Bindings for Tcl plugins} {
 
 post-destroot {
     xinstall -m 755 -d ${destroot}${prefix}/share/doc/weechat
-    xinstall -m 644 -W ${worksrcpath} AUTHORS.adoc COPYING ChangeLog.adoc README.adoc ${destroot}${prefix}/share/doc/weechat
+    xinstall -m 644 -W ${worksrcpath} AUTHORS.md COPYING CHANGELOG.md README.md ${destroot}${prefix}/share/doc/weechat
     xinstall -m 644 -W ${worksrcpath} {*}[glob doc/en/weechat*.adoc] ${destroot}${prefix}/share/doc/weechat
 }

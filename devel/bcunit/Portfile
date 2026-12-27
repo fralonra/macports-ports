@@ -4,13 +4,13 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        BelledonneCommunications bcunit 5.3.5
+github.setup        BelledonneCommunications bcunit 5.4.94
 github.tarball_from archive
 revision            0
 
 categories          devel
 license             LGPL-2
-maintainers         {judaew @judaew} openmaintainer
+maintainers         nomaintainer
 
 description         This is BCUnit, a fork of the defunct project CUnit
 long_description    {*}${description} \
@@ -18,13 +18,18 @@ long_description    {*}${description} \
     for C. It's lightweight system for writing, administering, and running \
     unit tests in C
 
-checksums           rmd160 3ea441a7f0ab22cb3403e6bc1ba50d5a884c030b \
-                    sha256 92e06a3e04bb0e93388e16978111e81f58d5bb385c730fcdff9fa537624e6802 \
-                    size 378817
+checksums           rmd160  48d4bc518b8ce426d04bb9548137afe206ce1e7a \
+                    sha256  b82874e0423714d497f447b9a01f4f1979e124cdcae088e4a512d18c68508471 \
+                    size    378795
+
+# cc1: error: unrecognized command line option "-Wno-clobbered"
+patchfiles-append   patch-drop-unsupported-flags.diff
 
 post-patch {
         reinplace "s,@prefix@,${prefix},g" ${worksrcpath}/bcunit.pc.in
 }
+
+compiler.c_standard 1999
 
 configure.args-append \
                     -DENABLE_DOC=ON \
@@ -32,3 +37,5 @@ configure.args-append \
                     -DCMAKE_INSTALL_BINDIR=${prefix} \
                     -DCMAKE_INSTALL_LIBDIR=${prefix}/lib \
                     -DCMAKE_INSTALL_INCLUDEDIR=${prefix}/include
+
+github.livecheck.regex  {([0-9.]+)}

@@ -2,15 +2,15 @@
 
 PortSystem          1.0
 PortGroup           python 1.0
+PortGroup           openssl 1.0
 
 name                py-awscrt
 # This is only used by awscli2. Bump when Amazon bumps
 # their pinned version in awscli2's setup.cfg.
-version             0.19.19
+version             0.38.1
 revision            0
 
 categories-append   devel
-platforms           darwin
 maintainers         {gmail.com:davidgilman1 @dgilman} openmaintainer
 license             Apache-2
 
@@ -19,26 +19,25 @@ long_description    {*}${description}
 
 homepage            https://aws.amazon.com/cli/
 
-checksums           rmd160  25c5f03117cbfb7336b1553f79dd0e0ff0666e1c \
-                    sha256  1c1511535dee146a6c26a382ed3ead56259a105b3b7d7d823553ae567d038dfe \
-                    size    32064862
+checksums           rmd160  320f5f7db7789b9f1b8bf2ed446f115c62df25ac \
+                    sha256  0dcebfaa70cf079133cd2352119e3d05e9b8ca1d1621736cfb54c03f3d5fef0f \
+                    size    38435580
 
-python.versions     38 39 310 311
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    if {${os.platform} eq "darwin" && ${os.major} <= 15} {
+    if {${os.platform} eq "darwin" && ${os.major} <= 18} {
         known_fail      yes
         pre-fetch {
-            ui_error "${name} @${version} requires macOS 10.12 or later."
+            ui_error "${name} @${version} requires macOS 10.15 or later."
             return -code error "incompatible macOS version"
         }
     }
 
     depends_build-append \
-                        path:bin/cmake:cmake \
-                        port:py${python.version}-wheel
+                        path:bin/cmake:cmake
 
     depends_lib-append  port:py${python.version}-setuptools
 
-    livecheck.type      none
+    build.env-append    AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO=1
 }

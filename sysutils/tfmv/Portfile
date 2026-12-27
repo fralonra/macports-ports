@@ -1,0 +1,33 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           golang 1.0
+
+go.setup            github.com/suzuki-shunsuke/tfmv 1.0.1 v
+go.offline_build    no
+go.toolchain_min    1.27.3
+revision            0
+
+description         \
+    CLI to rename Terraform resources and generate moved blocks
+
+long_description    {*}${description}
+
+categories          sysutils
+installs_libs       no
+license             MIT
+maintainers         {gmail.com:herby.gillot @herbygillot} \
+                    openmaintainer
+
+checksums           rmd160  a4b1b61a28e40444c6f778576cb5ddd40a74ca44 \
+                    sha256  dd9bfc90354333876e46807e5f4a17105e799e59a8493171c61e32be7d816490 \
+                    size    25956
+
+build.args-append   ./cmd/${name}
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}
+
+github.livecheck.regex \
+                    {([0-9.]+)}

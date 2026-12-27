@@ -1,0 +1,55 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           makefile 1.0
+
+github.setup        RRZE-HPC TheBandwidthBenchmark 3.1.0 v
+github.tarball_from archive
+name                bwbench
+revision            0
+categories          benchmarks
+license             MIT
+maintainers         {i0ntempest @i0ntempest} openmaintainer
+
+description         The ultimate memory bandwidth benchmark
+long_description    ${description} - heavily inspired by John McCalpin's Stream benchmark and\
+                    contains a collection of simple streaming kernels
+
+checksums           rmd160  23833e8158a440b296a277d6cebefc94044a96bc \
+                    sha256  ca5b8f581197ec7d597e406ea064b2614bd9ef4b4d0a7a039c4c58a80407ba22 \
+                    size    36082
+
+post-patch {
+    if {[string match *clang* ${configure.compiler}]} {
+        reinplace "s|TOOLCHAIN ?= .*|TOOLCHAIN = CLANG|" mk/config-default.mk
+    } elseif {[string match *gcc* ${configure.compiler}]} {
+        reinplace "s|TOOLCHAIN ?= .*|TOOLCHAIN = GCC|" mk/config-default.mk
+    }
+    reinplace "s|ENABLE_OPENMP ?= true|ENABLE_OPENMP = false|" mk/config-default.mk
+    # Remove compiler suffix in binary filename
+    reinplace "s|bwbench-\$(TOOLCHAIN)|bwbench|" Makefile
+}
+
+pre-configure {
+    # Stop the first make run from exiting
+    ln -s mk/config-default.mk ${worksrcpath}/config.mk
+}
+
+# Makefile does not accept `all`
+build.target
+
+destroot {
+    xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/
+}
+
+variant openmp description {enable parallelism support using OpenMP} {
+    compiler.openmp_version 4.5
+    compiler.blacklist-append {macports-clang-[0-9].*}
+    post-patch {
+        reinplace "s|ENABLE_OPENMP = false|ENABLE_OPENMP = true|" mk/config-default.mk
+    }
+}
+
+default_variants-append \
+                    +openmp

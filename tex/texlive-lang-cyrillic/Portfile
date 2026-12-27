@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-cyrillic
-version             64588
+version             78069
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: Cyrillic
 long_description    Support for Cyrillic scripts (Bulgarian, Russian, Serbian, Ukrainian), even if Latin alphabets may also be used.
 
-checksums           texlive-lang-cyrillic-64588-run.tar.xz \
-                    rmd160  d5da6e496e6ed6bdefcff3c42a7c3dd262975a69 \
-                    sha256  17a7e7280d47cb4dbb6c22a4041bf239595e2ef63dca8e97b3320c351e0cd75d \
-                    size    20821908 \
-                    texlive-lang-cyrillic-64588-doc.tar.xz \
-                    rmd160  fa2eb1abd2dfcd7ad16d5e1142f7fa6aeccb6ace \
-                    sha256  d374148f2056bc0b9d7c0f45cb8c3b3155befbc28e52bcc5dda69f8e12aedf70 \
-                    size    17538380 \
-                    texlive-lang-cyrillic-64588-src.tar.xz \
-                    rmd160  a5ede50ec9de4fd3895c911d2905d8160c47e7b6 \
-                    sha256  8ae5d91e1a53071a53e1ba5a0a36ddc423a0039e1cc3a3717ac4ae9e235df061 \
-                    size    201860
+checksums           texlive-lang-cyrillic-78069-run.tar.xz \
+                    rmd160  a5812ca30c416be4f0cc720708737025e55d761b \
+                    sha256  c482cc56b48dd87af6893b8fac4576a61e7b89e42a7df8c8ab00bd6d8a3285fe \
+                    size    3307392 \
+                    texlive-lang-cyrillic-78069-doc.tar.xz \
+                    rmd160  bbd95a5e30ee88960e7dcadf15c296310aa0be49 \
+                    sha256  4bcc04b0c6da68e51e37e6781860eb71c2cde5edbbc15c710298cdf4b09a4ee9 \
+                    size    17433448 \
+                    texlive-lang-cyrillic-78069-src.tar.xz \
+                    rmd160  1e2feea8dece4236466f1378aba958066f1acd08 \
+                    sha256  e2e73efa50f025ab3eeba69fd5712e8e679c8af04c6f814f89023b4c259505c5 \
+                    size    203240
 
 depends_lib         port:texlive-basic port:texlive-latex
 
@@ -32,6 +32,7 @@ texlive.languages      \
     {belarusian loadhyph-be.tex 2 2 {} {hyph-be.pat.txt} {} {} } \
     {bulgarian loadhyph-bg.tex 2 2 {} {hyph-bg.pat.txt} {} {} } \
     {churchslavonic loadhyph-cu.tex 1 2 {} {hyph-cu.pat.txt} {hyph-cu.hyp.txt} {} } \
+    {kazakh loadhyph-kk.tex 2 2 {} {hyph-kk.pat.txt} {} {} } \
     {mongolian loadhyph-mn-cyrl.tex 2 2 {} {hyph-mn-cyrl.pat.txt} {} {} } \
     {mongolianlmc loadhyph-mn-cyrl-x-lmc.tex 2 2 {} {} {} {disabled:only for 8bit montex with lmc encoding} } \
     {russian loadhyph-ru.tex 2 2 {} {hyph-ru.pat.txt} {hyph-ru.hyp.txt} {} } \

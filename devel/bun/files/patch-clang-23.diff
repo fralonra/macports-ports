@@ -1,0 +1,27 @@
+Clang 23 and the Apple SDK, matching Homebrew's bun formula
+(https://github.com/oven-sh/bun/issues/41141): os/signpost.h applies an
+Apple-clang-only attribute. The histogram NAN hunk is gone: 1.5.0 dropped
+JSNodePerformanceHooksHistogram.cpp.
+--- src/jsc/bindings/c-bindings.cpp.orig
++++ src/jsc/bindings/c-bindings.cpp
+@@ -1276,6 +1276,11 @@
+ #include <os/signpost.h>
+ #include "generated_perf_trace_events.h"
+ 
++// The SDK applies an Apple-clang-only attribute here, unguarded.
++// https://github.com/oven-sh/bun/issues/41141
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wunknown-attributes"
++
+ // The event names have to be compile-time constants.
+ // So we trick the compiler into thinking they are by using a macro.
+ extern "C" void Bun__signpost_emit(os_log_t log, os_signpost_type_t type, os_signpost_id_t spid, int trace_event_id)
+@@ -1296,6 +1301,8 @@
+ #undef EMIT_SIGNPOST
+ #undef FOR_EACH_TRACE_EVENT
+ 
++#pragma clang diagnostic pop
++
+ #endif // OS(DARWIN) signpost code
+ 
+ #if OS(DARWIN) || defined(__linux__) || defined(__FreeBSD__)

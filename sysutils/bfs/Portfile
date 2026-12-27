@@ -1,15 +1,14 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           legacysupport 1.0
-PortGroup           compiler_blacklist_versions 1.0
+PortGroup           legacysupport 1.1
 PortGroup           github 1.0
 PortGroup           makefile 1.0
 
-# Need openat(), unlinkat(), fdopendir()
-legacysupport.newest_darwin_requires_legacy 13
+# Need openat(), unlinkat(), fdopendir(), clock_gettime()
+legacysupport.newest_darwin_requires_legacy 15
 
-github.setup        tavianator bfs 3.0.4
+github.setup        tavianator bfs 4.1.7
 github.tarball_from archive
 
 categories          sysutils
@@ -25,13 +24,18 @@ long_description    bfs is a variant of the UNIX find command that operates brea
     versions of find, including: POSIX find, GNU find, BSD find and macOS find. \
     If you're not familiar with find, the GNU find manual provides a good introduction.
 
-checksums           rmd160  03f5e1e00fe0ee8a1bafd8bb9d8acf87bb5c1bc4 \
-                    sha256  7196f5a624871c91ad051752ea21043c198a875189e08c70ab3167567a72889d \
-                    size    212022
+checksums           rmd160  67a81c4d195256936c60a69fe4ec7fdc471debc1 \
+                    sha256  7b17e3ff2fac9a41ca9f06f61cfa1c7bd2474ad583fcbbee6e6d72fa8572c837 \
+                    size    311475
 
-# clang: error: unable to execute command: Segmentation fault: 11
-compiler.blacklist  {clang < 500}
+# since version 4.1 requires a C23 compiler
+compiler.c_standard 2023
+# C23 compiler selection is missing in the old versions of
+# MacPorts client, which causes build failure on Big Sur
+compiler.blacklist-append \
+                    {clang < 1400}
 
+use_configure       yes
 configure.cppflags  -DNDEBUG
 
 depends_lib         port:oniguruma6

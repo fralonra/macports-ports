@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-lang-german
-version             66573
+version             78069
 revision            0
 
 categories          tex
@@ -13,24 +13,24 @@ license             Copyleft Permissive
 description         TeX Live: German
 long_description    Support for German.
 
-checksums           texlive-lang-german-66573-run.tar.xz \
-                    rmd160  d261b3cd2c4024a2bc5861f17e9668f332ed7232 \
-                    sha256  67a913711b792f9f70c294ad33ea14278857074ceed5461802b8389ebdf225d1 \
-                    size    20481520 \
-                    texlive-lang-german-66573-doc.tar.xz \
-                    rmd160  64cf0f5a8361da1e5bf92874640bc785b148c3f2 \
-                    sha256  1c78228a50214fda545729de4b670b37053d3f6783280ce54877bc5454600751 \
-                    size    19212732 \
-                    texlive-lang-german-66573-src.tar.xz \
-                    rmd160  87b5a293a2975a25ab72f4d36ea67699a3cdd215 \
-                    sha256  b3a97dcd7e2d5e612f905738f57f95b5547cc2a9763e8ef11fb1e09e16559d11 \
-                    size    129724
+checksums           texlive-lang-german-78069-run.tar.xz \
+                    rmd160  fbd610465654173bea95ab7c264a4bb57977708b \
+                    sha256  c611d20e65cc3b205b6f51c74b24b0a88cdb788eee7dcf75026331dfb6061c07 \
+                    size    1585400 \
+                    texlive-lang-german-78069-doc.tar.xz \
+                    rmd160  acf188b524bce5161d3cc184f47e45e6bb0806ad \
+                    sha256  b51fd6ab6f1d95853e094c5c8ee810bd8eb450a2f5e59c1ffa4ee700264e742b \
+                    size    20289252 \
+                    texlive-lang-german-78069-src.tar.xz \
+                    rmd160  e1dcaa813797061c883a2b263764a8826fa60390 \
+                    sha256  eeaf73b9744eda2c2127c10bec6716a615be5706e1e8ee8f74a9cf2c736a8d8e \
+                    size    143388
 
 depends_lib         port:texlive-basic
 
 texlive.languages      \
-    {german-x-2023-03-06 dehypht-x-2023-03-06.tex 2 2 {german-x-latest} {hyph-de-1901.pat.txt} {} {} } \
-    {ngerman-x-2023-03-06 dehyphn-x-2023-03-06.tex 2 2 {ngerman-x-latest} {hyph-de-1996.pat.txt} {} {} } \
+    {german-x-2024-02-28 dehypht-x-2024-02-28.tex 2 2 {german-x-latest} {hyph-de-1901.pat.txt} {} {} } \
+    {ngerman-x-2024-02-28 dehyphn-x-2024-02-28.tex 2 2 {ngerman-x-latest} {hyph-de-1996.pat.txt} {} {} } \
     {german loadhyph-de-1901.tex 2 2 {} {hyph-de-1901.pat.txt} {} {} } \
     {ngerman loadhyph-de-1996.tex 2 2 {} {hyph-de-1996.pat.txt} {} {} } \
     {swissgerman loadhyph-de-ch-1901.tex 2 2 {} {hyph-de-ch-1901.pat.txt} {} {} }

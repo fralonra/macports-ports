@@ -4,41 +4,60 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-blosc2
-version             2.3.2
+version             4.15.0
+revision            0
+
 categories-append   archivers devel
 maintainers         nomaintainer
 license             BSD
 
 description         Python wrapper for Blosc2
-
 long_description    A Python wrapper for the extremely fast Blosc2 \
                     compression library
 
 homepage            https://pypi.python.org/pypi/blosc2/
 
-checksums           md5 1d90998934a60ff37301c8e47d5380a3 \
-                    rmd160 cc77bfc407d2170cb339a4abc631da172bfc7fbc \
-                    sha256 daf75a3ba973578732cb31848f1404fb5b465bdd821d437b6ff4b605e7f1e0c0
+checksums           rmd160  e93c2047d01b8f19d74281792c52cee7f59e1cde \
+                    sha256  24001c7c0aaad386768ad12317d84d5b50e8fdff8ad82eb1284bca7e83291cce \
+                    size    9272017
 
-python.versions     38 39 310 311
+python.versions     311 312 313 314 315
+python.pep517_backend scikit
 
 if {$subport ne $name} {
-    depends_build-append    port:py${python.version}-cython \
-                        port:py${python.version}-scikit-build
+    depends_build-append \
+                        port:py${python.version}-cython \
+                        path:bin/pkg-config:pkgconfig
 
-    depends_lib-append  port:py${python.version}-cpuinfo \
+    # during the build a git repository is cloned, on older systems this
+    # fails with an "SSL certificate problem: Invalid certificate chain"
+    if {${os.platform} eq "darwin" && ${os.major} < 15} {
+        depends_build-append \
+                        path:bin/git:git
+    }
+
+    depends_lib-append  port:blosc2 \
+                        port:py${python.version}-httpx \
+                        port:py${python.version}-h2 \
                         port:py${python.version}-msgpack \
                         port:py${python.version}-ndindex \
                         port:py${python.version}-numpy \
-                        port:py${python.version}-rich
+                        port:py${python.version}-pydantic \
+                        port:py${python.version}-rich \
+                        port:py${python.version}-threadpoolctl
 
-    patchfiles          pyproject.toml.patch
+    build.args-append   -Cbuild.verbose=true
+    build.env-append    USE_SYSTEM_BLOSC2=1
+
+    pre-build {
+        build.env-append    ARCHFLAGS=[get_canonical_archflags cc]
+    }
+
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
-        xinstall -m 755 -d ${destroot}${docdir}
-        xinstall -m 644 -W ${worksrcpath} LICENSE.txt README.rst \
+        xinstall -m 0755 -d ${destroot}${docdir}
+        xinstall -m 0644 -W ${worksrcpath} LICENSE.txt README.rst \
             RELEASE_NOTES.md \
             ${destroot}${docdir}
     }
-    livecheck.type  none
 }

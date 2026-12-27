@@ -2,19 +2,15 @@
 
 PortSystem                           1.0
 PortGroup           python           1.0
-PortGroup           github           1.0
 
 name                py-srsly
 epoch               1
-# Don't upgrade past py-spaCy's highest supported version.
-github.setup        explosion srsly 2.4.7 v
+version             2.5.3
 revision            0
 
-checksums           rmd160  cc92bc96ae2ad23ecbcf052f06bc8418b771e565 \
-                    sha256  2c9c0910e09d29ab79913eeab49d22be9da92b7a01f08370545cc509b78cfdae \
-                    size    235244
-
-supported_archs     arm64 x86_64
+checksums           rmd160  85087b89e8f9aa03a338e6ea90f620f2ba28a743 \
+                    sha256  08f98dbecbff3a31466c4ae7c833131f59d3655a0ad8ac749e6e2c149e2b0680 \
+                    size    490881
 
 license             MIT
 
@@ -23,27 +19,17 @@ maintainers         {jonesc @cjones051073} openmaintainer
 description         Modern high-performance serialization utilities for Python
 long_description    {*}${description}
 
-# Supported python versions
-python.versions     37 38 39 310 311
+homepage            https://github.com/explosion/srsly
+
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_build-append \
-        port:py${python.version}-setuptools
-
-    # Not yet compatible with Cython 3
-    depends_build-append \
-        port:py${python.version}-cython-compat
-    set compat_path [string replace ${python.pkgd} 0 [string length ${python.prefix}]-1 ${prefix}/lib/py${python.version}-cython-compat]
-    build.env-append    PYTHONPATH=${compat_path}
+        port:py${python.version}-cython
 
     depends_lib-append \
-        port:py${python.version}-numpy
+        port:py${python.version}-catalogue
 
-    depends_test-append \
-        port:py${python.version}-pytest \
-        port:py${python.version}-mock \
-        port:py${python.version}-tz
+    compiler.blacklist-append \
+                    *gcc-4.0 *gcc-4.2
 }
-
-# Exclude pre-release candidates
-github.livecheck.regex {([0-9.]+)}

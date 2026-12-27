@@ -4,27 +4,25 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-zeep
-version             4.2.1
+version             5.0.0
 revision            0
-categories          python
+
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
 description         A fast and modern Python SOAP client.
 long_description    {*}${description}
-supported_archs     noarch
-platforms           {darwin any}
 homepage            https://docs.python-zeep.org/en/master/
 
-python.versions     38 39 310 311
+supported_archs     noarch
+platforms           {darwin any}
 
-checksums           rmd160  f28c0df9c2333425ca2313f3312bbcd691d8761c \
-                    sha256  72093acfdb1d8360ed400869b73fbf1882b95c4287f798084c42ee0c1ff0e425 \
-                    size    161072
+python.versions     311 312 313 314 315
+
+checksums           rmd160  508a10095ab0289cd4e84fabe7dc15c00aeaf49b \
+                    sha256  d8b0a97861dd59b1dc31c58b82a500b07a584e82f7668d5955d995f2527bc5b3 \
+                    size    171756
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append \
                     port:py${python.version}-appdirs \
                     port:py${python.version}-attrs \

@@ -1,0 +1,70 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                dotnet-runtime-9
+version             9.0.23
+revision            0
+categories          dotnet
+license             MIT
+maintainers         @BjarneDMat {@judaew judaew} openmaintainer
+
+description         .NET is a cross-platform runtime for cloud, mobile, desktop, and IoT apps.
+
+long_description    .NET is a free, cross-platform, open source developer platform \
+                    for building many different types of applications. \
+                    \
+                    With .NET, you can use multiple languages, editors, and libraries \
+                    to build for web, mobile, desktop, games, and IoT.
+
+homepage            https://dotnet.microsoft.com/
+platforms           {darwin any} {darwin >= 21}
+supported_archs     x86_64 arm64
+
+switch ${build_arch} {
+    x86_64 {
+        distname            dotnet-runtime-${version}-osx-x64
+        checksums           rmd160  fafeedc809e0ce496a4995c63e762432e3b383d6 \
+                            sha256  a4bdbe71a09ce0501f66e2d4d84a442248fd64ab8598dd7fc5de55f3b7d9cd1d \
+                            size    32750240
+    }
+    arm64 {
+        distname            dotnet-runtime-${version}-osx-arm64
+        checksums           rmd160  a573ab206036c1aea31529acec38e87326980b1c \
+                            sha256  293d2fe26d43d731ab03b9bd9f97ce9a75095febaf26abc61db4bc294d943d15 \
+                            size    30842678
+    }
+    default {
+        known_fail yes
+        pre-fetch {
+            ui_error "${subport} @ ${version} only supported for architectures ${supported_archs}"
+            return -code error "Unsupported architecture: ${build_arch}"
+        }
+    }
+}
+
+master_sites        https://builds.dotnet.microsoft.com/dotnet/Runtime/${version}/
+
+worksrcdir          ${name}-${version}
+extract.mkdir       yes
+
+use_configure       no
+
+depends_run         port:dotnet-cli
+
+build {}
+
+destroot {
+    set dotnet_home ${prefix}/share/dotnet
+    set hostfxr_dir /host/fxr
+    set runtime_dir /shared/Microsoft.NETCore.App
+    xinstall -d ${destroot}${dotnet_home}${hostfxr_dir}
+    xinstall -d ${destroot}${dotnet_home}${runtime_dir}
+
+    move ${worksrcpath}${hostfxr_dir}/${version} ${destroot}${dotnet_home}${hostfxr_dir}
+    move ${worksrcpath}${runtime_dir}/${version} ${destroot}${dotnet_home}${runtime_dir}
+}
+
+livecheck.type      regex
+livecheck.url       https://dotnet.microsoft.com/download/dotnet/9.0
+livecheck.regex     ".NET Runtime (\\d+(?:\\.\\d+)*)"

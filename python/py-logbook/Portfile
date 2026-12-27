@@ -4,35 +4,26 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-logbook
-python.rootname     Logbook
-version             1.5.3
+version             1.9.2
 revision            0
 categories-append   devel
 license             BSD
 
-python.versions     27 37 38 39
+python.versions     310 311 312 313 314
 
 maintainers         {stromnov @stromnov} openmaintainer
 
 description         Python logging replacement module.
 long_description    {*}${description}
 
-homepage            https://packages.python.org/Logbook/
+homepage            https://logbook.readthedocs.io/en/stable/
 
-checksums           rmd160  8c3ea048b9ec50db36299e59bd8b7c97a8b323b6 \
-                    sha256  66f454ada0f56eae43066f604a222b09893f98c1adc18df169710761b8f32fe8 \
-                    size    85783
+checksums           rmd160  49ec15513919f28905937bbeaece518d73753a07 \
+                    sha256  0538cabfd8e8a02b8185fb7a2be20b3965d225fbd7f4a5726b007d8e26b39ee0 \
+                    size    481718
 
 if {${name} ne ${subport}} {
     depends_build-append \
-                        port:py${python.version}-setuptools \
-                        port:py${python.version}-cython-compat
-
-    # Can remove this and switch back to using py-cython when this port
-    # is updated to version 1.6.0 or later.
-    set compat_path [string replace ${python.pkgd} 0 [string length ${python.prefix}]-1 ${prefix}/lib/py${python.version}-cython-compat]
-    build.env-append    PYTHONPATH=${compat_path}
-    destroot.env-append PYTHONPATH=${compat_path}
-
-    patchfiles-append   patch-setup.py.diff
+                        port:py${python.version}-setuptools-rust
+    depends_lib-append  port:py${python.version}-typing_extensions
 }

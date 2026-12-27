@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        FreeGLUTProject freeglut 3.4.0 v
+github.setup        FreeGLUTProject freeglut 3.8.0 v
 github.tarball_from releases
 revision            0
 categories          x11 graphics
@@ -13,13 +13,13 @@ maintainers         {jeremyhu @jeremyhu} openmaintainer
 description         The Free OpenGL Utility Toolkit
 long_description    ${description}
 
-homepage            http://freeglut.sourceforge.net/
+homepage            https://freeglut.sourceforge.net
 
 platforms           macosx darwin
 
-checksums           rmd160  3324010f7bc7d10e9b055b8565a56f7c2e12ad78 \
-                    sha256  3c0bcb915d9b180a97edaebd011b7a1de54583a838644dcd42bb0ea0c6f3eaec \
-                    size    413389
+checksums           rmd160  3dfde280323d16e5374d6ec22759c24b04547ffa \
+                    sha256  674dcaff25010e09e450aec458b8870d9e98c46f99538db457ab659b321d9989 \
+                    size    538754
 
 depends_lib         port:mesa \
                     port:libGLU \
@@ -27,13 +27,10 @@ depends_lib         port:mesa \
                     port:xorg-libXrandr \
                     port:xorg-libXxf86vm
 
-patchfiles \
-    darwin-gl-includes.patch
-
 configure.args-append \
     -DOPENGL_gl_LIBRARY:FILEPATH=${prefix}/lib/libGL.dylib \
     -DOPENGL_glu_LIBRARY:FILEPATH=${prefix}/lib/libGLU.dylib \
     -DFREEGLUT_BUILD_DEMOS:BOOL=OFF \
     -DFREEGLUT_BUILD_STATIC_LIBS:BOOL=OFF
 
-use_parallel_build yes
+github.livecheck.regex {([0-9.]+)}

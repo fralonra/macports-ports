@@ -8,23 +8,24 @@ PortGroup           legacysupport 1.1
 legacysupport.newest_darwin_requires_legacy 15
 
 name                knot-resolver
-version             5.7.0
-revision            1
+version             6.5.1
+revision            0
+
 categories          net
 license             GPL-3+
-maintainers         {mps @Schamschula} {@catap korins.ky:kirill} openmaintainer
+maintainers         {mps @Schamschula} openmaintainer
 description         The Knot Resolver is a caching DNS resolver scalable from \
                     huge resolver farms down to home network routers.
 long_description    {*}${description}
 homepage            https://www.knot-resolver.cz
-master_sites        https://secure.nic.cz/files/knot-dns/ \
+master_sites        https://secure.nic.cz/files/knot-resolver/ \
                     https://sources.openwrt.org
 
 use_xz              yes
 
-checksums           rmd160  dad1144e2020404141437896fe602ad64a8d9d08 \
-                    sha256  383ef6db1cccabd2dd788ea9385f05e98a2bafdfeb7f0eda57ff9d572f4fad71 \
-                    size    1926196
+checksums           rmd160  396c81a92858afc0946cc46c76325b00db13af6e \
+                    sha256  3b2a04626c1df9b42420960025bc94e28777744d31c567adb9580c37189aae97 \
+                    size    2369596
 
 depends_build       port:pkgconfig
 
@@ -39,9 +40,6 @@ depends_lib         path:lib/libluajit-5.1.2.dylib:luajit \
                     port:lua51-psl \
                     port:protobuf-c
 
-patchfiles-append   respect-pkgconfig-libdir.diff \
-                    respect-rundir.diff
-
 configure.args      -Dkeyfile_default=${prefix}/var/lib/knot-resolver/root.ds \
                     -Dinstall_kresd_conf=enabled \
                     -Dinstall_root_keys=enabled \
@@ -49,7 +47,20 @@ configure.args      -Dkeyfile_default=${prefix}/var/lib/knot-resolver/root.ds \
                     -Dunit_tests=disabled
 
 # Should match knot port
-platforms {darwin >= 15}
+platforms {darwin >= 11}
+
+# error: address argument to atomic operation must be a
+# pointer to non-const _Atomic type on macOS <10.14
+# Uses C17 atomics.
+compiler.c_standard 2017
+
+# EHOSTDOWN and ENOTRECOVERABLE was enabled by default in the kernel
+# with macOS 10.10. For 10.7-10.9 it's possible to use this only
+# with the -D__DARWIN_C_LEVEL=__DARWIN_C_FULL flag.
+if {${os.platform} eq "darwin" && ${os.major} < 14 && ${os.major} > 10} {
+    configure.cflags-append \
+                     -D__DARWIN_C_LEVEL=__DARWIN_C_FULL
+}
 
 startupitem.create      yes
 startupitem.netchange   yes
@@ -73,7 +84,7 @@ post-destroot {
 notes "
 To complete the installation, run:
 
-sudo cp ${prefix}/etc/knot-resolver/kresd.sample.conf ${prefix}/etc/knotknot-resolver/kresd.conf
+sudo cp ${prefix}/etc/knot-resolver/kresd.sample.conf ${prefix}/etc/knot-resolver/kresd.conf
 
 Edit as necessary. (See the kresd.conf manpage for additional information.)
 "

@@ -4,11 +4,13 @@ PortSystem          1.0
 PortGroup           github 1.0
 
 github.setup        renatomatz cafut 95ace2d89d809ecc832586133c11316fe829d1a9
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 version             2023.06.30
 revision            0
 categories          fortran devel
 license             MIT
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 description         Single-file object-oriented unit testing utility for Coarray Fortran
 long_description    The point of this library is to provide a simple, object-oriented unit testing framework \
                     meant for applications using Coarray Fortran. As it is further developped, \

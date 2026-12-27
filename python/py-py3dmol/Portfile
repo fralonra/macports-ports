@@ -1,0 +1,26 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-py3dmol
+version             3.0.0
+revision            0
+
+categories-append   science
+platforms           {darwin any}
+supported_archs     noarch
+license             MIT
+maintainers         {reneeotten @reneeotten} openmaintainer
+
+description         An IPython interface for embedding 3Dmol.js views in \
+                    Jupyter notebooks
+long_description    {*}${description}
+
+homepage            https://3dmol.org
+
+checksums           rmd160  6af868654810bd15210b6b99a87e49dd77ab5021 \
+                    sha256  88e3dcff0913ef9a805905ff5913d0b4f64bd7c5ad128213ebe67a437c707854 \
+                    size    15746
+
+python.versions     313 314 315

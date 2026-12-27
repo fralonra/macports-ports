@@ -5,28 +5,28 @@ PortGroup           python 1.0
 
 name                py-aiohttp-socks
 python.rootname     aiohttp_socks
-version             0.8.4
+version             0.12.0
 revision            0
+
 license             Apache-2
-supported_archs     noarch
-platforms           {darwin any}
 maintainers         {mps @Schamschula} openmaintainer
 description         The aiohttp-socks package provides a proxy connector for aiohttp.
 long_description    {*}${description} Supports SOCKS4(a), SOCKS5(h), HTTP (tunneling) as \
                     well as Proxy chains. It uses python-socks for core proxy functionality.
 homepage            https://github.com/romis2012/aiohttp-socks
 
-checksums           rmd160  68316e630326185a76bf0d3cb2a22b737ad16567 \
-                    sha256  6b611d4ce838e9cf2c2fed5e0dba447cc84824a6cba95dc5747606201da46cb4 \
-                    size    8510
+supported_archs     noarch
+platforms           {darwin any}
 
-python.versions     38 39 310 311 312
+checksums           rmd160  c2f67901a0b91ea7aa5e771f009c711b2ceabbe6 \
+                    sha256  3caf9f5a4164611122d412bc11b2f9114fd29c85e1ba27bb38060d3c236bdc8d \
+                    size    12061
+
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append  \
                     port:py${python.version}-aiohttp \
                     port:py${python.version}-python-socks
 }
+

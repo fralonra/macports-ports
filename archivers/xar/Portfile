@@ -4,8 +4,11 @@ PortSystem          1.0
 PortGroup           clang_dependency 1.0
 PortGroup           github 1.0
 
-set apple_version   498
+set apple_version   503
+
 github.setup        apple-oss-distributions xar ${apple_version} xar-
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 version             1.8.0.${apple_version}
 revision            0
 
@@ -19,9 +22,12 @@ distname            ${name}-${apple_version}
 
 worksrcdir          ${distname}/xar
 
-checksums           rmd160  0471deb9e01c91658feb4ea120772f7478f5c350 \
-                    sha256  34f2e97c6786d2994af30fd72447ff1ac53f4052391a1030424da291f26c44f4 \
-                    size    224456
+checksums   rmd160  be8c24a9c82739be394dfec8b4ce8e2f96293a16 \
+            sha256  ab64939df32b0e87c8f4b0f70a88c6f890fcc40035c7069e0723bdf5480a50d1 \
+            size    225018
+
+# see: https://trac.macports.org/ticket/64837
+patchfiles  patch-src-xar_internal.h.diff
 
 depends_build       port:pkgconfig \
                     port:automake
@@ -32,7 +38,7 @@ depends_lib         path:lib/libssl.dylib:openssl \
                     port:zlib
 
 # from Debian: restore *ssl support, etc
-patchfiles          xar-1.8-Add-OpenSSL-To-Configuration.patch \
+patchfiles-append   xar-1.8-Add-OpenSSL-To-Configuration.patch \
                     xar-1.8-openssl-1.1.patch \
                     xar-1.8-arm-ppc.patch \
                     xar-1.8-safe_dirname.patch
@@ -50,18 +56,23 @@ patchfiles-append   patch-stdout.diff
 # see: https://trac.macports.org/ticket/64826
 patchfiles-append   patch-include-xar.h.in.diff
 
-# see: https://trac.macports.org/ticket/64837
-patchfiles-append   patch-src-xar_internal.h.diff
-
 # see: https://trac.macports.org/ticket/65128
 patchfiles-append   patch-lib-filetree.c.diff
 
 # see: https://trac.macports.org/ticket/65839
 patchfiles-append   dont-overlink-to-libxml2.patch
 
+# see: https://trac.macports.org/ticket/71270
+configure.args-append \
+                    ac_cv_header_ext2fs_ext2_fs_h=no
+
+configure.cppflags-append   -DXARSIG_BUILDING_WITH_XAR
+
 post-patch {
-    copy -force ${prefix}/share/automake-1.16/config.guess ${worksrcpath}
-    copy -force ${prefix}/share/automake-1.16/config.sub ${worksrcpath}
+    set automake_dirs [glob -directory ${prefix}/share automake-*]
+    set automake_dir [lindex [lsort -command vercmp $automake_dirs] end]
+    copy -force ${automake_dir}/config.guess ${worksrcpath}
+    copy -force ${automake_dir}/config.sub ${worksrcpath}
 }
 
 use_autoconf        yes

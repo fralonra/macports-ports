@@ -1,0 +1,38 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-guidata
+version             3.17.4
+revision            0
+
+platforms           {darwin any}
+supported_archs     noarch
+license             BSD
+maintainers         {reneeotten @reneeotten} openmaintainer
+
+description         Automatic GUI generation for easy dataset editing and \
+                    display
+long_description    {*}${description}
+
+homepage            https://github.com/PlotPyStack/guidata
+
+checksums           rmd160  8c66dd5442852d325336c0dd9549bf7ba46ce586 \
+                    sha256  d151b3e9bf5008a11ea5b635e3bd34a72a13b80c826ffda1c1e5a8c7a7050d04 \
+                    size    958594
+
+python.versions     313 314 315
+
+if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-h5py \
+                    port:py${python.version}-numpy \
+                    port:py${python.version}-qtpy \
+                    port:py${python.version}-requests
+
+    if {${python.version} < 311} {
+        depends_lib-append \
+                    port:py${python.version}-tomli
+    }
+}

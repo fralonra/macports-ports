@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                td_lib
+version             20261207
+revision            0
+categories          devel
+license             MIT
+maintainers         {makr @mohd-akram} openmaintainer
+
+description         Helper library for Thomas Dickey tools
+long_description    {*}${description}
+
+homepage            https://invisible-island.net/ded/
+master_sites        https://invisible-island.net/archives/ded/
+extract.suffix      .tgz
+
+checksums           rmd160  8585fd0ef5832ffebf494cbf91294bf33f0008c0 \
+                    sha256  16df6910a1205c56ae5f8cbd2a940bf5bc8306d553627d2d5ff7f24fad419d0d \
+                    size    499448
+
+depends_build       port:ncurses
+
+# issues with updating libtd.a archive in parallel
+use_parallel_build  no
+
+livecheck.type      regex
+livecheck.url       ${master_sites}
+livecheck.regex     "${name}-(\\d+(?:\\.\\d+)*)${extract.suffix}"

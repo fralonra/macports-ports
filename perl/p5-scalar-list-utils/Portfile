@@ -4,17 +4,13 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Scalar-List-Utils 1.63
+perl5.setup         Scalar-List-Utils 1.71 ../../authors/id/P/PE/PEVANS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         nomaintainer
-description         Perl subroutines that would be nice to have in the perl core
+description         Scalar::List::Utils - A distribution of general-utility subroutines
 long_description    {*}${description}
 
-platforms           darwin
-
-homepage            https://metacpan.org/release/${perl5.module}
-
-checksums           rmd160  125c8ac1af796d602f06dd40bc27063f76dac8cb \
-                    sha256  cafbdf212f6827dc9a0dd3b57b6ee50e860586d7198228a33262d55c559eb2a9 \
-                    size    177981
+checksums           rmd160  1cc9928e25f1d78967c067cfd589f70d78adb587 \
+                    sha256  62e4fb2e1d9d34de013a024804273c22a0dcc95bb47f8e0a7109a4027ea6eda6 \
+                    size    182575

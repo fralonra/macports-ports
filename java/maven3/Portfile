@@ -5,16 +5,16 @@ PortGroup select 1.0
 PortGroup java 1.0
 
 name            maven3
-version         3.9.6
+version         3.10.3
 revision        0
 
 categories      java devel
 license         Apache-2
-maintainers     {breun.nl:nils @breun} openmaintainer
+maintainers     {breun @breun} openmaintainer
 platforms       any
 supported_archs noarch
 
-description     A Java-based build and project management environment.
+description     Maven 3.x, a Java-based build and project management environment.
 long_description \
                 Maven is a Java project management and project \
                 comprehension tool.  Maven is based on the \
@@ -35,12 +35,11 @@ master_sites    apache:maven/maven-3/${version}/binaries
 distname        apache-maven-${version}-bin
 worksrcdir      apache-maven-${version}
 
-checksums       rmd160  1d827a23bce84df3923aff622fdb1038db57bd63 \
-                sha256  6eedd2cae3626d6ad3a5c9ee324bd265853d64297f07f033430755bd0e0c3a4b \
-                size    9410508
+checksums       rmd160  0d7ce8bbb34ff6d7d4c1a87b12c34247519f1336 \
+                sha256  b1700e1b386c37af31b844749c33b478b7074646af6bd7f399eede47538176a1 \
+                size    9323722
 
 java.version    1.8+
-java.fallback   openjdk21
 
 depends_run     port:maven_select
 
@@ -84,8 +83,8 @@ destroot {
 }
 
 notes \
-"To make maven $version the default, please run
-\tsudo port select --set ${select.group} $name"
+"- To make maven $version the default, please run: sudo port select --set ${select.group} ${name}
+- To add bash completions, install port maven-completion"
 
 livecheck.type  regex
 livecheck.url   ${homepage}docs/history.html

@@ -1,13 +1,12 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           github 1.0
 PortGroup           python 1.0
 
-github.setup        coin-or pulp 2.7.0
+name                py-pulp
+
+version             3.3.0
 revision            0
-name                py-${github.project}
-github.tarball_from tarball
 
 categories-append   science math
 
@@ -23,14 +22,8 @@ long_description    PuLP is an LP modeler written in Python. PuLP can generate M
 
 homepage            https://coin-or.github.io/pulp/
 
-checksums           rmd160  4d38dc7b0a50a1c04dae849e3bba970d35ef9177 \
-                    sha256  7434e4213b4486b6c50434022c472451d8819c78f34db2153dfe8d85ade07920 \
-                    size    28002026
+checksums           rmd160  7eee87f93c13c77f09428c0d7405c3278d9f473c \
+                    sha256  7eb99b9ce7beeb8bbb7ea9d1c919f02f003ab7867e0d1e322f2f2c26dd31c8ba \
+                    size    16301847
 
-python.versions     39 310 311
-
-if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-pytest-runner \
-                    port:py${python.version}-setuptools
-}
+python.versions     311 312 313 314 315

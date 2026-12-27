@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Array-Iterator 0.132
+perl5.setup         Array-Iterator 0.136 ../../authors/id/N/NH/NHORNE
 revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
@@ -14,12 +14,15 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  ae1fa067379b47d3f590cba66b6d91e6bdbc8608 \
-                    sha256  c9aea382e27f35939b3e101d6fe89010ee62ce5b92e1c2fa17356f2ed7743b70 \
-                    size    27276
+checksums           rmd160  48494d9e286a0e048b14fffca56000130eb36e80 \
+                    sha256  c447bd8f9fce36562cb50c5059df7d3b7e4fe08337e628796bb35d673c7c164d \
+                    size    24337
 
 if {${perl5.major} != ""} {
     depends_build-append \
                     port:p${perl5.major}-capture-tiny \
-                    port:p${perl5.major}-test-exception
+                    port:p${perl5.major}-test-describeme \
+                    port:p${perl5.major}-test-exception \
+                    port:p${perl5.major}-test-most \
+                    port:p${perl5.major}-test-needs
 }

@@ -4,8 +4,8 @@ PortSystem      1.0
 PortGroup       python 1.0
 
 name            py-ldap
-python.rootname python-ldap
-version         3.4.3
+python.rootname python_ldap
+version         3.4.8
 revision        0
 
 license         PSF
@@ -19,16 +19,19 @@ long_description \
                 Additionally the package contains modules for other \
                 LDAP-related stuff (e.g. processing LDIF, LDAPURLs, \
                 LDAPv3 schema, etc.).
-homepage        http://www.python-ldap.org/
+homepage        https://www.python-ldap.org/
 
-checksums       rmd160  337725336a62d1c18129e9fe8e97e93b66017cfd \
-                sha256  ab26c519a0ef2a443a2a10391fa3c5cb52d7871323399db949ebfaa9f25ee2a0 \
-                size    377438
+checksums       rmd160  feadcb469e80260e54e6f9c16c124ec51060ff36 \
+                sha256  18dc7460470c6ff64ed5c04ee21c56dbfee7ab433a53213ba91e407eea44c34c \
+                size    387710
 
-python.versions 27 37 38 39 310
+python.versions 27 310 311 312 313
 
 if {$subport ne $name} {
     if {${python.version} == 27} {
+        # Note: Older releases are named with a dash rather than an underscore
+        python.rootname python-ldap
+
         version   3.2.0
         revision  2
 
@@ -38,8 +41,6 @@ if {$subport ne $name} {
 
         depends_build-append \
                 port:py${python.version}-setuptools
-    } else {
-        python.pep517 yes
     }
 
     depends_lib-append \

@@ -3,11 +3,12 @@
 PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           python 1.0
+PortGroup           openssl 1.0
 
 # TODO: Test port on the macOS 10.12 - macOS 10.15. Because kitty replaces the
 # librsync with libxxhash, new versions can work
 # correctly again.
-github.setup        kovidgoyal kitty 0.31.0 v
+github.setup        kovidgoyal kitty 0.50.0 v
 github.tarball_from releases
 revision            0
 
@@ -23,9 +24,9 @@ homepage            https://sw.kovidgoyal.net/kitty/
 use_xz              yes
 
 checksums           ${distfiles} \
-                    rmd160  785fac45f79a324e94cfb2d05837e8b470980040 \
-                    sha256  d122497134abab8e25dfcb6b127af40cfe641980e007f696732f70ed298198f5 \
-                    size    7929620
+                    rmd160  0fdf2dcc32f536afdb88d6dff05d60f216a9b52e \
+                    sha256  01f20d0b253af0a7e041394a501adc83483f2eee01faf607a933c028343ab71a \
+                    size    12366388
 
 if {${os.major} <= 15} {
     # See https://github.com/kovidgoyal/kitty/issues/2700
@@ -47,21 +48,26 @@ if {${os.major} <= 15} {
 patchfiles-append   patch-kitty-no-deprecated-declarations.diff
 
 python.default_version \
-                    311
+                    314
+
+use_xcode yes
 
 depends_build-append \
                     path:lib/pkgconfig/librsvg-2.0.pc:librsvg \
                     port:go \
                     port:ncurses \
                     port:optipng \
-                    port:pkgconfig
+                    port:pkgconfig \
+                    port:shader-slang \
+                    port:ttf-nerd-fonts-symbols
 
 depends_lib-append  \
                     path:lib/pkgconfig/harfbuzz.pc:harfbuzz \
                     port:lcms2 \
                     port:libpng \
-                    port:zlib \
-                    port:xxhashlib
+                    port:simde \
+                    port:xxhashlib \
+                    port:zlib
 
 build.cmd           "${python.bin} setup.py"
 build.target        kitty.app
@@ -71,11 +77,20 @@ build.args-append   --ignore-compiler-warnings \
 compiler.c_standard 2011
 
 pre-build {
+    ln -s ${prefix}/share/fonts/ttf-nerd-fonts-symbols/ \
+        ${worksrcpath}/fonts
     system -W ${worksrcpath} "${python.bin} logo/make.py"
 }
 
 destroot {
     copy ${worksrcpath}/kitty.app ${destroot}${applications_dir}
+
+    # Link the kitty and kitten binaries into $prefix/bin so they're on PATH
+    # and discoverable by tools that look for them there.
+    set macos_dir ${applications_dir}/kitty.app/Contents/MacOS
+    xinstall -d ${destroot}${prefix}/bin
+    ln -s ${macos_dir}/kitty ${destroot}${prefix}/bin/kitty
+    ln -s ${macos_dir}/kitten ${destroot}${prefix}/bin/kitten
 
     # Add terminfo to $prefix for is handled correctly when executing
     # commands with sudo.
@@ -104,6 +119,17 @@ destroot {
         ${destroot}${fish_complete}/kitty.fish
     ln -s ${shell-integration}/fish/vendor_completions.d/kitten.fish \
         ${destroot}${fish_complete}/kitten.fish
+}
+
+post-destroot {
+    platform darwin {
+        if {${os.major} >= 22} {
+            system -W ${destroot}${applications_dir} "/usr/bin/codesign --force -s - kitty.app/Contents/MacOS/kitten"
+            system -W ${destroot}${applications_dir} "/usr/bin/codesign --force -s - kitty.app/Contents/kitty-quick-access.app/Contents/MacOS/kitty-quick-access"
+            system -W ${destroot}${applications_dir} "/usr/bin/codesign --force -s - kitty.app/Contents/MacOS/kitty"
+            system -W ${destroot}${applications_dir} "/usr/bin/codesign --force -s - kitty.app"
+        }
+    }
 }
 
 # SSL error on running "kitty +kitten themes"

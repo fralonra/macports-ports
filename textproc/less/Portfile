@@ -3,10 +3,9 @@
 PortSystem      1.0
 
 name            less
-version         643
+version         710
 revision        0
 categories      textproc
-platforms       darwin
 license         {GPL-3+ BSD}
 maintainers     {raimue @raimue} \
                 openmaintainer
@@ -22,9 +21,9 @@ long_description \
 homepage        https://www.greenwoodsoftware.com/less/
 master_sites    ${homepage}
 
-checksums       rmd160  d98f2761df3c9ac213e46e559f33ff19f9293677 \
-                sha256  2911b5432c836fa084c8a2e68f6cd6312372c026a58faaa98862731c8b6052e8 \
-                size    592291
+checksums       rmd160  ae64da739dd1a39641748fabe5729c811cf223b5 \
+                sha256  d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a \
+                size    1017103
 
 depends_lib     port:ncurses \
                 port:gettext

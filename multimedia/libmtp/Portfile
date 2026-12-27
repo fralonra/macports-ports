@@ -3,22 +3,29 @@
 PortSystem          1.0
 
 name                libmtp
-version             1.1.20
+version             1.1.23
 categories          multimedia
 license             LGPL-2+
 maintainers         nomaintainer
 description         libmtp is an implementation of Microsoft's Media Transfer Protocol (MTP)
 long_description    ${description}
 
-homepage            http://libmtp.sourceforge.net/
+homepage            https://libmtp.sourceforge.net
 master_sites        sourceforge:project/${name}/${name}/${version}
 
-depends_build       port:pkgconfig
-depends_lib         port:libiconv path:lib/pkgconfig/libusb-1.0.pc:libusb
+depends_build       port:doxygen \
+                    port:pkgconfig
+depends_lib         port:libiconv \
+                    path:lib/pkgconfig/libusb-1.0.pc:libusb
 
-checksums           rmd160  da87a702c3e222816421dbfe4898d4df5a7db188 \
-                    sha256  c9191dac2f5744cf402e08641610b271f73ac21a3c802734ec2cedb2c6bc56d0 \
-                    size    860941
+checksums           rmd160  5c4ba4f510df2949a5bb6b0c863f8e06ae893bd3 \
+                    sha256  74a2b6e8cb4a0304e95b995496ea3ac644c29371649b892b856e22f12a0bdeed \
+                    size    920281
 
 # Avoid opportunistic use of libgcrypt and subsequent build failure due to duplicate symbols.
-configure.args-append --disable-mtpz
+configure.args-append \
+                    --disable-mtpz \
+                    --enable-doxygen
+
+destroot.args-append \
+                    pkgdocdir=${prefix}/share/doc/${subport}

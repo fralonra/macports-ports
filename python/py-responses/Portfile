@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-responses
-version             0.12.1
+version             0.26.3
 revision            0
 
 categories-append   devel
@@ -18,25 +18,21 @@ long_description    {*}${description}
 
 homepage            https://github.com/getsentry/responses
 
-checksums           rmd160  112ed62b36add6c44d697b739445e693eeadb38c \
-                    sha256  2e5764325c6b624e42b428688f2111fea166af46623cb0127c05f6afb14d3457 \
-                    size    27123
+checksums           rmd160  c1f5a4e983667dc07aceee8ce04fba7a9dd68c74 \
+                    sha256  b0c11ca8131b8b227b8d5108e6ed39772222bd5aab030ed430e8f99057c4c409 \
+                    size    86335
 
-python.versions     37 38 39 310
+python.versions     310 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_lib-append \
                     port:py${python.version}-requests \
                     port:py${python.version}-urllib3 \
-                    port:py${python.version}-six
-
-    depends_test-append \
-                    port:py${python.version}-pytest
+                    port:py${python.version}-yaml
 
     test.run        yes
-
-    livecheck.type  none
+    depends_test-append \
+                    port:py${python.version}-pytest-asyncio \
+                    port:py${python.version}-pytest-httpserver \
+                    port:py${python.version}-tomli-w
 }

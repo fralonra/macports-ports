@@ -4,8 +4,8 @@ PortSystem          1.0
 PortGroup           R 1.0
 
 R.setup             github munterfi flexpolyline 0.3.0 v
-revision            0
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+revision            1
+maintainers         nomaintainer
 license             GPL-3
 description         Flexible polyline encoding
 long_description    {*}${description}
@@ -22,5 +22,5 @@ depends_test-append port:R-covr \
                     port:R-rmarkdown \
                     port:R-stringr \
                     port:R-testthat
- 
+
 test.run            yes

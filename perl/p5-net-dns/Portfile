@@ -4,21 +4,19 @@ PortSystem          1.0
 PortGroup perl5     1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Net-DNS 1.42 ../../authors/id/N/NL/NLNETLABS
+perl5.setup         Net-DNS 1.58 ../../authors/id/N/NL/NLNETLABS
 revision            0
 license             MIT
 maintainers         {devans @dbevans} openmaintainer
-description         Perl interface to the DNS resolver
-long_description    Net::DNS is a DNS resolver implemented in Perl.  It \
-                    allows the programmer to perform nearly any type of \
-                    DNS query from a Perl script.
+description         Net::DNS - Perl Interface to the Domain Name System
+long_description    {*}${description}
 
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  45088421567ce133e0819fab8f4a459260ad4d43 \
-                    sha256  48dea4d57b25deff5590e18f398a34a52256cb9f0cbf4b7a9ad2ec6fb5182cbe \
-                    size    259478
+checksums           rmd160  13206bc70c8f9979e51c5d41757752f0eeaf33bf \
+                    sha256  6335e9e253bc457c7f7e26aaef673c613f62bde26ab8d1cbdd3ddfeb402871a7 \
+                    size    268477
 
 if {${perl5.major} != ""} {
     depends_lib-append \

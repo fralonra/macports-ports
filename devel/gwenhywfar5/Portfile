@@ -7,20 +7,20 @@ PortGroup           legacysupport 1.1
 # strndup
 legacysupport.newest_darwin_requires_legacy 10
 
-github.setup        aqbanking gwenhywfar 5.10.2
+github.setup        aqbanking gwenhywfar 5.14.4
+github.tarball_from archive
 name                gwenhywfar5
 
-checksums           rmd160  195d2ac600be4e5caa4f9dc18558fd4aa0908937 \
-                    sha256  70e9dea57a0d9c80847e1fa14aadcc15a4fcee9b4506dc8f9154f2917b40094e \
-                    size    1757672
+checksums           rmd160  c7425753e58c3a50f301d2a6f0ef2348ec90015a \
+                    sha256  058e796e5ce665f6130c131a10c6806dc51f459881ec2b1da78e610df28075c0 \
+                    size    1803434
 
 categories          devel net finance
 maintainers         {dports @drkp} openmaintainer
-platforms           darwin
 license             {LGPL-2.1 OpenSSLException}
 
 description         Utility library required by aqbanking and related software.
-long_description    ${description}
+long_description    {*}${description}
 
 homepage            https://www.aquamaniac.de/rdm/projects/gwenhywfar
 
@@ -35,7 +35,7 @@ depends_lib         path:lib/libssl.dylib:openssl \
 depends_build       port:libtool \
                     port:automake \
                     port:autoconf \
-                    port:pkgconfig
+                    path:bin/pkg-config:pkgconfig
 
 configure.args      --enable-static
 
@@ -51,11 +51,12 @@ subport gwenhywfar5-gtk3 {
         configure.args-append   --with-guis="gtk3 cpp" --disable-qt4 --disable-qt5
 }
 
-patchfiles          configure.ac.patch 
+patchfiles          configure.ac.patch \
+                    implicit.patch
 
 pre-configure {
     system -W ${worksrcpath} "\
-        aclocal -Im4 -I${prefix}/share/aclocal && \
+        aclocal -Im4 -I${prefix}/share/gettext/m4 -I${prefix}/share/aclocal && \
         autoconf && \
         autoheader && \
         glibtoolize && \
@@ -63,10 +64,10 @@ pre-configure {
         "
 }
 
-if {$subport eq $name} {
+if {${subport} eq ${name}} {
     PortGroup       qt4 1.0
     configure.args-append \
-	--with-qt4-libs=${qt_libs_dir} \
+        --with-qt4-libs=${qt_libs_dir} \
         --with-qt4-includes=${qt_includes_dir} \
         --with-qt4-moc=${qt_moc_cmd} \
         --with-qt4-uic=${qt_uic_cmd} \
@@ -74,7 +75,7 @@ if {$subport eq $name} {
 }
 
 # variants
-variant debug description "Enable debug." {
+variant debug description "Enable debug" {
     configure.args-append --enable-debug
 }
 
@@ -83,7 +84,7 @@ configure.args-append --disable-dependency-tracking --disable-silent-rules
 
 # allow installation to replace the equivalent subport of gwenhywfar4, to
 # support migrating dependent ports to a new version
-if {$subport == $name} {
+if {${subport} eq ${name}} {
     conflicts-delete gwenhywfar4
     pre-activate {
         if { ![catch {set vers [lindex [registry_active gwenhywfar4] 0]}] } {
@@ -91,7 +92,7 @@ if {$subport == $name} {
         }
     }
 }
-if {$subport == "gwenhywfar5-gtk"} {
+if {${subport} eq "gwenhywfar5-gtk"} {
     conflicts-delete gwenhywfar4-gtk
     pre-activate {
         if { ![catch {set vers [lindex [registry_active gwenhywfar4-gtk] 0]}] } {
@@ -99,7 +100,7 @@ if {$subport == "gwenhywfar5-gtk"} {
         }
     }
 }
-if {$subport == "gwenhywfar5-gtk3"} {
+if {${subport} eq "gwenhywfar5-gtk3"} {
     conflicts-delete gwenhywfar4-gtk3
     pre-activate {
         if { ![catch {set vers [lindex [registry_active gwenhywfar4-gtk3] 0]}] } {

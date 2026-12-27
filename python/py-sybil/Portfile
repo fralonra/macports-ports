@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-sybil
-version             6.0.2
+version             9.3.0
 revision            0
 maintainers         {khindenburg @kurthindenburg} openmaintainer
 supported_archs     noarch
@@ -20,19 +20,21 @@ long_description    This library provides a way to test examples in your \
 
 homepage            https://github.com/simplistix/sybil
 
-checksums           rmd160  62a1ca87a531890a5b05494172b3b079f1f0ec9a \
-                    sha256  8dd4d9675551482a25a0b3a0c0f602a7de4903718305253d56f9b7c3e663a81c \
-                    size    39833
+checksums           rmd160  e776211160329fc146715c2de0f8c7b372d3f6bc \
+                    sha256  847d1d17b8a857c4bb3f8471b4a57b8affa939a60fbf507e70aa72ad79097c05 \
+                    size    89078
 
-python.versions     38 39 310 311 312
+python.versions     310 311 312 313
 
 if {${name} ne ${subport}} {
     depends_build-append \
                     port:py${python.version}-setuptools
 
-    # some failures due to missing packages
-    depends_test-append     port:py${python.version}-pytest
-    test.run                yes
-
-    livecheck.type  none
+    if (0) {
+    # py-seedir missing
+    test.run        yes
+    depends_test-append \
+        port:py${python.version}-mypy \
+        port:py${python.version}-testfixtures
+    }
 }

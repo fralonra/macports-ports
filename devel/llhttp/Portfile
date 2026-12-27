@@ -1,0 +1,44 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               cmake 1.1
+PortGroup               github 1.0
+
+github.setup            nodejs llhttp 9.5.0 release/v
+github.tarball_from     archive
+revision                0
+
+categories              devel net
+license                 MIT
+homepage                https://llhttp.org
+maintainers             {sethm.id.au:dev @McDaMastR} \
+                        openmaintainer
+
+description             Port of http_parser to llparse
+long_description        {*}${description}.
+
+checksums               rmd160  90d4aeebc07d4a6db245c0dd6d557c18aa91c19c \
+                        sha256  956d68fbe263eecd774aadc4e8880fdb380526f712745ab4ee1402d251a3b362 \
+                        size    43107
+
+# Upstream rejects the "MacPorts" build type.
+cmake.build_type        Release
+
+compiler.c_standard     1999
+# __builtin_unreachable
+compiler.blacklist-append \
+                        {clang < 77} \
+                        {*gcc-4.[0-4]}
+
+configure.args-append   -DLLHTTP_BUILD_SHARED_LIBS=ON \
+                        -DLLHTTP_BUILD_STATIC_LIBS=OFF
+
+post-destroot {
+    set destdocdir  ${destroot}${prefix}/share/doc/${name}
+
+    xinstall -d ${destdocdir}
+    xinstall -W ${cmake.source_dir} -m 644 \
+        LICENSE \
+        README.md \
+        ${destdocdir}
+}

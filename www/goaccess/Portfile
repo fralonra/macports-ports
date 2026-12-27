@@ -5,8 +5,9 @@ PortGroup           legacysupport 1.1
 PortGroup           openssl 1.0
 
 name                goaccess
-version             1.8.1
+version             1.13.1
 revision            0
+
 categories          www
 license             MIT
 maintainers         {mps @Schamschula} openmaintainer
@@ -16,12 +17,15 @@ long_description    {*}${description} Its core idea is to quickly analyze and vi
 homepage            https://goaccess.io/
 master_sites        https://tar.goaccess.io/
 
-checksums           rmd160  89701e43e63b373db2f589c20090db21f4b06a0b \
-                    sha256  7f9432e6e95d0ece40be86d33f3c454b9c5eec31766914bc9c12f9cf4ead4597 \
-                    size    740177
+checksums           rmd160  34b4e1c03213aaefaf3db33f6a484d00273e8f04 \
+                    sha256  52d4ccaecba4d17342f5c2eb7a89f1ba23b3218289d79f598497d0b36feeeaaf \
+                    size    1300583
 
 # strndup
 legacysupport.newest_darwin_requires_legacy 10
+
+# src/parser.h:56:10: fatal error: 'stdatomic.h' file not found
+compiler.blacklist-append {clang < 700}
 
 compiler.cxx_standard   2011
 
@@ -38,7 +42,8 @@ depends_lib         port:gettext-runtime \
                     port:ncurses \
                     port:tokyocabinet
 
-patchfiles          patch-src-util.c.diff
+patchfiles          patch-host_name_max.diff \
+                    patch-src-util.c.diff
 
 livecheck.type      regex
 livecheck.url       ${homepage}download

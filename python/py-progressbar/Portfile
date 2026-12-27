@@ -4,38 +4,38 @@ PortSystem          1.0
 PortGroup           python 1.0
 PortGroup           github 1.0
 
-github.setup        niltonvolpato python-progressbar 3f63b2f974cbdea4484dfad38a5522d369450d01
+github.setup        niltonvolpato python-progressbar b3597a19633c13284e0a05002e62ce22e4ee9fce
 name                py-progressbar
-version             2.5.20180626
+version             2.6.20260309
+
+categories-append   devel
 license             LGPL-2.1+
-maintainers         {@catap korins.ky:kirill} openmaintainer
+maintainers         nomaintainer
 
-platforms           {darwin any}
-supported_archs     noarch
-
-description     Text progressbar library for python
-
+description         Text progressbar library for python
 long_description \
     This library provides a text mode progressbar. This is typically used to \
     display the progress of a long running operation, providing a visual clue \
     that processing is underway.
 
-categories-append   devel
-
 homepage            https://github.com/niltonvolpato/python-progressbar
 
-checksums           rmd160  fe6d08f7d30314d2d77acfc867a0587af1e3d8e3 \
-                    sha256  f4ac55c2f4bee572f7219d6208adfeadf011c1e610fe03f56ba1109dbf750ccf \
-                    size    10528
+platforms           {darwin any}
+supported_archs     noarch
 
-python.versions     27 38 39 310 311
+checksums           rmd160  547d2a2b8576b5bc07b0450b10a436d7ceb7fd83 \
+                    sha256  912366c7b5920daa9605f970143bedf26f04ce73ee7889df1556ce6fdac80083 \
+                    size    117257
+
+python.versions     27 311 312 313 314 315
 
 if {${name} ne ${subport}} {
-    depends_build   port:py${python.version}-setuptools
+    depends_build-append \
+                    port:py${python.version}-pytest-runner
 
     post-destroot {
         set docdir ${prefix}/share/doc/${subport}
         xinstall -d ${destroot}${docdir}
-        xinstall -m 644 -W ${worksrcpath} LICENSE.txt README.txt ${destroot}${docdir}
+        xinstall -m 644 -W ${worksrcpath} LICENSE.txt README.md ${destroot}${docdir}
     }
 }

@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-smbus2
-version             0.4.3
+version             0.6.1
 revision            0
 maintainers         nomaintainer
 platforms           {darwin any}
@@ -18,11 +18,10 @@ long_description    smbus2 is (yet another) pure Python implementation of of \
 
 homepage            https://github.com/kplindegaard/smbus2
 
-checksums           rmd160  bbcdb5b8753033ef74f2790c930aa41a84c8cb32 \
-                    sha256  36f2288a8e1a363cb7a7b2244ec98d880eb5a728a2494ac9c71e9de7bf6a803a \
-                    size    16801
-python.versions     38 39 310 311
-python.pep517       yes
+checksums           rmd160  b4ba899dfa1baeab3354826c3ffa4f1b447d0a59 \
+                    sha256  2b043372abf8f6029a632c3aab36b641c5d5872b1cbad599fc68e17ac4fd90a5 \
+                    size    17274
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     test.run        yes

@@ -4,29 +4,31 @@ PortSystem      1.0
 PortGroup       meson 1.0
 
 name            desktop-file-utils
-version         0.27
-revision        0
-maintainers     nomaintainer
+version         0.29
+
+installs_libs   no
+
 categories      gnome
 license         GPL-2+
-installs_libs   no
+maintainers     nomaintainer
 description     Command line utilities for working with desktop entries.
-
 long_description \
     ${description}
-
 homepage        https://www.freedesktop.org/wiki/Software/desktop-file-utils/
-master_sites    https://www.freedesktop.org/software/desktop-file-utils/releases/
 
+master_sites    https://www.freedesktop.org/software/desktop-file-utils/releases/
 use_xz          yes
 
-checksums       rmd160  1e6fa4f40d9a9319287c1cae6dcf0a3e16ae4e81 \
-                sha256  a0817df39ce385b6621880407c56f1f298168c040c2032cedf88d5b76affe836 \
-                size    80808
+# Disable unexpected download of subprojects
+meson.wrap_mode     nodownload
 
-depends_build   port:pkgconfig \
-                port:autoconf \
-                port:automake
+checksums       rmd160  a351ee97e43cc183399c778638c1c0bbba68b6f3 \
+                sha256  661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0 \
+                size    85296
+
+depends_build   port:autoconf \
+                port:automake \
+                path:bin/pkg-config:pkgconfig
 
 depends_lib     path:lib/pkgconfig/glib-2.0.pc:glib2
 

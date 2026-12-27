@@ -5,9 +5,10 @@ PortGroup           active_variants 1.1
 PortGroup           boost 1.0
 
 name                shibboleth
-version             3.4.1
+version             3.6.1
+revision            0
 categories          security www shibboleth
-license             Apache
+license             Apache-2
 maintainers         {snc @nerdling} {scantor @scantor}
 description         Shibboleth Native Service Provider
 long_description    The Shibboleth System is a standards based, open source \
@@ -20,8 +21,7 @@ homepage            https://www.shibboleth.net/
 
 boost.depends_type  build
 
-platforms           darwin
-depends_build       port:pkgconfig
+depends_build       path:bin/pkg-config:pkgconfig
 depends_lib         port:opensaml \
                     port:xmltooling \
                     port:xercesc3 \
@@ -32,20 +32,22 @@ depends_lib         port:opensaml \
 master_sites        http://shibboleth.net/downloads/service-provider/${version}/
 distname            ${name}-sp-${version}
 use_bzip2           yes
-worksrcdir          ${name}-sp-${version}
-checksums           rmd160  5af8c3c5901042982fd1677b120c7075f623357f \
-                    sha256  bffe3e62e46d86cc75db1093b77fa1456b30da7c930a13708afa0139c8a8acc1 \
-                    size    830667
+checksums           rmd160  200f9f430afc59bf9b9e9769b7902c997f755277 \
+                    sha256  e5d1095194e4059b4a941fb59f78a0f94624c9273639fd6a04854f0381dc2714 \
+                    size    848177
 
 require_active_variants curl ssl
 
 use_autoreconf      yes
 autoreconf.args     -fvi
-configure.args      --enable-apache-24
+configure.args      --disable-odbc \
+                    --enable-apache-24 \
+                    --with-apxs24=${prefix}/bin/apxs \
+                    --without-gssapi
 
 variant odbc description {enable odbc support} {
         depends_lib-append port:unixODBC
-        configure.args-append --enable-odbc
+        configure.args-replace --disable-odbc --enable-odbc
 }
 
 destroot.keepdirs ${destroot}${prefix}/var/log/${name} ${destroot}${prefix}/var/run/${name} ${destroot}${prefix}/var/cache/${name}

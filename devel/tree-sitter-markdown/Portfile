@@ -4,10 +4,12 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           tree_sitter 1.0
 
-github.setup        ikatyang tree-sitter-markdown 0.7.1 v
+github.setup        tree-sitter-grammars tree-sitter-markdown 0.5.4 v
+github.tarball_from archive
 revision            0
+epoch               1
 
-description         A tree-sitter parser for Markdown
+description         A set of tree-sitter parsers for Markdown
 
 long_description    {*}${description}
 
@@ -15,8 +17,17 @@ categories          devel
 license             MIT
 maintainers         {amake @amake} openmaintainer
 
-checksums           rmd160  b1b7b7d18c51944dd1293f6a3b0fd2fadb0c291d \
-                    sha256  989f09a87d66fc2b368284e40a7614878b8e1b3fba3643ad39681b6b4dd52c0d \
-                    size    409739
+checksums           rmd160  ddac3270a9b014654376ab79ffa7b65d3a94dda9 \
+                    sha256  481ce2c1cce7b1130bc8455c186052bd0fa461f1ff488666994c6a3da7fca2ac \
+                    size    429539
 
-worksrcdir          ${worksrcdir}/src
+build {
+    system -W ${worksrcpath} "make all"
+}
+
+destroot {
+    xinstall -m 0755 -W ${worksrcpath}/tree-sitter-markdown-inline libtree-sitter-markdown-inline.dylib ${destroot}${prefix}/lib
+    xinstall -m 0755 -W ${worksrcpath}/tree-sitter-markdown libtree-sitter-markdown.dylib ${destroot}${prefix}/lib
+}
+
+github.livecheck.branch  split_parser

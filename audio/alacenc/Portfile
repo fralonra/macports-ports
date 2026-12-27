@@ -4,21 +4,18 @@ PortSystem          1.0
 PortGroup           cmake 1.1
 PortGroup           github 1.0
 
-github.setup        flacon alacenc 0.3.0 v
+github.setup        flacon alacenc 0.4.2 v
 revision            0
 categories          audio
-maintainers         {@barracuda156 gmail.com:vital.had} openmaintainer
+maintainers         nomaintainer
 license             MIT
 description         Apple Lossless Audio Codec Encoder
 long_description    ${description}
 
-checksums           rmd160  38e17684fd1a55a527370135b169e5c1d901a4b9 \
-                    sha256  199c0e3524942d7c2934896f3fc4d2fa1390db701a4f08975b792ada34934a39 \
-                    size    114168
+checksums           rmd160  0507d5b0eddcf58a461fa919b5a35e3cd4e1b2d7 \
+                    sha256  9337756b0a7451191394ea867dbbc16dc12590a0ca8937c500e91fc968d01e12 \
+                    size    114836
 github.tarball_from archive
 
-compiler.cxx_standard 2017
-
-# https://github.com/flacon/alacenc/pull/4
-patchfiles          0001-Make-endianness-check-actually-work.patch \
-                    0002-atoms.cpp-fix-a-type.patch
+compiler.cxx_standard \
+                    2017

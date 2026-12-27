@@ -1,0 +1,43 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           npm 1.0
+
+name                opencode
+version             2.6.7
+revision            0
+
+categories          llm
+platforms           {darwin any >= 22}
+maintainers         @oakimov \
+                    {breun @breun} \
+                    openmaintainer
+license             MIT
+supported_archs     x86_64 arm64
+
+description         OpenCode, an open source AI coding agent
+long_description    OpenCode is an open source AI coding agent. This port \
+                    tracks the OpenCode 2.x line.\
+                    \n\
+                    \n- Terminal-based interface for AI-assisted coding\
+                    \n- Built-in support for many LLM providers via /connect\
+                    \n- Configurable agents, models, skills, tools, and themes\
+                    \n- Extensible with plugins, MCP servers, and custom commands\
+                    \n\
+                    \nMigration from 1.x: https://opencode.ai/v2/docs/migrate-v1/
+
+homepage            https://opencode.ai/v2/docs
+
+npm.rootname        @opencode/cli
+distname            cli-${version}
+
+checksums           rmd160  11377e6894179b87efe2d6a49233c5dd2970aa31 \
+                    sha256  4a35578d6d0584ec3023aa4d98db3d40c0d14b27fc84aa6af01bccb54676e077 \
+                    size    3299
+
+conflicts           opencode1
+
+# @opencode/cli also ships an opencode2 binary; keep only the unversioned name.
+post-destroot {
+    delete ${destroot}${prefix}/bin/opencode2
+}

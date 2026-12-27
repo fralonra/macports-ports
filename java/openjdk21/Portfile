@@ -1,53 +1,79 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           metal 1.0
 
-name                openjdk21
-# See https://github.com/openjdk/jdk21u/tags for the version and build number that matches the latest tag that ends with '-ga'
-version             21.0.1
-set build 12
-revision            0
+set feature 21
+name                openjdk${feature}
+
+# See https://github.com/openjdk/jdk21u/tags for the build number that matches the '-ga' tag for the version (same commit)
+set build           2
+github.setup        openjdk jdk${feature}u ${feature}.0.13.1 jdk- -ga
+revision            2
+github.tarball_from archive
+
 categories          java devel
 supported_archs     x86_64 arm64
 license             GPL-2+
-maintainers         {breun.nl:nils @breun} openmaintainer
-description         OpenJDK 21
-long_description    JDK 21 builds of OpenJDK, the Open-Source implementation \
+maintainers         {breun @breun} openmaintainer
+
+# Requires macOS 11+: https://github.com/openjdk/jdk21u/blob/jdk-21.0.13.1-ga/make/autoconf/flags.m4#L136
+# Mapping to Darwin version: https://trac.macports.org/wiki/PortfileRecipes#compare-osx-darwin-version
+platforms           { darwin >= 20 }
+
+description         OpenJDK ${feature} (Long Term Support)
+long_description    JDK ${feature} builds of OpenJDK, the Open-Source implementation \
                     of the Java Platform, Standard Edition, and related projects.
-homepage            https://openjdk.java.net/
-master_sites        https://git.openjdk.java.net/jdk21u/archive/refs/tags
-distname            jdk-${version}-ga
-worksrcdir          jdk21u-${distname}
+homepage            https://openjdk.org/projects/jdk/${feature}/
 
-checksums           rmd160  1466d1c7bce4e5997d2a6a9e5bff15321348fdc0 \
-                    sha256  4414ebc898e53489c2325ff6cb1a73640840f31c2fd671bd598e23c8a87e88ad \
-                    size    112241360
+checksums           rmd160  ac4b6373d5bfd9acf1c64dbc37cb800d399bd6ef \
+                    sha256  222ab0f4f790dc93fc244eca0bafaa60976154141cc77ccbd83e5012c6ce8b8d \
+                    size    114334463
 
-depends_lib         port:freetype
-depends_build       port:openjdk21-zulu \
+set bootjdk_port    openjdk21-zulu
+
+depends_lib         port:freetype \
+                    port:libiconv
+depends_build       port:${bootjdk_port} \
                     port:autoconf \
                     port:gmake \
                     port:bash
 
+# Boot JDK license/redistributability should not affect license/redistributability of this port
+license_noconflict  ${bootjdk_port}
+
 pre-patch {
     reinplace "s|libffi.so.?|libffi.?.dylib|g" ${worksrcpath}/make/autoconf/lib-ffi.m4
     reinplace "s|xmacosx|xwindows|g" ${worksrcpath}/make/autoconf/lib-freetype.m4
+
+    # Omit '-sdk macosx' from xcrun commands to avoid caching issues related to the Metal toolchain
+    # https://bugs.java/bugdatabase/JDK-8389583
+    # https://github.com/openjdk/jdk/pull/32243
+    reinplace "s|xcrun -sdk macosx|xcrun|g" ${worksrcpath}/make/autoconf/toolchain.m4
 }
 
+# Workaround for clang 16.0-16.1: https://trac.macports.org/ticket/70819
+# Workaround for undeclared enum in < 11.00: https://trac.macports.org/ticket/71049
+patchfiles          JDK-8340341-clang-16-workaround.patch \
+                    JDK-8342071-undecl-ident-nsbun-arm64-workaround.patch
+
 set tpath ${prefix}/Library/Java
-use_xcode           yes
 use_configure    yes
 configure.cmd       ${prefix}/bin/bash configure
 configure.pre_args  --prefix=${tpath}
 set bug_url "https://trac.macports.org/newticket?port=${name}"
-# default configure args
+set conf_name release
+
+# For `--with-extra-ldflags` the JDK's own directory is prepended to avoid `-lnet` from attempting (and failing) to link
+# against the libnet port's ${prefix}/lib/libnet.dylib (when present) rather than the JDK's own libnet.dylib.
 configure.args      --with-debug-level=release \
                     --with-native-debug-symbols=none \
                     --with-version-string=${version}+${build} \
-                    --with-sysroot=`xcrun --sdk macosx --show-sdk-path` \
+                    --with-sysroot=`xcrun --show-sdk-path` \
                     --with-extra-cflags="${configure.cflags}" \
                     --with-extra-cxxflags="${configure.cxxflags}" \
-                    --with-extra-ldflags="${configure.ldflags}" \
+                    --with-extra-ldflags="-L${worksrcpath}/build/${conf_name}/support/modules_libs/java.base ${configure.ldflags}" \
                     --with-boot-jdk=/Library/Java/JavaVirtualMachines/jdk-21-azul-zulu.jdk/Contents/Home \
                     --with-freetype=system \
                     --with-freetype-include=${prefix}/include/freetype2 \
@@ -58,7 +84,7 @@ configure.args      --with-debug-level=release \
                     --with-vendor-url="https://www.macports.org" \
                     --with-vendor-bug-url="${bug_url}" \
                     --with-vendor-vm-bug-url="${bug_url}" \
-                    --with-conf-name=release
+                    --with-conf-name=${conf_name}
 
 if {[option configure.ccache]} {
     # replace MacPorts ccache integration into JDK
@@ -139,7 +165,7 @@ test.cmd            ${bundle_dir}/Home/bin/java
 test.target         --version
 
 set jvms /Library/Java/JavaVirtualMachines
-set jdk ${jvms}/jdk-21-macports.jdk
+set jdk ${jvms}/jdk-${feature}-macports.jdk
 
 destroot {
     xinstall -m 755 -d ${destroot}${prefix}${jdk}
@@ -153,15 +179,12 @@ destroot {
 # macOS Java tools expect to find Java virtual machines under /Library/Java/JavaVirtualMachines, which is not under ${prefix}.
 destroot.violate_mtree      yes
 
-post-destroot {
-    delete ${worksrcpath}
-}
-
 notes "
 If you want to make ${name} the default JDK, add this to shell profile:
 export JAVA_HOME=${jdk}/Contents/Home
 "
     
 livecheck.type      regex
-livecheck.url       https://github.com/openjdk/jdk21u/tags
-livecheck.regex     jdk-(21\.\[0-9.\]+)-ga
+livecheck.url       https://github.com/openjdk/jdk${feature}u/tags
+livecheck.regex     jdk-(\[0-9.\]+)-ga
+livecheck.version   ${version}

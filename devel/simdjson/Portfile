@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github  1.0
 PortGroup           cmake   1.1
 
-github.setup        simdjson simdjson 3.2.3 v
+github.setup        simdjson simdjson 5.1.1 v
 github.tarball_from archive
 revision            0
 
@@ -21,9 +21,9 @@ categories          devel
 license             Apache-2
 maintainers         nomaintainer
 
-checksums           rmd160 9f942df47739480bc16f10de230a478fe6ea613f \
-                    sha256 ab72701b8560c4f93a5de525657b3bf34094f99a1e63bd9db3195d1bcb90aa09 \
-                    size   2273010
+checksums           rmd160  76d1a1a0f7d0d9cc81f17ea39158b623acbfa9e9 \
+                    sha256  d669fa399613c20bbf7705f057a72984331b223cd5e8d20666ef063dbf97f3e6 \
+                    size    8817228
 
 compiler.cxx_standard 2011
 

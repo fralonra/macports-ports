@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/fishi0x01/vsh 0.12.2 v
-github.tarball_from archive
+go.setup            github.com/fishi0x01/vsh 1.0.0 v
+go.toolchain_min    1.25.0
 revision            0
 
 description         HashiCorp Vault interactive shell and cli tool
@@ -19,9 +19,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  77bc10e368ee5044d1111496fb27ec5075d2c59c \
-                    sha256  713d8f8901c7fc3b2c9c620ce928fa17e3b5a5f949d0dd37ad5ad48ae46dab4b \
-                    size    6941143
+checksums           rmd160  623598f9ba6db28311bf96a032766bfe01a082fd \
+                    sha256  567ced47700cf36e0a542867e2b92f816757b62e149cc62002dc561ab2312cfd \
+                    size    4840413
 
 build.cmd           make
 build.args          VERSION=${version} PLATFORMS=darwin ARCHS=${goarch}

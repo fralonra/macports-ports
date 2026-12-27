@@ -1,27 +1,31 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem              1.0
+PortGroup               legacysupport 1.1
 PortGroup               github 1.0
 
-github.setup            minfrin retry 1.0.5 retry-
+github.setup            minfrin retry 1.0.7 retry-
 github.tarball_from     releases
 revision                0
 categories              sysutils
 license                 Apache-2
-maintainers             {@therealketo gmail.com:therealketo} openmaintainer
+maintainers             {@TheRealKeto gmail.com:therealketo} openmaintainer
 
 description             Repeat a command until a command succeeds
 long_description        {*}${description}. Retry captures stdin into memory as the data is passed to \
                         the repeated command, and this captured stdin is then replayed should the command \
                         be repeated. This makes it possible to embed the retry tool into shell pipelines.
 
-checksums               rmd160  8fafffee444a9d1345dcb041b1c26ebbd1519676 \
-                        sha256  68e241d10f0e2d784a165634bb2eb12b7baf0a9fd9d27c4d54315382597d892e \
-                        size    260264
+checksums               rmd160  cfef711ab4914ad020e10846fde37f61d1471d37 \
+                        sha256  eb96b60244e09f407db9eb32cb9ad52361aaef4d19ca84817a6f88f577b60d6b \
+                        size    270351
 
 use_bzip2               yes
 
 configure.args-append   --disable-silent-rules
+
+# clock_gettime
+legacysupport.newest_darwin_requires_legacy 15
 
 post-destroot {
     xinstall -d ${destroot}${prefix}/share/doc/${name}

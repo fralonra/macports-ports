@@ -5,15 +5,14 @@ PortGroup           python 1.0
 
 name                py-babel
 python.rootname     Babel
-version             2.12.1
+version             2.18.0
 revision            0
 categories-append   devel
 platforms           {darwin any}
 license             BSD
 supported_archs     noarch
 
-python.versions     27 35 36 37 38 39 310 311 312
-python.pep517       yes
+python.versions     27 310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -23,40 +22,30 @@ long_description    Babel is an integrated collection of utilities that \
                     assist in internationalizing and localizing Python \
                     applications, with an emphasis on web-based applications.
 
-homepage            http://babel.pocoo.org/
+homepage            https://babel.pocoo.org/
 
-checksums           rmd160  8fefe9e26d04f2c5c340d6bb8ab7e09cc70e44af \
-                    sha256  cc2d99999cd01d44420ae725a21c9e3711b3aadc7976d6147f622d8581963455 \
-                    size    9906735
+checksums           md5     b5ea9705c2ad6f8c630e4a66d3dd2cfa \
+                    rmd160  6f3fc9a6fe855da19edc7e85e112a00e6167235c \
+                    sha256  b80b99a14bd085fcacfa15c9165f651fbb3406e66cc603abf11c5750937c992d \
+                    size    9959554
 
 if {${name} ne ${subport}} {
-
-    if {${python.version} < 37} {
-        if {${python.version} < 36} {
-            version     2.9.1
-            revision    0
-            checksums   rmd160  b833ad421470429e1740f19dc79e02842e3ff4b1 \
-                        sha256  bc0c176f9f6a994582230df350aa6e05ba2ebe4b3ac317eab29d9be5d2768da0 \
-                        size    8683505
-        } else {
-            version     2.11.0
-            revision    0
-            checksums           rmd160  1827b2e6f10ab38da79958f96cdf00ee17cd3c05 \
-                                sha256  5ef4b3226b0180dedded4229651c8b0e1a3a6a2837d45a073272f313e4cf97f6 \
-                                size    9346097
-        }
-        depends_lib-append  port:py${python.version}-setuptools
-        python.pep517       no
+    if {${python.version} == 27} {
+        version             2.9.1
+        revision            0
+        checksums           rmd160  b833ad421470429e1740f19dc79e02842e3ff4b1 \
+                            sha256  bc0c176f9f6a994582230df350aa6e05ba2ebe4b3ac317eab29d9be5d2768da0 \
+                            size    8683505
+        depends_lib-append  port:py${python.version}-setuptools \
+                            port:py${python.version}-tz
+    } else {
+        # for this release the filename is not capitalized
+        distname            babel-${version}
     }
 
-    depends_lib-append  port:py${python.version}-tz
-
-    depends_test-append port:py${python.version}-pytest \
-                        port:py${python.version}-freezegun
+    depends_test-append port:py${python.version}-freezegun
 
     test.run            yes
-    test.cmd            py.test-${python.branch}
-    test.target
 
     livecheck.type      none
 }

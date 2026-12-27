@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-libtmux
-version             0.25.0
+version             0.70.0
 revision            0
 
 categories-append   devel
@@ -19,19 +19,14 @@ long_description    {*}${description}
 
 homepage            https://github.com/tmux-python/libtmux
 
-checksums           rmd160  963b421b7d546934abd9e258929f65ffa0936a5e \
-                    sha256  54037f57c7411d2896bcfdb6085d4b1d0eed411e1ff72ba258ecf5d2e803f0b0 \
-                    size    239500
+checksums           rmd160  4ff92b42098041bb4491963c380789ffed15f247 \
+                    sha256  1496d6253aea98321a99b5e414f378154967a570ffd1f5dc9f1effaa01f782c3 \
+                    size    1491548
 
-python.versions     39 310 311 312
-python.pep517       yes
-python.pep517_backend poetry
+python.versions     310 311 312 313 314
+python.pep517_backend hatch
 
 if {${name} ne ${subport}} {
-    # py-setuptools required by pyproject.toml
-    depends_build-append \
-                    port:py${python.version}-setuptools
-
     depends_run-append \
                     port:tmux
 

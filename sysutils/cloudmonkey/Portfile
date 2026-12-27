@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/apache/cloudstack-cloudmonkey 6.3.0
-github.tarball_from archive
+go.setup            github.com/apache/cloudstack-cloudmonkey 6.6.0
+go.offline_build    no
+go.toolchain_min    1.20
 name                cloudmonkey
 revision            0
 
@@ -21,13 +22,9 @@ license             Apache-2
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  9c6218fc4757eb4867039939e01f58af5ff037d2 \
-                    sha256  2deb1d3a13061a3c2189a5333d2b9428eb5f1fa2846058c2c3a1b0bbfd9a4115 \
-                    size    1888657
-
-# Cloudmonkey includes a /vendor directory.  In order to build using vendored
-# deps (-mod=vendor), we need to unset GO111MODULE=off
-build.env-delete    GO111MODULE=off
+checksums           rmd160  b27b59b35f1d0d4663f438c9571432325b319cee \
+                    sha256  fdebc87604f8047d9b88ed03b6a9b50bf039242726e5e8e80b42e82fd7d326e7 \
+                    size    2338446
 
 build.cmd           make
 build.target        all

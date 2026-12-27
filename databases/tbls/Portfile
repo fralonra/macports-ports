@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/k1LoW/tbls 1.69.2 v
-github.tarball_from archive
+go.setup            github.com/k1LoW/tbls 1.97.0 v
+go.toolchain_min    1.27.3
 revision            0
 
 description         CI-Friendly tool for documenting a database, written in Go
@@ -20,9 +20,9 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  10c881536dad75a3785bda05a819bd82a5676cde \
-                    sha256  f3a4f3aab5b07afa5b30166cc5020b547576a9d119ea93d7172c0357510464cb \
-                    size    4788041
+checksums           rmd160  4875b2dbf5c28ae0d4cc926b42d3b0a2be959d9c \
+                    sha256  089d556bd7deb95516fba814063f01d4f35091665addcfedf05281c87b0cf145 \
+                    size    4462057
 
 # Allow Go to download dependencies during build time
 go.offline_build no

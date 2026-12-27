@@ -3,7 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            gitlab.com/gitlab-org/cli 1.35.0 v
+go.setup            gitlab.com/gitlab-org/cli 1.140.0 v
+go.toolchain_min    1.27.0
 name                glab
 revision            0
 categories          devel
@@ -16,9 +17,9 @@ long_description    ${name} is an open source GitLab CLI tool \
                     you are already working with git and your code.
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  5c12e2048f3bff9b88b8dad119c2f5b81ddcfc8e \
-                        sha256  df4ad74fa8db9dd1838d0b7a000eec8cd56eaec17488a0cc32631153631292ef \
-                        size    16809995
+                    rmd160  277dbb48013a3c09cb88f97266e9b01b2791d5e2 \
+                    sha256  0d37de7796305f779c17835c2ef682e9ac24c8c93571b9aff4cf68c0fce827b0 \
+                    size    18825406
 
 # If not set, it states that it's a developer build
 # Suppress build date for reproducible builds

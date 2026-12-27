@@ -3,8 +3,8 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/cloudflare/cfssl 1.6.4 v
-github.tarball_from archive
+go.setup            github.com/cloudflare/cfssl 1.7.2 v
+go.toolchain_min    1.18
 revision            0
 
 homepage            https://cfssl.org
@@ -31,9 +31,9 @@ maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
 # Dependencies are already vendored in source, go.vendors not needed
-checksums           rmd160  0ed8e47b61cf3473901dad639bef055ddcb1754b \
-                    sha256  652b8c50882035e7dc13e937729c84217259838ba80ce089048b96795389482e \
-                    size    7890450
+checksums           rmd160  57103a6ba51a92f918d6de088ea1508598c6a913 \
+                    sha256  2f11682791c7d86fb24bfe1eb2a074a0a03bb8c7ad544da0daa12e43b747daa8 \
+                    size    7831063
 
 build.cmd           make
 build.pre_args      VERSION=${version}

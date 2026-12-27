@@ -4,11 +4,12 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                podman-compose
-version             1.0.6
+version             1.6.0
 revision            0
 
 categories-append   devel
 supported_archs     noarch
+platforms           {darwin any}
 license             GPL-2
 maintainers         {judaew @judaew} openmaintainer
 
@@ -18,31 +19,29 @@ description         a script to run docker-compose.yml using podman
 long_description    {*}${description}
 homepage            https://github.com/containers/podman-compose
 
-checksums           rmd160  2730804231d82eaba1f03bb9717fda8669896a02 \
-                    sha256  2db235049fca50a5a4ffd511a917808c960dacb8defd5481dd8b36a77d4da2e5 \
-                    size    34063
+distname            podman_compose-${version}
 
-python.default_version 311
+checksums           rmd160  1b1bde75bbc20604cd51f55fdef8a594abdcff15 \
+                    sha256  c83fd9bcbaa635100d581ce52a7a4b712ee0d457481232aff392efe3ebc5a217 \
+                    size    53935
 
-depends_build-append \
-                port:py${python.version}-setuptools
+python.default_version 314
 
-depends_run-append \
-                port:podman \
-                port:py${python.version}-python-dotenv \
-                port:py${python.version}-yaml
+depends_run-append  port:podman \
+                    port:py${python.version}-python-dotenv \
+                    port:py${python.version}-yaml
 
 subport podman-compose-devel {
     PortGroup           github 1.0
 
-    github.setup        containers podman-compose bce40c2db30fb0ffb9264b5f51535c26f48fe983
-    name                podman-compose-devel
-    version             2023-08-11
+    github.setup        containers podman-compose 0f6537e9cfa38f6035ac57c1716b6d55dbaf3ca4
+    github.tarball_from archive
+    version             2026-06-03
     revision            0
 
     conflicts           podman-compose
 
-    checksums           rmd160  4aa0a73cd2a350d5564e219d91741be704e638c0 \
-                        sha256  13e5a1f15aaef0ee7af7bdabecf45556de79acac65d6663e1acdb1896b0c74c1 \
-                        size    65515
+    checksums           rmd160  90c01b683685a4eb264dba9aad8de71a092c905a \
+                        sha256  32d21aa16c229c9287bec0b78ac17d94c1d94e9681691aef7dbc39dcfe075fc2 \
+                        size    155192
 }

@@ -4,6 +4,8 @@ PortSystem          1.0
 PortGroup           github 1.0
 
 github.setup        imomaliev tmux-bash-completion f5d53239f7658f8e8fbaf02535cc369009c436d6
+# Change github.tarball_from to 'releases' or 'archive' next update
+github.tarball_from tarball
 version             20200419
 revision            0
 
@@ -12,7 +14,7 @@ platforms           any
 supported_archs     noarch
 license             GPL-2
 
-maintainers         {i0ntempest @i0ntempest} openmaintainer
+maintainers         nomaintainer
 
 description         TMUX bash completion
 long_description    TMUX bash completion based on bash-it's tmux completion

@@ -4,8 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-npx
-version             0.1.1
+version             0.1.8
 revision            0
+
 license             BSD
 maintainers         {mps @Schamschula} openmaintainer
 description         NumPy is a large library used everywhere in scientific computing. \
@@ -14,23 +15,18 @@ description         NumPy is a large library used everywhere in scientific compu
                     is arguably lacking. This package provides drop-in wrappers "fixing" \
                     those.
 long_description    {*}${description}
+
 supported_archs     noarch
 platforms           {darwin any}
-homepage            https://github.com/nschloe/npx
 
-checksums           rmd160  6affdb70bb32ad68aa301f4a732c69fe3549aa82 \
-                    sha256  cce26aad91af079a721750a5bdcb5ca7435bf2feef4642afcf580d58cb151bd4 \
-                    size    12762
+checksums           rmd160  7ebdf36672ca9fafdc73d9199046acd24caeecd7 \
+                    sha256  efcedd9f8090864c1ad154307281302e931dfab60b495fada78bb505ac884eb9 \
+                    size    10867
 
-python.versions     37 38 39 310
+python.versions     310 311 312 313 314
 
 if {${name} ne ${subport}} {
-    python.pep517           yes
-    python.pep517_backend   flit
-
     depends_lib-append \
-                    port:py${python.version}-colorama \
                     port:py${python.version}-numpy
-
-    livecheck.type  none
 }
+

@@ -4,39 +4,41 @@ PortSystem          1.0
 PortGroup           meson 1.0
 
 name                glib-networking
-# current version is 2.70.1 but ...
-# version 2.68.0+ requires glib2 >= 2.67.0
-# current macports glib2 is 2.64.6
-version             2.66.0
-revision            0
-set branch          [join [lrange [split ${version} .] 0 1] .]
+version             2.90.1
+
+categories          gnome
+license             LGPL-2+
+maintainers         nomaintainer
+
 description         Network-related giomodules for glib
 long_description    ${description}
-maintainers         nomaintainer
-categories          gnome
-platforms           darwin
-license             LGPL-2+
 homepage            https://www.gnome.org/
-master_sites        gnome:sources/${name}/${branch}/
 
+set branch          [join [lrange [split ${version} .] 0 1] .]
+master_sites        gnome:sources/${name}/${branch}/
 use_xz              yes
 
-checksums           rmd160  f72bd45e32f8bb95a85be30f6df89f7afcdfeae6 \
-                    sha256  c5d7be2437fdd196eebfb70c4517b96d3ba7ec13bd496318b8f02dea383e0099 \
-                    size    193920
+checksums           rmd160  12b8c01cc5e88dcb2fc053f088ed7c94b0f9a11b \
+                    sha256  ea95636590098355a05e3027579dba1a9a950b05e456b2488ea03d82e4b6c18a \
+                    size    293904
 
 depends_build-append \
-                    port:pkgconfig
+                    port:gettext \
+                    path:bin/pkg-config:pkgconfig
 
-depends_lib-append  path:lib/pkgconfig/glib-2.0.pc:glib2 \
+depends_lib-append \
+                    path:lib/pkgconfig/glib-2.0.pc:glib2 \
                     path:lib/pkgconfig/gnutls.pc:gnutls \
-                    port:libproxy \
                     port:gsettings-desktop-schemas \
+                    port:libproxy \
                     port:p11-kit
 
-depends_run         path:share/curl/curl-ca-bundle.crt:curl-ca-bundle
+depends_run-append \
+                    path:share/curl/curl-ca-bundle.crt:curl-ca-bundle
 
-patchfiles          patch-disable-gio-querymodules-during-destroot.diff
+patchfiles-append \
+                    patch-disable-gio-querymodules-during-destroot.diff \
+                    patch-test_connection_session_resume_ten_minute_expiry.diff
 
 compiler.c_standard 2011
 
@@ -44,4 +46,6 @@ post-activate {
     system "${prefix}/bin/gio-querymodules ${prefix}/lib/gio/modules"
 }
 
+#we use regex to skip '.alpha' versions
 livecheck.type      gnome
+livecheck.regex     {LATEST-IS-(\d+\.\d*[02468](?:\.\d+)*)(?![a-zA-Z0-9.-])}

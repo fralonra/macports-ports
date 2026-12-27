@@ -4,9 +4,9 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-bracex
-version             2.4
+version             3.2.4
 revision            0
-python.versions     37 38 39 310 311
+python.versions     310 311 312 313 314
 
 license             MIT
 platforms           {darwin any}
@@ -18,12 +18,8 @@ long_description    {*}${description} Brace expanding is used to generate \
                     arbitrary strings.
 homepage            https://github.com/facelessuser/bracex
 
-checksums           rmd160  02790d8535f44c3c7c4c9a50c7d2bf3387c89143 \
-                    sha256  a27eaf1df42cf561fed58b7a8f3fdf129d1ea16a81e1fadd1d17989bc6384beb \
-                    size    26588
+checksums           rmd160  4422d4dae240fc7192925b9198d2a41b1a807600 \
+                    sha256  c1e67eb59f81445dee15b2c588b7c81352b697cfbd6c4931a2943ea6b71eb5ea \
+                    size    35456
 
-if {${name} ne ${subport}} {
-    python.pep517           yes
-    python.pep517_backend   hatch
-    livecheck.type          none
-}
+python.pep517_backend   hatch

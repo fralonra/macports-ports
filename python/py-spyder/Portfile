@@ -1,14 +1,11 @@
 # -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
 
 PortSystem          1.0
-PortGroup           github 1.0
 PortGroup           python 1.0
-PortGroup           qt5 1.0
 PortGroup           select 1.0
 
-github.setup        spyder-ide spyder 5.5.0 v
-github.tarball_from archive
 name                py-spyder
+version             6.1.9
 revision            0
 # the epoch is here for historical reasons and cannot be removed
 epoch               20111202
@@ -31,50 +28,86 @@ long_description    {*}${description}. \
 
 homepage            https://www.spyder-ide.org/
 
-checksums           rmd160  b29a2d4b910a38b847f2f14d36fd009ff18930d7 \
-                    sha256  8d7d86add5147698da0e3658ed65c2a594727130027a69fc62e719f59e32ae86 \
-                    size    16251845
+checksums           rmd160  e482c296b3f540cc5ed6df3d9bd033e67d16e767 \
+                    sha256  af3e5dd8997f1e996b6529d6fd2d91ce455b0653ae87c7385b58a27b8eaafee7 \
+                    size    13556270
 
-python.versions     38 39 310 311
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
+    depends_lib-append \
+                    port:py${python.version}-packaging
+
     depends_run-append \
+                    port:py${python.version}-aiohttp \
                     port:py${python.version}-applaunchservices \
-                    port:py${python.version}-atomicwrites \
+                    port:py${python.version}-asyncssh \
+                    port:py${python.version}-bcrypt \
                     port:py${python.version}-chardet \
                     port:py${python.version}-cloudpickle \
                     port:py${python.version}-cookiecutter \
                     port:py${python.version}-diff-match-patch \
+                    port:py${python.version}-importlib-metadata \
                     port:py${python.version}-intervaltree \
                     port:py${python.version}-ipython \
+                    port:py${python.version}-ipython-pygments-lexers \
+                    port:py${python.version}-jedi \
                     port:py${python.version}-jellyfish \
                     port:py${python.version}-jsonschema \
                     port:py${python.version}-keyring \
+                    port:py${python.version}-markdown-it-py \
                     port:py${python.version}-nbconvert \
                     port:py${python.version}-numpydoc \
+                    port:py${python.version}-parso \
                     port:py${python.version}-pexpect \
                     port:py${python.version}-pickleshare \
                     port:py${python.version}-psutil \
-                    port:py${python.version}-python-lsp-black \
-                    port:py${python.version}-pyls-spyder \
+                    port:py${python.version}-pygithub \
                     port:py${python.version}-pygments \
                     port:py${python.version}-pylint \
                     port:py${python.version}-pylint-venv \
-                    port:py${python.version}-pyqt5 \
-                    port:py${python.version}-pyqt5-webengine \
+                    port:py${python.version}-pyls-spyder \
+                    port:py${python.version}-python-lsp-black \
+                    port:py${python.version}-python-lsp-ruff \
                     port:py${python.version}-python-lsp-server \
+                    port:py${python.version}-pyuca \
+                    port:py${python.version}-zmq \
                     port:py${python.version}-qdarkstyle \
                     port:py${python.version}-qstylizer \
                     port:py${python.version}-qtawesome \
                     port:py${python.version}-qtconsole \
                     port:py${python.version}-qtpy \
                     port:py${python.version}-rtree \
+                    port:py${python.version}-setuptools \
                     port:py${python.version}-sphinx \
                     port:py${python.version}-spyder-kernels \
+                    port:py${python.version}-superqt \
                     port:py${python.version}-textdistance \
                     port:py${python.version}-three-merge \
                     port:py${python.version}-watchdog \
-                    port:py${python.version}-zmq
+                    port:py${python.version}-yarl
+
+    variant qt5 description "Use Qt5 as the  graphical user interface" {
+        PortGroup   qt5 1.0
+
+        depends_run-append \
+                    port:py${python.version}-pyqt5 \
+                    port:py${python.version}-pyqt5-webengine
+    }
+
+    variant qt6 description "Use Qt6 as the  graphical user interface" {
+        PortGroup   qt6 1.0
+
+        depends_run-append \
+                    port:py${python.version}-pyqt6 \
+                    port:py${python.version}-pyqt6-webengine
+    }
+
+    if {${os.platform} eq "darwin" && ${os.major} >= 23 && ![variant_isset qt5]} {
+        default_variants +qt6
+    } else {
+        default_variants +qt5
+    }
 
     variant small description "Remove all optional dependencies." {}
 
@@ -123,8 +156,7 @@ if {${name} ne ${subport}} {
 
         set docdir ${prefix}/share/doc/${subport}
         xinstall -d ${destroot}${docdir}
-        xinstall -m 0644 -W ${worksrcpath} AUTHORS.txt Announcements.md \
-            CHANGELOG.md CONTRIBUTING.md LICENSE.txt README.md RELEASE.md \
+        xinstall -m 0644 -W ${worksrcpath} AUTHORS.txt LICENSE.txt README.md \
             ${destroot}${docdir}
     }
 
@@ -139,7 +171,9 @@ To make the Python ${python.branch} version of spyder the one that is run\
 when you execute the commands without a version suffix, e.g. 'spyder', run:
 
 sudo port select --set ${select.group} [file tail ${select.file}]
+
+If you have both py${python.version}-pyqt5 and py${python.version}-pyqt6\
+installed, Spyder will currently default to PyQt5. To change that please\
+set the environment variable QT_API to 'pyqt6' before starting Spyder.
 "
-} else {
-    github.livecheck.regex  {([0-9.]+)}
 }

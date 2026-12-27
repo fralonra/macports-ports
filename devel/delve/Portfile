@@ -3,8 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/go-delve/delve 1.22.0 v
-github.tarball_from archive
+go.setup            github.com/go-delve/delve 1.28.0 v
+go.offline_build    no
+go.toolchain_min    1.26.0
 revision            0
 
 description         \
@@ -23,21 +24,22 @@ license             MIT
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  2f9ed39a13a413de68bcdee5fd519c02e14b0d48 \
-                    sha256  826b0623ba054a4c212509b89794864864022a6996bab7df3739870938876c47 \
-                    size    10723540
+checksums           rmd160  eee21b936fe28084b0be982165fe18a2ba06f8c5 \
+                    sha256  44cb6f1a7a4163b1f7782eeaa8ad98747c8d3067cd4ee97fb6128ee1c227dcda \
+                    size    9615699
 
-# The build process requires Go modules.  So remove the environment setting
-# GO111MODULE=off:
-build.env-delete    GO111MODULE=off
-build.cmd           ${go.bin} run
-build.args          _scripts/make.go build --no-git
+post-extract {
+    reinplace -E s|@go|@${go.bin}| ${worksrcpath}/Makefile
+}
 
-set delve_doc_dir   ${prefix}/share/doc/${name}
+build.cmd           make
+build.target        build
 
 notes               "delve is installed as dlv"
 
 destroot {
+    set delve_doc_dir ${prefix}/share/doc/${name}
+
     xinstall -m 0755 ${worksrcpath}/dlv ${destroot}${prefix}/bin/
     xinstall -d ${destroot}${delve_doc_dir}
     copy {*}[glob ${worksrcpath}/Documentation/*] ${destroot}${delve_doc_dir}/

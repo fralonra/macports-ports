@@ -2,17 +2,15 @@
 
 PortSystem          1.0
 PortGroup           muniversal 1.0
-PortGroup           compiler_blacklist_versions 1.0
 PortGroup           legacysupport 1.1
 
-# error: 'TARGET_OS_OSX' is not defined
-legacysupport.newest_darwin_requires_legacy 14
+# error: 'TARGET_OS_OSX' is not defined on macOS <10.12
+legacysupport.newest_darwin_requires_legacy 15
 
 name                libressl
-version             3.8.2
+version             4.4.1
 revision            0
 categories          security devel
-platforms           darwin
 license             OpenSSL SSLeay
 maintainers         {@artkiver gmail.com:artkiver} {cal @neverpanic} openmaintainer
 
@@ -28,25 +26,34 @@ homepage            https://www.libressl.org
 conflicts           openssl libressl-devel
 
 master_sites        openbsd:LibreSSL
-checksums           rmd160  997d7f3cbe696e8fe55fd88fdcaf06a32b594f76 \
-                    sha256  6d4b8d5bbb25a1f8336639e56ec5088052d43a95256697a85c4ce91323c25954 \
-                    size   4473978
-
-patchfiles          patch-openssldir-cert.pem.diff
+checksums           rmd160  42bef16eee3515438d3185e09ea94ea5c0bf5834 \
+                    sha256  290cdf1b53c086255dc302f118b98602a444e9ae6d11e9bfdd8c9b1b60aa3a22 \
+                    size    9443539
 
 configure.args \
     --disable-silent-rules \
     --with-openssldir=${prefix}/etc/ssl
 
-post-patch {
-    reinplace "s|@OPENSSLDIR@|${prefix}/etc/ssl|" ${worksrcpath}/include/openssl/opensslconf.h
+# https://github.com/macports/macports-ports/pull/26250#issuecomment-2437709579
+# https://trac.macports.org/ticket/69490
+# LibreSSL 3.8 (and later in OpenSSL 3.4) implements new intrinsic code
+# that increases compiler requirements. We can only use bootstrap Clang
+# because the newer one depends on openssl and causes a dependency cycle.
+if {${os.platform} eq "darwin" && ${os.major} < 18 && ${os.major} > 8} {
+    if {${configure.build_arch} in {"x86_64" "i386"}} {
+        depends_build-append port:clang-11-bootstrap
+        depends_skip_archcheck-append clang-11-bootstrap
+        configure.cc ${prefix}/libexec/clang-11-bootstrap/bin/clang
+        configure.cxx ${prefix}/libexec/clang-11-bootstrap/bin/clang++
+        # https://trac.macports.org/ticket/71201
+        # https://trac.macports.org/ticket/71246
+        # cctools is only needed for Snow Leopard i386/x86_64 and older.
+        # On Yosemite and newer systems it triggers the dependency cycle again.
+        if {${os.major} < 11} {
+            depends_build-append port:cctools
+        }
+    }
 }
-
-# aesni-macosx-x86_64.S:890:2: error: invalid
-# instruction mnemonic 'endbr64'
-# uses newer assembly features on Intel
-compiler.blacklist-append \
-                    {clang < 1001}
 
 # HOST_ASM_MACOSX_X86_64 gets set when building i386 on x86_64
 set merger_configure_args(i386)     --disable-asm

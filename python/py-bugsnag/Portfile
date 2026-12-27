@@ -4,24 +4,25 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-bugsnag
-version             4.6.1
+version             4.9.2
 revision            0
+
 categories-append   devel
 license             MIT
 supported_archs     noarch
 platforms           {darwin any}
-
-python.versions     39 310 311
-
 maintainers         nomaintainer
+
 homepage            https://github.com/bugsnag/bugsnag-python
 
 description         Automatic error monitoring for django, flask etc.
 long_description    {*}${description}
 
-checksums           rmd160  060d95451330a6739a95e4954a4d42454ab59ad2 \
-                    sha256  1b3a6ea4bfb01362493d3f763bac99356668c28e9f5f352f92e043b4a2f51daa \
-                    size    67857
+checksums           rmd160  59b5ad79fcd5bcf8b36bf5bb03bcdceba1b00061 \
+                    sha256  33933c82ace14a51921e0b5f6796725bc0445ce99e2015b63312fda4bb4d9ec2 \
+                    size    74105
+
+python.versions     311 312 313 314
 
 if {${name} ne ${subport}} {
     depends_lib-append \

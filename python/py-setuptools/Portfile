@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-setuptools
-version             68.2.2
+version             84.2.1
 categories-append   devel
 # License status is murky. The current maintainer decided to relicense as
 # MIT, but he doesn't appear to have obtained the permission of previous
@@ -24,32 +24,50 @@ platforms           {darwin any}
 
 homepage            https://pypi.org/project/setuptools/
 
-checksums           md5 d967ca2ba7f46db887daee2d5c9bd6a2 \
-                    rmd160 bf736a936c4ae85b9dd546f39fd0c627c8c17675 \
-                    sha256 4ac1475276d2f1c48684874089fefcd83bd7162ddaafb81fac866ba0db282a87
+checksums           rmd160 39a9a1f90ab89db77eb75f858f4b0f8cf6327a03 \
+                    sha256 3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc
 
-python.versions     26 27 32 33 34 35 36 37 38 39 310 311 312
+python.versions     26 27 32 33 34 35 36 37 38 39 310 311 312 313 314 315
 python.link_binaries no
+python.pep517_backend
 
 if {$subport ne $name} {
 
-    if {${python.version} >= 36} {
-        python.pep517   yes
+    set pythonpath [list ${worksrcpath}]
+    if {${python.version} in {37 38 39}} {
+        # break circular dependencies
         python.add_dependencies no
-        depends_build   port:py-bootstrap-modules
+        set bootstrap_vers [expr {${python.version} == 37 ? 37 : ""}]
+        depends_build   port:py${bootstrap_vers}-bootstrap-modules \
+                        port:py${python.version}-installer
         depends_lib     port:python${python.version}
-        build.env-append    PYTHONPATH=${prefix}/share/py-bootstrap-modules
+        lappend pythonpath ${worksrcpath}/setuptools/_vendor \
+                           ${prefix}/share/py${bootstrap_vers}-bootstrap-modules
         build.args      --skip-dependency-check
-        if {${python.version} >= 37} {
-            depends_build-append    port:py${python.version}-installer
-        }
-    } else {
+    }
+    build.env-append    PYTHONPATH=[join $pythonpath :]
+    if {${python.version} <= 35} {
         use_zip     yes
         post-destroot {
             ln -s ${python.prefix}/bin/easy_install-${python.branch} ${destroot}${prefix}/bin
         }
     }
     switch ${python.version} {
+        39 {
+            version     80.10.2
+            revision    0
+            checksums   md5 9099b30197f56758b611ff2b6ec00e0e \
+                        rmd160 6f723b0e0af31a900164941af9f583fa34f24815 \
+                        sha256 8b0e9d10c784bf7d262c4e5ec5d4ec94127ce206e8738f29a437945fbc219b70
+        }
+        38 {
+            version     75.3.0
+            revision    0
+            checksums   md5 ca5ea2d5e9622d6a7b9f6c6664821853 \
+                        rmd160 2eeeb9c94187f7dd65e1f7589acdea85716bd41d \
+                        sha256 fba5dd4d766e97be1b1681d98712680ae8f2f26d7881245f2ce9e40714f1a686
+            patchfiles-append   4666.diff
+        }
         37 {
             version     67.7.2
             revision    0
@@ -63,7 +81,6 @@ if {$subport ne $name} {
             checksums   md5 7d9cdfb85e905390a1d820fa5e9b01a2 \
                         rmd160 0604aed7827ac8631a07cf5ed8b12d7c7a4b5f3d \
                         sha256 22c7348c6d2976a52632c67f7ab0cdf40147db7789f9aed18734643fe9cf3373
-            destroot.env-append PYTHONPATH=${prefix}/share/py-bootstrap-modules
         }
         35 {
             version     50.3.1

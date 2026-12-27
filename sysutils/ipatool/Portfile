@@ -1,0 +1,53 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               golang 1.0
+
+go.setup                github.com/majd/ipatool 2.8.3 v
+go.toolchain_min        1.26.5
+revision                0
+categories              sysutils
+license                 MIT
+installs_libs           no
+maintainers             {@TheRealKeto gmail.com:therealketo} openmaintainer
+
+description             CLI for searching and downloading iOS app packages from the App Store
+long_description        {*}${description}.
+
+checksums               rmd160  17fe1053f4e3df087735d0bdd11cf4f4048b3e05 \
+                        sha256  3cf212a7ef0cc254fe78028f9a0db959a5fb66a9723b118dd8e20fe194e4e2ca \
+                        size    6168581
+
+# Vendored libraries cause failure, fetch them at build time
+go.offline_build        no
+
+build.args-append       -ldflags \"-X ${go.package}/v2/cmd.version=${version}\"
+
+# Use macOS 15 SDK on macOS 14
+# local_authentication_gen.go:8 error: redefinition of module 'SwiftBridging'
+platform darwin 23 {
+    configure.sdk_version   15
+}
+
+post-build {
+    # Generate shell completions for supported shells
+    foreach shell {zsh bash fish} {
+        system -W ${worksrcpath} "./${name} completion ${shell} > ${name}.${shell}"
+    }
+}
+
+destroot {
+    xinstall -m 0755 -W ${worksrcpath} ${name} ${destroot}${prefix}/bin/${name}
+
+    set zsh_comp_path ${destroot}${prefix}/share/zsh/site-functions
+    xinstall -d ${zsh_comp_path}
+    xinstall -m 0644 ${worksrcpath}/${name}.zsh ${zsh_comp_path}/_${name}
+
+    set bash_comp_path ${destroot}${prefix}/share/bash-completion/completions
+    xinstall -d ${bash_comp_path}
+    xinstall -m 0644 ${worksrcpath}/${name}.bash ${bash_comp_path}/${name}
+
+    set fish_comp_path ${destroot}${prefix}/share/fish/vendor_completions.d
+    xinstall -d ${fish_comp_path}
+    xinstall -m 0644 ${worksrcpath}/${name}.fish ${fish_comp_path}
+}

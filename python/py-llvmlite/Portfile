@@ -4,12 +4,11 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-llvmlite
-version             0.41.1
+version             0.50.0
 categories-append   devel science
 license             BSD
 
-python.versions     38 39 310 311
-python.pep517       yes
+python.versions     310 311 312 313 314 315
 
 maintainers         {stromnov @stromnov} openmaintainer
 
@@ -18,9 +17,9 @@ long_description    {*}${description}
 
 homepage            https://llvmlite.pydata.org/
 
-checksums           md5 4f58a46856bf2a82d8b661f1aa7b26ec \
-                    rmd160 7e1e0cdfd9489f9385ec3d50c3e41d3114db47a4 \
-                    sha256 f19f767a018e6ec89608e1f6b13348fa2fcde657151137cb64e56d48598a92db
+checksums           rmd160  9bcd9547974153eacedf79a29d34445d558356ed \
+                    sha256  f2a2cd6ec9ffcc1b7147dea0d7a49efebf17a2b434e0c2844fe175999d571eb4 \
+                    size    194522
 
 if {${name} ne ${subport}} {
     PortGroup           legacysupport 1.1
@@ -28,36 +27,15 @@ if {${name} ne ${subport}} {
 
     legacysupport.newest_darwin_requires_legacy \
                         17
+    legacysupport.use_mp_libcxx yes
 
-    patchfiles-append   patch-ffi_Makefile.osx.diff
+    set llvmver         22
 
-    set llvmver "14"
-
-    post-patch {
-        reinplace "s|%%CXX%%|clang++-mp-${llvmver}|" ${worksrcpath}/ffi/Makefile.osx
-
-        if {${os.major} <= 10} {
-            # https://trac.macports.org/ticket/61302
-            configure.ldflags-append \
-                        -framework CoreFoundation
-        } elseif {${os.major} >= 22} {
-            configure.ldflags-append \
-                        -lLLVM
-        }
-
-        reinplace "s|%%MP_EXTRA_LDFLAGS%%|${configure.ldflags}|" ${worksrcpath}/ffi/Makefile.osx
-    }
-
-    post-destroot {
-        system "/usr/bin/install_name_tool -change @rpath/libLLVM.dylib ${prefix}/libexec/llvm-${llvmver}/lib/libLLVM.dylib ${destroot}${python.pkgd}/llvmlite/binding/libllvmlite.dylib"
-    }
+    build.env-append    LLVM_DIR=${prefix}/libexec/llvm-${llvmver}/lib/cmake/
+    depends_build-append \
+                        path:bin/cmake:cmake
 
     depends_lib-append  port:llvm-${llvmver} \
-                        port:clang-${llvmver} \
-                        port:zlib \
-                        port:ncurses \
-                        port:libxml2
-
-    build.env-append    LLVM_CONFIG=llvm-config-mp-${llvmver}
-    destroot.env-append LLVM_CONFIG=llvm-config-mp-${llvmver}
+                        port:zstd \
+                        port:zlib
 }

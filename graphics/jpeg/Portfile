@@ -3,11 +3,11 @@
 PortSystem          1.0
 
 name                jpeg
-version             9e
+version             10
 revision            0
-checksums           rmd160  2830c913fe0e43a23471ba65e63c0f914df752f7 \
-                    sha256  4077d6a6a75aeb01884f708919d25934c93305e49f7e3f36db9129320e6f4f3d \
-                    size    1046935
+checksums           rmd160  242b7107c2d5d25bd412f41a479533da8ae23aa2 \
+                    sha256  8b9eaa13242690ebd03e1728ab1edf97a81a78ed6e83624d493655f31ac95ab5 \
+                    size    1099508
 
 categories          graphics
 platforms           darwin freebsd sunos
@@ -41,12 +41,8 @@ post-destroot {
     xinstall -m 0644 -W ${worksrcpath} \
         README change.log libjpeg.txt structure.txt usage.txt wizard.txt \
         ${destroot}${docdir}
-    # dylib suffix is platform-specific
-    if {${os.platform} eq "darwin"} {
-        ln -s ${jpeg_prefix}/lib/libjpeg.9.dylib ${destroot}${prefix}/lib
-    }
 }
 
 livecheck.type      regex
 livecheck.url       ${homepage}files/
-livecheck.regex     ${name}src.v(.*?)${extract.suffix}
+livecheck.regex     ${name}src\\.v(.*?)[quotemeta ${extract.suffix}]

@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           perl5 1.0
 
 perl5.branches      5.28 5.30 5.32 5.34
-perl5.setup         Module-CoreList 5.20231230 ../../authors/id/B/BI/BINGOS
+perl5.setup         Module-CoreList 5.20261221 ../../authors/id/B/BI/BINGOS
 revision            0
 license             {Artistic-1 GPL}
 maintainers         {devans @dbevans} openmaintainer
@@ -14,14 +14,13 @@ long_description    {*}${description}
 platforms           {darwin any}
 supported_archs     noarch
 
-checksums           rmd160  90c8da97464a05caf5d923c628078730fd444ec3 \
-                    sha256  8dcd737847d9cbc7a7e3ff5d4f3a5fa951633012aa75c2bf43afa6a8f401e8b6 \
-                    size    133341
+checksums           rmd160  f31f7c75c88527d0fd030364c82bc9b5d71d1d8c \
+                    sha256  89c21a46edfd770f51b733501b0366b1ad4e19564f2f1c2950b32a6f019fa2ff \
+                    size    152914
 
 if {${perl5.major} != ""} {
     depends_lib-append \
-                    port:p${perl5.major}-scalar-list-utils \
-                    port:p${perl5.major}-test-simple
+                    port:p${perl5.major}-scalar-list-utils
 
 # don't link binaries to ${prefix}/bin to avoid activate collisions
 # with the versions installed by the various perl5 subports

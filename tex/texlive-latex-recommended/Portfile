@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           texlive 1.0
 
 name                texlive-latex-recommended
-version             66587
+version             78228
 revision            0
 
 categories          tex
@@ -13,18 +13,18 @@ license             Copyleft Permissive
 description         TeX Live: LaTeX recommended packages
 long_description    A collection of recommended add-on packages for LaTeX which have widespread use.
 
-checksums           texlive-latex-recommended-66587-run.tar.xz \
-                    rmd160  08bb3dbe9b7e1977a3d371ef7967c2cb96927d30 \
-                    sha256  64bb3ff25ee6c588df5e3640da316c4d063bf70be12c7569d7633644ecf84a2c \
-                    size    61737976 \
-                    texlive-latex-recommended-66587-doc.tar.xz \
-                    rmd160  95d378ab870c01e445de2cb9eeb815c1d78cee99 \
-                    sha256  b9bb8e1afd1f54120696ffe0e759a72754ad4e5a5d128d8a9c4630e39dc226f6 \
-                    size    50416004 \
-                    texlive-latex-recommended-66587-src.tar.xz \
-                    rmd160  0b4f09e32579d51db215ddc704eca986b956d1bf \
-                    sha256  6bb234363606020d665496bcbbd03ec1541b857977fb9ddf26ed3daa9233ec8a \
-                    size    2520972
+checksums           texlive-latex-recommended-78228-run.tar.xz \
+                    rmd160  8dfe76cf28e5f3f09b9454381050d51877687389 \
+                    sha256  e1a22609b07c72c6ce19b430400e95722a01491bc5eff8bbb64051e4d1c5675b \
+                    size    8422220 \
+                    texlive-latex-recommended-78228-doc.tar.xz \
+                    rmd160  7d867edc7985ecd73a7379e885354a3d3bf503e8 \
+                    sha256  3f9356a9228e4e4d6533fd6e61325e756e36afef9b59217b9d22d275ccdbc2af \
+                    size    45037704 \
+                    texlive-latex-recommended-78228-src.tar.xz \
+                    rmd160  ce5300bc523149cf79b89c3fdc4e336a32a668ca \
+                    sha256  7fce50b47906294f9364a69f83905540177b8ac739e315484b17df04d0f3c038 \
+                    size    2435032
 
 depends_lib         port:texlive-latex
 
@@ -32,23 +32,5 @@ texlive.binaries    lwarpmk pdfatfi thumbpdf
 
 # beamer requires pgf; see #25478 (pgf is now in texlive-pictures)
 depends_lib-append port:texlive-pictures
-
-pre-activate {
-    # Handle conflicts for TL2018 upgrade
-    if { ![catch {set vers [lindex [registry_active texlive-latex-extra] 0]}]
-         && ([vercmp [lindex $vers 1] 47410] < 0) } {
-        registry_deactivate_composite texlive-latex-extra "" [list ports_nodepcheck 1]
-    }
-    if { ![catch {set vers [lindex [registry_active texlive-luatex] 0]}]
-         && ([vercmp [lindex $vers 1] 47444] < 0) } {
-        registry_deactivate_composite texlive-luatex "" [list ports_nodepcheck 1]
-    }
-
-    # Handle conflicts for TL2019 upgrade
-    if { ![catch {set vers [lindex [registry_active texlive-latex-extra] 0]}]
-         && ([vercmp [lindex $vers 1] 50885] < 0) } {
-        registry_deactivate_composite texlive-latex-extra "" [list ports_nodepcheck 1]
-    }
-}
 
 texlive.texmfport

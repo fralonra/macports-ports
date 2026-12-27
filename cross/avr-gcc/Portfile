@@ -3,7 +3,7 @@
 PortSystem              1.0
 PortGroup               crossgcc 1.0
 
-set gccversion          13.1.0
+set gccversion          16.2.0
 crossgcc.setup          avr ${gccversion}
 # TODO: Add support avr-libc
 # See http://download.savannah.gnu.org/releases/avr-libc/
@@ -13,6 +13,9 @@ revision                0
 
 maintainers             {judaew @judaew} openmaintainer
 license                 {GPL-3+ Permissive}
+
+# See: <https://trac.macports.org/ticket/74504>.  Can be removed once fix is released upstream (should be 17.0).
+patchfiles-append       patch-avr-include-algorithm.diff
 
 default_variants        +lto
 

@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/robpike/ivy 0.2.10 v
+go.setup            github.com/robpike/ivy 0.4.0 v
 go.package          robpike.io/ivy
-github.tarball_from archive
+go.toolchain_min    1.24.0
 revision            0
 
 description         ${name} is an interpreter for an APL-like language.
@@ -17,9 +17,9 @@ license             BSD
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  2ecd606dad51a75bdf896c91b3f8cac7c8378dd3 \
-                    sha256  da69310b834a408eb5d63d749b9029873f796314dabc05e553a10aa77e5c37d9 \
-                    size    281222
+checksums           rmd160  c36d938d2886cccb114dc86a3ce1ea5429d4201e \
+                    sha256  d8a4d79aea6d99db7e3bf867c1f2b8df4e966abbd7623d1a8d5664ea4aa6ff8b \
+                    size    334923
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name} ${destroot}${prefix}/bin/

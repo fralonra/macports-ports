@@ -5,20 +5,20 @@ PortGroup           php 1.1
 
 name                php-zip
 categories-append   archivers
-maintainers         {ryandesign @ryandesign} openmaintainer
+maintainers         {ryandesign @ryandesign} {mathiesen.info:macintosh @BjarneDMat} openmaintainer
 license             PHP-3.01
 
-# Compatible with PHP 8.3 as of 1.22.0.
-php.branches        5.2 5.3 5.4 5.5 5.6 7.0 7.1 7.2 7.3 7.4 8.0 8.1 8.2 8.3
+# Compatible with PHP 8.4 as of 1.22.4
+php.branches        5.2 5.3 5.4 5.5 5.6 7.0 7.1 7.2 7.3 7.4 8.0 8.1 8.2 8.3 8.4 8.5
 php.pecl            yes
 
 if {[vercmp ${php.branch} >= 5.4]} {
     epoch           3
-    version         1.22.3
+    version         1.22.8
     revision        0
-    checksums       rmd160  3f82baf93f2a87d2dbdc48426f47d193b93a8405 \
-                    sha256  b0db54cdea265b4b225c909ed296f7d2c4543c81b45e4dc775e3b782130a8bb3 \
-                    size    364307
+    checksums       rmd160  8815e27fdaa6c5fed9bc8e46076b9c76f4aedca7 \
+                    sha256  9fab1f8653d40249bd433ad2c3ca02431f9a5ab06d50f988c8ec53fc6a846eef \
+                    size    400881
 } elseif {[vercmp ${php.branch} >= 4.3]} {
     epoch           3
     version         1.16.1

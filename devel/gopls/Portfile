@@ -12,13 +12,19 @@ maintainers         {ra1nb0w @ra1nb0w} \
 description         gopls is the official language server for the Go language
 long_description    {*}${description}
 
-go.setup            golang.org/x/tools 0.14.2 gopls/v
-github.tarball_from archive
+go.setup            golang.org/x/tools 0.25.0 gopls/v
+go.toolchain_min    1.26.0
+go.offline_build    no
+
+# The tag's archive is named tools-<version>.tar.gz, which collides with
+# golang.org/x/tools' own same-numbered releases in the shared go distfiles
+# directory, so keep gopls' archives apart.
+dist_subdir         ${name}
 revision            0
 
-checksums           rmd160  394f430f94e860ac02533c2ca52ed109c03af89e \
-                    sha256  5a4939e08adf4de0720042868b43405de0cf221ae9a0b266694d4f222b3edfbb \
-                    size    3629861
+checksums           rmd160  08116d1ff22bea17631007b7bdbc935af13a2dff \
+                    sha256  088e0a4abd3a07eaa675e5ef12443781178bb58262545cbb9557d9e0b3aa6477 \
+                    size    8879408
 
 build.dir           ${worksrcpath}/${name}
 
@@ -26,9 +32,6 @@ test.run            yes
 test.cmd            ${worksrcpath}/${name}/gopls version
 
 github.livecheck.regex  {([0-9.]+)}
-
-# Allow Go to fetch dependencies during build time
-go.offline_build no
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/${name}/${name} \

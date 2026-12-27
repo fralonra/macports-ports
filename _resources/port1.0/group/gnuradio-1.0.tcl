@@ -12,7 +12,6 @@ PortGroup           cmake 1.1
 PortGroup           boost 1.0
 
 categories          science comms
-platforms           darwin macosx
 
 # declare which gnuradio are you using
 options gnuradio.type
@@ -26,8 +25,8 @@ if {[string first "37" $subport] > 1} {
     default gnuradio.default_python_variant +python27
 } else {
     # the following versions use all the same python
-    default gnuradio.python_versions { 3.8 3.9 3.10 }
-    default gnuradio.default_python_variant +python39
+    default gnuradio.python_versions {3.10}
+    default gnuradio.default_python_variant +python310
 }
 
 # use C/C++11
@@ -76,7 +75,7 @@ foreach py_ver ${gnuradio.python_versions} {
 }
 
 depends_build-append \
-    port:pkgconfig
+    path:bin/pkg-config:pkgconfig
 
 depends_lib-append \
     port:fftw-3-single \

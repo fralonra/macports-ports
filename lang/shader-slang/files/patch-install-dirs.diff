@@ -1,0 +1,14 @@
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -903,11 +903,6 @@
+     )
+ endif()
+ 
+-install(
+-    DIRECTORY "${slang_SOURCE_DIR}/docs/"
+-    DESTINATION share/doc/slang
+-    PATTERN ".*" EXCLUDE
+-)
+ include(SlangUserSkills)
+ slang_install_user_skills()
+ include(CPack)

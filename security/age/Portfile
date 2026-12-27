@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/FiloSottile/age 1.1.1 v
+go.setup            github.com/FiloSottile/age 1.4.0 v
 go.package          filippo.io/age
-github.tarball_from archive
+go.toolchain_min    1.25.0
 revision            0
 
 homepage            https://age-encryption.org
@@ -36,31 +36,62 @@ destroot {
     foreach age_bin [glob ${worksrcpath}/_dist/*] {
         xinstall -m 0755 ${age_bin} ${destroot}${prefix}/bin/
     }
+    foreach doc [glob ${worksrcpath}/doc/*.1] {
+        copy ${doc} ${destroot}${prefix}/share/man/man1
+    }
 }
 
 checksums           ${distname}${extract.suffix} \
-                        rmd160  d455f4fcc84fa488cfa5843262336c5dca2ad0f5 \
-                        sha256  f1f3dbade631976701cd295aa89308681318d73118f5673cced13f127a91178c \
-                        size    204281
+                        rmd160  c55c553479a9b2bcd2a8afb83f9f1b7a17225d76 \
+                        sha256  9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72 \
+                        size    265963
 
-go.vendors          golang.org/x/term \
-                        lock    v0.3.0 \
-                        rmd160  14a60f913597d05ed7df0b6d6fbca50ca672b594 \
-                        sha256  c5e084b265e4c0dfb37ef0a0e7aa5b5ff4f9afe55c71452d13789a85abcd46c9 \
-                        size    14800 \
+go.vendors          golang.org/x/tools \
+                        lock    v0.49.0 \
+                        rmd160  75fdb95ddade5f35a4edab60301aa3c8cc8bf377 \
+                        sha256  9d7c6a94bdfeb87bcf19bcf310d95ea432525dfa08a1acb136b7fc3ad37fea34 \
+                        size    8584700 \
+                    golang.org/x/term \
+                        lock    v0.45.0 \
+                        rmd160  2ff34ce76d39e5ca3ff919a7539d425debb3ebda \
+                        sha256  f71934454e5fc440c2eb43e9739cd9bd91c1014883faf65d65159717ff2bd875 \
+                        size    16446 \
                     golang.org/x/sys \
-                        lock    v0.3.0 \
-                        rmd160  17c78e6210a6f938db21fa772584ab8c7d4e06c1 \
-                        sha256  b04ddf676ead57e0d3e367e9aa17db1b11fc20af719e479d1ca56873a2bdf06b \
-                        size    1411264 \
+                        lock    v0.47.0 \
+                        rmd160  1be59a8208fd6f7f4319b306138e77f215293e1a \
+                        sha256  2bed220513067f721fc7c19314bab58860c28397f5e48093a8fe35a27a915b06 \
+                        size    1551474 \
                     golang.org/x/crypto \
+                        lock    v0.55.0 \
+                        rmd160  ce0f3da5d5c5780d191ad6ccf2d539f82430e21b \
+                        sha256  520171df87af2cad518bfbb189c470490970fa0ae16a73cf8a5993dd4d0d9ec6 \
+                        size    2166006 \
+                    github.com/rogpeppe/go-internal \
+                        lock    v1.16.0 \
+                        rmd160  1690653379051865df81608043ca3b1d3b702d40 \
+                        sha256  20b5d9cddf8c6f993614f5b7bcf9f3ebb315a67c765400f1467f215422034d85 \
+                        size    130678 \
+                    filippo.io/nistec \
+                        repo    github.com/FiloSottile/nistec \
+                        lock    v0.0.4 \
+                        rmd160  964249c1a11b811f948b5e85b5b6bb6685494cef \
+                        sha256  94b755e01784141338b9fe54228ba251ac3d0fb99010943abade60e48d870e47 \
+                        size    286472 \
+                    filippo.io/hpke \
+                        repo    github.com/FiloSottile/hpke \
                         lock    v0.4.0 \
-                        rmd160  5669817509812aad1d04b5dc12d2217d28d954d8 \
-                        sha256  d2340a6bb7fa26df5f5e309cada4e2666652e721307fa512923f352a17b7a14e \
-                        size    1633555 \
+                        rmd160  d5ed75761956a4cf0bd0049788a4dadaae2e19c3 \
+                        sha256  c362d17b3fc4e7c0cea81f96dc9a98fc4cbdb679999ccabb2d8fa21c3f5f9116 \
+                        size    78232 \
                     filippo.io/edwards25519 \
                         repo    github.com/FiloSottile/edwards25519 \
-                        lock    v1.0.0 \
-                        rmd160  47330d4bd65ec5e115038359a989a1a3f775e130 \
-                        sha256  f9474496e781cc9985cc575fbd108a5ca1992cc9fdfd35ee0efcb2818fab928c \
-                        size    39898
+                        lock    v1.2.0 \
+                        rmd160  10eba0c92439662b5f60514a1a6d7529e4edddfc \
+                        sha256  82d745328974d29c0e11ee0be3431e1115391f4293947fb61da7179c30479611 \
+                        size    46984 \
+                    c2sp.org/CCTV/age \
+                        repo    github.com/C2SP/CCTV \
+                        lock    4448f2097b2d \
+                        rmd160  f371844990c0cb978de4b266584575e1cfc4323c \
+                        sha256  6fc74ab5dfd47f8e207824984768646008829914f0bb6d4968906b6c19a47c12 \
+                        size    1352052

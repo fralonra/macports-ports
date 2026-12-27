@@ -3,8 +3,11 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/szazeski/checkssl 0.5.0 v
+go.setup            github.com/szazeski/checkssl 1.0.2 v
 revision            0
+
+# See 'go' line in go.mod
+go.toolchain_min    1.27
 
 homepage            https://www.checkssl.org
 
@@ -16,12 +19,12 @@ categories          sysutils devel
 license             MIT
 installs_libs       no
 
-maintainers         {breun.nl:nils @breun} \
+maintainers         {breun @breun} \
                     openmaintainer
 
-checksums           rmd160  1dd2cbecb36c1960536c37d76df42bef92cf6248 \
-                    sha256  91b0fe338f0d6fcc6ce7f6f4f16f2ccf2673a1a4b6496c9540ba3c7ea5100ac5 \
-                    size    12271
+checksums           rmd160  b90f3ab069e6d276833c7a6747901d8d7b900d1a \
+                    sha256  0c19b36b8a8689dc6274bc44961523d9be0969c25de75b9d135a0974242e80d7 \
+                    size    16297
 
 destroot {
     set doc_dir ${destroot}${prefix}/share/doc/${name}

@@ -3,9 +3,9 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/restic/restic 0.16.2 v
+go.setup            github.com/restic/restic 0.20.0 v
 go.offline_build    no
-github.tarball_from archive
+go.toolchain_min    1.26.10
 revision            0
 
 homepage            https://restic.net
@@ -22,13 +22,12 @@ license             BSD
 maintainers         {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  717826c79179eb81c742386d1f0f52e2dee9b195 \
-                    sha256  88165b5b89b6064df37a9964d660f40ac62db51d6536e459db9aaea6f2b2fc11 \
-                    size    23981852
+checksums           rmd160  2ad23a6b51c5dfecddc84a95a370c1e316f7f484 \
+                    sha256  7def5bbe05e62640f7b030b865b6f304701fd876f7836f5a6a603b56e1f4e30a \
+                    size    24192747
 
-dist_subdir         ${name}/${version}_${revision}
 
-set pyver           3.11
+set pyver           3.14
 
 variant             docs description {Build the documentation} {
     set pyver_nodot [string map {. {}} ${pyver}]

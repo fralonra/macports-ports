@@ -3,8 +3,10 @@
 PortSystem          1.0
 PortGroup           golang 1.0
 
-go.setup            github.com/weaveworks/eksctl 0.167.0 v
-github.tarball_from archive
+go.setup            github.com/eksctl-io/eksctl 0.234.0 v
+go.package          github.com/weaveworks/eksctl
+go.offline_build    no
+go.toolchain_min    1.27
 revision            0
 
 homepage            https://eksctl.io
@@ -23,12 +25,10 @@ maintainers         {@szczad gmail.com:szczad} \
                     {gmail.com:herby.gillot @herbygillot} \
                     openmaintainer
 
-checksums           rmd160  4db72fa038627a93b97e95664d8fce1dd9ac1042 \
-                    sha256  770cbcae4f5d706ff940c2563763da481c61558363a29c376dd168e113c1cfb1 \
-                    size    11026767
+checksums           rmd160  7949b63935b22451bd233514fe9ca747e73990a5 \
+                    sha256  2e74378bba65ea2697ff5a445212d8cfa6ee1b04d7f2759a81cc38eb4815a87c \
+                    size    12173980
 
-# Allow fetching dependencies
-go.offline_build no
 build.cmd           make
 build.target        binary
 

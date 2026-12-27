@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           python 1.0
 
 name                py-colorlog
-version             6.8.0
+version             6.12.0
 revision            0
 
 categories-append   devel
@@ -18,11 +18,11 @@ long_description    {*}${description}
 
 homepage            https://github.com/borntyping/python-colorlog
 
-checksums           rmd160  f03eb2a77d67ce67b76f9c5525fc399c431b79fc \
-                    sha256  fbb6fdf9d5685f2517f388fb29bb27d54e8654dd31f58bc2a3b217e967a95ca6 \
-                    size    29939
+checksums           rmd160  7d267e53ecefe82b36e336c6c35366a472c28cf8 \
+                    sha256  2a7924c1dadf18b22a0eb8b06d1c7b01d5341707ec1641eb6fcc4fde0c3e8e5f \
+                    size    18151
 
-python.versions     37 38 39 310 311 312
+python.versions     311 312 313 314 315
 
 if {${name} ne ${subport}} {
     post-destroot {
